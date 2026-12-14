@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+aiogram
+python-dotenv
+aiosqlite
+httpx
+python-multipart
+pydantic

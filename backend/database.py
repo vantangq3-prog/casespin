@@ -1,0 +1,187 @@
+import aiosqlite
+import os
+from datetime import datetime
+from typing import Optional, List, Dict, Any
+
+DB_PATH = os.getenv("DATABASE_URL", "sqlite:///../data/casebot.db").replace("sqlite:///", "")
+
+async def get_db():
+    os.makedirs(os.path.dirname(DB_PATH) or ".", exist_ok=True)
+    db = await aiosqlite.connect(DB_PATH)
+    db.row_factory = aiosqlite.Row
+    return db
+
+async def init_db():
+    db = await get_db()
+    await db.executescript("""
+        CREATE TABLE IF NOT EXISTS users (
+            user_id INTEGER PRIMARY KEY,
+            username TEXT,
+            first_name TEXT,
+            last_name TEXT,
+            balance REAL DEFAULT 0,
+            wallet_address TEXT,
+            wallet_linked INTEGER DEFAULT 0,
+            bonus_claimed INTEGER DEFAULT 0,
+            is_admin INTEGER DEFAULT 0,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+        );
+
+        CREATE TABLE IF NOT EXISTS inventory (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER,
+            item_id TEXT,
+            item_name TEXT,
+            rarity TEXT,
+            case_id TEXT,
+            obtained_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (user_id) REFERENCES users(user_id)
+        );
+
+        CREATE TABLE IF NOT EXISTS opens (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER,
+            case_id TEXT,
+            item_id TEXT,
+            item_name TEXT,
+            rarity TEXT,
+            cost REAL,
+            opened_at TEXT DEFAULT CURRENT_TIMESTAMP
+        );
+
+        CREATE TABLE IF NOT EXISTS settings (
+            key TEXT PRIMARY KEY,
+            value TEXT
+        );
+    """)
+    await db.commit()
+    await db.close()
+
+async def get_or_create_user(user_id: int, username: str = None, first_name: str = None, last_name: str = None, is_admin: bool = False) -> Dict:
+    db = await get_db()
+    async with db.execute("SELECT * FROM users WHERE user_id = ?", (user_id,)) as cursor:
+        row = await cursor.fetchone()
+    
+    if row:
+        user = dict(row)
+        # Update name if changed
+        await db.execute(
+            "UPDATE users SET username=?, first_name=?, last_name=?, updated_at=? WHERE user_id=?",
+            (username, first_name, last_name, datetime.utcnow().isoformat(), user_id)
+        )
+        await db.commit()
+        await db.close()
+        return user
+    
+    await db.execute(
+        """INSERT INTO users (user_id, username, first_name, last_name, is_admin, balance)
+           VALUES (?, ?, ?, ?, ?, ?)""",
+        (user_id, username, first_name, last_name, 1 if is_admin else 0, 50.0)  # стартовый баланс 50 GRAM
+    )
+    await db.commit()
+    
+    async with db.execute("SELECT * FROM users WHERE user_id = ?", (user_id,)) as cursor:
+        row = await cursor.fetchone()
+    await db.close()
+    return dict(row)
+
+async def get_user(user_id: int) -> Optional[Dict]:
+    db = await get_db()
+    async with db.execute("SELECT * FROM users WHERE user_id = ?", (user_id,)) as cursor:
+        row = await cursor.fetchone()
+    await db.close()
+    return dict(row) if row else None
+
+async def update_balance(user_id: int, amount: float) -> float:
+    db = await get_db()
+    await db.execute(
+        "UPDATE users SET balance = balance + ?, updated_at = ? WHERE user_id = ?",
+        (amount, datetime.utcnow().isoformat(), user_id)
+    )
+    await db.commit()
+    async with db.execute("SELECT balance FROM users WHERE user_id = ?", (user_id,)) as cursor:
+        row = await cursor.fetchone()
+    await db.close()
+    return row["balance"] if row else 0
+
+async def set_wallet(user_id: int, address: str) -> bool:
+    db = await get_db()
+    async with db.execute("SELECT wallet_linked, bonus_claimed FROM users WHERE user_id = ?", (user_id,)) as cursor:
+        row = await cursor.fetchone()
+    
+    if not row:
+        await db.close()
+        return False
+    
+    already_linked = row["wallet_linked"]
+    bonus_claimed = row["bonus_claimed"]
+    
+    await db.execute(
+        "UPDATE users SET wallet_address = ?, wallet_linked = 1, updated_at = ? WHERE user_id = ?",
+        (address, datetime.utcnow().isoformat(), user_id)
+    )
+    
+    # Даём бонус 10 GRAM только один раз
+    if not bonus_claimed:
+        await db.execute(
+            "UPDATE users SET balance = balance + 10, bonus_claimed = 1 WHERE user_id = ?",
+            (user_id,)
+        )
+    
+    await db.commit()
+    await db.close()
+    return not bonus_claimed  # True если бонус выдан
+
+async def add_to_inventory(user_id: int, item_id: str, item_name: str, rarity: str, case_id: str):
+    db = await get_db()
+    await db.execute(
+        "INSERT INTO inventory (user_id, item_id, item_name, rarity, case_id) VALUES (?, ?, ?, ?, ?)",
+        (user_id, item_id, item_name, rarity, case_id)
+    )
+    await db.execute(
+        "INSERT INTO opens (user_id, case_id, item_id, item_name, rarity, cost) VALUES (?, ?, ?, ?, ?, ?)",
+        (user_id, case_id, item_id, item_name, rarity, 0)  # cost заполняется снаружи
+    )
+    await db.commit()
+    await db.close()
+
+async def get_inventory(user_id: int) -> List[Dict]:
+    db = await get_db()
+    async with db.execute(
+        "SELECT * FROM inventory WHERE user_id = ? ORDER BY obtained_at DESC LIMIT 100",
+        (user_id,)
+    ) as cursor:
+        rows = await cursor.fetchall()
+    await db.close()
+    return [dict(r) for r in rows]
+
+async def get_stats() -> Dict[str, Any]:
+    db = await get_db()
+    async with db.execute("SELECT COUNT(*) as cnt FROM users") as c:
+        users = (await c.fetchone())["cnt"]
+    async with db.execute("SELECT COUNT(*) as cnt FROM opens") as c:
+        opens = (await c.fetchone())["cnt"]
+    async with db.execute("SELECT SUM(balance) as total FROM users") as c:
+        total_balance = (await c.fetchone())["total"] or 0
+    await db.close()
+    return {"users": users, "opens": opens, "total_balance": round(total_balance, 2)}
+
+async def admin_set_balance(user_id: int, balance: float):
+    db = await get_db()
+    await db.execute(
+        "UPDATE users SET balance = ?, updated_at = ? WHERE user_id = ?",
+        (balance, datetime.utcnow().isoformat(), user_id)
+    )
+    await db.commit()
+    await db.close()
+
+async def get_all_users(limit: int = 50) -> List[Dict]:
+    db = await get_db()
+    async with db.execute(
+        "SELECT user_id, username, first_name, balance, wallet_linked, created_at FROM users ORDER BY created_at DESC LIMIT ?",
+        (limit,)
+    ) as cursor:
+        rows = await cursor.fetchall()
+    await db.close()
+    return [dict(r) for r in rows]

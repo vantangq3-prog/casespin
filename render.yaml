@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: casespin
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        value: "8272019704"
+      - key: WEBAPP_URL
+        sync: false
+      - key: DATABASE_URL
+        value: sqlite:///./casebot.db
