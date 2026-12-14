@@ -123,6 +123,9 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
     
     if (btn.dataset.tab === 'inventory') loadInventory();
     if (btn.dataset.tab === 'admin') loadAdmin();
+    if (btn.dataset.tab === 'tasks') loadTasks();
+    if (btn.dataset.tab === 'upgrade') loadUpgrade();
+    if (btn.dataset.tab === 'cases') loadDailyStatus();
   });
 });
 
@@ -464,3 +467,102 @@ document.getElementById('setBalanceBtn').addEventListener('click', async () => {
 
 // ====================== Start ======================
 init();
+
+// ====================== Daily ======================
+async function loadDailyStatus() {
+  try {
+    const data = await api('/daily-status');
+    let banner = document.getElementById('dailyBanner');
+    const grid = document.getElementById('casesGrid');
+    if (!grid) return;
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.id = 'dailyBanner';
+      banner.className = 'daily-banner';
+      grid.parentNode.insertBefore(banner, grid);
+    }
+    if (data.available) {
+      banner.innerHTML = '<div><div class="daily-text">🎁 Бесплатный подарок</div><div class="daily-sub">Доступен раз в сутки</div></div><button class="btn primary" id="claimDailyBtn" style="padding:8px 14px;font-size:13px">Забрать</button>';
+      document.getElementById('claimDailyBtn').onclick = claimDaily;
+    } else {
+      banner.innerHTML = '<div><div class="daily-text">🎁 Бесплатный подарок</div><div class="daily-sub">Уже получено · приходи завтра</div></div>';
+    }
+  } catch (e) { console.error(e); }
+}
+
+async function claimDaily() {
+  try {
+    const res = await api('/daily');
+    toast('Получено: ' + res.item.name);
+    haptic('rigid');
+    loadDailyStatus();
+    loadInventory();
+  } catch (e) {
+    toast(e.message || 'Ошибка', true);
+  }
+}
+
+async function loadTasks() {
+  try {
+    const data = await api('/tasks');
+    const list = document.getElementById('tasksList');
+    if (!list) return;
+    list.innerHTML = (data.tasks || []).map(function(t) {
+      var btn = t.claimed
+        ? '<button class="btn secondary" disabled style="padding:6px 12px;font-size:12px">✓</button>'
+        : '<button class="btn primary" style="padding:6px 12px;font-size:12px" onclick="claimTask(\'' + t.id + '\')">Забрать</button>';
+      return '<div class="task-card"><div class="task-info"><div class="task-title">' + t.title + '</div><div class="task-desc">' + t.desc + '</div></div><div class="task-reward">+' + t.reward + ' GRAM</div>' + btn + '</div>';
+    }).join('');
+  } catch (e) { console.error(e); }
+}
+
+async function claimTask(taskId) {
+  try {
+    const res = await api('/claim-task', { task_id: taskId });
+    state.user.balance = res.new_balance;
+    updateBalanceUI(res.new_balance);
+    toast('+' + res.reward + ' GRAM');
+    haptic('medium');
+    loadTasks();
+  } catch (e) {
+    toast(e.message || 'Ошибка', true);
+  }
+}
+
+async function loadUpgrade() {
+  await loadInventory();
+  const list = document.getElementById('upgradeList');
+  const empty = document.getElementById('upgradeEmpty');
+  if (!list) return;
+  if (!state.inventory.length) {
+    list.innerHTML = '';
+    if (empty) empty.style.display = 'block';
+    return;
+  }
+  if (empty) empty.style.display = 'none';
+  list.innerHTML = state.inventory.map(function(it) {
+    var r = state.rarities[it.rarity] || {};
+    return '<div class="upgrade-item" onclick="doUpgrade(' + it.id + ')"><div class="up-rarity" style="color:' + (r.color || '#aaa') + '">' + (r.name || it.rarity) + '</div><div class="up-name">' + it.item_name + '</div><div style="font-size:11px;color:#666;margin-top:6px">Улучшить · 20 GRAM</div></div>';
+  }).join('');
+}
+
+async function doUpgrade(invId) {
+  if (!confirm('Потратить 20 GRAM на апгрейд? Шанс 35%')) return;
+  try {
+    const res = await api('/upgrade', { inv_id: invId });
+    state.user.balance = res.new_balance;
+    updateBalanceUI(res.new_balance);
+    if (res.upgraded) {
+      toast('Улучшено: ' + res.item.name + '!');
+      haptic('rigid');
+    } else {
+      toast('Не удалось улучшить');
+    }
+    loadUpgrade();
+  } catch (e) {
+    toast(e.message || 'Ошибка', true);
+  }
+}
+
+// hook daily after init
+setTimeout(function() { try { loadDailyStatus(); } catch(e) {} }, 800);

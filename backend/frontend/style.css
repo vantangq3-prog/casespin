@@ -924,3 +924,51 @@ body {
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
 }
+
+/* Extra sections */
+.section-pad { padding: 8px 4px 24px; }
+.muted { color: var(--text-secondary); font-size: 13px; margin-bottom: 16px; line-height: 1.45; }
+
+.daily-banner {
+  background: linear-gradient(135deg, #1a1a1a, #111);
+  border: 1px solid #3a3a3a;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.daily-banner .daily-text { font-size: 14px; font-weight: 500; }
+.daily-banner .daily-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+.tasks-list { display: flex; flex-direction: column; gap: 10px; }
+.task-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.task-card .task-info { flex: 1; }
+.task-card .task-title { font-weight: 600; font-size: 15px; }
+.task-card .task-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.task-card .task-reward { font-family: var(--mono); font-size: 13px; color: #fff; white-space: nowrap; }
+
+.upgrade-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.upgrade-item:active { border-color: #fff; }
+.upgrade-item .up-name { font-weight: 500; margin-top: 4px; }
+.upgrade-item .up-rarity { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.nav { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.nav-btn { flex-shrink: 0; font-size: 13px; padding: 8px 12px; }

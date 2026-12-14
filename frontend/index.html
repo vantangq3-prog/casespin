@@ -24,8 +24,10 @@
     <!-- Navigation -->
     <nav class="nav">
       <button class="nav-btn active" data-tab="cases">Кейсы</button>
+      <button class="nav-btn" data-tab="upgrade">Апгрейд</button>
+      <button class="nav-btn" data-tab="tasks">Задания</button>
       <button class="nav-btn" data-tab="inventory">Инвентарь</button>
-      <button class="nav-btn" data-tab="settings">Настройки</button>
+      <button class="nav-btn" data-tab="settings">Ещё</button>
       <button class="nav-btn" data-tab="admin" id="adminTab" style="display:none">Admin</button>
     </nav>
 
@@ -35,6 +37,27 @@
       <section id="tab-cases" class="tab active">
         <div class="cases-grid" id="casesGrid">
           <!-- filled by JS -->
+        </div>
+      </section>
+
+
+      <!-- Daily banner inside cases is handled by JS -->
+
+      <!-- Upgrade Tab -->
+      <section id="tab-upgrade" class="tab">
+        <div class="section-pad">
+          <h2 class="section-title">Апгрейд подарка</h2>
+          <p class="muted">Выбери предмет из инвентаря. Шанс улучшить редкость — 35%. Стоимость: 20 GRAM.</p>
+          <div id="upgradeList" class="inventory-grid"></div>
+          <div id="upgradeEmpty" class="empty-state">Сначала открой кейс — предметы появятся здесь</div>
+        </div>
+      </section>
+
+      <!-- Tasks Tab -->
+      <section id="tab-tasks" class="tab">
+        <div class="section-pad">
+          <h2 class="section-title">Задания</h2>
+          <div id="tasksList" class="tasks-list"></div>
         </div>
       </section>
 

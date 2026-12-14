@@ -54,6 +54,13 @@ async def init_db():
             key TEXT PRIMARY KEY,
             value TEXT
         );
+
+        CREATE TABLE IF NOT EXISTS user_meta (
+            user_id INTEGER PRIMARY KEY,
+            last_daily TEXT,
+            tasks_claimed TEXT DEFAULT '[]',
+            FOREIGN KEY (user_id) REFERENCES users(user_id)
+        );
     """)
     await db.commit()
     await db.close()
@@ -185,3 +192,68 @@ async def get_all_users(limit: int = 50) -> List[Dict]:
         rows = await cursor.fetchall()
     await db.close()
     return [dict(r) for r in rows]
+
+import json
+from datetime import date
+
+async def get_user_meta(user_id: int) -> Dict:
+    db = await get_db()
+    async with db.execute("SELECT * FROM user_meta WHERE user_id = ?", (user_id,)) as c:
+        row = await c.fetchone()
+    if not row:
+        await db.execute("INSERT INTO user_meta (user_id, last_daily, tasks_claimed) VALUES (?, NULL, '[]')", (user_id,))
+        await db.commit()
+        await db.close()
+        return {"user_id": user_id, "last_daily": None, "tasks_claimed": []}
+    await db.close()
+    d = dict(row)
+    try:
+        d["tasks_claimed"] = json.loads(d.get("tasks_claimed") or "[]")
+    except Exception:
+        d["tasks_claimed"] = []
+    return d
+
+async def can_claim_daily(user_id: int) -> bool:
+    meta = await get_user_meta(user_id)
+    last = meta.get("last_daily")
+    if not last:
+        return True
+    return last[:10] != date.today().isoformat()
+
+async def set_daily_claimed(user_id: int):
+    db = await get_db()
+    await get_user_meta(user_id)
+    await db.execute(
+        "UPDATE user_meta SET last_daily = ? WHERE user_id = ?",
+        (datetime.utcnow().isoformat(), user_id)
+    )
+    await db.commit()
+    await db.close()
+
+async def claim_task(user_id: int, task_id: str) -> bool:
+    meta = await get_user_meta(user_id)
+    claimed = meta.get("tasks_claimed") or []
+    if task_id in claimed:
+        return False
+    claimed.append(task_id)
+    db = await get_db()
+    await db.execute(
+        "UPDATE user_meta SET tasks_claimed = ? WHERE user_id = ?",
+        (json.dumps(claimed), user_id)
+    )
+    await db.commit()
+    await db.close()
+    return True
+
+async def remove_inventory_item(user_id: int, inv_id: int) -> Optional[Dict]:
+    db = await get_db()
+    async with db.execute("SELECT * FROM inventory WHERE id = ? AND user_id = ?", (inv_id, user_id)) as c:
+        row = await c.fetchone()
+    if not row:
+        await db.close()
+        return None
+    item = dict(row)
+    await db.execute("DELETE FROM inventory WHERE id = ?", (inv_id,))
+    await db.commit()
+    await db.close()
+    return item

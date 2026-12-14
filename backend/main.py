@@ -16,10 +16,13 @@ load_dotenv()
 from database import (
     init_db, get_or_create_user, get_user, update_balance,
     set_wallet, add_to_inventory, get_inventory, get_stats,
-    admin_set_balance, get_all_users
+    admin_set_balance, get_all_users,
+    can_claim_daily, set_daily_claimed, claim_task, get_user_meta,
+    remove_inventory_item
 )
-from cases import get_all_cases, get_case, open_case, get_rarity_info
+from cases import get_all_cases, get_case, open_case, get_rarity_info, RARITIES
 from bot import start_bot, ADMIN_IDS, BOT_TOKEN
+import random
 
 app = FastAPI(title="TonGift API")
 
@@ -48,6 +51,23 @@ class AdminBalanceRequest(BaseModel):
     user_id: int
     balance: float
     initData: str
+
+class UpgradeRequest(BaseModel):
+    inv_id: int
+    initData: str
+
+class TaskClaimRequest(BaseModel):
+    task_id: str
+    initData: str
+
+TASKS = [
+    {"id": "daily_visit", "title": "Ежедневный вход", "reward": 5, "desc": "Зайди в приложение"},
+    {"id": "open_3", "title": "Открой 3 кейса", "reward": 10, "desc": "Открой любые 3 кейса"},
+    {"id": "link_wallet", "title": "Привяжи кошелёк", "reward": 10, "desc": "Подключи TON-кошелёк"},
+    {"id": "invite", "title": "Пригласи друга", "reward": 15, "desc": "Поделись ботом с другом"},
+]
+
+RARITY_ORDER = ["common", "uncommon", "rare", "epic", "legendary"]
 
 # === Auth helpers ===
 
@@ -211,6 +231,93 @@ async def api_admin_set_balance(data: AdminBalanceRequest):
         raise HTTPException(403, "Forbidden")
     await admin_set_balance(data.user_id, data.balance)
     return {"success": True, "user_id": data.user_id, "balance": data.balance}
+
+@app.post("/api/daily")
+async def api_daily(data: InitData):
+    tg_user = get_user_from_init(data.initData)
+    if not await can_claim_daily(tg_user["id"]):
+        raise HTTPException(400, "Уже получено сегодня")
+    # free gift from gift_box
+    result = open_case("gift_box")
+    if not result:
+        raise HTTPException(500, "Ошибка")
+    await set_daily_claimed(tg_user["id"])
+    await add_to_inventory(tg_user["id"], result["id"], result["name"], result["rarity"], "daily")
+    return {"success": True, "item": result}
+
+@app.post("/api/daily-status")
+async def api_daily_status(data: InitData):
+    tg_user = get_user_from_init(data.initData)
+    available = await can_claim_daily(tg_user["id"])
+    return {"available": available}
+
+@app.post("/api/tasks")
+async def api_tasks(data: InitData):
+    tg_user = get_user_from_init(data.initData)
+    meta = await get_user_meta(tg_user["id"])
+    claimed = set(meta.get("tasks_claimed") or [])
+    user = await get_user(tg_user["id"])
+    tasks = []
+    for t in TASKS:
+        done = t["id"] in claimed
+        # auto-complete conditions
+        if t["id"] == "link_wallet" and user and user.get("wallet_linked"):
+            pass
+        tasks.append({**t, "claimed": done})
+    return {"tasks": tasks}
+
+@app.post("/api/claim-task")
+async def api_claim_task(data: TaskClaimRequest):
+    tg_user = get_user_from_init(data.initData)
+    task = next((t for t in TASKS if t["id"] == data.task_id), None)
+    if not task:
+        raise HTTPException(404, "Задание не найдено")
+    ok = await claim_task(tg_user["id"], data.task_id)
+    if not ok:
+        raise HTTPException(400, "Уже получено")
+    new_bal = await update_balance(tg_user["id"], task["reward"])
+    return {"success": True, "reward": task["reward"], "new_balance": new_bal}
+
+@app.post("/api/upgrade")
+async def api_upgrade(data: UpgradeRequest):
+    tg_user = get_user_from_init(data.initData)
+    item = await remove_inventory_item(tg_user["id"], data.inv_id)
+    if not item:
+        raise HTTPException(404, "Предмет не найден")
+    cost = 20
+    user = await get_user(tg_user["id"])
+    if user["balance"] < cost:
+        # return item
+        await add_to_inventory(tg_user["id"], item["item_id"], item["item_name"], item["rarity"], item.get("case_id") or "upgrade")
+        raise HTTPException(400, "Нужно 20 GRAM")
+    await update_balance(tg_user["id"], -cost)
+    rarity = item["rarity"]
+    try:
+        idx = RARITY_ORDER.index(rarity)
+    except ValueError:
+        idx = 0
+    # 35% chance to upgrade one tier
+    success = random.random() < 0.35 and idx < len(RARITY_ORDER) - 1
+    if success:
+        new_rarity = RARITY_ORDER[idx + 1]
+        new_name = item["item_name"] + " ★"
+        await add_to_inventory(tg_user["id"], item["item_id"] + "_up", new_name, new_rarity, "upgrade")
+        info = RARITIES.get(new_rarity, {})
+        return {
+            "success": True,
+            "upgraded": True,
+            "item": {"name": new_name, "rarity": new_rarity, "rarity_name": info.get("name", new_rarity), "color": info.get("color", "#fff")},
+            "new_balance": (await get_user(tg_user["id"]))["balance"]
+        }
+    else:
+        # fail - item lost (classic upgrade risk) or keep - we'll keep at same for friendlier UX
+        await add_to_inventory(tg_user["id"], item["item_id"], item["item_name"], item["rarity"], item.get("case_id") or "upgrade")
+        return {
+            "success": True,
+            "upgraded": False,
+            "item": {"name": item["item_name"], "rarity": item["rarity"]},
+            "new_balance": (await get_user(tg_user["id"]))["balance"]
+        }
 
 # Раздача фронтенда (если хочешь всё в одном)
 _base = os.path.dirname(__file__)
