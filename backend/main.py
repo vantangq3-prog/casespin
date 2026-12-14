@@ -21,7 +21,7 @@ from database import (
 from cases import get_all_cases, get_case, open_case, get_rarity_info
 from bot import start_bot, ADMIN_IDS, BOT_TOKEN
 
-app = FastAPI(title="CaseSpin API")
+app = FastAPI(title="TonGift API")
 
 app.add_middleware(
     CORSMiddleware,
@@ -93,7 +93,7 @@ async def startup():
 
 @app.get("/api/health")
 async def health():
-    return {"status": "ok", "service": "CaseSpin"}
+    return {"status": "ok", "service": "TonGift"}
 
 @app.post("/api/user")
 async def api_get_user(data: InitData):

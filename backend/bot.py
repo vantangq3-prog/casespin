@@ -17,7 +17,7 @@ dp = Dispatcher()
 def get_main_keyboard():
     return InlineKeyboardMarkup(inline_keyboard=[
         [InlineKeyboardButton(
-            text="🎲 Открыть кейсы",
+            text="🎁 Открыть TonGift",
             web_app=WebAppInfo(url=WEBAPP_URL)
         )],
         [InlineKeyboardButton(text="📊 Мой баланс", callback_data="balance")],
@@ -38,9 +38,10 @@ async def cmd_start(message: types.Message):
     )
     
     text = (
-        f"<b>CaseSpin</b>\n\n"
-        f"Привет, {user.first_name or 'странник'}!\n\n"
-        f"Крути кейсы в чёрно-белых тонах.\n"
+        f"<b>TonGift</b>\n\n"
+        f"Привет, {user.first_name or 'друг'}!\n\n"
+        f"Открывай кейсы с подарками Telegram.\n"
+        f"Обычные и уникальные дропы.\n"
         f"Привяжи кошелёк и получи <b>+10 GRAM</b>.\n\n"
         f"Жми кнопку ниже 👇"
     )
@@ -52,7 +53,7 @@ async def cmd_start(message: types.Message):
         await bot.set_chat_menu_button(
             chat_id=message.chat.id,
             menu_button=MenuButtonWebApp(
-                text="Открыть CaseSpin",
+                text="Открыть TonGift",
                 web_app=WebAppInfo(url=WEBAPP_URL)
             )
         )
@@ -78,13 +79,12 @@ async def cb_balance(callback: types.CallbackQuery):
 @dp.callback_query(F.data == "help")
 async def cb_help(callback: types.CallbackQuery):
     text = (
-        "<b>Как играть</b>\n\n"
+        "<b>Как играть в TonGift</b>\n\n"
         "1. Открой мини-приложение\n"
-        "2. Выбери кейс\n"
-        "3. Крути и получай предметы\n"
+        "2. Выбери кейс с подарками\n"
+        "3. Открой и получи обычный или уникальный подарок\n"
         "4. Привяжи TON-кошелёк → +10 GRAM\n\n"
-        "Предметы остаются в инвентаре.\n"
-        "Баланс можно пополнять через админа."
+        "Подарки сохраняются в инвентаре."
     )
     await callback.message.answer(text, parse_mode=ParseMode.HTML)
     await callback.answer()

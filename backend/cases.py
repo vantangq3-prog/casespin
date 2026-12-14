@@ -1,78 +1,81 @@
 from typing import List, Dict, Any
 import random
 
-# Редкости и их цвета (для фронта)
+# Редкости (обычные + уникальные подарки Telegram)
 RARITIES = {
-    "common": {"name": "Common", "weight": 55, "color": "#9e9e9e"},
-    "uncommon": {"name": "Uncommon", "weight": 25, "color": "#b0b0b0"},
-    "rare": {"name": "Rare", "weight": 12, "color": "#d0d0d0"},
-    "epic": {"name": "Epic", "weight": 6, "color": "#f0f0f0"},
-    "legendary": {"name": "Legendary", "weight": 2, "color": "#ffffff"},
+    "common": {"name": "Обычный", "weight": 50, "color": "#8a8a8a"},
+    "uncommon": {"name": "Необычный", "weight": 25, "color": "#b0b0b0"},
+    "rare": {"name": "Редкий", "weight": 14, "color": "#d4d4d4"},
+    "epic": {"name": "Уникальный", "weight": 8, "color": "#f0f0f0"},
+    "legendary": {"name": "Лимитированный", "weight": 3, "color": "#ffffff"},
 }
 
 CASES: Dict[str, Dict[str, Any]] = {
-    "starter": {
-        "id": "starter",
-        "name": "Starter Case",
-        "description": "Базовый кейс для новичков",
-        "price": 10,
-        "image": "📦",
+    "gift_box": {
+        "id": "gift_box",
+        "name": "Gift Box",
+        "description": "Обычные подарки Telegram",
+        "price": 15,
+        "image": "🎁",
         "items": [
-            {"id": "s1", "name": "Gray Shard", "rarity": "common"},
-            {"id": "s2", "name": "Silver Coin", "rarity": "common"},
-            {"id": "s3", "name": "Stone Fragment", "rarity": "common"},
-            {"id": "s4", "name": "Iron Key", "rarity": "uncommon"},
-            {"id": "s5", "name": "Steel Badge", "rarity": "uncommon"},
-            {"id": "s6", "name": "Crystal Dust", "rarity": "rare"},
-            {"id": "s7", "name": "Shadow Blade", "rarity": "epic"},
-            {"id": "s8", "name": "Void Core", "rarity": "legendary"},
+            {"id": "g1", "name": "❤️ Heart", "rarity": "common"},
+            {"id": "g2", "name": "🌹 Rose", "rarity": "common"},
+            {"id": "g3", "name": "🎂 Cake", "rarity": "common"},
+            {"id": "g4", "name": "🧸 Teddy Bear", "rarity": "uncommon"},
+            {"id": "g5", "name": "🍾 Champagne", "rarity": "uncommon"},
+            {"id": "g6", "name": "💎 Gem", "rarity": "rare"},
+            {"id": "g7", "name": "🏆 Trophy", "rarity": "epic"},
+            {"id": "g8", "name": "👑 Crown", "rarity": "legendary"},
         ]
     },
-    "shadow": {
-        "id": "shadow",
-        "name": "Shadow Case",
-        "description": "Тёмный кейс с редкими предметами",
-        "price": 25,
-        "image": "🌑",
+    "premium_gifts": {
+        "id": "premium_gifts",
+        "name": "Premium Gifts",
+        "description": "Более ценные подарки",
+        "price": 40,
+        "image": "✨",
         "items": [
-            {"id": "sh1", "name": "Dark Cloak", "rarity": "common"},
-            {"id": "sh2", "name": "Night Vision", "rarity": "common"},
-            {"id": "sh3", "name": "Smoke Bomb", "rarity": "uncommon"},
-            {"id": "sh4", "name": "Phantom Mask", "rarity": "uncommon"},
-            {"id": "sh5", "name": "Silent Dagger", "rarity": "rare"},
-            {"id": "sh6", "name": "Eclipse Ring", "rarity": "epic"},
-            {"id": "sh7", "name": "Abyss Soul", "rarity": "legendary"},
+            {"id": "p1", "name": "🎀 Gift Box", "rarity": "common"},
+            {"id": "p2", "name": "🌸 Sakura", "rarity": "common"},
+            {"id": "p3", "name": "🦄 Unicorn", "rarity": "uncommon"},
+            {"id": "p4", "name": "🚀 Rocket", "rarity": "uncommon"},
+            {"id": "p5", "name": "💍 Ring", "rarity": "rare"},
+            {"id": "p6", "name": "🔮 Crystal Ball", "rarity": "epic"},
+            {"id": "p7", "name": "⭐ Golden Star", "rarity": "legendary"},
+            {"id": "p8", "name": "🖤 Dark Heart", "rarity": "legendary"},
         ]
     },
-    "mono": {
-        "id": "mono",
-        "name": "Monochrome Case",
-        "description": "Премиум кейс в чёрно-белых тонах",
-        "price": 50,
-        "image": "◼️",
+    "unique_drop": {
+        "id": "unique_drop",
+        "name": "Unique Drop",
+        "description": "Уникальные и коллекционные",
+        "price": 75,
+        "image": "🖤",
         "items": [
-            {"id": "m1", "name": "White Noise", "rarity": "common"},
-            {"id": "m2", "name": "Black Mirror", "rarity": "common"},
-            {"id": "m3", "name": "Gray Matter", "rarity": "uncommon"},
-            {"id": "m4", "name": "Ink Blade", "rarity": "rare"},
-            {"id": "m5", "name": "Ivory Crown", "rarity": "epic"},
-            {"id": "m6", "name": "Obsidian Heart", "rarity": "legendary"},
-            {"id": "m7", "name": "Absolute Zero", "rarity": "legendary"},
+            {"id": "u1", "name": "🎨 Art Piece", "rarity": "uncommon"},
+            {"id": "u2", "name": "🧿 Evil Eye", "rarity": "uncommon"},
+            {"id": "u3", "name": "🕯️ Candle", "rarity": "rare"},
+            {"id": "u4", "name": "🗝️ Antique Key", "rarity": "rare"},
+            {"id": "u5", "name": "🪙 Rare Coin", "rarity": "epic"},
+            {"id": "u6", "name": "📜 Scroll", "rarity": "epic"},
+            {"id": "u7", "name": "🦁 Lion", "rarity": "legendary"},
+            {"id": "u8", "name": "🌌 Galaxy Gift", "rarity": "legendary"},
         ]
     },
-    "void": {
-        "id": "void",
-        "name": "Void Case",
-        "description": "Самый дорогой и ценный кейс",
-        "price": 100,
-        "image": "🕳️",
+    "limited": {
+        "id": "limited",
+        "name": "Limited Series",
+        "description": "Лимитированные подарки",
+        "price": 120,
+        "image": "⬜",
         "items": [
-            {"id": "v1", "name": "Null Fragment", "rarity": "common"},
-            {"id": "v2", "name": "Empty Shell", "rarity": "uncommon"},
-            {"id": "v3", "name": "Singularity", "rarity": "rare"},
-            {"id": "v4", "name": "Event Horizon", "rarity": "epic"},
-            {"id": "v5", "name": "God Particle", "rarity": "legendary"},
-            {"id": "v6", "name": "The End", "rarity": "legendary"},
+            {"id": "l1", "name": "🧊 Ice Cube", "rarity": "rare"},
+            {"id": "l2", "name": "⚡ Lightning", "rarity": "rare"},
+            {"id": "l3", "name": "🪞 Mirror", "rarity": "epic"},
+            {"id": "l4", "name": "♟️ Chess King", "rarity": "epic"},
+            {"id": "l5", "name": "🕊️ White Dove", "rarity": "legendary"},
+            {"id": "l6", "name": "🌑 Eclipse", "rarity": "legendary"},
+            {"id": "l7", "name": "∞ Infinity", "rarity": "legendary"},
         ]
     },
 }
@@ -87,17 +90,16 @@ def open_case(case_id: str) -> Dict | None:
     case = get_case(case_id)
     if not case:
         return None
-    
-    # Строим weighted list
+
     pool = []
     for item in case["items"]:
         rarity = item["rarity"]
         weight = RARITIES.get(rarity, {"weight": 1})["weight"]
         pool.extend([item] * weight)
-    
+
     chosen = random.choice(pool)
     rarity_info = RARITIES[chosen["rarity"]]
-    
+
     return {
         "id": chosen["id"],
         "name": chosen["name"],
