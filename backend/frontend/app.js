@@ -7,8 +7,8 @@ const tg = window.Telegram?.WebApp;
 if (tg) {
   tg.ready();
   tg.expand();
-  tg.setHeaderColor('#0a0a0a');
-  tg.setBackgroundColor('#0a0a0a');
+  tg.setHeaderColor('#0c0e1a');
+  tg.setBackgroundColor('#0c0e1a');
   // Haptic
   window.haptic = (type = 'light') => {
     try { tg.HapticFeedback.impactOccurred(type); } catch(e) {}
@@ -276,14 +276,23 @@ function showResult(item) {
   const rarityInfo = state.rarities[item.rarity] || { name: item.rarity, color: '#fff' };
   
   rarityEl.textContent = rarityInfo.name || item.rarity_name || item.rarity;
-  rarityEl.style.color = item.color || rarityInfo.color || '#fff';
+  rarityEl.style.color = item.color || rarityInfo.color || '#a8b4ff';
   nameEl.textContent = item.name;
+
+  // add icon circle if missing
+  let icon = card.querySelector('.result-icon');
+  if (!icon) {
+    icon = document.createElement('div');
+    icon.className = 'result-icon';
+    card.insertBefore(icon, rarityEl);
+  }
+  icon.textContent = (item.name || '🎁').split(' ')[0] || '🎁';
 
   card.style.display = 'block';
   document.getElementById('openAgainBtn').style.display = 'block';
   
   haptic('rigid');
-  toast(`Выпало: ${item.name}`);
+  toast('Получено: ' + item.name);
 }
 
 // ====================== Inventory ======================
@@ -482,10 +491,10 @@ async function loadDailyStatus() {
       grid.parentNode.insertBefore(banner, grid);
     }
     if (data.available) {
-      banner.innerHTML = '<div><div class="daily-text">🎁 Бесплатный подарок</div><div class="daily-sub">Доступен раз в сутки</div></div><button class="btn primary" id="claimDailyBtn" style="padding:8px 14px;font-size:13px">Забрать</button>';
+      banner.innerHTML = '<div class="daily-hero">🎁</div><div class="daily-title">Подарок дня</div><div class="daily-sub">Бесплатный подарок Telegram · раз в сутки</div><button class="btn primary" id="claimDailyBtn">Бесплатно</button>';
       document.getElementById('claimDailyBtn').onclick = claimDaily;
     } else {
-      banner.innerHTML = '<div><div class="daily-text">🎁 Бесплатный подарок</div><div class="daily-sub">Уже получено · приходи завтра</div></div>';
+      banner.innerHTML = '<div class="daily-hero" style="opacity:0.45">🎁</div><div class="daily-title">Подарок дня</div><div class="daily-sub">Уже получено · возвращайся завтра</div>';
     }
   } catch (e) { console.error(e); }
 }
