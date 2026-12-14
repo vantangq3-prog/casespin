@@ -600,3 +600,52 @@ body {
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
 }
+
+/* Upgrade panel Rubup-style */
+.upgrade-panel {
+  background: linear-gradient(160deg, #1e2555, #141830);
+  border: 1px solid #3a4580;
+  border-radius: 20px;
+  padding: 20px 16px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.upgrade-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.up-from, .up-to {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  min-width: 110px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.up-to {
+  border-color: #7b6cff;
+  box-shadow: 0 0 20px rgba(123, 108, 255, 0.25);
+}
+.up-arrow {
+  font-size: 22px;
+  color: var(--accent);
+  font-weight: 700;
+}
+.up-chance {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.up-cost {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.upgrade-item.selected {
+  border-color: #7b6cff !important;
+  box-shadow: 0 0 0 2px rgba(123, 108, 255, 0.35);
+}

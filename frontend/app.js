@@ -538,8 +538,23 @@ async function claimTask(taskId) {
   }
 }
 
+
+
+
+
+// hook daily after init
+setTimeout(function() { try { loadDailyStatus(); } catch(e) {} }, 800);
+
+
+let selectedUpgradeId = null;
+const RARITY_NEXT = {common:'uncommon', uncommon:'rare', rare:'epic', epic:'legendary', legendary:null};
+const RARITY_LABEL = {common:'Обычный', uncommon:'Необычный', rare:'Редкий', epic:'Уникальный', legendary:'Легендарный'};
+
 async function loadUpgrade() {
   await loadInventory();
+  selectedUpgradeId = null;
+  const panel = document.getElementById('upgradeSelected');
+  if (panel) panel.style.display = 'none';
   const list = document.getElementById('upgradeList');
   const empty = document.getElementById('upgradeEmpty');
   if (!list) return;
@@ -551,12 +566,39 @@ async function loadUpgrade() {
   if (empty) empty.style.display = 'none';
   list.innerHTML = state.inventory.map(function(it) {
     var r = state.rarities[it.rarity] || {};
-    return '<div class="upgrade-item" onclick="doUpgrade(' + it.id + ')"><div class="up-rarity" style="color:' + (r.color || '#aaa') + '">' + (r.name || it.rarity) + '</div><div class="up-name">' + it.item_name + '</div><div style="font-size:11px;color:#666;margin-top:6px">Улучшить · 20 GRAM</div></div>';
+    return '<div class="upgrade-item" data-id="' + it.id + '" onclick="selectUpgrade(' + it.id + ')"><div class="up-rarity" style="color:' + (r.color || '#aaa') + '">' + (r.name || it.rarity) + '</div><div class="up-name">' + it.item_name + '</div></div>';
   }).join('');
 }
 
+function selectUpgrade(invId) {
+  selectedUpgradeId = invId;
+  document.querySelectorAll('.upgrade-item').forEach(function(el) {
+    el.classList.toggle('selected', String(el.dataset.id) === String(invId));
+  });
+  var item = state.inventory.find(function(x) { return x.id === invId; });
+  if (!item) return;
+  var next = RARITY_NEXT[item.rarity];
+  var panel = document.getElementById('upgradeSelected');
+  panel.style.display = 'block';
+  document.getElementById('upFromName').textContent = item.item_name;
+  if (next) {
+    document.getElementById('upToName').textContent = (item.item_name.split(' ')[0] || '🎁') + ' ★';
+    document.getElementById('upChance').textContent = 'Шанс 35% → ' + (RARITY_LABEL[next] || next);
+  } else {
+    document.getElementById('upToName').textContent = 'Максимум';
+    document.getElementById('upChance').textContent = 'Уже максимальная редкость';
+  }
+  var btn = document.getElementById('confirmUpgradeBtn');
+  btn.disabled = !next;
+  btn.onclick = function() { doUpgrade(invId); };
+  document.getElementById('cancelUpgradeBtn').onclick = function() {
+    selectedUpgradeId = null;
+    panel.style.display = 'none';
+    document.querySelectorAll('.upgrade-item').forEach(function(el) { el.classList.remove('selected'); });
+  };
+}
+
 async function doUpgrade(invId) {
-  if (!confirm('Потратить 20 GRAM на апгрейд? Шанс 35%')) return;
   try {
     const res = await api('/upgrade', { inv_id: invId });
     state.user.balance = res.new_balance;
@@ -565,13 +607,11 @@ async function doUpgrade(invId) {
       toast('Улучшено: ' + res.item.name + '!');
       haptic('rigid');
     } else {
-      toast('Не удалось улучшить');
+      toast('Не повезло — подарок на месте');
+      haptic('light');
     }
     loadUpgrade();
   } catch (e) {
     toast(e.message || 'Ошибка', true);
   }
 }
-
-// hook daily after init
-setTimeout(function() { try { loadDailyStatus(); } catch(e) {} }, 800);

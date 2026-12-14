@@ -238,7 +238,7 @@ async def api_daily(data: InitData):
     if not await can_claim_daily(tg_user["id"]):
         raise HTTPException(400, "Уже получено сегодня")
     # free gift from gift_box
-    result = open_case("gift_box")
+    result = open_case("start")
     if not result:
         raise HTTPException(500, "Ошибка")
     await set_daily_claimed(tg_user["id"])
