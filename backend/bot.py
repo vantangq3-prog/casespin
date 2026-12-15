@@ -11,8 +11,13 @@ BOT_TOKEN = os.getenv("BOT_TOKEN")
 WEBAPP_URL = os.getenv("WEBAPP_URL", "https://example.com")
 ADMIN_IDS = [int(x.strip()) for x in os.getenv("ADMIN_IDS", "8272019704").split(",") if x.strip()]
 
-bot = Bot(token=BOT_TOKEN)
-dp = Dispatcher()
+if not BOT_TOKEN:
+    print("[bot] BOT_TOKEN is empty — polling disabled")
+    bot = None
+    dp = Dispatcher()
+else:
+    bot = Bot(token=BOT_TOKEN)
+    dp = Dispatcher()
 
 def get_main_keyboard():
     return InlineKeyboardMarkup(inline_keyboard=[
@@ -105,4 +110,10 @@ async def cmd_admin(message: types.Message):
     await message.answer(text, parse_mode=ParseMode.HTML)
 
 async def start_bot():
-    await dp.start_polling(bot)
+    if not bot:
+        print("[bot] no token, skip polling")
+        return
+    try:
+        await dp.start_polling(bot)
+    except Exception as e:
+        print(f"[bot] polling error: {e}")

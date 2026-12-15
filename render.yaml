@@ -2,6 +2,7 @@ services:
   - type: web
     name: casespin
     runtime: python
+    plan: free
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: python -m uvicorn main:app --host 0.0.0.0 --port $PORT
@@ -14,3 +15,5 @@ services:
         sync: false
       - key: DATABASE_URL
         value: sqlite:///./casebot.db
+      - key: PYTHON_VERSION
+        value: "3.12.8"

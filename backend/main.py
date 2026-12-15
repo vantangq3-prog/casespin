@@ -114,8 +114,13 @@ def get_user_from_init(init_data: str) -> dict:
 @app.on_event("startup")
 async def startup():
     await init_db()
-    # Запускаем бота в фоне
-    asyncio.create_task(start_bot())
+    # Бот в фоне; ошибки polling не роняют веб-сервис
+    async def _run_bot():
+        try:
+            await start_bot()
+        except Exception as e:
+            print(f"[bot] stopped/error: {e}")
+    asyncio.create_task(_run_bot())
 
 @app.get("/api/health")
 async def health():
