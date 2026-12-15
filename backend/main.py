@@ -56,6 +56,12 @@ class UpgradeRequest(BaseModel):
     inv_id: int
     initData: str
 
+class UpgradeBalanceRequest(BaseModel):
+    amount: float
+    multi: float
+    inv_id: int = 0
+    initData: str
+
 class TaskClaimRequest(BaseModel):
     task_id: str
     initData: str
@@ -317,6 +323,48 @@ async def api_upgrade(data: UpgradeRequest):
             "upgraded": False,
             "item": {"name": item["item_name"], "rarity": item["rarity"]},
             "new_balance": (await get_user(tg_user["id"]))["balance"]
+        }
+
+@app.post("/api/upgrade_balance")
+async def api_upgrade_balance(data: UpgradeBalanceRequest):
+    """Balance-based upgrade (RubUP style): stake amount, choose multi, chance = 1/multi * (1-edge)"""
+    tg_user = get_user_from_init(data.initData)
+    amount = float(data.amount)
+    multi = float(data.multi)
+    if amount < 10:
+        raise HTTPException(400, "Минимум 10 GRAM")
+    if multi < 1.1 or multi > 50:
+        raise HTTPException(400, "Множитель от 1.1 до 50")
+    user = await get_user(tg_user["id"])
+    if not user or user["balance"] < amount:
+        raise HTTPException(400, "Недостаточно GRAM")
+
+    # deduct stake
+    await update_balance(tg_user["id"], -amount)
+
+    # chance with ~8% house edge
+    edge = 0.08
+    chance = (1.0 / multi) * (1.0 - edge)
+    win = random.random() < chance
+
+    if win:
+        payout = round(amount * multi, 2)
+        new_bal = await update_balance(tg_user["id"], payout)
+        return {
+            "success": True,
+            "win": True,
+            "payout": payout,
+            "chance": round(chance * 100, 1),
+            "new_balance": new_bal
+        }
+    else:
+        new_bal = (await get_user(tg_user["id"]))["balance"]
+        return {
+            "success": True,
+            "win": False,
+            "payout": 0,
+            "chance": round(chance * 100, 1),
+            "new_balance": new_bal
         }
 
 # Раздача фронтенда (если хочешь всё в одном)

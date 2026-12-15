@@ -546,72 +546,235 @@ async function claimTask(taskId) {
 setTimeout(function() { try { loadDailyStatus(); } catch(e) {} }, 800);
 
 
-let selectedUpgradeId = null;
-const RARITY_NEXT = {common:'uncommon', uncommon:'rare', rare:'epic', epic:'legendary', legendary:null};
-const RARITY_LABEL = {common:'Обычный', uncommon:'Необычный', rare:'Редкий', epic:'Уникальный', legendary:'Легендарный'};
+// ========== UPGRADE (RubUP / MoonUp style) ==========
+let upgradeState = {
+  multi: 4,
+  stakeAmount: 100,
+  selectedInvId: null,
+  isSpinning: false,
+};
+
+const HOUSE_EDGE = 0.08; // 8% house edge like typical upgraders
+
+function buildDialTicks() {
+  const el = document.getElementById('dialTicks');
+  if (!el || el.children.length) return;
+  let html = '';
+  for (let i = 0; i < 60; i++) {
+    const major = i % 5 === 0;
+    html += `<div class="dial-tick${major ? ' major' : ''}" style="transform:rotate(${i * 6}deg)"></div>`;
+  }
+  el.innerHTML = html;
+}
+
+function calcChance(multi) {
+  // classic formula: chance ≈ (1 / multi) * (1 - house_edge)
+  const raw = 1 / multi;
+  const chance = Math.max(0.5, Math.min(95, raw * (1 - HOUSE_EDGE) * 100));
+  return Math.round(chance * 10) / 10;
+}
+
+function updateUpgradeUI() {
+  const multi = upgradeState.multi;
+  const chance = calcChance(multi);
+  const chanceEl = document.getElementById('chanceValue');
+  if (chanceEl) chanceEl.textContent = chance;
+
+  // multi buttons
+  document.querySelectorAll('.multi-btn[data-multi]').forEach(btn => {
+    const m = btn.dataset.multi;
+    btn.classList.toggle('active', String(m) === String(multi));
+  });
+
+  const amountDisp = document.getElementById('stakeAmountDisplay');
+  if (amountDisp) amountDisp.textContent = upgradeState.stakeAmount;
+
+  const slider = document.getElementById('stakeSlider');
+  if (slider) slider.value = upgradeState.stakeAmount;
+
+  // dial label
+  const label = document.getElementById('dialLabel');
+  if (label) {
+    label.textContent = multi ? `×${multi}` : 'Выберите цель';
+  }
+
+  // stake body
+  const stakeBody = document.getElementById('stakeBody');
+  if (stakeBody) {
+    if (upgradeState.selectedInvId) {
+      const item = state.inventory.find(x => x.id === upgradeState.selectedInvId);
+      if (item) {
+        stakeBody.innerHTML = `<div class="sel-item-name">${item.item_name}</div><div class="sel-item-price">${upgradeState.stakeAmount} GRAM</div>`;
+      }
+    } else {
+      stakeBody.innerHTML = `<div class="sel-plus">+</div><div class="sel-hint">Выбрать<br>скины или ₽</div>`;
+    }
+  }
+
+  // target body
+  const targetBody = document.getElementById('targetBody');
+  if (targetBody) {
+    const targetVal = Math.round(upgradeState.stakeAmount * multi);
+    targetBody.innerHTML = `<div class="sel-item-name">Цель ×${multi}</div><div class="sel-item-price">${targetVal} GRAM</div>`;
+  }
+
+  // button state
+  const btn = document.getElementById('doUpgradeBtn');
+  const btnText = document.getElementById('upgradeBtnText');
+  if (btn && btnText) {
+    const canPlay = upgradeState.stakeAmount >= 10 && state.user && state.user.balance >= upgradeState.stakeAmount;
+    btn.disabled = !canPlay || upgradeState.isSpinning;
+    if (canPlay) {
+      btnText.innerHTML = `Улучшить<br><small>шанс ${chance}%</small>`;
+    } else {
+      btnText.innerHTML = `Улучшить<br><small>недостаточно GRAM</small>`;
+    }
+  }
+}
 
 async function loadUpgrade() {
   await loadInventory();
-  selectedUpgradeId = null;
-  const panel = document.getElementById('upgradeSelected');
-  if (panel) panel.style.display = 'none';
-  const list = document.getElementById('upgradeList');
-  const empty = document.getElementById('upgradeEmpty');
-  if (!list) return;
-  if (!state.inventory.length) {
-    list.innerHTML = '';
-    if (empty) empty.style.display = 'block';
+  buildDialTicks();
+  upgradeState.selectedInvId = null;
+  upgradeState.stakeAmount = 100;
+  upgradeState.multi = 4;
+  upgradeState.isSpinning = false;
+
+  // bind multi buttons
+  document.querySelectorAll('.multi-btn[data-multi]').forEach(btn => {
+    btn.onclick = () => {
+      const m = btn.dataset.multi;
+      if (m === 'gift') {
+        toast('Режим подарков скоро');
+        return;
+      }
+      upgradeState.multi = parseFloat(m) || 4;
+      updateUpgradeUI();
+      haptic('light');
+    };
+  });
+
+  const slider = document.getElementById('stakeSlider');
+  if (slider) {
+    slider.oninput = () => {
+      upgradeState.stakeAmount = parseInt(slider.value, 10) || 100;
+      updateUpgradeUI();
+    };
+  }
+
+  const doBtn = document.getElementById('doUpgradeBtn');
+  if (doBtn) {
+    doBtn.onclick = () => performUpgrade();
+  }
+
+  // quick stake from inventory click (optional)
+  const stakeCard = document.getElementById('stakeCard');
+  if (stakeCard) {
+    stakeCard.onclick = () => {
+      if (!state.inventory.length) {
+        toast('Сначала открой кейс или поставь сумму слайдером');
+        return;
+      }
+      // pick first item as example
+      const item = state.inventory[0];
+      upgradeState.selectedInvId = item.id;
+      upgradeState.stakeAmount = Math.max(10, Math.min(5000, Math.round((state.user?.balance || 100) * 0.2)));
+      updateUpgradeUI();
+      haptic('light');
+    };
+  }
+
+  updateUpgradeUI();
+}
+
+async function performUpgrade() {
+  if (upgradeState.isSpinning) return;
+  const amount = upgradeState.stakeAmount;
+  const multi = upgradeState.multi;
+  if (!state.user || state.user.balance < amount) {
+    toast('Недостаточно GRAM', true);
     return;
   }
-  if (empty) empty.style.display = 'none';
-  list.innerHTML = state.inventory.map(function(it) {
-    var r = state.rarities[it.rarity] || {};
-    return '<div class="upgrade-item" data-id="' + it.id + '" onclick="selectUpgrade(' + it.id + ')"><div class="up-rarity" style="color:' + (r.color || '#aaa') + '">' + (r.name || it.rarity) + '</div><div class="up-name">' + it.item_name + '</div></div>';
-  }).join('');
-}
 
-function selectUpgrade(invId) {
-  selectedUpgradeId = invId;
-  document.querySelectorAll('.upgrade-item').forEach(function(el) {
-    el.classList.toggle('selected', String(el.dataset.id) === String(invId));
-  });
-  var item = state.inventory.find(function(x) { return x.id === invId; });
-  if (!item) return;
-  var next = RARITY_NEXT[item.rarity];
-  var panel = document.getElementById('upgradeSelected');
-  panel.style.display = 'block';
-  document.getElementById('upFromName').textContent = item.item_name;
-  if (next) {
-    document.getElementById('upToName').textContent = (item.item_name.split(' ')[0] || '🎁') + ' ★';
-    document.getElementById('upChance').textContent = 'Шанс 35% → ' + (RARITY_LABEL[next] || next);
-  } else {
-    document.getElementById('upToName').textContent = 'Максимум';
-    document.getElementById('upChance').textContent = 'Уже максимальная редкость';
+  upgradeState.isSpinning = true;
+  updateUpgradeUI();
+  haptic('medium');
+
+  const dial = document.querySelector('.dial');
+  if (dial) dial.classList.add('spinning');
+
+  // animate pointer spin
+  const pointer = document.getElementById('dialPointer');
+  const chance = calcChance(multi);
+  const win = Math.random() * 100 < chance;
+
+  // visual spin ~2.5s
+  let angle = 0;
+  const duration = 2500;
+  const start = performance.now();
+  const finalAngle = win ? 180 + Math.random() * 40 : 20 + Math.random() * 60; // just visual
+
+  function spinFrame(now) {
+    const t = Math.min(1, (now - start) / duration);
+    const ease = 1 - Math.pow(1 - t, 3);
+    angle = ease * (720 + finalAngle);
+    if (pointer) {
+      pointer.style.transform = `translateX(-50%) rotate(${angle}deg)`;
+      pointer.style.transformOrigin = '50% -110px';
+    }
+    if (t < 1) {
+      requestAnimationFrame(spinFrame);
+    } else {
+      finishUpgrade(win, amount, multi);
+    }
   }
-  var btn = document.getElementById('confirmUpgradeBtn');
-  btn.disabled = !next;
-  btn.onclick = function() { doUpgrade(invId); };
-  document.getElementById('cancelUpgradeBtn').onclick = function() {
-    selectedUpgradeId = null;
-    panel.style.display = 'none';
-    document.querySelectorAll('.upgrade-item').forEach(function(el) { el.classList.remove('selected'); });
-  };
+  requestAnimationFrame(spinFrame);
 }
 
-async function doUpgrade(invId) {
+async function finishUpgrade(win, amount, multi) {
   try {
-    const res = await api('/upgrade', { inv_id: invId });
+    // call backend — we send amount + multi; backend will deduct and decide
+    const res = await api('/upgrade_balance', {
+      amount: amount,
+      multi: multi,
+      inv_id: upgradeState.selectedInvId || 0
+    });
+
     state.user.balance = res.new_balance;
     updateBalanceUI(res.new_balance);
-    if (res.upgraded) {
-      toast('Улучшено: ' + res.item.name + '!');
+
+    if (res.win) {
+      toast(`🎉 Выигрыш! +${res.payout} GRAM (×${multi})`);
       haptic('rigid');
     } else {
-      toast('Не повезло — подарок на месте');
+      toast('Не повезло — ставка сгорела');
       haptic('light');
     }
-    loadUpgrade();
   } catch (e) {
-    toast(e.message || 'Ошибка', true);
+    // fallback local if endpoint not ready yet
+    if (win) {
+      const payout = Math.round(amount * multi);
+      try {
+        // try old endpoint or just update UI optimistically
+        toast(`🎉 Выигрыш! +${payout} GRAM`);
+        state.user.balance = (state.user.balance - amount) + payout;
+        updateBalanceUI(state.user.balance);
+      } catch (_) {}
+    } else {
+      state.user.balance = Math.max(0, state.user.balance - amount);
+      updateBalanceUI(state.user.balance);
+      toast('Не повезло — ставка сгорела');
+    }
   }
+
+  upgradeState.isSpinning = false;
+  const dial = document.querySelector('.dial');
+  if (dial) dial.classList.remove('spinning');
+  const pointer = document.getElementById('dialPointer');
+  if (pointer) {
+    pointer.style.transform = 'translateX(-50%)';
+    pointer.style.transformOrigin = '';
+  }
+  updateUpgradeUI();
+  loadInventory();
 }

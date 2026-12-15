@@ -43,25 +43,75 @@
 
       <!-- Daily banner inside cases is handled by JS -->
 
-      <!-- Upgrade Tab -->
+      <!-- Upgrade Tab — RubUP / MoonUp style -->
       <section id="tab-upgrade" class="tab">
-        <div class="section-pad">
-          <h2 class="section-title">Апгрейд</h2>
-          <p class="muted">Выбери подарок → шанс поднять редкость. Неудача — подарок остаётся.</p>
-          <div id="upgradeSelected" class="upgrade-panel" style="display:none">
-            <div class="upgrade-preview">
-              <div class="up-from" id="upFromName">—</div>
-              <div class="up-arrow">→</div>
-              <div class="up-to" id="upToName">—</div>
+        <div class="upgrade-screen">
+          <!-- Circular dial -->
+          <div class="dial-wrap">
+            <div class="dial">
+              <div class="dial-ticks" id="dialTicks"></div>
+              <div class="dial-inner">
+                <div class="dial-center">
+                  <div class="dial-plus">+</div>
+                  <div class="dial-label" id="dialLabel">Выберите цель</div>
+                </div>
+              </div>
+              <div class="dial-pointer" id="dialPointer"></div>
             </div>
-            <div class="up-chance" id="upChance">Шанс 35%</div>
-            <div class="up-cost">Стоимость: <b>20 GRAM</b></div>
-            <button class="btn primary full" id="confirmUpgradeBtn" style="margin-top:14px">Улучшить</button>
-            <button class="btn secondary full" id="cancelUpgradeBtn" style="margin-top:8px">Отмена</button>
+            <div class="chance-text">Шанс улучшения <span id="chanceValue">0</span> %</div>
           </div>
-          <div id="upgradeList" class="inventory-grid"></div>
-          <div id="upgradeEmpty" class="empty-state">Открой кейс, чтобы появились подарки для апгрейда</div>
+
+          <!-- Stake / Target selectors -->
+          <div class="upgrade-selectors">
+            <div class="sel-card" id="stakeCard">
+              <div class="sel-title">Ваш скин</div>
+              <div class="sel-body" id="stakeBody">
+                <div class="sel-plus">+</div>
+                <div class="sel-hint">Выбрать<br>скины или ₽</div>
+              </div>
+            </div>
+            <div class="sel-arrow">→</div>
+            <div class="sel-card" id="targetCard">
+              <div class="sel-title">Хочу получить</div>
+              <div class="sel-body" id="targetBody">
+                <div class="sel-plus">+</div>
+                <div class="sel-hint">Выбрать<br>из всех скинов</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Multipliers -->
+          <div class="multi-row">
+            <button class="multi-btn" data-multi="1.5">×1.5</button>
+            <button class="multi-btn" data-multi="2">×2</button>
+            <button class="multi-btn active" data-multi="4">×4</button>
+            <button class="multi-btn" data-multi="8">×8</button>
+            <button class="multi-btn gift" data-multi="gift">🎁</button>
+            <button class="multi-btn all" id="allSkinsBtn">Все →</button>
+          </div>
+
+          <div class="multi-active-row">
+            <button class="multi-toggle active" id="multiToggle">× Множитель</button>
+            <div class="balance-chip">₽ <span id="stakeAmountDisplay">0</span></div>
+          </div>
+
+          <!-- Amount slider / input -->
+          <div class="amount-box">
+            <input type="range" id="stakeSlider" min="10" max="5000" value="100" step="10">
+            <div class="amount-hint">Добавьте скин или сумму с баланса</div>
+          </div>
+
+          <!-- Main action -->
+          <button class="upgrade-btn" id="doUpgradeBtn" disabled>
+            <span class="up-icon">↑</span>
+            <span id="upgradeBtnText">Улучшить<br><small>выберите скин</small></span>
+          </button>
         </div>
+
+        <!-- Hidden lists for selection modals -->
+        <div id="upgradeList" class="inventory-grid" style="display:none"></div>
+        <div id="upgradeEmpty" class="empty-state" style="display:none"></div>
+        <div id="upgradeSelected" style="display:none"></div>
       </section>
 
       <!-- Tasks Tab -->
