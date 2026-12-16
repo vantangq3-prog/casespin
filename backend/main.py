@@ -140,8 +140,6 @@ async def get_telegram_regular_gifts():
             raise ValueError("Telegram getAvailableGifts returned an error")
         items = []
         for gift in payload.get("result", {}).get("gifts", []):
-            if int(gift.get("unique_gift_variant_count") or 0) > 0:
-                continue
             sticker = gift.get("sticker") or {}
             items.append({
                 "id": "telegram:" + str(gift["id"]),
