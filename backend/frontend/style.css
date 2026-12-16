@@ -1079,7 +1079,7 @@ body {
   box-shadow: inset 0 0 22px rgba(0,143,255,.10);
   pointer-events: none;
 }
-.dial-tick { background: rgba(133,183,229,.48); top: 7px; transform-origin: center calc(min(76vw, 310px) / 2 - 7px); }
+.dial-tick { background: rgba(133,183,229,.48); top: 7px; transform-origin: center 148px; }
 .dial-tick.major { background: #8bd6ff; }
 .dial-inner {
   inset: 43px;
