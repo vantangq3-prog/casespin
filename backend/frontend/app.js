@@ -286,14 +286,11 @@ async function doOpenCase() {
   haptic('medium');
 
   try {
-    const wonItems = [];
-    for (let i = 0; i < state.caseOpenCount; i++) {
-      const res = await api('/open', { case_id: state.currentCase.id });
-      wonItems.push(res.item);
-      state.user.balance = res.new_balance;
-      updateBalanceUI(res.new_balance);
-    }
+    const res = await api('/open', { case_id: state.currentCase.id, quantity: state.caseOpenCount });
+    const wonItems = res.items || [res.item];
     const lastItem = wonItems[wonItems.length - 1];
+    state.user.balance = res.new_balance;
+    updateBalanceUI(res.new_balance);
 
     document.getElementById('casePrizes').style.display = 'none';
     document.querySelector('.case-actions').style.display = 'none';
