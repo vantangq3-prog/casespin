@@ -34,6 +34,7 @@ async def init_db():
             item_id TEXT,
             item_name TEXT,
             rarity TEXT,
+            price_stars REAL,
             case_id TEXT,
             obtained_at TEXT DEFAULT CURRENT_TIMESTAMP,
             FOREIGN KEY (user_id) REFERENCES users(user_id)
@@ -62,6 +63,11 @@ async def init_db():
             FOREIGN KEY (user_id) REFERENCES users(user_id)
         );
     """)
+    # Migrate existing databases without losing inventory rows.
+    async with db.execute("PRAGMA table_info(inventory)") as cursor:
+        inventory_columns = {row["name"] for row in await cursor.fetchall()}
+    if "price_stars" not in inventory_columns:
+        await db.execute("ALTER TABLE inventory ADD COLUMN price_stars REAL")
     await db.commit()
     await db.close()
 
@@ -140,11 +146,11 @@ async def set_wallet(user_id: int, address: str) -> bool:
     await db.close()
     return not bonus_claimed  # True если бонус выдан
 
-async def add_to_inventory(user_id: int, item_id: str, item_name: str, rarity: str, case_id: str):
+async def add_to_inventory(user_id: int, item_id: str, item_name: str, rarity: str, case_id: str, price_stars: float = None):
     db = await get_db()
     await db.execute(
-        "INSERT INTO inventory (user_id, item_id, item_name, rarity, case_id) VALUES (?, ?, ?, ?, ?)",
-        (user_id, item_id, item_name, rarity, case_id)
+        "INSERT INTO inventory (user_id, item_id, item_name, rarity, price_stars, case_id) VALUES (?, ?, ?, ?, ?, ?)",
+        (user_id, item_id, item_name, rarity, price_stars, case_id)
     )
     await db.execute(
         "INSERT INTO opens (user_id, case_id, item_id, item_name, rarity, cost) VALUES (?, ?, ?, ?, ?, ?)",
