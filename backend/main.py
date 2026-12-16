@@ -58,6 +58,10 @@ class AdminCasePriceRequest(BaseModel):
     price: float
     initData: str
 
+class InventorySellRequest(BaseModel):
+    inv_id: int
+    initData: str
+
 class UpgradeRequest(BaseModel):
     inv_id: int
     initData: str
@@ -364,6 +368,23 @@ async def api_inventory(data: InitData):
     tg_user = get_user_from_init(data.initData)
     items = await get_inventory(tg_user["id"])
     return {"items": items}
+
+@app.post("/api/inventory/sell")
+async def api_inventory_sell(data: InventorySellRequest):
+    tg_user = get_user_from_init(data.initData)
+    inventory = await get_inventory(tg_user["id"])
+    item = next((x for x in inventory if int(x["id"]) == int(data.inv_id)), None)
+    if not item:
+        raise HTTPException(404, "Подарок не найден в инвентаре")
+    stars_value = float(item.get("price_stars") or 0)
+    if stars_value <= 0:
+        raise HTTPException(400, "Для этого подарка пока не указана цена")
+    removed = await remove_inventory_item(tg_user["id"], data.inv_id)
+    if not removed:
+        raise HTTPException(409, "Подарок уже продан или использован")
+    payout = round(stars_value / STARS_PER_GRAM, 2)
+    new_balance = await update_balance(tg_user["id"], payout)
+    return {"success": True, "payout": payout, "new_balance": new_balance, "item_name": item["item_name"]}
 
 @app.post("/api/presence")
 async def api_presence(data: InitData):
