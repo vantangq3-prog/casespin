@@ -6,7 +6,7 @@
   <title>TonGift</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
-  <link rel="stylesheet" href="style.css?v=20261216-premium-v10" />
+  <link rel="stylesheet" href="style.css?v=20261216-bottomnav-v11" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 </head>
@@ -24,17 +24,7 @@
       <button class="avatar-btn" id="profileAvatarBtn" type="button" aria-label="Профиль">👤</button>
     </header>
 
-    <!-- Navigation -->
-    <nav class="nav">
-      <button class="nav-btn active" data-tab="cases">Кейсы</button>
-      <button class="nav-btn" data-tab="upgrade">Апгрейд</button>
-      <button class="nav-btn" data-tab="tasks">Задания</button>
-      <button class="nav-btn" data-tab="inventory">Инвентарь</button>
-      <button class="nav-btn" data-tab="profile">Профиль</button>
-      <button class="nav-btn" data-tab="settings">Ещё</button>
-      <button class="nav-btn" data-tab="admin" id="adminTab" style="display:none">Admin</button>
-    </nav>
-
+    <!-- Нижняя навигация -->
     <!-- Tabs -->
     <main class="main">
       <!-- Cases Tab -->
@@ -157,6 +147,15 @@
         <div class="profile-card"><div class="profile-avatar" id="profileAvatar">👤</div><h2 id="profileName">Профиль</h2><div class="profile-handle" id="profileHandle"></div><div class="profile-balance">Баланс <strong id="profileBalance">— GRAM</strong></div></div>
         <div class="profile-stats"><div><strong id="profileOpens">0</strong><span>Открыто</span></div><div><strong id="profileWins">—</strong><span>Выигрыши</span></div><div><strong id="profileItems">0</strong><span>Предметы</span></div></div>
         <h3 class="profile-section-title">История операций</h3><div id="profileHistory" class="profile-history"><div class="empty-state">История пока пуста</div></div>
+        <section class="profile-bonus-card" id="profileBonusCard">
+          <div class="profile-bonus-top"><span class="profile-bonus-kicker">БОНУС НОВИЧКА</span><span class="profile-bonus-amount">+10 GRAM</span></div>
+          <div class="profile-bonus-art" aria-hidden="true"><div class="bonus-orbit"></div><div class="bonus-gift">🎁</div><div class="bonus-coin">G</div></div>
+          <h3>Забери приветственный бонус</h3>
+          <p>Подтверди вход через Telegram и привяжи TON-кошелёк. После успешной привязки начислим 10 GRAM один раз.</p>
+          <div class="bonus-check-row"><span>Telegram</span><strong id="bonusTelegramStatus">Проверяем…</strong></div>
+          <div class="bonus-check-row"><span>TON-кошелёк</span><strong id="bonusWalletStatus">Не привязан</strong></div>
+          <button class="btn primary full profile-bonus-btn" id="profileBonusBtn">Привязать кошелёк и получить бонус</button>
+        </section>
       </section>
 
       <!-- Settings Tab -->
@@ -241,6 +240,12 @@
         </div>
       </section>
     </main>
+    <nav class="nav bottom-nav" aria-label="Основная навигация">
+      <button class="nav-btn active" data-tab="cases" aria-label="Кейсы"><span class="bottom-nav-icon">▦</span><span>Кейсы</span></button>
+      <button class="nav-btn" data-tab="upgrade" aria-label="Игры"><span class="bottom-nav-icon">✦</span><span>Игры</span></button>
+      <button class="nav-btn" data-tab="profile" aria-label="Профиль"><span class="bottom-nav-icon">◉</span><span>Профиль</span></button>
+      <button class="nav-btn admin-nav-btn" data-tab="admin" id="adminTab" style="display:none" aria-label="Админ"><span class="bottom-nav-icon">⌘</span><span>Админ</span></button>
+    </nav>
   </div>
 
   <!-- Gift Modal -->
@@ -273,6 +278,9 @@
         </div>
       </div>
 
+      <div class="wallet-status" style="margin: 16px 0 8px;">
+        <div class="status-row"><span>Telegram</span><span id="giftTelegramStatus">Проверяется…</span></div>
+      </div>
       <div id="giftWalletStatus" class="wallet-status" style="margin: 16px 0;">
         <div class="status-row">
           <span>Кошелёк</span>
@@ -352,6 +360,6 @@
   <!-- Toast -->
   <div id="toast" class="toast"></div>
 
-  <script src="app.js?v=20261216-premium-v10"></script>
+  <script src="app.js?v=20261216-bottomnav-v11"></script>
 </body>
 </html>
