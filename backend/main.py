@@ -42,6 +42,7 @@ class InitData(BaseModel):
 
 class OpenCaseRequest(BaseModel):
     case_id: str
+    quantity: int = 1
     initData: str
 
 class LinkWalletRequest(BaseModel):
@@ -298,49 +299,54 @@ async def api_cases():
 @app.post("/api/open")
 async def api_open_case(data: OpenCaseRequest):
     tg_user = get_user_from_init(data.initData)
-    user = await get_user(tg_user["id"])
-    if not user:
-        raise HTTPException(404, "User not found")
-    
+    quantity = int(data.quantity)
+    if quantity < 1 or quantity > 5:
+        raise HTTPException(400, "Можно открыть от 1 до 5 кейсов за раз")
     case = get_case(data.case_id)
     if not case:
         raise HTTPException(404, "Case not found")
-    
+
     db = await get_db()
-    async with db.execute("SELECT value FROM settings WHERE key = ?", ("case_price:" + str(case["id"]),)) as cur:
-        price_row = await cur.fetchone()
-    await db.close()
-    if price_row:
-        try: case = {**case, "price": float(price_row["value"])}
-        except (TypeError, ValueError): pass
-    if user["balance"] < case["price"]:
-        raise HTTPException(400, "Недостаточно GRAM")
-    
-    # Списываем
-    new_balance = await update_balance(tg_user["id"], -case["price"])
-    
-    # Открываем
-    result = open_case(data.case_id)
-    if not result:
-        # Возвращаем деньги при ошибке
-        await update_balance(tg_user["id"], case["price"])
-        raise HTTPException(500, "Ошибка открытия")
-    
-    await add_to_inventory(
-        user_id=tg_user["id"],
-        item_id=result["id"],
-        item_name=result["name"],
-        rarity=result["rarity"],
-        case_id=data.case_id,
-        price_stars=result.get("price_stars")
-    )
-    
-    return {
-        "success": True,
-        "item": result,
-        "new_balance": new_balance,
-        "case_price": case["price"]
-    }
+    try:
+        await db.execute("BEGIN IMMEDIATE")
+        async with db.execute("SELECT balance FROM users WHERE user_id = ?", (tg_user["id"],)) as cur:
+            user = await cur.fetchone()
+        if not user:
+            raise HTTPException(404, "User not found")
+        async with db.execute("SELECT value FROM settings WHERE key = ?", ("case_price:" + str(case["id"]),)) as cur:
+            price_row = await cur.fetchone()
+        price = float(price_row["value"]) if price_row else float(case["price"])
+        total = round(price * quantity, 2)
+        if float(user["balance"] or 0) < total:
+            raise HTTPException(400, "Недостаточно GRAM для выбранного количества")
+        results = []
+        for _ in range(quantity):
+            result = open_case(data.case_id)
+            if not result:
+                raise HTTPException(500, "Ошибка открытия кейса")
+            results.append(result)
+        await db.execute("UPDATE users SET balance = balance - ?, updated_at = CURRENT_TIMESTAMP WHERE user_id = ?", (total, tg_user["id"]))
+        for result in results:
+            await db.execute(
+                "INSERT INTO inventory (user_id,item_id,item_name,rarity,price_stars,case_id) VALUES (?,?,?,?,?,?)",
+                (tg_user["id"], result["id"], result["name"], result["rarity"], result.get("price_stars"), data.case_id)
+            )
+            await db.execute(
+                "INSERT INTO opens (user_id,case_id,item_id,item_name,rarity,cost) VALUES (?,?,?,?,?,?)",
+                (tg_user["id"], data.case_id, result["id"], result["name"], result["rarity"], price)
+            )
+        await db.commit()
+        async with db.execute("SELECT balance FROM users WHERE user_id = ?", (tg_user["id"],)) as cur:
+            new_balance = (await cur.fetchone())["balance"]
+        return {"success": True, "item": results[-1], "items": results, "new_balance": new_balance, "case_price": price, "total_cost": total}
+    except HTTPException:
+        await db.rollback()
+        raise
+    except Exception:
+        await db.rollback()
+        raise
+    finally:
+        await db.close()
 
 @app.post("/api/link-wallet")
 async def api_link_wallet(data: LinkWalletRequest):
