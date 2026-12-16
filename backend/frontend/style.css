@@ -2761,3 +2761,86 @@ html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
 .upgrade-screen .dial-tick { background:rgba(215,204,255,.48); }
 .upgrade-screen .dial-tick.major { background:#ffe08a; }
 @media (max-width:380px) { .upgrade-screen .dial-inner { inset:28px; } .upgrade-screen .dial-ton-logo { width:76px; height:76px; } }
+
+
+/* Blue TON upgrade redesign: remove every gold/yellow accent */
+#tab-upgrade .upgrade-screen::before { content:none !important; display:none !important; }
+.upgrade-screen .dial {
+  border: 5px solid #168fe8 !important;
+  background:
+    radial-gradient(circle at 50% 50%, #111a3d 0 42%, #123e75 58%, #087fc9 73%, #101a49 100%) !important;
+  box-shadow:
+    0 0 0 3px #25206b,
+    0 0 0 7px rgba(0,152,234,.95),
+    0 0 0 12px rgba(76,99,255,.32),
+    0 0 28px rgba(0,152,234,.65),
+    0 0 62px rgba(39,91,255,.35),
+    inset 0 0 34px rgba(0,152,234,.38) !important;
+  transition: box-shadow .25s ease, filter .25s ease, background .25s ease;
+}
+.upgrade-screen .dial::before {
+  border-color: rgba(91,190,255,.8) !important;
+  box-shadow: inset 0 0 0 5px rgba(0,152,234,.12), 0 0 20px rgba(0,152,234,.35) !important;
+}
+.upgrade-screen .dial-inner {
+  inset: 34px !important;
+  background: radial-gradient(circle at 38% 28%,rgba(82,91,255,.38),transparent 40%),radial-gradient(circle,#26206d 0%,#171642 72%,#0b1230 100%) !important;
+  border: 2px solid rgba(112,139,255,.72) !important;
+  box-shadow: inset 0 0 30px rgba(0,0,0,.56), 0 0 28px rgba(70,107,255,.3) !important;
+}
+.upgrade-screen .dial-ton-logo {
+  display:flex !important;
+  position:relative;
+  z-index:6;
+  width:96px !important;
+  height:96px !important;
+  margin:0 auto 8px !important;
+  border:3px solid rgba(143,116,255,.95) !important;
+  border-radius:50%;
+  background:radial-gradient(circle at 32% 25%,#5543b5,#21185f 66%,#10143c) !important;
+  box-shadow:0 0 0 5px rgba(126,103,255,.17),0 0 26px rgba(0,152,234,.5),inset 0 0 24px rgba(255,255,255,.12) !important;
+  filter:none !important;
+}
+.upgrade-screen .dial-ton-logo svg {
+  display:block !important;
+  width:66% !important;
+  height:66% !important;
+  overflow:visible;
+  filter:drop-shadow(0 3px 10px rgba(0,152,234,.6));
+}
+.upgrade-screen .dial-center { position:relative; z-index:7; }
+.upgrade-screen .dial-pointer {
+  border-bottom-color:#32baff !important;
+  filter:drop-shadow(0 0 7px #0098ea) drop-shadow(0 0 15px rgba(0,152,234,.9)) !important;
+}
+.upgrade-screen .dial-pointer::after {
+  background:#32baff !important;
+  box-shadow:0 0 12px #0098ea !important;
+}
+.upgrade-screen .chance-text span { color:#58c6ff !important; text-shadow:0 0 12px rgba(0,152,234,.55); }
+.upgrade-screen .dial-tick { background:rgba(104,174,255,.72) !important; }
+.upgrade-screen .dial-tick.major { background:#65caff !important; }
+.upgrade-screen .dial.has-stake,
+.upgrade-screen .dial.gram-mode {
+  filter:saturate(1.35);
+  box-shadow:
+    0 0 0 3px #30218d,
+    0 0 0 8px #0098ea,
+    0 0 0 14px rgba(70,111,255,.45),
+    0 0 38px rgba(0,152,234,.95),
+    0 0 82px rgba(37,103,255,.62),
+    inset 0 0 46px rgba(0,152,234,.55) !important;
+}
+.upgrade-screen .dial.has-stake .dial-inner,
+.upgrade-screen .dial.gram-mode .dial-inner {
+  border-color:#62caff !important;
+  box-shadow:inset 0 0 36px rgba(0,152,234,.42),0 0 35px rgba(0,152,234,.58) !important;
+}
+#upgradeModeSwitch .multi-btn.active {
+  color:#fff !important;
+  border-color:rgba(45,180,255,.8) !important;
+  background:linear-gradient(145deg,rgba(0,152,234,.38),rgba(67,78,215,.3)) !important;
+  box-shadow:0 0 18px rgba(0,152,234,.35),inset 0 1px rgba(255,255,255,.12) !important;
+}
+#stakeSlider { accent-color:#0098ea; }
+.amount-box:has(#stakeSlider:focus-within) { border-color:#0098ea; }
