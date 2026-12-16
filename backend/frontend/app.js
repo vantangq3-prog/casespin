@@ -148,9 +148,13 @@ function renderCases() {
   `).join('');
 
   grid.querySelectorAll('.case-card').forEach(card => {
-    card.addEventListener('click', () => {
-      haptic('medium');
-      openCaseModal(card.dataset.id);
+    const activate = () => { haptic('medium'); openCaseModal(card.dataset.id); };
+    card.addEventListener('click', activate);
+    card.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        activate();
+      }
     });
   });
 }
