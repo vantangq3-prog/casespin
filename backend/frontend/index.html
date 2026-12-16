@@ -271,15 +271,33 @@
   <div id="caseModal" class="modal">
     <div class="modal-content">
       <button class="modal-close" id="closeModal">×</button>
-      <div class="case-info">
-        <div class="case-emoji" id="modalCaseEmoji">📦</div>
-        <h2 id="modalCaseName">Case</h2>
-        <p id="modalCaseDesc"></p>
-        <div class="case-price">
-          <span id="modalCasePrice">0</span> GRAM
+      <div class="case-showcase">
+        <div class="case-showcase-strip">
+          <button class="case-strip-arrow" id="caseStripPrev" aria-label="Предыдущий предмет">‹</button>
+          <div class="case-strip-items" id="caseStripItems"></div>
+          <button class="case-strip-arrow" id="caseStripNext" aria-label="Следующий предмет">›</button>
+        </div>
+        <div class="case-info">
+          <div class="case-emoji" id="modalCaseEmoji">📦</div>
+          <h2 id="modalCaseName">Case</h2>
+          <p id="modalCaseDesc"></p>
         </div>
       </div>
 
+      <div class="case-actions">
+        <button class="btn primary case-open-main" id="openCaseBtn">Открыть за 0 GRAM</button>
+        <button class="case-battle-btn" id="caseBattleBtn">⚔️ В батл</button>
+      </div>
+      <div class="case-controls">
+        <div class="case-multipliers" id="caseMultipliers">
+          <button class="case-multiplier active" data-count="1">×1</button>
+          <button class="case-multiplier" data-count="2">×2</button>
+          <button class="case-multiplier" data-count="3">×3</button>
+          <button class="case-multiplier" data-count="4">×4</button>
+          <button class="case-multiplier" data-count="5">×5</button>
+        </div>
+        <button class="case-turbo" id="caseTurboBtn" aria-pressed="false">⚡ Турбо</button>
+      </div>
       <div class="case-prizes-wrap">
         <div class="case-prizes-heading"><span>ЧТО МОЖЕТ ВЫПАСТЬ</span><span>${' '}</span></div>
         <div id="casePrizes" class="case-prizes"></div>
@@ -301,7 +319,6 @@
         <div class="result-gift-art" id="resultGiftArt" aria-label="Выпавший подарок"></div>
       </div>
 
-      <button class="btn primary full" id="openCaseBtn">Открыть за 0 GRAM</button>
       <button class="btn primary full" id="doneCaseBtn" style="display:none">Готово</button>
       <button class="btn secondary full" id="openAgainBtn" style="display:none">Открыть ещё</button>
     </div>
