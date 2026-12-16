@@ -156,6 +156,11 @@ function renderCases() {
   });
 }
 
+function giftEmoji(name) {
+  const match = String(name || '').match(/[\\p{Extended_Pictographic}][\\uFE0F\\u200D\\p{Extended_Pictographic}]*/u);
+  return match ? match[0] : '🎁';
+}
+
 function openCaseModal(caseId) {
   const c = state.cases.find(x => x.id === caseId);
   if (!c) return;
@@ -166,37 +171,40 @@ function openCaseModal(caseId) {
   document.getElementById('modalCaseDesc').textContent = c.description || '';
   document.getElementById('modalCasePrice').textContent = c.price;
 
-  // Показать полный состав кейса и точные шансы, совпадающие с серверным весом выпадения.
   const prizesEl = document.getElementById('casePrizes');
   if (prizesEl) {
-    const poolWeight = (c.items || []).reduce((sum, item) => sum + Number(state.rarities[item.rarity]?.weight || 1), 0);
+    // Один предмет получает вес своей редкости; сумма учитывает каждый предмет кейса.
+    const poolWeight = (c.items || []).reduce((sum, item) =>
+      sum + Number(state.rarities[item.rarity]?.weight || 1), 0);
     const sortedItems = [...(c.items || [])].sort((a, b) =>
-      (Number(state.rarities[b.rarity]?.weight || 1) - Number(state.rarities[a.rarity]?.weight || 1))
+      Number(state.rarities[b.rarity]?.weight || 1) - Number(state.rarities[a.rarity]?.weight || 1)
     );
     prizesEl.innerHTML = sortedItems.map(item => {
       const weight = Number(state.rarities[item.rarity]?.weight || 1);
-      const chance = poolWeight ? (weight / poolWeight * 100) : 0;
+      const chance = poolWeight ? weight / poolWeight * 100 : 0;
       const rarity = state.rarities[item.rarity] || {};
+      const safeName = String(item.name || 'Подарок').replace(/[&<>"]/g, ch =>
+        ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+      const emoji = giftEmoji(item.name);
       const priceStars = Number(item.price_stars || 0);
-      const priceText = priceStars > 0
-        ? `<span class="case-prize-price">${(priceStars / 33).toFixed(2)} GRAM</span>`
-        : '';
-      const safeName = String(item.name || 'Подарок').replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
-      return `<div class="case-prize-row">
-        <span class="case-prize-dot" style="background:${rarity.color || '#87976a'}"></span>
+      const priceText = priceStars > 0 ? `<span class="case-prize-price">${(priceStars / 33).toFixed(2)} GRAM</span>` : '';
+      return `<div class="case-prize-tile" title="${safeName}">
+        <span class="case-prize-chance">${chance.toFixed(2)}%</span>
+        <span class="case-prize-art">${emoji}</span>
         <span class="case-prize-name">${safeName}</span>
         ${priceText}
-        <span class="case-prize-chance">${chance.toFixed(2)}%</span>
+        <span class="case-prize-rarity" style="background:${rarity.color || '#87976a'}"></span>
       </div>`;
     }).join('');
   }
 
   document.getElementById('rouletteContainer').style.display = 'none';
   document.getElementById('resultCard').style.display = 'none';
+  document.getElementById('casePrizes').style.display = 'grid';
+  document.getElementById('openCaseBtn').textContent = `Открыть за ${c.price} GRAM`;
   document.getElementById('openCaseBtn').style.display = 'block';
   document.getElementById('openAgainBtn').style.display = 'none';
   document.getElementById('openCaseBtn').disabled = false;
-
   document.getElementById('caseModal').classList.add('open');
 }
 
@@ -209,13 +217,14 @@ document.getElementById('openAgainBtn').addEventListener('click', () => {
   document.getElementById('rouletteContainer').style.display = 'none';
   document.getElementById('resultCard').style.display = 'none';
   document.getElementById('openAgainBtn').style.display = 'none';
+  document.getElementById('casePrizes').style.display = 'grid';
   document.getElementById('openCaseBtn').style.display = 'block';
   doOpenCase();
 });
 
 async function doOpenCase() {
   if (state.isSpinning || !state.currentCase) return;
-  
+
   const btn = document.getElementById('openCaseBtn');
   btn.disabled = true;
   state.isSpinning = true;
@@ -223,23 +232,20 @@ async function doOpenCase() {
 
   try {
     const res = await api('/open', { case_id: state.currentCase.id });
-    
-    // Update balance
+
     state.user.balance = res.new_balance;
     updateBalanceUI(res.new_balance);
 
-    // Build roulette
+    document.getElementById('casePrizes').style.display = 'none';
     await playRoulette(res.item);
 
-    // Show result
+    // Обновляем инвентарь до показа экрана результата.
+    await loadInventory();
     showResult(res.item);
-    
-    // Refresh inventory silently
-    loadInventory();
-
   } catch (e) {
     toast(e.message || 'Ошибка открытия', true);
     btn.disabled = false;
+    document.getElementById('casePrizes').style.display = 'grid';
   } finally {
     state.isSpinning = false;
   }
@@ -252,8 +258,6 @@ async function playRoulette(wonItem) {
   container.style.display = 'block';
   document.getElementById('openCaseBtn').style.display = 'none';
 
-  // Серверный выигрыш всегда вставляем в отдельную целевую ячейку.
-  // Все остальные ячейки — только визуальные элементы рулетки.
   const allItems = (state.currentCase.items || []).filter(Boolean);
   const fallbackItems = [
     { name: 'Обычный подарок', rarity: 'common' },
@@ -285,12 +289,10 @@ async function playRoulette(wonItem) {
     </div>
   `).join('');
 
-  // Не вставляем названия через HTML: это также защищает разметку от спецсимволов.
   track.querySelectorAll('.roulette-item').forEach((el, i) => {
     el.querySelector('.item-name').textContent = items[i].name || 'Подарок';
   });
 
-  // Сбрасываем старую позицию и измеряем реальные размеры карточек.
   track.style.transition = 'none';
   track.style.transform = 'translate3d(0, 0, 0)';
   track.querySelectorAll('.roulette-item').forEach(el => el.classList.remove('selected'));
@@ -303,13 +305,10 @@ async function playRoulette(wonItem) {
     - (windowRect.left + windowRect.width / 2);
 
   await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-
   track.style.transition = 'transform 6.4s cubic-bezier(0.10, 0.82, 0.18, 1)';
   track.style.transform = `translate3d(-${offset}px, 0, 0)`;
-
   haptic('heavy');
 
-  // Ждём фактического завершения CSS-перехода, а не угадываем позицию по таймеру.
   await new Promise(resolve => {
     let done = false;
     const finish = () => {
@@ -328,32 +327,36 @@ async function playRoulette(wonItem) {
 
   winnerEl.classList.add('selected');
 }
+
 function showResult(item) {
   const card = document.getElementById('resultCard');
   const rarityEl = document.getElementById('resultRarity');
   const nameEl = document.getElementById('resultName');
-
   const rarityInfo = state.rarities[item.rarity] || { name: item.rarity, color: '#fff' };
-  
+
   rarityEl.textContent = rarityInfo.name || item.rarity_name || item.rarity;
   rarityEl.style.color = item.color || rarityInfo.color || '#a8b4ff';
   nameEl.textContent = item.name;
 
-  // add icon circle if missing
-  let icon = card.querySelector('.result-icon');
-  if (!icon) {
-    icon = document.createElement('div');
-    icon.className = 'result-icon';
-    card.insertBefore(icon, rarityEl);
-  }
-  icon.textContent = (item.name || '🎁').split(' ')[0] || '🎁';
+  const art = document.getElementById('resultGiftArt');
+  art.textContent = giftEmoji(item.name);
+  art.setAttribute('aria-label', item.name || 'Подарок');
 
   card.style.display = 'block';
-  document.getElementById('openAgainBtn').style.display = 'block';
-  
+  document.getElementById('openCaseBtn').style.display = 'none';
+  document.getElementById('openAgainBtn').style.display = 'none';
+  document.getElementById('doneCaseBtn').style.display = 'block';
+
   haptic('rigid');
-  toast('Получено: ' + item.name);
+  toast('Подарок добавлен в инвентарь');
 }
+
+document.getElementById('doneCaseBtn').addEventListener('click', () => {
+  document.getElementById('caseModal').classList.remove('open');
+  document.getElementById('rouletteContainer').style.display = 'none';
+  document.getElementById('resultCard').style.display = 'none';
+  document.getElementById('casePrizes').style.display = 'grid';
+});
 
 // ====================== Inventory ======================
 async function loadInventory() {
