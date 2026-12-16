@@ -632,10 +632,10 @@ function updateUpgradeUI() {
   });
 
   const chanceEl = document.getElementById('chanceValue');
-  if (chanceEl) {
-    const chance = gramMode ? (100 / upgradeState.multi) * 0.92 : (stake && target ? Math.min(95, (RARITY_VALUES[stake.rarity] / target.value) * 92) : 0);
-    chanceEl.textContent = chance ? chance.toFixed(1) : '0';
-  }
+  const chance = gramMode ? (100 / upgradeState.multi) * 0.92 : (stake && target ? Math.min(95, (RARITY_VALUES[stake.rarity] / target.value) * 92) : 0);
+  const dialEl = document.querySelector('.dial');
+  if (dialEl) dialEl.style.setProperty('--win-angle', (Math.max(0, Math.min(100, chance)) * 3.6) + 'deg');
+  if (chanceEl) chanceEl.textContent = chance ? chance.toFixed(1) : '0';
 
   const label = document.getElementById('dialLabel');
   if (label) label.textContent = gramMode ? `×${upgradeState.multi}` : (stake ? `×${upgradeState.multi}` : 'Выберите подарок');
