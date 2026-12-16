@@ -14,11 +14,14 @@
   <div id="app">
     <!-- Header -->
     <header class="header">
-      <div class="logo">Ton<span>Gift</span></div>
+      <button class="header-back" id="headerBack" type="button" aria-label="Назад">←</button>
+      <div class="brand-wrap"><div class="logo">Ton<span>Gift</span></div><div class="online-indicator"><i></i><span id="onlineCount">онлайн</span></div></div>
       <div class="balance-box" id="balanceBox">
         <span class="balance-label">GRAM</span>
-        <span class="balance-value" id="balanceValue">—</span>
+        <span class="balance-value" id="balanceValue">—</span><span class="balance-chevron">⌄</span>
       </div>
+      <button class="topup-btn" id="topupBtn" type="button">Пополнить</button>
+      <button class="avatar-btn" id="profileAvatarBtn" type="button" aria-label="Профиль">👤</button>
     </header>
 
     <!-- Navigation -->
@@ -27,6 +30,7 @@
       <button class="nav-btn" data-tab="upgrade">Апгрейд</button>
       <button class="nav-btn" data-tab="tasks">Задания</button>
       <button class="nav-btn" data-tab="inventory">Инвентарь</button>
+      <button class="nav-btn" data-tab="profile">Профиль</button>
       <button class="nav-btn" data-tab="settings">Ещё</button>
       <button class="nav-btn" data-tab="admin" id="adminTab" style="display:none">Admin</button>
     </nav>
@@ -35,6 +39,7 @@
     <main class="main">
       <!-- Cases Tab -->
       <section id="tab-cases" class="tab active">
+        <div class="live-feed"><div class="live-label"><i></i><span>L<br>I<br>V<br>E</span></div><div class="live-track" id="liveTrack"><span class="live-empty">Последние открытия</span></div></div>
         <div class="cases-grid" id="casesGrid">
           <!-- filled by JS -->
         </div>
@@ -144,6 +149,13 @@
         <div class="inventory-grid" id="inventoryGrid">
           <div class="empty-state">Пока пусто. Открой кейс!</div>
         </div>
+      </section>
+
+      <!-- Profile Tab -->
+      <section id="tab-profile" class="tab">
+        <div class="profile-card"><div class="profile-avatar" id="profileAvatar">👤</div><h2 id="profileName">Профиль</h2><div class="profile-handle" id="profileHandle"></div><div class="profile-balance">Баланс <strong id="profileBalance">— GRAM</strong></div></div>
+        <div class="profile-stats"><div><strong id="profileOpens">0</strong><span>Открыто</span></div><div><strong id="profileWins">—</strong><span>Выигрыши</span></div><div><strong id="profileItems">0</strong><span>Предметы</span></div></div>
+        <h3 class="profile-section-title">История операций</h3><div id="profileHistory" class="profile-history"><div class="empty-state">История пока пуста</div></div>
       </section>
 
       <!-- Settings Tab -->
