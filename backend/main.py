@@ -31,10 +31,10 @@ app = FastAPI(title="TonGift API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=["https://casespin.onrender.com"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
 
 # === Models ===
@@ -198,7 +198,7 @@ async def get_market_unique_gifts():
                 continue
             items.append({
                 "id": "market:" + slug, "slug": slug,
-                "name": MARKET_GIFT_NAMES.get(slug, slug.replace("-", " ").title()),
+                "name": MARKET_GIFT_NAMES.get(slug, slug),
                 "rarity": "epic", "value": 201,
                 "market_price_gram": float(price_data["floor_gram"]),
                 "value_stars": float(price_data["floor_gram"]) * STARS_PER_GRAM,
@@ -237,8 +237,9 @@ def validate_init_data(init_data: str) -> dict:
         if not hmac.compare_digest(calculated_hash, received_hash):
             raise HTTPException(401, "Invalid Telegram signature")
         import time
+        now = int(time.time())
         auth_date = int(parsed.get("auth_date", "0") or 0)
-        if auth_date <= 0 or abs(int(time.time()) - auth_date) > 86400:
+        if auth_date <= 0 or auth_date > now + 30 or now - auth_date > 86400:
             raise HTTPException(401, "Telegram session expired")
         user = json.loads(parsed.get("user", "{}"))
         return user
