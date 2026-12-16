@@ -765,10 +765,10 @@ body {
   line-height: 1.25;
 }
 
-/* yellow arrow at bottom like screenshot */
+/* Pointer sits at the top and pivots around the wheel center. */
 .dial-pointer {
   position: absolute;
-  bottom: -2px;
+  top: -2px;
   left: 50%;
   width: 0;
   height: 0;
@@ -776,6 +776,7 @@ body {
   border-right: 14px solid transparent;
   border-bottom: 26px solid #f0c040;
   transform: translateX(-50%);
+  transform-origin: 50% 157px;
   filter: drop-shadow(0 0 10px rgba(240, 192, 64, 0.7));
   z-index: 10;
 }
@@ -1276,7 +1277,7 @@ body {
   z-index: 1;
   pointer-events: none;
   background: conic-gradient(
-    from 180deg,
+    from -90deg,
     #159cff 0deg,
     #159cff var(--win-angle, 0deg),
     rgba(72, 91, 126, .28) var(--win-angle, 0deg),
