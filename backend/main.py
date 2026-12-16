@@ -83,6 +83,8 @@ TASKS = [
 RARITY_ORDER = ["common", "uncommon", "rare", "epic", "legendary"]
 
 MARKET_GIFTS_URL = "https://atlannn.github.io/telegram-gifts-floor-price/api/v1/latest.json"
+# Approximate conversion used only to compare Telegram Stars gifts with Fragment floor prices.
+GRAM_PER_STAR_ESTIMATE = 9.0
 _market_gifts_cache = {"at": 0.0, "items": []}
 MARKET_GIFT_NAMES = {
 "algorithmcup":"Algorithm Cup","artisanbrick":"Artisan Brick","astralshard":"Astral Shard","bdaycandle":"Birthday Candle",
@@ -178,6 +180,7 @@ async def get_market_unique_gifts():
                 "name": MARKET_GIFT_NAMES.get(slug, slug.replace("-", " ").title()),
                 "rarity": "epic", "value": 201,
                 "market_price_gram": float(price_data["floor_gram"]),
+                "value_stars": float(price_data["floor_gram"]) / GRAM_PER_STAR_ESTIMATE,
                 "price_source": "Fragment", "price_date": payload.get("date"), "kind": "unique"
             })
         items.sort(key=lambda x: (x["market_price_gram"], x["name"]))
@@ -479,11 +482,15 @@ async def api_upgrade_gift(data: GiftUpgradeRequest):
                 "value": value, "price_stars": value, "case_id": "telegram", "kind": "regular",
             })
     for gift in await get_market_unique_gifts():
+        comparable_value = float(gift.get("value_stars", 0))
+        if comparable_value < stake_value * multi:
+            continue
         info = RARITIES.get("epic", {})
         candidates.append({
             "id": gift["id"], "name": gift["name"], "rarity": "epic",
             "rarity_name": "Коллекционный подарок", "color": info.get("color", "#ffffff"),
-            "value": max(201, int(stake_value * multi)), "case_id": "unique", "kind": "unique",
+            "value": max(201, int(stake_value * multi)), "value_stars": comparable_value,
+            "case_id": "unique", "kind": "unique",
             "market_price_gram": gift["market_price_gram"],
             "price_source": gift["price_source"], "price_date": gift["price_date"],
         })
@@ -496,8 +503,11 @@ async def api_upgrade_gift(data: GiftUpgradeRequest):
         raise HTTPException(400, "Выбранная цель недоступна для этой ставки")
     if not target:
         target = candidates[0]
-    # The selected multiplier controls the real server-side odds in both upgrade modes.
-    chance = min(95.0, (1.0 / multi) * 0.92 * 100.0)
+    # Chance is tied to the selected gift's approximate value, not just the multiplier.
+    target_value = float(target.get("value_stars") or target.get("price_stars") or 0)
+    if target_value <= 0:
+        raise HTTPException(400, "Не удалось определить стоимость выбранного подарка")
+    chance = min(95.0, (92.0 * stake_value / target_value))
     win = random.random() < (chance / 100.0)
 
     consumed = await remove_inventory_item(tg_user["id"], data.inv_id)
