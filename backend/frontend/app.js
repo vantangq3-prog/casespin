@@ -227,6 +227,7 @@ function openCaseModal(caseId) {
   document.getElementById('openAgainBtn').style.display = 'none';
   document.getElementById('doneCaseBtn').style.display = 'none';
   document.getElementById('openCaseBtn').disabled = false;
+  document.getElementById('closeModal').textContent = '← Назад';
   document.getElementById('caseModal').classList.add('open');
 }
 
@@ -258,6 +259,7 @@ document.getElementById('caseBattleBtn').addEventListener('click', () => toast('
 
 document.getElementById('closeModal').addEventListener('click', () => {
   document.getElementById('caseModal').classList.remove('open');
+  state.isSpinning = false;
 });
 
 document.getElementById('openCaseBtn').addEventListener('click', doOpenCase);
