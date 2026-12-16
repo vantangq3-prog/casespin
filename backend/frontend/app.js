@@ -200,16 +200,28 @@ function caseIconSvg(name, fallback = '') {
 
 function uniqueGiftImageMarkup(gift, className = 'unique-gift-image') {
   if (!gift) return '';
-  if (gift.image_url) return '<img class="' + className + '" src="' + API_BASE + gift.image_url + '" alt="' + String(gift.name || 'Подарок').replace(/[&<>\"']/g, '') + '" loading="lazy">';
-  const id = String(gift.id || gift.item_id || '');
-  const slug = String(gift.slug || (id.startsWith('market:') ? id.slice(7) : '')).toLowerCase();
+  const rawId = String(gift.id || gift.item_id || '');
+  const giftName = String(gift.name || gift.item_name || '').trim();
+  const catalogGift = (state.uniqueGifts || []).find(candidate =>
+    String(candidate.id || '') === rawId ||
+    String(candidate.slug || '') === rawId.replace(/^market:/, '') ||
+    String(candidate.name || '').trim() === giftName
+  );
+  const slug = String(gift.slug || catalogGift?.slug ||
+    (rawId.startsWith('market:') ? rawId.slice(7) : '')).toLowerCase();
+  const imageUrl = gift.image_url || catalogGift?.image_url;
+  if (imageUrl) {
+    const src = imageUrl.startsWith('http') ? imageUrl : API_BASE + imageUrl;
+    return '<img class="' + className + '" src="' + src + '" alt="' +
+      giftName.replace(/[&<>"']/g, '') +
+      '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">';
+  }
   if (!slug || !/^[a-z0-9-]+$/.test(slug)) return '';
   const url = 'https://fragment.com/file/gifts/' + slug + '/thumb.webp';
   return '<img class="' + className + '" src="' + url + '" alt="' +
-    String(gift.name || gift.item_name || 'Уникальный подарок').replace(/[&<>"']/g, '') +
+    (giftName || 'Уникальный подарок').replace(/[&<>"']/g, '') +
     '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">';
 }
-
 function giftEmoji(name) {
   return caseIconSvg(name);
 }
