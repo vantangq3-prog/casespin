@@ -83,8 +83,8 @@ TASKS = [
 RARITY_ORDER = ["common", "uncommon", "rare", "epic", "legendary"]
 
 MARKET_GIFTS_URL = "https://atlannn.github.io/telegram-gifts-floor-price/api/v1/latest.json"
-# Approximate conversion used only to compare Telegram Stars gifts with Fragment floor prices.
-GRAM_PER_STAR_ESTIMATE = 9.0
+# Fixed project conversion: 1 GRAM = 33 Telegram Stars.
+STARS_PER_GRAM = 33.0
 _market_gifts_cache = {"at": 0.0, "items": []}
 MARKET_GIFT_NAMES = {
 "algorithmcup":"Algorithm Cup","artisanbrick":"Artisan Brick","astralshard":"Astral Shard","bdaycandle":"Birthday Candle",
@@ -180,7 +180,8 @@ async def get_market_unique_gifts():
                 "name": MARKET_GIFT_NAMES.get(slug, slug.replace("-", " ").title()),
                 "rarity": "epic", "value": 201,
                 "market_price_gram": float(price_data["floor_gram"]),
-                "value_stars": float(price_data["floor_gram"]) / GRAM_PER_STAR_ESTIMATE,
+                "value_stars": float(price_data["floor_gram"]) * STARS_PER_GRAM,
+                "price_stars": float(price_data["floor_gram"]) * STARS_PER_GRAM,
                 "price_source": "Fragment", "price_date": payload.get("date"), "kind": "unique"
             })
         items.sort(key=lambda x: (x["market_price_gram"], x["name"]))
@@ -305,7 +306,8 @@ async def api_open_case(data: OpenCaseRequest):
         item_id=result["id"],
         item_name=result["name"],
         rarity=result["rarity"],
-        case_id=data.case_id
+        case_id=data.case_id,
+        price_stars=result.get("price_stars")
     )
     
     return {
@@ -374,7 +376,7 @@ async def api_daily(data: InitData):
     if not result:
         raise HTTPException(500, "Ошибка")
     await set_daily_claimed(tg_user["id"])
-    await add_to_inventory(tg_user["id"], result["id"], result["name"], result["rarity"], "daily")
+    await add_to_inventory(tg_user["id"], result["id"], result["name"], result["rarity"], "daily", result.get("price_stars"))
     return {"success": True, "item": result}
 
 @app.post("/api/daily-status")
@@ -465,46 +467,43 @@ async def api_upgrade_gift(data: GiftUpgradeRequest):
     if not item:
         raise HTTPException(404, "Подарок уже отсутствует в инвентаре")
 
-    stake_info = RARITIES.get(item["rarity"])
-    if not stake_info:
-        raise HTTPException(400, "Неизвестная редкость подарка")
-    stake_value = int(stake_info.get("value", 0))
+    # Only the stored/catalog price matters; rarity is deliberately ignored.
+    stake_value = float(item.get("price_stars") or 0)
     if stake_value <= 0:
-        raise HTTPException(400, "Нельзя использовать этот подарок")
+        raise HTTPException(400, "У этого подарка не задана цена в звёздах")
 
     candidates = []
     for gift in await get_telegram_regular_gifts():
-        value = int(gift["price_stars"])
+        value = float(gift["price_stars"])
         if value >= stake_value * multi and value > stake_value:
             candidates.append({
                 "id": gift["id"], "name": gift["name"], "rarity": "common",
-                "rarity_name": "Обычный подарок", "color": RARITIES["common"]["color"],
+                "rarity_name": "Подарок", "color": RARITIES["common"]["color"],
                 "value": value, "price_stars": value, "case_id": "telegram", "kind": "regular",
             })
     for gift in await get_market_unique_gifts():
-        comparable_value = float(gift.get("value_stars", 0))
+        comparable_value = float(gift.get("price_stars") or gift.get("value_stars") or 0)
         if comparable_value < stake_value * multi:
             continue
-        info = RARITIES.get("epic", {})
         candidates.append({
             "id": gift["id"], "name": gift["name"], "rarity": "epic",
-            "rarity_name": "Коллекционный подарок", "color": info.get("color", "#ffffff"),
-            "value": max(201, int(stake_value * multi)), "value_stars": comparable_value,
+            "rarity_name": "Уникальный подарок", "color": RARITIES["epic"]["color"],
+            "value": comparable_value, "price_stars": comparable_value,
             "case_id": "unique", "kind": "unique",
             "market_price_gram": gift["market_price_gram"],
             "price_source": gift["price_source"], "price_date": gift["price_date"],
         })
     if not candidates:
-        raise HTTPException(400, "Для этого подарка и множителя пока нет подходящей цели")
+        raise HTTPException(400, "Для этой цены и множителя пока нет подходящей цели")
 
-    candidates.sort(key=lambda gift: (0, gift["value"]) if gift["kind"] == "regular" else (1, gift.get("market_price_gram", float("inf"))))
+    # Ordinary gifts first, then unique gifts; each group is ordered by ascending price.
+    candidates.sort(key=lambda gift: (0 if gift["kind"] == "regular" else 1, gift["price_stars"]))
     target = next((gift for gift in candidates if str(gift["id"]) == str(data.target_id)), None) if data.target_id else None
     if data.target_id and not target:
         raise HTTPException(400, "Выбранная цель недоступна для этой ставки")
     if not target:
         target = candidates[0]
-    # Chance is tied to the selected gift's approximate value, not just the multiplier.
-    target_value = float(target.get("value_stars") or target.get("price_stars") or 0)
+    target_value = float(target.get("price_stars") or 0)
     if target_value <= 0:
         raise HTTPException(400, "Не удалось определить стоимость выбранного подарка")
     chance = min(95.0, (92.0 * stake_value / target_value))
@@ -517,7 +516,7 @@ async def api_upgrade_gift(data: GiftUpgradeRequest):
     if win:
         await add_to_inventory(
             tg_user["id"], target["id"], target["name"],
-            target["rarity"], "upgrade"
+            target["rarity"], "upgrade", target.get("price_stars")
         )
 
     return {
@@ -529,6 +528,7 @@ async def api_upgrade_gift(data: GiftUpgradeRequest):
             "name": consumed["item_name"],
             "rarity": consumed["rarity"],
             "value": stake_value,
+            "price_stars": stake_value,
         },
         "target": target,
         "message": "Выигрыш" if win else "Подарок проигран",
