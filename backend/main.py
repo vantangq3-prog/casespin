@@ -454,13 +454,25 @@ async def api_tasks(data: InitData):
     meta = await get_user_meta(tg_user["id"])
     claimed = set(meta.get("tasks_claimed") or [])
     user = await get_user(tg_user["id"])
+    db = await get_db()
+    async with db.execute("SELECT COUNT(*) AS n FROM opens WHERE user_id = ?", (tg_user["id"],)) as c:
+        opened_count = (await c.fetchone())["n"]
+    await db.close()
     tasks = []
     for t in TASKS:
         done = t["id"] in claimed
-        # auto-complete conditions
-        if t["id"] == "link_wallet" and user and user.get("wallet_linked"):
-            pass
-        tasks.append({**t, "claimed": done})
+        available = True
+        reason = ""
+        if t["id"] == "open_3" and opened_count < 3:
+            available = False
+            reason = f"Открой ещё {3 - opened_count} кейса"
+        elif t["id"] == "link_wallet" and not (user and user.get("wallet_linked")):
+            available = False
+            reason = "Сначала привяжи TON-кошелёк"
+        elif t["id"] == "invite":
+            available = False
+            reason = "Реферальная система ещё не подключена"
+        tasks.append({**t, "claimed": done, "available": available, "reason": reason})
     return {"tasks": tasks}
 
 @app.post("/api/claim-task")
@@ -469,6 +481,19 @@ async def api_claim_task(data: TaskClaimRequest):
     task = next((t for t in TASKS if t["id"] == data.task_id), None)
     if not task:
         raise HTTPException(404, "Задание не найдено")
+    if task["id"] == "open_3":
+        db = await get_db()
+        async with db.execute("SELECT COUNT(*) AS n FROM opens WHERE user_id = ?", (tg_user["id"],)) as c:
+            opened_count = (await c.fetchone())["n"]
+        await db.close()
+        if opened_count < 3:
+            raise HTTPException(400, "Сначала открой 3 кейса")
+    if task["id"] == "link_wallet":
+        user = await get_user(tg_user["id"])
+        if not user or not user.get("wallet_linked"):
+            raise HTTPException(400, "Сначала привяжи TON-кошелёк")
+    if task["id"] == "invite":
+        raise HTTPException(400, "Реферальная система ещё не подключена")
     ok = await claim_task(tg_user["id"], data.task_id)
     if not ok:
         raise HTTPException(400, "Уже получено")
