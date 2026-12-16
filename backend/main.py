@@ -62,6 +62,11 @@ class UpgradeBalanceRequest(BaseModel):
     inv_id: int = 0
     initData: str
 
+class GiftUpgradeRequest(BaseModel):
+    inv_id: int
+    multi: float
+    initData: str
+
 class TaskClaimRequest(BaseModel):
     task_id: str
     initData: str
@@ -329,6 +334,74 @@ async def api_upgrade(data: UpgradeRequest):
             "item": {"name": item["item_name"], "rarity": item["rarity"]},
             "new_balance": (await get_user(tg_user["id"]))["balance"]
         }
+
+@app.post("/api/upgrade_gift")
+async def api_upgrade_gift(data: GiftUpgradeRequest):
+    """Подарок на подарок: сервер выбирает цель и определяет результат."""
+    tg_user = get_user_from_init(data.initData)
+    allowed_multipliers = {1.5, 2.0, 3.0, 4.0, 8.0}
+    multi = float(data.multi)
+    if multi not in allowed_multipliers:
+        raise HTTPException(400, "Недопустимый множитель")
+
+    inventory = await get_inventory(tg_user["id"])
+    item = next((x for x in inventory if int(x["id"]) == int(data.inv_id)), None)
+    if not item:
+        raise HTTPException(404, "Подарок уже отсутствует в инвентаре")
+
+    stake_info = RARITIES.get(item["rarity"])
+    if not stake_info:
+        raise HTTPException(400, "Неизвестная редкость подарка")
+    stake_value = int(stake_info.get("value", 0))
+    if stake_value <= 0:
+        raise HTTPException(400, "Нельзя использовать этот подарок")
+
+    candidates = []
+    for case in get_all_cases():
+        for gift in case.get("items", []):
+            info = RARITIES.get(gift.get("rarity"), {})
+            value = int(info.get("value", 0))
+            if value >= stake_value * multi and value > stake_value:
+                candidates.append({
+                    "id": gift["id"],
+                    "name": gift["name"],
+                    "rarity": gift["rarity"],
+                    "rarity_name": info.get("name", gift["rarity"]),
+                    "color": info.get("color", "#ffffff"),
+                    "value": value,
+                    "case_id": case["id"],
+                })
+    if not candidates:
+        raise HTTPException(400, "Для этого подарка и множителя пока нет подходящей цели")
+
+    target = random.choice(candidates)
+    chance = min(95.0, (stake_value / target["value"]) * 0.92 * 100.0)
+    win = random.random() < (chance / 100.0)
+
+    consumed = await remove_inventory_item(tg_user["id"], data.inv_id)
+    if not consumed:
+        raise HTTPException(409, "Не удалось забрать подарок. Обнови инвентарь и попробуй снова")
+
+    if win:
+        await add_to_inventory(
+            tg_user["id"], target["id"], target["name"],
+            target["rarity"], "upgrade"
+        )
+
+    return {
+        "success": True,
+        "win": win,
+        "chance": round(chance, 2),
+        "stake": {
+            "id": consumed["id"],
+            "name": consumed["item_name"],
+            "rarity": consumed["rarity"],
+            "value": stake_value,
+        },
+        "target": target,
+        "message": "Выигрыш" if win else "Подарок проигран",
+    }
+
 
 @app.post("/api/upgrade_balance")
 async def api_upgrade_balance(data: UpgradeBalanceRequest):
