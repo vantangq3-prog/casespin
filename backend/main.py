@@ -8,7 +8,7 @@ from urllib.parse import parse_qsl
 from fastapi import FastAPI, Request, HTTPException, Header, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel
 from dotenv import load_dotenv
 import asyncio
@@ -171,6 +171,7 @@ async def get_telegram_regular_gifts():
                 "rarity": "common",
                 "value": int(gift.get("star_count") or 0),
                 "price_stars": int(gift.get("star_count") or 0),
+                "image_file_id": (sticker.get("thumbnail") or sticker).get("file_id"),
                 "kind": "regular"
             })
         items.sort(key=lambda x: (x["price_stars"], x["name"]))
@@ -283,6 +284,29 @@ async def startup():
 async def health():
     return {"status": "ok", "service": "TonGift"}
 
+
+@app.get("/api/telegram-gift-image")
+async def api_telegram_gift_image(file_id: str):
+    if not BOT_TOKEN or not file_id or len(file_id) > 1024:
+        raise HTTPException(404, "Gift image not found")
+    def _download():
+        api_url = f"https://api.telegram.org/bot{BOT_TOKEN}/getFile?file_id={urllib.parse.quote(file_id, safe='')}"
+        req = urllib.request.Request(api_url, headers={"User-Agent": "TonGift/1.0"})
+        with urllib.request.urlopen(req, timeout=12) as response:
+            info = json.loads(response.read().decode("utf-8"))
+        if not info.get("ok") or not info.get("result", {}).get("file_path"):
+            raise ValueError("Telegram file unavailable")
+        file_url = f"https://api.telegram.org/file/bot{BOT_TOKEN}/{info['result']['file_path']}"
+        req = urllib.request.Request(file_url, headers={"User-Agent": "TonGift/1.0"})
+        with urllib.request.urlopen(req, timeout=12) as response:
+            return response.read(), response.headers.get("Content-Type", "image/webp")
+    try:
+        body, media_type = await asyncio.to_thread(_download)
+        return Response(content=body, media_type=media_type, headers={"Cache-Control": "public, max-age=86400"})
+    except Exception as exc:
+        print(f"[gift image] load failed: {exc}")
+        raise HTTPException(404, "Gift image unavailable")
+
 @app.post("/api/user")
 async def api_get_user(data: InitData):
     tg_user = get_user_from_init(data.initData)
@@ -328,10 +352,18 @@ async def api_cases():
         except (ValueError, TypeError, KeyError):
             continue
     await db.close()
+    regular_gifts = await get_telegram_regular_gifts()
+    image_by_emoji = {str(g.get("name") or ""): g.get("image_file_id") for g in regular_gifts if g.get("image_file_id")}
+    for case in cases:
+        for item in case.get("items", []):
+            emoji = str(item.get("name") or "").split(" ")[0]
+            file_id = image_by_emoji.get(emoji)
+            if file_id:
+                item["image_url"] = "/api/telegram-gift-image?file_id=" + urllib.parse.quote(file_id, safe="")
     return {
         "cases": cases,
         "rarities": get_rarity_info(),
-        "regular_gifts": await get_telegram_regular_gifts(),
+        "regular_gifts": regular_gifts,
         "unique_gifts": await get_market_unique_gifts()
     }
 
