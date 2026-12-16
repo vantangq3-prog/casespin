@@ -6,7 +6,7 @@
   <title>TonGift</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
-  <link rel="stylesheet" href="style.css?v=20261216-2" />
+  <link rel="stylesheet" href="style.css?v=20261216-gift1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 </head>
@@ -76,10 +76,10 @@
           <!-- Stake / Target selectors -->
           <div class="upgrade-selectors">
             <div class="sel-card" id="stakeCard">
-              <div class="sel-title">Ваш скин</div>
+              <div class="sel-title">Ваш подарок</div>
               <div class="sel-body" id="stakeBody">
                 <div class="sel-plus">+</div>
-                <div class="sel-hint">Выбрать<br>сумму GRAM</div>
+                <div class="sel-hint">Выбрать подарок<br>из инвентаря</div>
               </div>
             </div>
             <div class="sel-arrow">→</div>
@@ -87,7 +87,7 @@
               <div class="sel-title">Хочу получить</div>
               <div class="sel-body" id="targetBody">
                 <div class="sel-plus">+</div>
-                <div class="sel-hint">Выбрать<br>из всех скинов</div>
+                <div class="sel-hint">Подарок дороже<br>вашей ставки</div>
               </div>
             </div>
           </div>
@@ -96,7 +96,8 @@
           <div class="multi-row">
             <button class="multi-btn" data-multi="1.5">×1.5</button>
             <button class="multi-btn" data-multi="2">×2</button>
-            <button class="multi-btn active" data-multi="4">×4</button>
+            <button class="multi-btn active" data-multi="3">×3</button>
+            <button class="multi-btn" data-multi="4">×4</button>
             <button class="multi-btn" data-multi="8">×8</button>
             <button class="multi-btn gift" data-multi="gift">🎁</button>
             <button class="multi-btn all" id="allSkinsBtn">Все →</button>
@@ -302,6 +303,6 @@
   <!-- Toast -->
   <div id="toast" class="toast"></div>
 
-  <script src="app.js?v=20261216-2"></script>
+  <script src="app.js?v=20261216-gift1"></script>
 </body>
 </html>
