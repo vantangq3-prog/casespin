@@ -86,7 +86,19 @@ CASES: Dict[str, Dict[str, Any]] = {
 }
 
 def get_all_cases() -> List[Dict]:
-    return list(CASES.values())
+    # Передаём в интерфейс цены только для подарков с заданной ценой каталога.
+    result = []
+    for case in CASES.values():
+        copied = {**case}
+        copied["items"] = [
+            {
+                **item,
+                **({"price_stars": GIFT_PRICES_STARS[item["id"]]} if item["id"] in GIFT_PRICES_STARS else {})
+            }
+            for item in case["items"]
+        ]
+        result.append(copied)
+    return result
 
 def get_case(case_id: str) -> Dict | None:
     return CASES.get(case_id)
