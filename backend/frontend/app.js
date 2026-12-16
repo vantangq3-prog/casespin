@@ -200,7 +200,8 @@ function caseIconSvg(name, fallback = '') {
 
 function uniqueGiftImageMarkup(gift, className = 'unique-gift-image') {
   if (!gift) return '';
-  const rawId = String(gift.id || gift.item_id || '');
+  const inventoryItemId = String(gift.item_id || '');
+  const rawId = inventoryItemId.startsWith('market:') ? inventoryItemId : String(gift.id || gift.item_id || '');
   const giftName = String(gift.name || gift.item_name || '').trim();
   const catalogGift = (state.uniqueGifts || []).find(candidate =>
     String(candidate.id || '') === rawId ||
@@ -1003,15 +1004,21 @@ function updateUpgradeUI() {
 
   const stakeBody = document.getElementById('stakeBody');
   if (stakeBody) {
+    const stakePrice = Number(stake?.price_stars || 0);
     stakeBody.innerHTML = stake
-      ? `<div class="upgrade-gift-image-frame">${uniqueGiftImageMarkup(stake, "upgrade-selected-gift-image") || giftEmoji(stake.item_name)}</div><div class="sel-item-name">${escapeUpgradeText(stake.item_name)}</div><div class="sel-item-price">${stakeValue} ⭐</div>`
+      ? `<div class="upgrade-gift-image-frame">${uniqueGiftImageMarkup(stake, "upgrade-selected-gift-image") || giftEmoji(stake.item_name)}</div><div class="sel-item-price">${stakePrice > 0 ? stakePrice.toLocaleString('ru-RU') + ' ⭐' : 'Цена не указана'}</div>`
       : '<div class="sel-plus">+</div><div class="sel-hint">Выбрать подарок<br>из инвентаря</div>';
   }
 
   const targetBody = document.getElementById('targetBody');
   if (targetBody) {
+    const targetStars = Number(target?.price_stars || target?.value_stars || target?.value || 0);
+    const targetGram = Number(target?.market_price_gram || 0);
+    const targetPrice = targetGram > 0
+      ? targetGram.toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' GRAM'
+      : targetStars > 0 ? targetStars.toLocaleString('ru-RU') + ' ⭐' : 'Цена не указана';
     targetBody.innerHTML = target
-      ? `<div class="upgrade-gift-image-frame">${uniqueGiftImageMarkup(target, "upgrade-selected-gift-image") || giftEmoji(target.name)}</div><div class="sel-item-name">${escapeUpgradeText(target.name)}</div><div class="sel-item-price">от ×${upgradeState.multi} ценности</div>`
+      ? `<div class="upgrade-gift-image-frame">${uniqueGiftImageMarkup(target, "upgrade-selected-gift-image") || giftEmoji(target.name)}</div><div class="sel-item-price">${targetPrice}</div>`
       : '<div class="sel-plus">?</div><div class="sel-hint">Подарок дороже<br>вашей ставки</div>';
   }
 
