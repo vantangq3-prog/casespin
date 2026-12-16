@@ -589,7 +589,7 @@ let upgradeState = {
 };
 
 const GIFT_MULTIPLIERS = [1.5, 2, 3, 4, 8];
-const RARITY_VALUES = { common: 5, uncommon: 15, rare: 40, epic: 90, legendary: 200 };
+const STARS_PER_GRAM = 33;
 
 function buildDialTicks() {
   const el = document.getElementById('dialTicks');
@@ -615,12 +615,12 @@ function getSelectedGift() {
 function getEligibleUpgradeTargets() {
   const stake = getSelectedGift();
   if (!stake) return [];
-  const stakeValue = RARITY_VALUES[stake.rarity] || 0;
+  const stakeValue = Number(stake.price_stars || 0);
   const minValue = stakeValue * upgradeState.multi;
   const regular = (state.regularGifts || []).map(g => ({ ...g, value: Number(g.price_stars || 0), kind: 'regular' }))
     .filter(g => g.value >= minValue && g.value > stakeValue)
     .sort((a,b) => Number(a.price_stars)-Number(b.price_stars));
-  const unique = (state.uniqueGifts || []).map(g => ({ ...g, value: Number(g.value_stars || (Number(g.market_price_gram || 0) / 9)), kind: 'unique' }))
+  const unique = (state.uniqueGifts || []).map(g => ({ ...g, value: Number(g.price_stars || (Number(g.market_price_gram || 0) * STARS_PER_GRAM)), kind: 'unique' }))
     .filter(g => g.value >= minValue)
     .sort((a,b) => Number(a.market_price_gram)-Number(b.market_price_gram));
   regular.sort((a,b) => a.value-b.value);
@@ -644,7 +644,7 @@ function updateUpgradeUI() {
   });
 
   const chanceEl = document.getElementById('chanceValue');
-  const stakeValue = stake ? (RARITY_VALUES[stake.rarity] || 0) : 0;
+  const stakeValue = stake ? Number(stake.price_stars || 0) : 0;
   const targetValue = target ? Number(target.value || target.price_stars || target.value_stars || 0) : 0;
   const chance = gramMode ? Math.min(95, (100 / upgradeState.multi) * 0.92)
     : (stake && target && targetValue > 0 ? Math.min(95, 92 * stakeValue / targetValue) : 0);
@@ -662,7 +662,7 @@ function updateUpgradeUI() {
   const stakeBody = document.getElementById('stakeBody');
   if (stakeBody) {
     stakeBody.innerHTML = stake
-      ? `<div class="sel-item-name">${escapeUpgradeText(stake.item_name)}</div><div class="sel-item-price">${escapeUpgradeText(state.rarities?.[stake.rarity]?.name || stake.rarity)}</div>`
+      ? `<div class="sel-item-name">${escapeUpgradeText(stake.item_name)}</div><div class="sel-item-price">${stakeValue} ⭐</div>`
       : '<div class="sel-plus">+</div><div class="sel-hint">Выбрать подарок<br>из инвентаря</div>';
   }
 
@@ -674,12 +674,12 @@ function updateUpgradeUI() {
   }
 
   const amountDisp = document.getElementById('stakeAmountDisplay');
-  if (amountDisp) amountDisp.textContent = gramMode ? gramAmount : (stake ? (RARITY_VALUES[stake.rarity] || 0) : '—');
+  if (amountDisp) amountDisp.textContent = gramMode ? gramAmount : (stake ? Number(stake.price_stars || 0) : '—');
 
   const sliderBox = document.querySelector('.amount-box');
   if (sliderBox) sliderBox.style.display = gramMode ? 'block' : 'none';
   const chip = document.querySelector('.balance-chip');
-  if (chip) chip.innerHTML = gramMode ? 'СТАВКА: <span id="stakeAmountDisplay">' + gramAmount + '</span> GRAM' : (stake ? 'СТАВКА: <span id="stakeAmountDisplay">' + (RARITY_VALUES[stake.rarity] || 0) + '</span>' : 'ВЫБЕРИ ПОДАРОК');
+  if (chip) chip.innerHTML = gramMode ? 'СТАВКА: <span id="stakeAmountDisplay">' + gramAmount + '</span> GRAM' : (stake ? 'СТАВКА: <span id="stakeAmountDisplay">' + Number(stake.price_stars || 0) + '</span>' : 'ВЫБЕРИ ПОДАРОК');
 
   const btn = document.getElementById('doUpgradeBtn');
   const btnText = document.getElementById('upgradeBtnText');
@@ -739,7 +739,7 @@ function openGiftPicker() {
   overlay.className = 'gift-upgrade-overlay';
   const rows = state.inventory.map(item => {
     const rarity = state.rarities?.[item.rarity]?.name || item.rarity;
-    const value = RARITY_VALUES[item.rarity] || 0;
+    const value = Number(item.price_stars || 0);
     return `<button class="gift-picker-item" data-id="${Number(item.id)}">
       <span class="gift-picker-name">${escapeUpgradeText(item.item_name)}</span>
       <span class="gift-picker-rarity">${escapeUpgradeText(rarity)} · ${value} ед.</span>
