@@ -238,6 +238,8 @@ function openCaseModal(caseId) {
   if (!c) return;
   state.currentCase = c;
   state.caseStripIndex = 0;
+  const featuredCase = state.cases[0];
+  document.getElementById('caseModal')?.classList.toggle('rubup-inspired-case', !!featuredCase && featuredCase.id === c.id);
   renderCaseStrip();
 
   document.getElementById('modalCaseEmoji').innerHTML = caseIconSvg(c.name, c.image);
