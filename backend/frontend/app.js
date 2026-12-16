@@ -926,6 +926,8 @@ function updateUpgradeUI() {
     : (stake && target && targetValue > 0 ? Math.min(95, 92 * stakeValue / targetValue) : 0);
   const dialEl = document.querySelector('.dial');
   if (dialEl) {
+    dialEl.classList.toggle('has-stake', gramMode ? gramAmount > 10 : !!stake);
+    dialEl.classList.toggle('gram-mode', gramMode);
     const safeChance = Math.max(0, Math.min(100, chance));
     dialEl.style.setProperty('--win-angle', (safeChance * 3.6) + 'deg');
     dialEl.style.setProperty('--win-half-angle', (safeChance * 1.8) + 'deg');
