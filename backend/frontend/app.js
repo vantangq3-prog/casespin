@@ -76,6 +76,7 @@ async function init() {
     state.regularGifts = casesData.regular_gifts || [];
     state.rarities = casesData.rarities;
     renderCases();
+    loadLive();
 
     // Inventory
     await loadInventory();
@@ -134,7 +135,8 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
     if (btn.dataset.tab === 'admin') loadAdmin();
     if (btn.dataset.tab === 'tasks') loadTasks();
     if (btn.dataset.tab === 'upgrade') loadUpgrade();
-    if (btn.dataset.tab === 'cases') loadDailyStatus();
+    if (btn.dataset.tab === 'cases') { loadDailyStatus(); loadLive(); }
+    if (btn.dataset.tab === 'profile') loadProfile();
   });
 });
 
@@ -412,6 +414,40 @@ document.getElementById('doneCaseBtn').addEventListener('click', () => {
   document.querySelector('.case-actions').style.display = 'flex';
   document.querySelector('.case-controls').style.display = 'flex';
 });
+
+
+
+// Profile, live activity and global header controls
+async function loadProfile() {
+  try {
+    const data = await api('/profile');
+    const u = data.user || {};
+    const display = u.first_name || (u.username ? '@' + u.username : 'Пользователь');
+    document.getElementById('profileName').textContent = display;
+    document.getElementById('profileHandle').textContent = u.username ? '@' + u.username : 'TonGift';
+    document.getElementById('profileBalance').textContent = Number(u.balance || 0).toFixed(2) + ' GRAM';
+    document.getElementById('profileOpens').textContent = data.opens ?? 0;
+    document.getElementById('profileItems').textContent = data.items ?? 0;
+    document.getElementById('profileWins').textContent = data.wins === null ? '—' : data.wins;
+    const history = document.getElementById('profileHistory');
+    history.innerHTML = (data.history || []).map(x => '<div class="history-row"><span>🎁 '+escapeUpgradeText(x.item_name || 'Подарок')+'</span><small>'+escapeUpgradeText(x.case_id || 'Кейс')+'</small></div>').join('') || '<div class="empty-state">История пока пуста</div>';
+  } catch(e) { toast(e.message || 'Не удалось загрузить профиль', true); }
+}
+async function loadLive() {
+  try {
+    const data = await api('/live');
+    const events = data.events || [];
+    document.getElementById('liveTrack').innerHTML = events.map(x => '<div class="live-user"><div class="live-user-art">🎁</div><strong>'+escapeUpgradeText(x.first_name || (x.username ? '@'+x.username : 'Игрок'))+'</strong><span>'+escapeUpgradeText(x.item_name || 'Подарок')+'</span></div>').join('') || '<span class="live-empty">Пока нет открытий</span>';
+    document.getElementById('onlineCount').textContent = events.length ? events.length + ' событий' : 'в сети';
+  } catch(e) { console.warn('LIVE unavailable', e); }
+}
+document.getElementById('profileAvatarBtn')?.addEventListener('click', () => document.querySelector('[data-tab="profile"]')?.click());
+document.getElementById('headerBack')?.addEventListener('click', () => {
+  if (document.getElementById('caseModal')?.classList.contains('open')) document.getElementById('closeModal')?.click();
+  else document.querySelector('[data-tab="cases"]')?.click();
+});
+document.getElementById('topupBtn')?.addEventListener('click', () => toast('Пополнение подключается после настройки платёжного провайдера'));
+
 
 // ====================== Inventory ======================
 async function loadInventory() {
