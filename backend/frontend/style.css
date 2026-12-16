@@ -1003,3 +1003,217 @@ body {
   color: #6b7399;
   opacity: 0.85;
 }
+
+
+/* ===== TON GIFT · UPGRADE REDESIGN ===== */
+#tab-upgrade { margin: 0 -14px; }
+.upgrade-screen {
+  --up-blue: #168de2;
+  --up-cyan: #36c7ff;
+  --up-violet: #655bff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  gap: 17px;
+  padding: 18px 16px 30px;
+  min-height: calc(100vh - 150px);
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(22,141,226,.17), transparent 42%),
+    radial-gradient(ellipse at 50% 65%, rgba(91,80,255,.10), transparent 50%),
+    linear-gradient(180deg,#090f20 0%,#0b1020 48%,#090d19 100%);
+}
+.upgrade-screen::before,
+.upgrade-screen::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(1px);
+}
+.upgrade-screen::before {
+  width: 230px; height: 230px; top: 125px; left: -175px;
+  border: 1px solid rgba(37,161,239,.12);
+  box-shadow: 0 0 70px rgba(0,142,255,.08);
+}
+.upgrade-screen::after {
+  width: 260px; height: 260px; right: -210px; bottom: 80px;
+  border: 1px solid rgba(105,91,255,.14);
+}
+.upgrade-top-icons {
+  max-width: 430px;
+  padding: 2px 5px 8px;
+  color: #8296b8;
+  opacity: 1;
+  gap: 18px;
+}
+.upgrade-top-icons span {
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  border: 1px solid rgba(127,160,210,.13);
+  border-radius: 11px;
+  background: rgba(18,30,54,.72);
+  box-shadow: inset 0 1px rgba(255,255,255,.04);
+}
+.upgrade-top-icons span[style] { margin-left: auto !important; }
+.dial-wrap { margin: 0 0 1px; }
+.dial {
+  width: min(76vw, 310px);
+  height: min(76vw, 310px);
+  max-width: 310px; max-height: 310px;
+  background:
+    radial-gradient(circle at center, #101c34 0 57%, transparent 58%),
+    conic-gradient(from -90deg, #102d50, #168de2 18%, #263c77 38%, #151d3c 62%, #168de2 82%, #102d50);
+  box-shadow:
+    0 0 0 7px #0b1428,
+    0 0 0 9px rgba(47,145,224,.24),
+    0 0 42px rgba(0,142,255,.18),
+    inset 0 0 35px rgba(0,0,0,.7);
+}
+.dial::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(92,184,255,.28);
+  box-shadow: inset 0 0 22px rgba(0,143,255,.10);
+  pointer-events: none;
+}
+.dial-tick { background: rgba(133,183,229,.48); top: 7px; transform-origin: center calc(min(76vw, 310px) / 2 - 7px); }
+.dial-tick.major { background: #8bd6ff; }
+.dial-inner {
+  inset: 43px;
+  background: radial-gradient(circle at 50% 28%, #1a3154, #0b1428 72%);
+  border: 1px solid rgba(87,173,237,.3);
+  box-shadow: inset 0 0 35px rgba(0,0,0,.65), 0 0 24px rgba(0,142,255,.12);
+}
+.dial-ton-logo {
+  width: 70px; height: 70px;
+  filter: drop-shadow(0 0 17px rgba(0,152,234,.62));
+}
+.dial-label {
+  color: #d7eaff;
+  font-size: 14px;
+  letter-spacing: .2px;
+}
+.dial-pointer {
+  border-bottom-color: #42c8ff;
+  filter: drop-shadow(0 0 9px rgba(45,190,255,.9));
+}
+.dial-pointer::after { background: #42c8ff; box-shadow: 0 0 10px rgba(45,190,255,.9); }
+.chance-text {
+  margin-top: 21px;
+  color: #a9bad5;
+  font-size: 14px;
+  letter-spacing: .15px;
+}
+.chance-text span {
+  color: #55c8ff;
+  font-size: 21px;
+  text-shadow: 0 0 18px rgba(45,190,255,.4);
+}
+.upgrade-selectors {
+  max-width: 430px;
+  gap: 9px;
+}
+.sel-card {
+  min-width: 0;
+  padding: 15px 10px 13px;
+  border-radius: 17px;
+  background: linear-gradient(145deg,rgba(23,39,66,.96),rgba(13,23,42,.96));
+  border: 1px solid rgba(99,151,207,.24);
+  box-shadow: 0 8px 24px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.035);
+}
+#stakeCard { border-bottom: 2px solid rgba(40,160,235,.65); }
+#targetCard { border-bottom: 2px solid rgba(105,101,255,.75); }
+.sel-card:hover, .sel-card.active {
+  border-color: #269eea;
+  box-shadow: 0 0 22px rgba(31,151,235,.18);
+}
+.sel-title {
+  color: #8ea8c9;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .65px;
+}
+.sel-plus {
+  background: rgba(31,144,220,.12);
+  border: 1px solid rgba(53,171,245,.35);
+  color: #55c8ff;
+  width: 39px; height: 39px;
+}
+.sel-hint { color: #8498b7; }
+.sel-item-name { color: #f0f7ff; }
+.sel-item-price { color: #56caff; }
+.sel-arrow {
+  color: #54bfff;
+  text-shadow: 0 0 12px rgba(44,169,244,.55);
+}
+.multi-row {
+  max-width: 430px;
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: 7px;
+}
+.multi-btn {
+  min-width: 0;
+  padding: 10px 3px;
+  border-radius: 12px;
+  font-size: 12px;
+  background: rgba(18,31,54,.92);
+  border-color: rgba(102,143,190,.22);
+  color: #b6c8e2;
+}
+.multi-btn.active {
+  background: linear-gradient(145deg,#168de2,#2361c9);
+  border: 1px solid rgba(109,211,255,.65);
+  box-shadow: 0 5px 17px rgba(0,132,226,.28), inset 0 1px rgba(255,255,255,.18);
+}
+.multi-btn.gift { background: rgba(30,44,74,.95); }
+.multi-btn.all { background: linear-gradient(145deg,#3b58a8,#4f45bd); }
+.multi-active-row, .amount-box, .upgrade-btn { max-width: 430px; }
+.multi-active-row { justify-content: space-between; }
+.multi-toggle {
+  background: rgba(22,141,226,.15);
+  border: 1px solid rgba(58,177,244,.35);
+  color: #79d3ff;
+  box-shadow: none;
+}
+.balance-chip {
+  background: rgba(17,31,53,.9);
+  border-color: rgba(78,155,216,.25);
+  color: #66cbff;
+}
+.amount-box {
+  padding: 13px 15px 11px;
+  border-radius: 15px;
+  border: 1px solid rgba(92,143,196,.18);
+  background: rgba(15,27,47,.76);
+}
+.amount-box input[type=range] { accent-color: #27a8f3; }
+.amount-hint { color: #8298b8; font-size: 11px; }
+.upgrade-btn {
+  min-height: 58px;
+  border-radius: 16px;
+  background: linear-gradient(180deg,#172844,#101d34);
+  border: 1px solid rgba(63,142,209,.35);
+  color: #9eb4d2;
+  margin-top: 0;
+}
+.upgrade-btn:not(:disabled) {
+  background: linear-gradient(110deg,#087dc9,#1769d3 55%,#514bd7);
+  border-color: rgba(110,207,255,.75);
+  box-shadow: 0 9px 28px rgba(0,123,220,.28), inset 0 1px rgba(255,255,255,.2);
+}
+.upgrade-btn:disabled { opacity: .58; }
+.upgrade-btn .up-icon { font-size: 23px; color: #a8e5ff; }
+@media (max-width: 360px) {
+  .upgrade-screen { padding-left: 11px; padding-right: 11px; gap: 14px; }
+  .upgrade-selectors { gap: 6px; }
+  .sel-card { padding-left: 7px; padding-right: 7px; }
+  .multi-row { gap: 5px; }
+  .multi-btn { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dial-ton-logo { animation: none; }
+}
