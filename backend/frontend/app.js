@@ -746,15 +746,15 @@ async function performUpgrade() {
     const start = performance.now();
     const chance = Number(document.getElementById('chanceValue')?.textContent || 0);
     const winArc = Math.max(0, Math.min(100, chance)) * 3.6;
-    // The blue arc is the winning range. Rotate the wheel under the fixed pointer.
+    // The wheel stays still. Rotate the top pointer into (or outside) the blue winning arc.
     const finalAngle = result.win
-      ? 360 - winArc / 2
-      : 360 - winArc - Math.min(45, (360 - winArc) / 2);
+      ? winArc / 2
+      : winArc + Math.min(45, (360 - winArc) / 2);
     function spinFrame(now) {
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
-      if (dial) {
-        dial.style.transform = `rotate(${eased * (720 + finalAngle)}deg)`;
+      if (pointer) {
+        pointer.style.transform = `translateX(-50%) rotate(${eased * (720 + finalAngle)}deg)`;
       }
       if (t < 1) {
         requestAnimationFrame(spinFrame);
