@@ -2617,26 +2617,25 @@ input, select, textarea { min-height: 44px; }
   position: fixed !important;
   z-index: 120;
   left: 50%;
-  bottom: 0;
+  bottom: calc(10px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
-  width: min(100%, 480px);
+  width: min(calc(100% - 28px), 360px);
   display: flex !important;
-  align-items: stretch;
+  align-items: center;
   justify-content: space-around;
-  gap: 6px;
-  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-  border: 1px solid rgba(133, 139, 255, .18);
-  border-bottom: 0;
-  border-radius: 22px 22px 0 0;
-  background: rgba(13, 16, 34, .94);
+  gap: 5px;
+  padding: 7px;
+  border: 1px solid rgba(133, 139, 255, .22);
+  border-radius: 20px;
+  background: rgba(13, 16, 34, .96);
   backdrop-filter: blur(22px);
-  box-shadow: 0 -12px 40px rgba(0,0,0,.32);
+  box-shadow: 0 8px 34px rgba(0,0,0,.38), 0 0 24px rgba(105,91,255,.10);
 }
 .bottom-nav .nav-btn {
   min-width: 0;
   flex: 1;
-  min-height: 54px;
-  padding: 7px 4px 5px;
+  min-height: 46px;
+  padding: 6px 3px;
   display: flex;
   flex-direction: column;
   align-items: center;
