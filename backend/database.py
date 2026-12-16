@@ -70,6 +70,13 @@ async def init_db():
             description TEXT NOT NULL,
             created_at TEXT DEFAULT CURRENT_TIMESTAMP
         );
+
+        CREATE TABLE IF NOT EXISTS referrals (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            referrer_id INTEGER NOT NULL,
+            referred_id INTEGER NOT NULL UNIQUE,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP
+        );
     """)
     # Migrate existing databases without losing inventory rows.
     async with db.execute("PRAGMA table_info(inventory)") as cursor:
@@ -284,3 +291,24 @@ async def remove_inventory_item(user_id: int, inv_id: int) -> Optional[Dict]:
     await db.commit()
     await db.close()
     return item
+
+
+async def record_referral(referrer_id: int, referred_id: int) -> bool:
+    if int(referrer_id) == int(referred_id):
+        return False
+    db = await get_db()
+    cur = await db.execute(
+        "INSERT OR IGNORE INTO referrals(referrer_id,referred_id) SELECT ?,? WHERE EXISTS(SELECT 1 FROM users WHERE user_id=?)",
+        (int(referrer_id), int(referred_id), int(referrer_id))
+    )
+    await db.commit()
+    created = cur.rowcount > 0
+    await db.close()
+    return created
+
+async def get_referral_count(user_id: int) -> int:
+    db = await get_db()
+    async with db.execute("SELECT COUNT(*) AS n FROM referrals WHERE referrer_id = ?", (int(user_id),)) as c:
+        count = (await c.fetchone())["n"]
+    await db.close()
+    return int(count)
