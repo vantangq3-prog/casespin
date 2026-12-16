@@ -71,8 +71,8 @@ async def init_db():
     # Backfill prices for existing case prizes using the prices explicitly supplied for this project.
     await db.execute("""UPDATE inventory SET price_stars = CASE item_id
         WHEN 'c1' THEN 15 WHEN 'c4' THEN 15 WHEN 'p1' THEN 15
-        WHEN 'c2' THEN 25
-        WHEN 'c3' THEN 50
+        WHEN 'c2' THEN 25 WHEN 'c5' THEN 25
+        WHEN 'c3' THEN 50 WHEN 'c6' THEN 50
         WHEN 'p3' THEN 100 WHEN 'p4' THEN 100
         WHEN 'p5' THEN 100 WHEN 'l1' THEN 100
         ELSE price_stars END
