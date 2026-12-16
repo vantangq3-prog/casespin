@@ -743,8 +743,12 @@ document.getElementById('setBalanceBtn').addEventListener('click', async () => {
     return;
   }
   try {
-    await api('/admin/set-balance', { user_id: uid, balance: bal });
-    toast(`Баланс ${uid} = ${bal}`);
+    const result = await api('/admin/set-balance', { user_id: uid, balance: bal });
+    if (state.user && Number(state.user.user_id) === uid) {
+      state.user.balance = result.balance;
+      updateBalanceUI(result.balance);
+    }
+    toast(`Баланс ${uid} = ${Number(result.balance).toFixed(2)} GRAM`);
     loadAdmin();
   } catch (e) {
     toast(e.message, true);
