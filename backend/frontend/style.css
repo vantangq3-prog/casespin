@@ -2941,3 +2941,81 @@ html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
 .admin-unique-image { width:32px; height:32px; object-fit:contain; border-radius:7px; vertical-align:middle; margin-right:8px; }
 .case-strip-item span:has(.case-unique-image) { display:grid; place-items:center; }
 .case-prize-art:has(.case-unique-image) { display:grid; place-items:center; }
+
+
+/* Featured first case — RubUp-inspired premium case detail layout */
+#caseModal.rubup-inspired-case .case-modal-content {
+  background:
+    radial-gradient(ellipse at 50% 12%,rgba(0,152,234,.25),transparent 42%),
+    radial-gradient(ellipse at 50% 48%,rgba(119,87,255,.12),transparent 60%),
+    linear-gradient(180deg,#101b3c 0%,#0a1028 48%,#080d20 100%);
+}
+#caseModal.rubup-inspired-case .case-showcase {
+  margin:8px -16px 16px;
+  padding:18px 16px 18px;
+  border-bottom:1px solid rgba(126,161,255,.12);
+  background:linear-gradient(180deg,rgba(23,47,94,.46),rgba(12,21,51,.12));
+}
+#caseModal.rubup-inspired-case .case-showcase .case-info .case-emoji {
+  display:grid !important;
+  width:142px;height:142px;margin:12px auto 16px;
+  place-items:center;border-radius:32px;
+  background:radial-gradient(circle at 35% 25%,rgba(111,207,255,.3),transparent 42%),linear-gradient(145deg,#173e83,#17204d 70%,#291d65);
+  border:1px solid rgba(120,196,255,.45);
+  box-shadow:0 16px 38px rgba(0,0,0,.32),0 0 34px rgba(0,152,234,.2),inset 0 1px rgba(255,255,255,.18);
+}
+#caseModal.rubup-inspired-case .case-showcase .case-info .case-emoji .case-vector-icon {
+  width:78px;height:78px;filter:drop-shadow(0 8px 14px rgba(0,152,234,.4));
+}
+#caseModal.rubup-inspired-case .case-showcase .case-info h2 {
+  text-align:center;font-size:27px;font-weight:900;letter-spacing:-.7px;
+}
+#caseModal.rubup-inspired-case .case-showcase .case-info p {
+  text-align:center;color:#aabbe1;font-size:13px;
+}
+#caseModal.rubup-inspired-case .case-showcase-strip { min-height:82px; }
+#caseModal.rubup-inspired-case .case-strip-item {
+  background:linear-gradient(145deg,#192b58,#111a3a);
+  border-color:rgba(118,164,255,.22);
+}
+#caseModal.rubup-inspired-case .case-strip-item.is-selected {
+  background:linear-gradient(145deg,#145fa3,#302276);
+  border-color:#53c4ff;
+  box-shadow:0 0 0 3px rgba(0,152,234,.13),0 0 24px rgba(0,152,234,.36);
+}
+#caseModal.rubup-inspired-case .case-actions {
+  display:block;margin:16px 0 12px;
+}
+#caseModal.rubup-inspired-case .case-open-main {
+  width:100%;min-height:58px;border-radius:17px;
+  background:linear-gradient(105deg,#087fd0,#3268f4 58%,#7657ed)!important;
+  box-shadow:0 10px 28px rgba(0,123,235,.3),inset 0 1px rgba(255,255,255,.2)!important;
+  font-size:15px;font-weight:900;letter-spacing:.15px;
+}
+#caseModal.rubup-inspired-case .case-battle-btn { display:none !important; }
+#caseModal.rubup-inspired-case .case-controls {
+  justify-content:center;padding:11px 12px;margin:0 0 16px;
+  border:1px solid rgba(126,161,255,.15);border-radius:16px;
+  background:rgba(17,29,65,.66);
+}
+#caseModal.rubup-inspired-case .case-prizes-wrap {
+  padding:15px 12px;border-radius:20px;
+  background:linear-gradient(155deg,rgba(21,34,72,.9),rgba(12,19,43,.96));
+  border-color:rgba(123,158,255,.17);
+}
+#caseModal.rubup-inspired-case .case-prizes-heading {
+  justify-content:center;font-size:12px;font-weight:900;letter-spacing:1px;color:#dce8ff;
+}
+#caseModal.rubup-inspired-case .case-prize-tile {
+  min-height:126px;border-radius:15px;
+  background:linear-gradient(155deg,#1b315c,#121b3b);
+  border-color:rgba(105,157,255,.2);
+}
+#caseModal.rubup-inspired-case .case-prize-chance {
+  background:#10274c;border-color:rgba(76,178,255,.32);color:#8ed8ff;
+}
+#caseModal.rubup-inspired-case .case-prize-tile .case-prize-price { color:#74caff; }
+@media(max-width:390px) {
+  #caseModal.rubup-inspired-case .case-showcase .case-info .case-emoji { width:122px;height:122px; }
+  #caseModal.rubup-inspired-case .case-showcase .case-info h2 { font-size:24px; }
+}
