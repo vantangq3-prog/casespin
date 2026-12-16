@@ -2905,3 +2905,17 @@ html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
 .upgrade-play-screen .dial.spinning { animation:none; }
 @keyframes upgradeIdleTurn { to { rotate:360deg; } }
 @media (max-width:380px) { .game-feature-art { min-height:210px; } .games-lobby { padding-left:10px;padding-right:10px; } }
+
+
+/* Slightly more compact upgrade tile in the games lobby */
+.games-lobby { padding-top:14px; }
+.game-feature-card { width:92%; max-width:440px; margin:0 auto; border-radius:26px; }
+.game-feature-art { height:min(58vw,290px); min-height:195px; margin:10px 10px 0; border-radius:19px; }
+.game-feature-copy { padding:18px 17px 20px; gap:3px; }
+.game-feature-copy strong { font-size:clamp(24px,5.4vw,32px); }
+.game-feature-copy span { font-size:clamp(18px,4.2vw,24px); }
+.game-feature-arrow { right:17px; bottom:20px; width:34px; height:34px; }
+@media (max-width:380px) {
+  .game-feature-card { width:94%; }
+  .game-feature-art { height:56vw; min-height:180px; }
+}
