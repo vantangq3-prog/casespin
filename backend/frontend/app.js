@@ -21,6 +21,7 @@ if (tg) {
 let state = {
   user: null,
   cases: [],
+  uniqueGifts: [],
   rarities: {},
   inventory: [],
   currentCase: null,
@@ -67,6 +68,7 @@ async function init() {
     const casesRes = await fetch(`${API_BASE}/api/cases`);
     const casesData = await casesRes.json();
     state.cases = casesData.cases;
+    state.uniqueGifts = casesData.unique_gifts || [];
     state.rarities = casesData.rarities;
     renderCases();
 
@@ -578,6 +580,7 @@ setTimeout(function() { try { loadDailyStatus(); } catch(e) {} }, 800);
 let upgradeState = {
   multi: 3,
   selectedInvId: null,
+  selectedTargetId: null,
   isSpinning: false,
 };
 
@@ -605,19 +608,26 @@ function getSelectedGift() {
   return state.inventory.find(x => Number(x.id) === Number(upgradeState.selectedInvId)) || null;
 }
 
-function getGiftTargetPreview() {
+function getEligibleUpgradeTargets() {
   const stake = getSelectedGift();
-  if (!stake) return null;
+  if (!stake) return [];
   const stakeValue = RARITY_VALUES[stake.rarity] || 0;
   const minValue = stakeValue * upgradeState.multi;
-  const possible = [];
+  const regular = [];
   (state.cases || []).forEach(c => (c.items || []).forEach(g => {
-    const value = RARITY_VALUES[g.rarity] || 0;
-    if (value >= minValue && value > stakeValue) possible.push({ ...g, value });
+    const value = Number(g.value || RARITY_VALUES[g.rarity] || 0);
+    if (value >= minValue && value > stakeValue) regular.push({ ...g, value, kind: 'regular' });
   }));
-  if (!possible.length) return null;
-  possible.sort((x, y) => x.value - y.value);
-  return possible[0];
+  const unique = (state.uniqueGifts || []).map(g => ({ ...g, kind: 'unique' }))
+    .filter(g => Number(g.value) >= minValue && Number(g.value) > stakeValue)
+    .sort((a,b) => Number(a.value)-Number(b.value));
+  regular.sort((a,b) => a.value-b.value);
+  return [...regular, ...unique];
+}
+function getGiftTargetPreview() {
+  const eligible = getEligibleUpgradeTargets();
+  if (!eligible.length) return null;
+  return eligible.find(g => String(g.id) === String(upgradeState.selectedTargetId)) || eligible[0];
 }
 
 function updateUpgradeUI() {
@@ -677,6 +687,44 @@ function updateUpgradeUI() {
   }
 }
 
+function openTargetPicker() {
+  const old = document.getElementById('giftUpgradePicker');
+  if (old) old.remove();
+  const eligible = getEligibleUpgradeTargets();
+  const regular = eligible.filter(g => g.kind === 'regular');
+  const unique = eligible.filter(g => g.kind === 'unique');
+  const renderRows = items => items.map(g => {
+    const rarity = g.kind === 'unique' ? 'Уникальный подарок' : (state.rarities?.[g.rarity]?.name || g.rarity);
+    return `<button class="gift-picker-item" data-id="${escapeUpgradeText(g.id)}">
+      <span class="gift-picker-name">${escapeUpgradeText(g.name)}</span>
+      <span class="gift-picker-rarity">${escapeUpgradeText(rarity)} · ${Number(g.value).toLocaleString('ru-RU')} ед.</span>
+    </button>`;
+  }).join('');
+  const overlay = document.createElement('div');
+  overlay.id = 'giftUpgradePicker';
+  overlay.className = 'gift-upgrade-overlay';
+  overlay.innerHTML = `<div class="gift-upgrade-modal">
+    <div class="gift-picker-head"><strong>Выбери подарок для получения</strong><button class="gift-picker-close" type="button">✕</button></div>
+    <div class="gift-picker-list">
+      <div class="gift-picker-section">ОБЫЧНЫЕ ПОДАРКИ</div>
+      ${renderRows(regular) || '<div class="gift-picker-empty">Нет подходящих обычных подарков</div>'}
+      <div class="gift-picker-section">УНИКАЛЬНЫЕ ПОДАРКИ · ${unique.length}</div>
+      ${renderRows(unique) || '<div class="gift-picker-empty">Нет подходящих уникальных подарков</div>'}
+    </div>
+  </div>`;
+  document.body.appendChild(overlay);
+  overlay.querySelector('.gift-picker-close').onclick = () => overlay.remove();
+  overlay.addEventListener('click', event => { if (event.target === overlay) overlay.remove(); });
+  overlay.querySelectorAll('.gift-picker-item').forEach(button => {
+    button.onclick = () => {
+      upgradeState.selectedTargetId = String(button.dataset.id);
+      overlay.remove();
+      updateUpgradeUI();
+      haptic('light');
+    };
+  });
+}
+
 function openGiftPicker() {
   const old = document.getElementById('giftUpgradePicker');
   if (old) old.remove();
@@ -711,7 +759,7 @@ function openGiftPicker() {
 async function loadUpgrade() {
   await loadInventory();
   buildDialTicks();
-  upgradeState.selectedInvId=null; upgradeState.multi=3; upgradeState.isSpinning=false; upgradeState.mode='gift';
+  upgradeState.selectedInvId=null; upgradeState.selectedTargetId=null; upgradeState.multi=3; upgradeState.isSpinning=false; upgradeState.mode='gift';
   const screen=document.querySelector('.upgrade-screen');
   if(screen&&!document.getElementById('upgradeModeSwitch')) { const mode=document.createElement('div'); mode.id='upgradeModeSwitch'; mode.className='multi-row'; mode.innerHTML='<button type="button" class="multi-btn active" id="giftModeBtn">🎁 Подарок</button><button type="button" class="multi-btn" id="gramModeBtn">💎 Ставка GRAM</button>'; screen.insertBefore(mode,document.querySelector('.upgrade-selectors')); }
   const giftBtn=document.getElementById('giftModeBtn'), gramBtn=document.getElementById('gramModeBtn');
@@ -719,7 +767,7 @@ async function loadUpgrade() {
   if(giftBtn) giftBtn.onclick=()=>setMode('gift'); if(gramBtn) gramBtn.onclick=()=>setMode('gram');
   document.querySelectorAll('.multi-btn[data-multi]').forEach(btn=>{btn.onclick=()=>{const v=Number(btn.dataset.multi); if(!GIFT_MULTIPLIERS.includes(v))return; upgradeState.multi=v; updateUpgradeUI(); haptic('light');};});
   const slider=document.getElementById('stakeSlider'); if(slider){slider.min='10';slider.max='5000';slider.step='10';slider.value='100';slider.oninput=updateUpgradeUI;}
-  const card=document.getElementById('stakeCard'); if(card)card.onclick=openGiftPicker; const play=document.getElementById('doUpgradeBtn'); if(play)play.onclick=performUpgrade;
+  const card=document.getElementById('stakeCard'); if(card)card.onclick=openGiftPicker; const targetCard=document.getElementById('targetCard'); if(targetCard)targetCard.onclick=openTargetPicker; const play=document.getElementById('doUpgradeBtn'); if(play)play.onclick=performUpgrade;
   const old=document.querySelector('.multi-btn[data-multi="gift"]'); if(old)old.style.display='none'; const all=document.getElementById('allSkinsBtn'); if(all)all.style.display='none'; const toggle=document.getElementById('multiToggle'); if(toggle)toggle.style.display='none'; updateUpgradeUI();
 }
 
@@ -744,7 +792,7 @@ async function performUpgrade() {
 
   try {
     // Win/loss and inventory changes are decided only by the backend.
-    const slider=document.getElementById('stakeSlider'); const amount=Math.max(10,Number(slider&&slider.value||100)); const result=upgradeState.mode==='gram' ? await api('/upgrade_balance',{amount:amount,multi:upgradeState.multi}) : await api('/upgrade_gift',{inv_id:upgradeState.selectedInvId,multi:upgradeState.multi});
+    const slider=document.getElementById('stakeSlider'); const amount=Math.max(10,Number(slider&&slider.value||100)); const result=upgradeState.mode==='gram' ? await api('/upgrade_balance',{amount:amount,multi:upgradeState.multi}) : await api('/upgrade_gift',{inv_id:upgradeState.selectedInvId,multi:upgradeState.multi,target_id:upgradeState.selectedTargetId});
 
     const duration = 2200;
     const start = performance.now();
