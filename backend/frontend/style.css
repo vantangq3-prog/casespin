@@ -1557,3 +1557,68 @@ body {
   background: linear-gradient(90deg,#252e20,#2d3525);
   border-bottom-color: #4a5540;
 }
+
+
+/* Case catalog and prize table — compact, clear RubUP-inspired layout */
+.case-card {
+  background: #20241d;
+  border: 1px solid #343a2e;
+  border-radius: 16px;
+  padding: 15px 12px 14px;
+}
+.case-card:hover { border-color: #87976a; box-shadow: 0 7px 20px rgba(0,0,0,.18); }
+.case-card-meta {
+  color: #a4ad7c;
+  font-size: 11px;
+  margin: -4px 0 9px;
+}
+.case-prizes-wrap {
+  margin: 14px 0 18px;
+  padding: 12px;
+  background: #191d17;
+  border: 1px solid #343a2e;
+  border-radius: 14px;
+}
+.case-prizes-heading {
+  display: flex;
+  justify-content: space-between;
+  color: #929a82;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .7px;
+  padding: 0 2px 9px;
+}
+.case-prizes {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 250px;
+  overflow-y: auto;
+}
+.case-prize-row {
+  min-height: 36px;
+  display: grid;
+  grid-template-columns: 7px minmax(0,1fr) auto 48px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 3px;
+  border-bottom: 1px solid rgba(135,151,106,.12);
+}
+.case-prize-row:last-child { border-bottom: 0; }
+.case-prize-dot { width: 7px; height: 7px; border-radius: 50%; }
+.case-prize-name {
+  min-width: 0;
+  color: #e8e9dc;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.case-prize-price { color: #a4ad7c; font-size: 10px; white-space: nowrap; }
+.case-prize-chance {
+  color: #f0d39a;
+  font-family: var(--mono);
+  font-size: 10px;
+  text-align: right;
+  white-space: nowrap;
+}
