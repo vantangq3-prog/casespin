@@ -80,6 +80,7 @@ async function init() {
     loadLive();
     sendPresence();
     setInterval(sendPresence, 30000);
+    setInterval(loadLive, 15000);
 
     // Inventory
     await loadInventory();
@@ -472,7 +473,7 @@ function renderInventory() {
   const grid = document.getElementById('inventoryGrid');
   const count = document.getElementById('invCount');
   count.textContent = `${state.inventory.length} предметов`;
-  const filtered = inventoryFilter === 'all' ? state.inventory : state.inventory.filter(it => inventoryFilter === 'unique' ? it.case_id === 'unique' : it.case_id === 'daily');
+  const filtered = inventoryFilter === 'all' ? state.inventory : state.inventory.filter(it => inventoryFilter === 'unique' ? it.case_id === 'unique' : inventoryFilter === 'daily' ? it.case_id === 'daily' : it.case_id !== 'unique' && it.case_id !== 'daily');
 
   if (!state.inventory.length) {
     grid.innerHTML = '<div class="empty-state">Пока пусто. Открой кейс!</div>';
