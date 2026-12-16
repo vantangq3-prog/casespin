@@ -197,6 +197,18 @@ function caseIconSvg(name, fallback = '') {
   else if (/snow|снег|зим|ice/.test(value)) art = '<path d="M12 2v20M4 7l16 10M20 7 4 17M8 4l4 3 4-3M8 20l4-3 4 3"/>';
   return '<svg viewBox="0 0 24 24" class="case-vector-icon" aria-hidden="true" focusable="false"><defs><linearGradient id="caseIconGradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#70d7ff"/><stop offset="1" stop-color="#8374ff"/></linearGradient></defs><g fill="url(#caseIconGradient)" fill-opacity=".2" stroke="url(#caseIconGradient)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+art+'</g></svg>';
 }
+
+function uniqueGiftImageMarkup(gift, className = 'unique-gift-image') {
+  if (!gift) return '';
+  const id = String(gift.id || gift.item_id || '');
+  const slug = String(gift.slug || (id.startsWith('market:') ? id.slice(7) : '')).toLowerCase();
+  if (!slug || !/^[a-z0-9-]+$/.test(slug)) return '';
+  const url = 'https://fragment.com/file/gifts/' + slug + '/thumb.webp';
+  return '<img class="' + className + '" src="' + url + '" alt="' +
+    String(gift.name || gift.item_name || 'Уникальный подарок').replace(/[&<>"']/g, '') +
+    '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">';
+}
+
 function giftEmoji(name) {
   return caseIconSvg(name);
 }
@@ -212,7 +224,7 @@ function renderCaseStrip() {
     const idx = (center + offset + items.length) % items.length;
     const item = items[idx];
     return `<button class="case-strip-item ${offset === 0 ? 'is-selected' : ''}" data-index="${idx}" aria-label="${String(item.name || 'Предмет').replace(/"/g,'&quot;')}">
-      <span>${giftEmoji(item.name)}</span>
+      <span>${uniqueGiftImageMarkup(item, "case-unique-image") || giftEmoji(item.name)}</span>
     </button>`;
   }).join('');
   strip.querySelectorAll('.case-strip-item').forEach(button => button.addEventListener('click', () => {
@@ -249,7 +261,7 @@ function openCaseModal(caseId) {
       const priceText = priceStars > 0 ? `<span class="case-prize-price">${(priceStars / 33).toFixed(2)} GRAM</span>` : '';
       return `<div class="case-prize-tile" title="${safeName}">
         <span class="case-prize-chance">${chance.toFixed(2)}%</span>
-        <span class="case-prize-art">${emoji}</span>
+        <span class="case-prize-art">${uniqueGiftImageMarkup(item, "case-unique-image") || emoji}</span>
         <span class="case-prize-name">${safeName}</span>
         ${priceText}
         <span class="case-prize-rarity" style="background:${rarity.color || '#87976a'}"></span>
@@ -543,7 +555,7 @@ function renderInventory() {
     return `
       <div class="inv-item">
         <div class="inv-rarity" style="color:${rarity.color || '#aaa'}">${escapeUpgradeText(rarity.name || item.rarity)}</div>
-        <div class="inv-art">${escapeUpgradeText(giftEmoji(item.item_name))}</div>
+        <div class="inv-art">${uniqueGiftImageMarkup(item, "inventory-unique-image") || escapeUpgradeText(giftEmoji(item.item_name))}</div>
         <div class="inv-name">${escapeUpgradeText(item.item_name)}</div>
         <div class="inv-price">${stars > 0 ? stars + ' ⭐' : 'Цена не указана'}</div>
         ${payout ? `<button class="btn secondary inv-sell-btn" data-inv-id="${Number(item.id)}">Продать · ${payout} GRAM</button>` : '<div class="inv-no-price">Продажа недоступна</div>'}
@@ -754,7 +766,7 @@ async function loadAdmin() {
         const price = unique
           ? Number(g.market_price_gram || 0).toLocaleString('ru-RU') + ' GRAM · Fragment'
           : Number(g.price_stars || 0).toLocaleString('ru-RU') + ' ⭐';
-        return `<label class="admin-gift-option"><input type="checkbox" name="adminGiftId" value="${escapeUpgradeText(g.id)}"><span>${escapeUpgradeText(g.name || '🎁')}</span><small>${price}</small></label>`;
+        return `<label class="admin-gift-option"><input type="checkbox" name="adminGiftId" value="${escapeUpgradeText(g.id)}">${uniqueGiftImageMarkup(g, "admin-unique-image")}<span>${escapeUpgradeText(g.name || 'Подарок')}</span><small>${price}</small></label>`;
       }).join('') || '<div class="empty-state">Каталог подарков временно недоступен</div>';
     }
   } catch (e) {
@@ -984,7 +996,7 @@ function updateUpgradeUI() {
   const targetBody = document.getElementById('targetBody');
   if (targetBody) {
     targetBody.innerHTML = target
-      ? `<div class="sel-item-name">${escapeUpgradeText(target.name)}</div><div class="sel-item-price">от ×${upgradeState.multi} ценности</div>`
+      ? `${uniqueGiftImageMarkup(target, "selected-unique-image")}<div class="sel-item-name">${escapeUpgradeText(target.name)}</div><div class="sel-item-price">от ×${upgradeState.multi} ценности</div>`
       : '<div class="sel-plus">?</div><div class="sel-hint">Подарок дороже<br>вашей ставки</div>';
   }
 
@@ -1016,7 +1028,7 @@ function openTargetPicker() {
   const renderRows = items => items.map(g => {
     const rarity = g.kind === 'unique' ? 'Уникальный подарок' : (state.rarities?.[g.rarity]?.name || g.rarity);
     return `<button class="gift-picker-item" data-id="${escapeUpgradeText(g.id)}">
-      <span class="gift-picker-name">${escapeUpgradeText(g.name)}</span>
+      ${uniqueGiftImageMarkup(g, "picker-unique-image")}<span class="gift-picker-name">${escapeUpgradeText(g.name)}</span>
       <span class="gift-picker-rarity">${escapeUpgradeText(rarity)} · ${g.kind === 'unique' ? Number(g.market_price_gram).toLocaleString('ru-RU') + ' GRAM · Fragment' : Number(g.price_stars).toLocaleString('ru-RU') + ' ⭐'}</span>
     </button>`;
   }).join('');
