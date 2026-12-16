@@ -744,13 +744,15 @@ async function performUpgrade() {
 
     const duration = 2200;
     const start = performance.now();
-    const finalAngle = result.win ? 180 : 35;
+    const chance = Number(document.getElementById('chanceValue')?.textContent || 0);
+    const winArc = Math.max(0, Math.min(100, chance)) * 3.6;
+    // The blue arc is the winning range. Rotate the wheel under the fixed pointer.
+    const finalAngle = result.win ? winArc / 2 : winArc + Math.min(45, (360 - winArc) / 2);
     function spinFrame(now) {
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
-      if (pointer) {
-        pointer.style.transform = `translateX(-50%) rotate(${eased * (720 + finalAngle)}deg)`;
-        pointer.style.transformOrigin = '50% -110px';
+      if (dial) {
+        dial.style.transform = `rotate(${eased * (720 + finalAngle)}deg)`;
       }
       if (t < 1) {
         requestAnimationFrame(spinFrame);
