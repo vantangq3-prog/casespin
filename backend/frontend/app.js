@@ -619,8 +619,7 @@ function getEligibleUpgradeTargets() {
     if (value >= minValue && value > stakeValue) regular.push({ ...g, value, kind: 'regular' });
   }));
   const unique = (state.uniqueGifts || []).map(g => ({ ...g, kind: 'unique' }))
-    .filter(g => Number(g.value) >= minValue && Number(g.value) > stakeValue)
-    .sort((a,b) => Number(a.value)-Number(b.value));
+    .sort((a,b) => Number(a.market_price_gram)-Number(b.market_price_gram));
   regular.sort((a,b) => a.value-b.value);
   return [...regular, ...unique];
 }
@@ -697,7 +696,7 @@ function openTargetPicker() {
     const rarity = g.kind === 'unique' ? 'Уникальный подарок' : (state.rarities?.[g.rarity]?.name || g.rarity);
     return `<button class="gift-picker-item" data-id="${escapeUpgradeText(g.id)}">
       <span class="gift-picker-name">${escapeUpgradeText(g.name)}</span>
-      <span class="gift-picker-rarity">${escapeUpgradeText(rarity)} · ${Number(g.value).toLocaleString('ru-RU')} ед.</span>
+      <span class="gift-picker-rarity">${escapeUpgradeText(rarity)} · ${g.kind === 'unique' ? Number(g.market_price_gram).toLocaleString('ru-RU') + ' GRAM · Fragment' : Number(g.value).toLocaleString('ru-RU') + ' ед.'}</span>
     </button>`;
   }).join('');
   const overlay = document.createElement('div');
