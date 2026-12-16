@@ -429,7 +429,18 @@ async function loadProfile() {
     const u = data.user || {};
     const display = u.first_name || (u.username ? '@' + u.username : 'Пользователь');
     const avatar = document.getElementById('profileAvatar');
-    if (avatar) avatar.textContent = (u.first_name || u.username || '👤').slice(0,1).toUpperCase();
+    if (avatar) {
+      avatar.textContent = '';
+      if (u.photo_url && /^https:\/\//.test(u.photo_url)) {
+        const image = document.createElement('img');
+        image.src = u.photo_url;
+        image.alt = 'Аватар Telegram';
+        image.referrerPolicy = 'no-referrer';
+        avatar.appendChild(image);
+      } else {
+        avatar.textContent = (u.first_name || u.username || '👤').slice(0,1).toUpperCase();
+      }
+    }
     document.getElementById('profileName').textContent = display;
     document.getElementById('profileHandle').textContent = u.username ? '@' + u.username : 'TonGift';
     document.getElementById('profileBalance').textContent = Number(u.balance || 0).toFixed(2) + ' GRAM';
@@ -632,14 +643,18 @@ async function loadAdmin() {
     const usersData = await api('/admin/users');
     const list = document.getElementById('adminUsersList');
     list.innerHTML = (usersData.users || []).map(u => `
-      <div class="user-row">
-        <div>
-          <div>${escapeUpgradeText(u.first_name || (u.username ? '@' + u.username : '—'))}</div>
-          <div class="user-id">${u.user_id}</div>
-        </div>
-        <div style="font-family:var(--mono)">${Number(u.balance).toFixed(1)} GRAM</div>
-      </div>
+      <button type="button" class="user-row admin-user-pick" data-user-id="${u.user_id}" data-balance="${Number(u.balance)}">
+        <span><span>${escapeUpgradeText(u.first_name || (u.username ? '@' + u.username : '—'))}</span><small class="user-id">${u.user_id}</small></span>
+        <strong>${Number(u.balance).toFixed(2)} GRAM</strong>
+        <span class="user-pick-hint">Выбрать</span>
+      </button>
     `).join('');
+    list.querySelectorAll('[data-user-id]').forEach(row => row.addEventListener('click', () => {
+      document.getElementById('adminUserId').value = row.dataset.userId;
+      document.getElementById('adminBalance').value = Number(row.dataset.balance).toFixed(2);
+      document.getElementById('adminUserId').scrollIntoView({behavior:'smooth',block:'center'});
+      toast('Пользователь выбран для изменения баланса');
+    }));
   } catch (e) {
     console.error(e);
   }
@@ -654,6 +669,7 @@ document.getElementById('setBalanceBtn').addEventListener('click', async () => {
   }
   try {
     await api('/admin/set-balance', { user_id: uid, balance: bal });
+    state.user && Number(state.user.user_id) === uid && (state.user.balance = bal, updateBalanceUI(bal));
     toast(`Баланс ${uid} = ${bal}`);
     loadAdmin();
   } catch (e) {
