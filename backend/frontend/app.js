@@ -77,6 +77,9 @@ async function init() {
     state.rarities = casesData.rarities;
     renderCases();
     loadLive();
+    if (!window.__tonGiftLiveTimer) window.__tonGiftLiveTimer = setInterval(() => {
+      if (document.visibilityState === 'visible') loadLive();
+    }, 30000);
 
     // Inventory
     await loadInventory();
@@ -429,8 +432,18 @@ async function loadProfile() {
     document.getElementById('profileOpens').textContent = data.opens ?? 0;
     document.getElementById('profileItems').textContent = data.items ?? 0;
     document.getElementById('profileWins').textContent = data.wins === null ? '—' : data.wins;
+    const avatar = document.getElementById('profileAvatar');
+    if (avatar) {
+      if (u.photo_url) avatar.innerHTML = '<img src="' + escapeUpgradeText(u.photo_url) + '" alt="Аватар" referrerpolicy="no-referrer">';
+      else avatar.textContent = '👤';
+    }
     const history = document.getElementById('profileHistory');
-    history.innerHTML = (data.history || []).map(x => '<div class="history-row"><span>🎁 '+escapeUpgradeText(x.item_name || 'Подарок')+'</span><small>'+escapeUpgradeText(x.case_id || 'Кейс')+'</small></div>').join('') || '<div class="empty-state">История пока пуста</div>';
+    history.innerHTML = (data.history || []).map(x => {
+      const amount = Number(x.amount || 0);
+      const amountLabel = (amount > 0 ? '+' : '') + amount.toFixed(2) + ' GRAM';
+      const dateLabel = x.created_at ? new Date(String(x.created_at).replace(' ', 'T') + (String(x.created_at).endsWith('Z') ? '' : 'Z')).toLocaleString('ru-RU', {day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '';
+      return '<div class="history-row"><span>💠 ' + escapeUpgradeText(x.description || 'Операция') + '<small>' + escapeUpgradeText(dateLabel) + '</small></span><strong class="' + (amount > 0 ? 'history-positive' : amount < 0 ? 'history-negative' : '') + '">' + amountLabel + '</strong></div>';
+    }).join('') || '<div class="empty-state">История пока пуста</div>';
   } catch(e) { toast(e.message || 'Не удалось загрузить профиль', true); }
 }
 async function loadLive() {
@@ -438,7 +451,8 @@ async function loadLive() {
     const data = await api('/live');
     const events = data.events || [];
     document.getElementById('liveTrack').innerHTML = events.map(x => '<div class="live-user"><div class="live-user-art">🎁</div><strong>'+escapeUpgradeText(x.first_name || (x.username ? '@'+x.username : 'Игрок'))+'</strong><span>'+escapeUpgradeText(x.item_name || 'Подарок')+'</span></div>').join('') || '<span class="live-empty">Пока нет открытий</span>';
-    document.getElementById('onlineCount').textContent = events.length ? events.length + ' событий' : 'в сети';
+    const online = Number(data.online_count || 0);
+    document.getElementById('onlineCount').textContent = online + ' онлайн';
   } catch(e) { console.warn('LIVE unavailable', e); }
 }
 document.getElementById('profileAvatarBtn')?.addEventListener('click', () => document.querySelector('[data-tab="profile"]')?.click());
