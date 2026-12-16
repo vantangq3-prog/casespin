@@ -547,7 +547,7 @@ async def api_tasks(data: InitData):
     await db.close()
     tasks = []
     for t in TASKS:
-        done = t["id"] in claimed
+        done = (f"daily_visit:{date.today().isoformat()}" in claimed) if t["id"] == "daily_visit" else t["id"] in claimed
         available = True
         reason = ""
         if t["id"] == "open_3" and opened_count < 3:
@@ -581,7 +581,8 @@ async def api_claim_task(data: TaskClaimRequest):
             raise HTTPException(400, "Сначала привяжи TON-кошелёк")
     if task["id"] == "invite":
         raise HTTPException(400, "Реферальная система ещё не подключена")
-    ok = await claim_task(tg_user["id"], data.task_id)
+    task_key = f"daily_visit:{date.today().isoformat()}" if data.task_id == "daily_visit" else data.task_id
+    ok = await claim_task(tg_user["id"], task_key)
     if not ok:
         raise HTTPException(400, "Уже получено")
     new_bal = await update_balance(tg_user["id"], task["reward"])
