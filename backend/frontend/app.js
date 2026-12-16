@@ -286,20 +286,22 @@ async function doOpenCase() {
   haptic('medium');
 
   try {
-    let res;
+    const wonItems = [];
     for (let i = 0; i < state.caseOpenCount; i++) {
-      res = await api('/open', { case_id: state.currentCase.id });
+      const res = await api('/open', { case_id: state.currentCase.id });
+      wonItems.push(res.item);
       state.user.balance = res.new_balance;
       updateBalanceUI(res.new_balance);
     }
+    const lastItem = wonItems[wonItems.length - 1];
 
     document.getElementById('casePrizes').style.display = 'none';
     document.querySelector('.case-actions').style.display = 'none';
     document.querySelector('.case-controls').style.display = 'none';
-    await playRoulette(res.item);
+    await playRoulette(lastItem);
 
     await loadInventory();
-    showResult(res.item);
+    showResult(wonItems);
   } catch (e) {
     toast(e.message || 'Ошибка открытия', true);
     btn.disabled = false;
@@ -386,19 +388,21 @@ async function playRoulette(wonItem) {
   winnerEl.classList.add('selected');
 }
 
-function showResult(item) {
+function showResult(items) {
+  const won = Array.isArray(items) ? items : [items];
+  const item = won[won.length - 1];
   const card = document.getElementById('resultCard');
   const rarityEl = document.getElementById('resultRarity');
   const nameEl = document.getElementById('resultName');
   const rarityInfo = state.rarities[item.rarity] || { name: item.rarity, color: '#fff' };
 
-  rarityEl.textContent = rarityInfo.name || item.rarity_name || item.rarity;
+  rarityEl.textContent = won.length > 1 ? 'Выпало подарков: ' + won.length : (rarityInfo.name || item.rarity_name || item.rarity);
   rarityEl.style.color = item.color || rarityInfo.color || '#a8b4ff';
-  nameEl.textContent = item.name;
+  nameEl.textContent = won.map(x => x.name || 'Подарок').join(' · ');
 
   const art = document.getElementById('resultGiftArt');
-  art.textContent = giftEmoji(item.name);
-  art.setAttribute('aria-label', item.name || 'Подарок');
+  art.textContent = won.map(x => giftEmoji(x.name)).join(' ');
+  art.setAttribute('aria-label', won.map(x => x.name || 'Подарок').join(', '));
 
   card.style.display = 'block';
   document.getElementById('openCaseBtn').style.display = 'none';
@@ -703,8 +707,10 @@ async function loadTasks() {
     list.innerHTML = (data.tasks || []).map(function(t) {
       var btn = t.claimed
         ? '<button class="btn secondary" disabled style="padding:6px 12px;font-size:12px">✓</button>'
-        : '<button class="btn primary" style="padding:6px 12px;font-size:12px" onclick="claimTask(\'' + t.id + '\')">Забрать</button>';
-      return '<div class="task-card"><div class="task-info"><div class="task-title">' + t.title + '</div><div class="task-desc">' + t.desc + '</div></div><div class="task-reward">+' + t.reward + ' GRAM</div>' + btn + '</div>';
+        : !t.available
+          ? '<button class="btn secondary" disabled style="padding:6px 12px;font-size:11px">Недоступно</button>'
+          : '<button class="btn primary" style="padding:6px 12px;font-size:12px" onclick="claimTask(\'' + t.id + '\')">Забрать</button>';
+      return '<div class="task-card"><div class="task-info"><div class="task-title">' + escapeUpgradeText(t.title) + '</div><div class="task-desc">' + escapeUpgradeText(t.reason || t.desc) + '</div></div><div class="task-reward">+' + t.reward + ' GRAM</div>' + btn + '</div>';
     }).join('');
   } catch (e) { console.error(e); }
 }
