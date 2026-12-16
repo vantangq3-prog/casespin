@@ -28,6 +28,9 @@ let state = {
   currentCase: null,
   isSpinning: false,
   tonConnectUI: null,
+  caseOpenCount: 1,
+  caseTurbo: false,
+  caseStripIndex: 0,
 };
 
 // ====================== Utils ======================
@@ -160,19 +163,38 @@ function giftEmoji(name) {
   return String(name || '').trim().split(' ')[0] || '🎁';
 }
 
+function renderCaseStrip() {
+  const c = state.currentCase;
+  const strip = document.getElementById('caseStripItems');
+  if (!c || !strip) return;
+  const items = c.items || [];
+  if (!items.length) { strip.innerHTML = ''; return; }
+  const center = ((state.caseStripIndex % items.length) + items.length) % items.length;
+  strip.innerHTML = [-2,-1,0,1,2].map(offset => {
+    const idx = (center + offset + items.length) % items.length;
+    const item = items[idx];
+    return `<button class="case-strip-item ${offset === 0 ? 'is-selected' : ''}" data-index="${idx}" aria-label="${String(item.name || 'Предмет').replace(/"/g,'&quot;')}">
+      <span>${giftEmoji(item.name)}</span>
+    </button>`;
+  }).join('');
+  strip.querySelectorAll('.case-strip-item').forEach(button => button.addEventListener('click', () => {
+    state.caseStripIndex = Number(button.dataset.index);
+    renderCaseStrip();
+  }));
+}
+
 function openCaseModal(caseId) {
   const c = state.cases.find(x => x.id === caseId);
   if (!c) return;
   state.currentCase = c;
+  state.caseStripIndex = 0;
+  renderCaseStrip();
 
   document.getElementById('modalCaseEmoji').textContent = c.image || '📦';
   document.getElementById('modalCaseName').textContent = c.name;
   document.getElementById('modalCaseDesc').textContent = c.description || '';
-  document.getElementById('modalCasePrice').textContent = c.price;
-
   const prizesEl = document.getElementById('casePrizes');
   if (prizesEl) {
-    // Один предмет получает вес своей редкости; сумма учитывает каждый предмет кейса.
     const poolWeight = (c.items || []).reduce((sum, item) =>
       sum + Number(state.rarities[item.rarity]?.weight || 1), 0);
     const sortedItems = [...(c.items || [])].sort((a, b) =>
@@ -200,13 +222,39 @@ function openCaseModal(caseId) {
   document.getElementById('rouletteContainer').style.display = 'none';
   document.getElementById('resultCard').style.display = 'none';
   document.getElementById('casePrizes').style.display = 'grid';
-  document.getElementById('openCaseBtn').textContent = `Открыть за ${c.price} GRAM`;
+  document.getElementById('openCaseBtn').textContent = `Открыть за ${c.price * state.caseOpenCount} GRAM`;
   document.getElementById('openCaseBtn').style.display = 'block';
   document.getElementById('openAgainBtn').style.display = 'none';
   document.getElementById('doneCaseBtn').style.display = 'none';
   document.getElementById('openCaseBtn').disabled = false;
   document.getElementById('caseModal').classList.add('open');
 }
+
+document.getElementById('caseMultipliers').querySelectorAll('[data-count]').forEach(button => {
+  button.addEventListener('click', () => {
+    state.caseOpenCount = Number(button.dataset.count);
+    document.querySelectorAll('.case-multiplier').forEach(el => el.classList.toggle('active', el === button));
+    if (state.currentCase) document.getElementById('openCaseBtn').textContent =
+      `Открыть за ${state.currentCase.price * state.caseOpenCount} GRAM`;
+  });
+});
+document.getElementById('caseTurboBtn').addEventListener('click', () => {
+  state.caseTurbo = !state.caseTurbo;
+  const button = document.getElementById('caseTurboBtn');
+  button.classList.toggle('active', state.caseTurbo);
+  button.setAttribute('aria-pressed', String(state.caseTurbo));
+});
+document.getElementById('caseStripPrev').addEventListener('click', () => {
+  if (!state.currentCase?.items?.length) return;
+  state.caseStripIndex = (state.caseStripIndex - 1 + state.currentCase.items.length) % state.currentCase.items.length;
+  renderCaseStrip();
+});
+document.getElementById('caseStripNext').addEventListener('click', () => {
+  if (!state.currentCase?.items?.length) return;
+  state.caseStripIndex = (state.caseStripIndex + 1) % state.currentCase.items.length;
+  renderCaseStrip();
+});
+document.getElementById('caseBattleBtn').addEventListener('click', () => toast('Режим батлов скоро появится'));
 
 document.getElementById('closeModal').addEventListener('click', () => {
   document.getElementById('caseModal').classList.remove('open');
@@ -231,15 +279,18 @@ async function doOpenCase() {
   haptic('medium');
 
   try {
-    const res = await api('/open', { case_id: state.currentCase.id });
-
-    state.user.balance = res.new_balance;
-    updateBalanceUI(res.new_balance);
+    let res;
+    for (let i = 0; i < state.caseOpenCount; i++) {
+      res = await api('/open', { case_id: state.currentCase.id });
+      state.user.balance = res.new_balance;
+      updateBalanceUI(res.new_balance);
+    }
 
     document.getElementById('casePrizes').style.display = 'none';
+    document.querySelector('.case-actions').style.display = 'none';
+    document.querySelector('.case-controls').style.display = 'none';
     await playRoulette(res.item);
 
-    // Обновляем инвентарь до показа экрана результата.
     await loadInventory();
     showResult(res.item);
   } catch (e) {
@@ -305,7 +356,7 @@ async function playRoulette(wonItem) {
     - (windowRect.left + windowRect.width / 2);
 
   await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-  track.style.transition = 'transform 6.4s cubic-bezier(0.10, 0.82, 0.18, 1)';
+  track.style.transition = `transform ${state.caseTurbo ? 1.15 : 6.4}s cubic-bezier(0.10, 0.82, 0.18, 1)`;
   track.style.transform = `translate3d(-${offset}px, 0, 0)`;
   haptic('heavy');
 
@@ -321,7 +372,7 @@ async function playRoulette(wonItem) {
     const onEnd = event => {
       if (event.target === track && event.propertyName === 'transform') finish();
     };
-    const fallback = setTimeout(finish, 7000);
+    const fallback = setTimeout(finish, state.caseTurbo ? 1800 : 7000);
     track.addEventListener('transitionend', onEnd);
   });
 
@@ -356,6 +407,8 @@ document.getElementById('doneCaseBtn').addEventListener('click', () => {
   document.getElementById('rouletteContainer').style.display = 'none';
   document.getElementById('resultCard').style.display = 'none';
   document.getElementById('casePrizes').style.display = 'grid';
+  document.querySelector('.case-actions').style.display = 'flex';
+  document.querySelector('.case-controls').style.display = 'flex';
 });
 
 // ====================== Inventory ======================
