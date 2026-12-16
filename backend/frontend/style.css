@@ -1327,3 +1327,26 @@ body {
   background: #ffffff !important;
   box-shadow: 0 0 10px rgba(255,255,255,.9) !important;
 }
+
+
+.gift-picker-section {
+  position: sticky;
+  top: -10px;
+  z-index: 2;
+  margin: 8px -2px 6px;
+  padding: 11px 9px 8px;
+  color: #79cfff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  background: linear-gradient(90deg, #102746, #14213c);
+  border-bottom: 1px solid rgba(74,166,235,.25);
+}
+.gift-picker-item {
+  min-height: 58px;
+  border-color: rgba(67,154,224,.22);
+}
+.gift-picker-item:active {
+  border-color: #168de2;
+  box-shadow: 0 0 0 1px rgba(22,141,226,.35);
+}
