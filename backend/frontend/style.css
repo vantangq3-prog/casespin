@@ -1294,3 +1294,36 @@ body {
 }
 .upgrade-screen .dial-ticks { z-index: 2; }
 .upgrade-screen .dial-inner { z-index: 3; }
+
+
+/* Upgrade dial: white pointer, counter-rotating outer ring, blue winning arc centered at 6 o'clock. */
+.upgrade-screen .dial::before {
+  border: 5px solid transparent;
+  background:
+    linear-gradient(#101c34, #101c34) padding-box,
+    conic-gradient(from 0deg, #16385b, #168de2, #16385b, #168de2, #16385b) border-box;
+  animation: upgradeRingReverse 2.2s linear infinite;
+}
+@keyframes upgradeRingReverse {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+.upgrade-screen .dial::after {
+  background: conic-gradient(
+    from calc(180deg - var(--win-half-angle, 0deg)),
+    #159cff 0deg,
+    #159cff var(--win-angle, 0deg),
+    rgba(72, 91, 126, .22) var(--win-angle, 0deg),
+    rgba(72, 91, 126, .22) 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 49px), #000 calc(100% - 35px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 49px), #000 calc(100% - 35px));
+}
+.upgrade-screen .dial-pointer {
+  border-bottom-color: #ffffff !important;
+  filter: drop-shadow(0 0 9px rgba(255,255,255,.9)) !important;
+}
+.upgrade-screen .dial-pointer::after {
+  background: #ffffff !important;
+  box-shadow: 0 0 10px rgba(255,255,255,.9) !important;
+}
