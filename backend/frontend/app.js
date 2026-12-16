@@ -157,8 +157,7 @@ function renderCases() {
 }
 
 function giftEmoji(name) {
-  const match = String(name || '').match(/[\\p{Extended_Pictographic}][\\uFE0F\\u200D\\p{Extended_Pictographic}]*/u);
-  return match ? match[0] : '🎁';
+  return String(name || '').trim().split(/\\s+/)[0] || '🎁';
 }
 
 function openCaseModal(caseId) {
@@ -204,6 +203,7 @@ function openCaseModal(caseId) {
   document.getElementById('openCaseBtn').textContent = `Открыть за ${c.price} GRAM`;
   document.getElementById('openCaseBtn').style.display = 'block';
   document.getElementById('openAgainBtn').style.display = 'none';
+  document.getElementById('doneCaseBtn').style.display = 'none';
   document.getElementById('openCaseBtn').disabled = false;
   document.getElementById('caseModal').classList.add('open');
 }
