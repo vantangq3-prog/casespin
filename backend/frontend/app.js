@@ -647,23 +647,93 @@ async function loadAdmin() {
     const stats = await api('/admin/stats');
     document.getElementById('statUsers').textContent = stats.users;
     document.getElementById('statOpens').textContent = stats.opens;
-    document.getElementById('statBalance').textContent = stats.total_balance;
+    document.getElementById('statBalance').textContent = Number(stats.total_balance || 0).toFixed(2);
 
     const usersData = await api('/admin/users');
     const list = document.getElementById('adminUsersList');
     list.innerHTML = (usersData.users || []).map(u => `
-      <div class="user-row">
-        <div>
-          <div>${escapeUpgradeText(u.first_name || (u.username ? '@' + u.username : '—'))}</div>
-          <div class="user-id">${Number(u.user_id)}</div>
-        </div>
-        <div style="font-family:var(--mono)">${Number(u.balance || 0).toFixed(2)}</div>
+      <button type="button" class="user-row admin-user-select" data-user-id="${Number(u.user_id)}">
+        <span><span class="admin-user-name">${escapeUpgradeText(u.first_name || (u.username ? '@' + u.username : '—'))}</span><small class="user-id">${Number(u.user_id)}</small></span>
+        <strong>${Number(u.balance || 0).toFixed(2)} GRAM</strong>
+      </button>
+    `).join('') || '<div class="empty-state">Пользователей пока нет</div>';
+    list.querySelectorAll('.admin-user-select').forEach(row => row.addEventListener('click', () => {
+      document.getElementById('adminUserId').value = row.dataset.userId;
+      document.getElementById('adminBalance').focus();
+    }));
+
+    const prices = document.getElementById('adminCasePrices');
+    if (prices) prices.innerHTML = (state.cases || []).map(c => `
+      <div class="admin-price-row">
+        <label>${escapeUpgradeText(c.name)}<small>${escapeUpgradeText(c.id)}</small></label>
+        <input type="number" min="0.01" step="0.01" value="${Number(c.price || 0).toFixed(2)}" data-case-price="${escapeUpgradeText(c.id)}">
+        <button type="button" class="btn secondary save-case-price" data-case-id="${escapeUpgradeText(c.id)}">Сохранить</button>
       </div>
-    `).join('');
+    `).join('') || '<div class="empty-state">Нет доступных кейсов</div>';
+    prices?.querySelectorAll('.save-case-price').forEach(button => button.addEventListener('click', async () => {
+      const id = button.dataset.caseId;
+      const input = prices.querySelector('[data-case-price="' + CSS.escape(id) + '"]');
+      const price = Number(input?.value);
+      if (!Number.isFinite(price) || price <= 0) { toast('Укажи корректную цену', true); return; }
+      button.disabled = true;
+      try {
+        await api('/admin/set-case-price', { case_id: id, price });
+        const current = state.cases.find(item => item.id === id);
+        if (current) current.price = price;
+        renderCases();
+        toast('Цена кейса обновлена');
+      } catch (error) { toast(error.message || 'Не удалось изменить цену', true); }
+      finally { button.disabled = false; }
+    }));
+
+    const giftList = document.getElementById('adminCaseGiftList');
+    if (giftList) {
+      const gifts = [...(state.regularGifts || []), ...(state.uniqueGifts || [])].slice(0, 250);
+      giftList.innerHTML = gifts.map(g => {
+        const unique = g.kind === 'unique' || String(g.id).startsWith('market:');
+        const price = unique
+          ? Number(g.market_price_gram || 0).toLocaleString('ru-RU') + ' GRAM · Fragment'
+          : Number(g.price_stars || 0).toLocaleString('ru-RU') + ' ⭐';
+        return `<label class="admin-gift-option"><input type="checkbox" name="adminGiftId" value="${escapeUpgradeText(g.id)}"><span>${escapeUpgradeText(g.name || '🎁')}</span><small>${price}</small></label>`;
+      }).join('') || '<div class="empty-state">Каталог подарков временно недоступен</div>';
+    }
   } catch (e) {
     console.error(e);
+    toast(e.message || 'Не удалось загрузить админ-панель', true);
   }
 }
+
+document.getElementById('createCaseBtn')?.addEventListener('click', async () => {
+  const caseId = document.getElementById('newCaseId')?.value.trim();
+  const name = document.getElementById('newCaseName')?.value.trim();
+  const description = document.getElementById('newCaseDescription')?.value.trim();
+  const price = Number(document.getElementById('newCasePrice')?.value);
+  const image = document.getElementById('newCaseImage')?.value.trim() || '🎁';
+  const giftIds = [...document.querySelectorAll('input[name="adminGiftId"]:checked')].map(input => input.value);
+  if (!caseId || !name || !Number.isFinite(price) || price <= 0 || giftIds.length < 2) {
+    toast('Заполни ID, название, цену и выбери минимум 2 подарка', true);
+    return;
+  }
+  const button = document.getElementById('createCaseBtn');
+  button.disabled = true;
+  try {
+    await api('/admin/create-case', { case_id: caseId, name, description, price, image, gift_ids: giftIds });
+    const response = await fetch(`${API_BASE}/api/cases`);
+    if (!response.ok) throw new Error('Кейс создан, но каталог не обновился. Обнови страницу.');
+    const data = await response.json();
+    state.cases = data.cases || [];
+    state.regularGifts = data.regular_gifts || state.regularGifts;
+    state.uniqueGifts = data.unique_gifts || state.uniqueGifts;
+    renderCases();
+    document.getElementById('newCaseId').value = '';
+    document.getElementById('newCaseName').value = '';
+    document.getElementById('newCaseDescription').value = '';
+    document.querySelectorAll('input[name="adminGiftId"]:checked').forEach(input => { input.checked = false; });
+    toast('Кейс создан');
+    await loadAdmin();
+  } catch (error) { toast(error.message || 'Не удалось создать кейс', true); }
+  finally { button.disabled = false; }
+});
 
 document.getElementById('setBalanceBtn').addEventListener('click', async () => {
   const uid = parseInt(document.getElementById('adminUserId').value);
