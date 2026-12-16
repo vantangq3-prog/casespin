@@ -749,6 +749,7 @@ function openGiftPicker() {
   overlay.querySelectorAll('.gift-picker-item').forEach(button => {
     button.onclick = () => {
       upgradeState.selectedInvId = Number(button.dataset.id);
+      upgradeState.selectedTargetId = null;
       overlay.remove();
       updateUpgradeUI();
       haptic('light');
@@ -765,7 +766,7 @@ async function loadUpgrade() {
   const giftBtn=document.getElementById('giftModeBtn'), gramBtn=document.getElementById('gramModeBtn');
   const setMode=mode=>{ upgradeState.mode=mode; const sel=document.querySelector('.upgrade-selectors'); if(sel) sel.style.display=mode==='gram'?'none':'flex'; const box=document.querySelector('.amount-box'); if(box) box.style.display=mode==='gram'?'block':'none'; if(giftBtn) giftBtn.classList.toggle('active',mode==='gift'); if(gramBtn) gramBtn.classList.toggle('active',mode==='gram'); const hint=document.querySelector('.amount-hint'); if(hint) hint.textContent='Ставка от 10 GRAM · выигрыш зависит от множителя'; updateUpgradeUI(); };
   if(giftBtn) giftBtn.onclick=()=>setMode('gift'); if(gramBtn) gramBtn.onclick=()=>setMode('gram');
-  document.querySelectorAll('.multi-btn[data-multi]').forEach(btn=>{btn.onclick=()=>{const v=Number(btn.dataset.multi); if(!GIFT_MULTIPLIERS.includes(v))return; upgradeState.multi=v; updateUpgradeUI(); haptic('light');};});
+  document.querySelectorAll('.multi-btn[data-multi]').forEach(btn=>{btn.onclick=()=>{const v=Number(btn.dataset.multi); if(!GIFT_MULTIPLIERS.includes(v))return; upgradeState.multi=v; upgradeState.selectedTargetId=null; updateUpgradeUI(); haptic('light');};});
   const slider=document.getElementById('stakeSlider'); if(slider){slider.min='10';slider.max='5000';slider.step='10';slider.value='100';slider.oninput=updateUpgradeUI;}
   const card=document.getElementById('stakeCard'); if(card)card.onclick=openGiftPicker; const targetCard=document.getElementById('targetCard'); if(targetCard)targetCard.onclick=openTargetPicker; const play=document.getElementById('doUpgradeBtn'); if(play)play.onclick=performUpgrade;
   const old=document.querySelector('.multi-btn[data-multi="gift"]'); if(old)old.style.display='none'; const all=document.getElementById('allSkinsBtn'); if(all)all.style.display='none'; const toggle=document.getElementById('multiToggle'); if(toggle)toggle.style.display='none'; updateUpgradeUI();
