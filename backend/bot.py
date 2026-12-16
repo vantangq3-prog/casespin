@@ -31,8 +31,9 @@ def get_main_keyboard():
 
 @dp.message(CommandStart())
 async def cmd_start(message: types.Message):
-    from database import get_or_create_user
+    from database import get_or_create_user, get_user, record_referral
     user = message.from_user
+    existing = await get_user(user.id)
     is_admin = user.id in ADMIN_IDS
     await get_or_create_user(
         user_id=user.id,
@@ -42,6 +43,16 @@ async def cmd_start(message: types.Message):
         is_admin=is_admin
     )
     
+    # Accept a referral only on a genuine first /start from a new Telegram user.
+    if not existing and message.text:
+        parts = message.text.split(maxsplit=1)
+        if len(parts) == 2 and parts[1].startswith("ref_"):
+            try:
+                referrer_id = int(parts[1][4:])
+                await record_referral(referrer_id, user.id)
+            except (TypeError, ValueError):
+                pass
+
     text = (
         f"<b>TonGift</b>\n\n"
         f"Привет, {user.first_name or 'друг'}!\n\n"
