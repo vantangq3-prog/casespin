@@ -632,9 +632,13 @@ function updateUpgradeUI() {
   });
 
   const chanceEl = document.getElementById('chanceValue');
-  const chance = gramMode ? (100 / upgradeState.multi) * 0.92 : (stake && target ? Math.min(95, (RARITY_VALUES[stake.rarity] / target.value) * 92) : 0);
+  const chance = (gramMode || (stake && target)) ? Math.min(95, (100 / upgradeState.multi) * 0.92) : 0;
   const dialEl = document.querySelector('.dial');
-  if (dialEl) dialEl.style.setProperty('--win-angle', (Math.max(0, Math.min(100, chance)) * 3.6) + 'deg');
+  if (dialEl) {
+    const safeChance = Math.max(0, Math.min(100, chance));
+    dialEl.style.setProperty('--win-angle', (safeChance * 3.6) + 'deg');
+    dialEl.style.setProperty('--win-half-angle', (safeChance * 1.8) + 'deg');
+  }
   if (chanceEl) chanceEl.textContent = chance ? chance.toFixed(1) : '0';
 
   const label = document.getElementById('dialLabel');
@@ -744,12 +748,16 @@ async function performUpgrade() {
 
     const duration = 2200;
     const start = performance.now();
-    const chance = Number(document.getElementById('chanceValue')?.textContent || 0);
-    const winArc = Math.max(0, Math.min(100, chance)) * 3.6;
-    // The wheel stays still. Rotate the top pointer into (or outside) the blue winning arc.
-    const finalAngle = result.win
-      ? winArc / 2
-      : winArc + Math.min(45, (360 - winArc) / 2);
+    const chance = Math.max(0, Math.min(100, Number(result.chance ?? document.getElementById('chanceValue')?.textContent ?? 0)));
+    const winArc = chance * 3.6;
+    if (dial) {
+      dial.style.setProperty('--win-angle', winArc + 'deg');
+      dial.style.setProperty('--win-half-angle', (winArc / 2) + 'deg');
+    }
+    const chanceEl = document.getElementById('chanceValue');
+    if (chanceEl) chanceEl.textContent = chance.toFixed(1);
+    // Blue winning sector is centered at 12 o'clock; only the pointer rotates.
+    const finalAngle = result.win ? 0 : (winArc / 2) + Math.min(45, (360 - winArc) / 2);
     function spinFrame(now) {
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
