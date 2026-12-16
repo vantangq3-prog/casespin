@@ -3,6 +3,7 @@ from datetime import date
 import hashlib
 import hmac
 import json
+import re
 from urllib.parse import parse_qsl
 from fastapi import FastAPI, Request, HTTPException, Header, Depends
 from fastapi.middleware.cors import CORSMiddleware
@@ -378,6 +379,10 @@ async def api_open_case(data: OpenCaseRequest):
                 raise HTTPException(500, "Ошибка открытия кейса")
             results.append(result)
         await db.execute("UPDATE users SET balance = balance - ?, updated_at = CURRENT_TIMESTAMP WHERE user_id = ?", (total, tg_user["id"]))
+        await db.execute(
+            "INSERT INTO transactions(user_id,amount,description) VALUES(?,?,?)",
+            (tg_user["id"], -total, f"Открытие кейса «{case['name']}» ×{quantity}")
+        )
         for result in results:
             await db.execute(
                 "INSERT INTO inventory (user_id,item_id,item_name,rarity,price_stars,case_id) VALUES (?,?,?,?,?,?)",
@@ -407,10 +412,12 @@ async def api_link_wallet(data: LinkWalletRequest):
     if not user:
         raise HTTPException(404, "User not found")
     
-    if not data.address or len(data.address) < 10:
-        raise HTTPException(400, "Invalid address")
+    address = (data.address or "").strip()
+    # Accept only TON friendly (base64url) or raw workchain:hex addresses.
+    if not re.fullmatch(r"(?:-?\\d+:[0-9a-fA-F]{64}|[A-Za-z0-9_-]{46,50})", address):
+        raise HTTPException(400, "Некорректный TON-адрес")
     
-    bonus_given = await set_wallet(tg_user["id"], data.address)
+    bonus_given = await set_wallet(tg_user["id"], address)
     updated = await get_user(tg_user["id"])
     
     return {
@@ -418,7 +425,7 @@ async def api_link_wallet(data: LinkWalletRequest):
         "bonus_given": bonus_given,
         "bonus_amount": 10 if bonus_given else 0,
         "new_balance": updated["balance"],
-        "wallet_address": data.address
+        "wallet_address": address
     }
 
 @app.post("/api/inventory")
@@ -562,9 +569,20 @@ async def api_admin_set_balance(data: AdminBalanceRequest):
 @app.post("/api/daily")
 async def api_daily(data: InitData):
     tg_user = get_user_from_init(data.initData)
-    result = open_case("start")
-    if not result:
-        raise HTTPException(500, "Ошибка")
+    # Daily rewards must come from Telegram's current official gift catalogue,
+    # never from a locally invented demo prize pool.
+    gifts = await get_telegram_regular_gifts()
+    if not gifts:
+        raise HTTPException(503, "Каталог подарков Telegram пока недоступен")
+    gift = random.choice(gifts)
+    rarity = "common"
+    rarity_info = RARITIES[rarity]
+    result = {
+        "id": gift["id"], "name": gift["name"], "rarity": rarity,
+        "rarity_name": rarity_info["name"], "color": rarity_info["color"],
+        "value": gift["price_stars"], "case_id": "daily",
+        "case_name": "Подарок дня", "price_stars": gift["price_stars"]
+    }
     db = await get_db()
     try:
         await db.execute("BEGIN IMMEDIATE")
