@@ -1746,3 +1746,63 @@ body {
  .case-multiplier { width:30px;height:30px; }
  .case-battle-btn { flex-basis:88px;font-size:11px; }
 }
+
+
+/* Case details are a dedicated full-screen view, not a centered popup. */
+#caseModal.modal.open {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0;
+  align-items: stretch;
+  justify-content: flex-start;
+  background: #100f20;
+  backdrop-filter: none;
+  -webkit-overflow-scrolling: touch;
+}
+#caseModal .case-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 58px 16px 28px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#caseModal .case-back-btn {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: 14px;
+  right: auto;
+  width: auto;
+  height: 38px;
+  padding: 0 13px;
+  border: 1px solid rgba(164,132,226,.28);
+  border-radius: 12px;
+  background: #28203e;
+  color: #eee7ff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  z-index: 5;
+}
+#caseModal .case-showcase { padding-top: 5px; }
+@media (min-width: 700px) {
+  #caseModal .case-modal-content {
+    max-width: 680px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+    border-left: 1px solid #30264b;
+    border-right: 1px solid #30264b;
+  }
+}
