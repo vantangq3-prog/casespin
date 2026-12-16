@@ -711,6 +711,7 @@ function openTargetPicker() {
       ${renderRows(regular) || '<div class="gift-picker-empty">Нет подходящих обычных подарков</div>'}
       <div class="gift-picker-section">УНИКАЛЬНЫЕ ПОДАРКИ · ${unique.length}</div>
       ${renderRows(unique) || '<div class="gift-picker-empty">Нет подходящих уникальных подарков</div>'}
+      <div class="gift-picker-empty">Рыночный floor Fragment · данные Baltic Assets · CC BY 4.0</div>
     </div>
   </div>`;
   document.body.appendChild(overlay);
