@@ -442,9 +442,17 @@ async def api_presence(data: InitData):
 async def api_admin_set_case_price(data: AdminCasePriceRequest):
     tg_user = get_user_from_init(data.initData)
     if tg_user["id"] not in ADMIN_IDS: raise HTTPException(403, "Forbidden")
-    if not get_case(data.case_id): raise HTTPException(404, "Case not found")
-    if not (0.01 <= data.price <= 1000000): raise HTTPException(400, "Цена должна быть от 0.01 до 1000000 GRAM")
     db = await get_db()
+    exists = bool(get_case(data.case_id))
+    if not exists:
+        async with db.execute("SELECT 1 FROM settings WHERE key = ?", ("custom_case:" + data.case_id,)) as cur:
+            exists = await cur.fetchone() is not None
+    if not exists:
+        await db.close()
+        raise HTTPException(404, "Case not found")
+    if not (0.01 <= data.price <= 1000000):
+        await db.close()
+        raise HTTPException(400, "Цена должна быть от 0.01 до 1000000 GRAM")
     await db.execute("INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", ("case_price:" + data.case_id, str(round(data.price, 2))))
     await db.commit(); await db.close()
     return {"success": True, "case_id": data.case_id, "price": round(data.price,2)}
