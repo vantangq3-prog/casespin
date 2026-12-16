@@ -216,58 +216,86 @@ async function doOpenCase() {
 async function playRoulette(wonItem) {
   const container = document.getElementById('rouletteContainer');
   const track = document.getElementById('rouletteTrack');
+  const windowEl = document.querySelector('.roulette-window');
   container.style.display = 'block';
   document.getElementById('openCaseBtn').style.display = 'none';
 
-  // Generate items for track
-  const items = [];
-  const allItems = state.currentCase.items || [
-    {name: 'Item', rarity: 'common'},
-    {name: 'Rare', rarity: 'rare'},
-    {name: 'Epic', rarity: 'epic'},
-    {name: 'Legend', rarity: 'legendary'},
+  // Серверный выигрыш всегда вставляем в отдельную целевую ячейку.
+  // Все остальные ячейки — только визуальные элементы рулетки.
+  const allItems = (state.currentCase.items || []).filter(Boolean);
+  const fallbackItems = [
+    { name: 'Обычный подарок', rarity: 'common' },
+    { name: 'Редкий подарок', rarity: 'rare' },
+    { name: 'Эпический подарок', rarity: 'epic' },
+    { name: 'Легендарный подарок', rarity: 'legendary' },
   ];
+  const pool = allItems.length ? allItems : fallbackItems;
+  const targetIndex = 46;
+  const items = [];
 
-  // 40 random + the winning one near the end
-  for (let i = 0; i < 45; i++) {
-    if (i === 38) {
-      items.push(wonItem);
+  for (let i = 0; i < 56; i++) {
+    if (i === targetIndex) {
+      items.push({ ...wonItem, isWinner: true });
     } else {
-      const rnd = allItems[Math.floor(Math.random() * allItems.length)];
+      const rnd = pool[Math.floor(Math.random() * pool.length)];
       items.push({
-        name: rnd.name,
-        rarity: rnd.rarity || 'common',
-        color: state.rarities[rnd.rarity]?.color || '#888'
+        ...rnd,
+        color: rnd.color || state.rarities[rnd.rarity]?.color || '#888',
+        isWinner: false
       });
     }
   }
 
   track.innerHTML = items.map(it => `
-    <div class="roulette-item">
+    <div class="roulette-item${it.isWinner ? ' roulette-winner' : ''}">
       <div class="rarity-dot" style="background:${it.color || state.rarities[it.rarity]?.color || '#888'}"></div>
-      <div class="item-name">${it.name}</div>
+      <div class="item-name"></div>
     </div>
   `).join('');
 
-  // Reset position
-  track.style.transition = 'none';
-  track.style.transform = 'translateX(0)';
-  
-  await new Promise(r => setTimeout(r, 50));
+  // Не вставляем названия через HTML: это также защищает разметку от спецсимволов.
+  track.querySelectorAll('.roulette-item').forEach((el, i) => {
+    el.querySelector('.item-name').textContent = items[i].name || 'Подарок';
+  });
 
-  // Calculate final position (item 38 centered)
-  const itemWidth = 80;
-  const windowWidth = document.querySelector('.roulette-window').offsetWidth;
-  const targetIndex = 38;
-  const offset = (targetIndex * itemWidth) - (windowWidth / 2) + (itemWidth / 2);
-  
-  track.style.transition = 'transform 4.5s cubic-bezier(0.15, 0.85, 0.25, 1)';
-  track.style.transform = `translateX(-${offset}px)`;
+  // Сбрасываем старую позицию и измеряем реальные размеры карточек.
+  track.style.transition = 'none';
+  track.style.transform = 'translate3d(0, 0, 0)';
+  track.querySelectorAll('.roulette-item').forEach(el => el.classList.remove('selected'));
+  void track.offsetWidth;
+
+  const winnerEl = track.children[targetIndex];
+  const windowRect = windowEl.getBoundingClientRect();
+  const winnerRect = winnerEl.getBoundingClientRect();
+  const offset = winnerRect.left + winnerRect.width / 2
+    - (windowRect.left + windowRect.width / 2);
+
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+  track.style.transition = 'transform 6.4s cubic-bezier(0.10, 0.82, 0.18, 1)';
+  track.style.transform = `translate3d(-${offset}px, 0, 0)`;
 
   haptic('heavy');
-  await new Promise(r => setTimeout(r, 4600));
-}
 
+  // Ждём фактического завершения CSS-перехода, а не угадываем позицию по таймеру.
+  await new Promise(resolve => {
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      track.removeEventListener('transitionend', onEnd);
+      clearTimeout(fallback);
+      resolve();
+    };
+    const onEnd = event => {
+      if (event.target === track && event.propertyName === 'transform') finish();
+    };
+    const fallback = setTimeout(finish, 7000);
+    track.addEventListener('transitionend', onEnd);
+  });
+
+  winnerEl.classList.add('selected');
+}
 function showResult(item) {
   const card = document.getElementById('resultCard');
   const rarityEl = document.getElementById('resultRarity');
