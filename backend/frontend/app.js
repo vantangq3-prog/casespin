@@ -437,7 +437,7 @@ async function loadProfile() {
     document.getElementById('profileItems').textContent = data.items ?? 0;
     document.getElementById('profileWins').textContent = data.wins === null ? '—' : data.wins;
     const history = document.getElementById('profileHistory');
-    history.innerHTML = (data.history || []).map(x => '<div class="history-row"><span>🎁 '+escapeUpgradeText(x.item_name || 'Подарок')+'</span><small>'+escapeUpgradeText(x.case_id || 'Кейс')+'</small></div>').join('') || '<div class="empty-state">История пока пуста</div>';
+    history.innerHTML = (data.history || []).map(x => '<div class="history-row"><span>'+escapeUpgradeText(x.description || 'Операция')+'</span><small class="'+(Number(x.amount) >= 0 ? 'history-positive' : 'history-negative')+'">'+(Number(x.amount) > 0 ? '+' : '')+Number(x.amount || 0).toFixed(2)+' GRAM</small></div>').join('') || '<div class="empty-state">История пока пуста</div>';
   } catch(e) { toast(e.message || 'Не удалось загрузить профиль', true); }
 }
 async function sendPresence() { try { await api('/presence'); } catch(e) { /* presence is best effort */ } }
