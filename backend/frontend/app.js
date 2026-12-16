@@ -756,8 +756,8 @@ async function performUpgrade() {
     }
     const chanceEl = document.getElementById('chanceValue');
     if (chanceEl) chanceEl.textContent = chance.toFixed(1);
-    // Blue winning sector is centered at 12 o'clock; only the pointer rotates.
-    const finalAngle = result.win ? 0 : (winArc / 2) + Math.min(45, (360 - winArc) / 2);
+    // Blue winning sector is centered at 6 o'clock; the pointer lands there on a win.
+    const finalAngle = result.win ? 180 : 180 + (winArc / 2) + Math.min(45, (360 - winArc) / 2);
     function spinFrame(now) {
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
