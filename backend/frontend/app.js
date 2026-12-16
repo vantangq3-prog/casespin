@@ -18,7 +18,6 @@ if (tg) {
 }
 
 // ====================== State ======================
-let inventoryFilter = 'all';
 let state = {
   user: null,
   cases: [],
@@ -78,9 +77,6 @@ async function init() {
     state.rarities = casesData.rarities;
     renderCases();
     loadLive();
-    sendPresence();
-    setInterval(sendPresence, 30000);
-    setInterval(loadLive, 15000);
 
     // Inventory
     await loadInventory();
@@ -202,12 +198,12 @@ function openCaseModal(caseId) {
   const prizesEl = document.getElementById('casePrizes');
   if (prizesEl) {
     const poolWeight = (c.items || []).reduce((sum, item) =>
-      sum + (String(c.id).startsWith('custom_') ? 1 : Number(state.rarities[item.rarity]?.weight || 1)), 0);
+      sum + Number(state.rarities[item.rarity]?.weight || 1), 0);
     const sortedItems = [...(c.items || [])].sort((a, b) =>
       Number(state.rarities[b.rarity]?.weight || 1) - Number(state.rarities[a.rarity]?.weight || 1)
     );
     prizesEl.innerHTML = sortedItems.map(item => {
-      const weight = String(c.id).startsWith('custom_') ? 1 : Number(state.rarities[item.rarity]?.weight || 1);
+      const weight = Number(state.rarities[item.rarity]?.weight || 1);
       const chance = poolWeight ? weight / poolWeight * 100 : 0;
       const rarity = state.rarities[item.rarity] || {};
       const safeName = String(item.name || 'Подарок').replace(/[&<>"]/g, ch =>
@@ -287,19 +283,20 @@ async function doOpenCase() {
   haptic('medium');
 
   try {
-    const res = await api('/open', { case_id: state.currentCase.id, quantity: state.caseOpenCount });
-    const wonItems = res.items || [res.item];
-    const lastItem = wonItems[wonItems.length - 1];
-    state.user.balance = res.new_balance;
-    updateBalanceUI(res.new_balance);
+    let res;
+    for (let i = 0; i < state.caseOpenCount; i++) {
+      res = await api('/open', { case_id: state.currentCase.id });
+      state.user.balance = res.new_balance;
+      updateBalanceUI(res.new_balance);
+    }
 
     document.getElementById('casePrizes').style.display = 'none';
     document.querySelector('.case-actions').style.display = 'none';
     document.querySelector('.case-controls').style.display = 'none';
-    await playRoulette(lastItem);
+    await playRoulette(res.item);
 
     await loadInventory();
-    showResult(wonItems);
+    showResult(res.item);
   } catch (e) {
     toast(e.message || 'Ошибка открытия', true);
     btn.disabled = false;
@@ -386,21 +383,19 @@ async function playRoulette(wonItem) {
   winnerEl.classList.add('selected');
 }
 
-function showResult(items) {
-  const won = Array.isArray(items) ? items : [items];
-  const item = won[won.length - 1];
+function showResult(item) {
   const card = document.getElementById('resultCard');
   const rarityEl = document.getElementById('resultRarity');
   const nameEl = document.getElementById('resultName');
   const rarityInfo = state.rarities[item.rarity] || { name: item.rarity, color: '#fff' };
 
-  rarityEl.textContent = won.length > 1 ? 'Выпало подарков: ' + won.length : (rarityInfo.name || item.rarity_name || item.rarity);
+  rarityEl.textContent = rarityInfo.name || item.rarity_name || item.rarity;
   rarityEl.style.color = item.color || rarityInfo.color || '#a8b4ff';
-  nameEl.textContent = won.map(x => x.name || 'Подарок').join(' · ');
+  nameEl.textContent = item.name;
 
   const art = document.getElementById('resultGiftArt');
-  art.textContent = won.map(x => giftEmoji(x.name)).join(' ');
-  art.setAttribute('aria-label', won.map(x => x.name || 'Подарок').join(', '));
+  art.textContent = giftEmoji(item.name);
+  art.setAttribute('aria-label', item.name || 'Подарок');
 
   card.style.display = 'block';
   document.getElementById('openCaseBtn').style.display = 'none';
@@ -428,19 +423,6 @@ async function loadProfile() {
     const data = await api('/profile');
     const u = data.user || {};
     const display = u.first_name || (u.username ? '@' + u.username : 'Пользователь');
-    const avatar = document.getElementById('profileAvatar');
-    if (avatar) {
-      avatar.textContent = '';
-      if (u.photo_url && /^https:\/\//.test(u.photo_url)) {
-        const image = document.createElement('img');
-        image.src = u.photo_url;
-        image.alt = 'Аватар Telegram';
-        image.referrerPolicy = 'no-referrer';
-        avatar.appendChild(image);
-      } else {
-        avatar.textContent = (u.first_name || u.username || '👤').slice(0,1).toUpperCase();
-      }
-    }
     document.getElementById('profileName').textContent = display;
     document.getElementById('profileHandle').textContent = u.username ? '@' + u.username : 'TonGift';
     document.getElementById('profileBalance').textContent = Number(u.balance || 0).toFixed(2) + ' GRAM';
@@ -448,16 +430,15 @@ async function loadProfile() {
     document.getElementById('profileItems').textContent = data.items ?? 0;
     document.getElementById('profileWins').textContent = data.wins === null ? '—' : data.wins;
     const history = document.getElementById('profileHistory');
-    history.innerHTML = (data.history || []).map(x => '<div class="history-row"><span>'+escapeUpgradeText(x.description || 'Операция')+'</span><small class="'+(Number(x.amount) >= 0 ? 'history-positive' : 'history-negative')+'">'+(Number(x.amount) > 0 ? '+' : '')+Number(x.amount || 0).toFixed(2)+' GRAM</small></div>').join('') || '<div class="empty-state">История пока пуста</div>';
+    history.innerHTML = (data.history || []).map(x => '<div class="history-row"><span>🎁 '+escapeUpgradeText(x.item_name || 'Подарок')+'</span><small>'+escapeUpgradeText(x.case_id || 'Кейс')+'</small></div>').join('') || '<div class="empty-state">История пока пуста</div>';
   } catch(e) { toast(e.message || 'Не удалось загрузить профиль', true); }
 }
-async function sendPresence() { try { await api('/presence'); } catch(e) { /* presence is best effort */ } }
 async function loadLive() {
   try {
     const data = await api('/live');
     const events = data.events || [];
     document.getElementById('liveTrack').innerHTML = events.map(x => '<div class="live-user"><div class="live-user-art">🎁</div><strong>'+escapeUpgradeText(x.first_name || (x.username ? '@'+x.username : 'Игрок'))+'</strong><span>'+escapeUpgradeText(x.item_name || 'Подарок')+'</span></div>').join('') || '<span class="live-empty">Пока нет открытий</span>';
-    if (data.online_count !== undefined) document.getElementById('onlineCount').textContent = data.online_count + ' в сети';
+    document.getElementById('onlineCount').textContent = events.length ? events.length + ' событий' : 'в сети';
   } catch(e) { console.warn('LIVE unavailable', e); }
 }
 document.getElementById('profileAvatarBtn')?.addEventListener('click', () => document.querySelector('[data-tab="profile"]')?.click());
@@ -469,7 +450,6 @@ document.getElementById('topupBtn')?.addEventListener('click', () => toast('По
 
 
 // ====================== Inventory ======================
-document.getElementById('inventoryFilters')?.addEventListener('click', event => { const btn=event.target.closest('[data-filter]'); if(!btn)return; inventoryFilter=btn.dataset.filter; document.querySelectorAll('#inventoryFilters [data-filter]').forEach(x=>x.classList.toggle('active',x===btn)); renderInventory(); });
 async function loadInventory() {
   try {
     const data = await api('/inventory');
@@ -484,40 +464,21 @@ function renderInventory() {
   const grid = document.getElementById('inventoryGrid');
   const count = document.getElementById('invCount');
   count.textContent = `${state.inventory.length} предметов`;
-  const filtered = inventoryFilter === 'all' ? state.inventory : state.inventory.filter(it => inventoryFilter === 'unique' ? (it.case_id === 'unique' || String(it.item_id || '').startsWith('market:')) : inventoryFilter === 'daily' ? it.case_id === 'daily' : it.case_id !== 'unique' && it.case_id !== 'daily' && !String(it.item_id || '').startsWith('market:'));
 
   if (!state.inventory.length) {
     grid.innerHTML = '<div class="empty-state">Пока пусто. Открой кейс!</div>';
     return;
   }
 
-  grid.innerHTML = filtered.map(it => {
+  grid.innerHTML = state.inventory.map(it => {
     const r = state.rarities[it.rarity] || {};
     return `
       <div class="inv-item">
-        <div class="inv-rarity" style="color:${r.color || '#aaa'}">${escapeUpgradeText(r.name || it.rarity)}</div>
-        <div class="inv-name">${escapeUpgradeText(it.item_name)}</div>
-        <div class="inv-item-price">${it.price_stars ? (Number(it.price_stars) / STARS_PER_GRAM).toFixed(2) + ' GRAM' : 'Цена не указана'}</div>
-        <div class="inv-item-actions"><button class="btn secondary inv-exchange" data-id="${it.id}">Улучшить</button><button class="btn secondary inv-sell" data-id="${it.id}" ${Number(it.price_stars || 0) <= 0 ? 'disabled' : ''}>Продать</button></div>
+        <div class="inv-rarity" style="color:${r.color || '#aaa'}">${r.name || it.rarity}</div>
+        <div class="inv-name">${it.item_name}</div>
       </div>
     `;
-  }).join('') || '<div class="empty-state">В этой категории пока пусто</div>';
-  grid.querySelectorAll('.inv-exchange').forEach(btn => btn.addEventListener('click', () => {
-    document.querySelector('[data-tab="upgrade"]')?.click();
-    setTimeout(() => { upgradeState.selectedInvId = Number(btn.dataset.id); updateUpgradeUI(); }, 80);
-  }));
-  grid.querySelectorAll('.inv-sell').forEach(btn => btn.addEventListener('click', async () => {
-    if (!confirm('Продать подарок за указанную стоимость в GRAM?')) return;
-    btn.disabled = true;
-    try {
-      const result = await api('/inventory/sell', { inv_id: Number(btn.dataset.id) });
-      state.user.balance = result.new_balance;
-      updateBalanceUI(result.new_balance);
-      toast('Продано за ' + Number(result.payout).toFixed(2) + ' GRAM');
-      await loadInventory();
-      if (document.getElementById('tab-profile')?.classList.contains('active')) loadProfile();
-    } catch (e) { toast(e.message || 'Не удалось продать', true); btn.disabled = false; }
-  }));
+  }).join('');
 }
 
 // ====================== Gift / Wallet / TON Connect ======================
@@ -635,26 +596,17 @@ async function loadAdmin() {
     document.getElementById('statOpens').textContent = stats.opens;
     document.getElementById('statBalance').textContent = stats.total_balance;
 
-    const casesData = await fetch(`${API_BASE}/api/cases`).then(r => r.json());
-    renderAdminGiftChoices();
-    const editor = document.getElementById('adminCasePrices');
-    if (editor) editor.innerHTML = (casesData.cases || []).map(c => `<div class="admin-case-price"><span>${escapeUpgradeText(c.name)}</span><input type="number" min="0.01" step="0.01" data-case-id="${escapeUpgradeText(c.id)}" value="${Number(c.price).toFixed(2)}"><button class="btn secondary" data-save-case="${escapeUpgradeText(c.id)}">Сохранить</button></div>`).join('');
-    editor?.querySelectorAll('[data-save-case]').forEach(btn => btn.addEventListener('click', async () => { const input=editor.querySelector(`[data-case-id="${btn.dataset.saveCase}"]`); try { await api('/admin/set-case-price',{case_id:btn.dataset.saveCase,price:Number(input.value)}); const current=state.cases.find(x=>String(x.id)===String(btn.dataset.saveCase)); if(current)current.price=Number(input.value); renderCases(); toast('Цена кейса обновлена'); } catch(e) { toast(e.message,true); } }));
     const usersData = await api('/admin/users');
     const list = document.getElementById('adminUsersList');
     list.innerHTML = (usersData.users || []).map(u => `
-      <button type="button" class="user-row admin-user-pick" data-user-id="${u.user_id}" data-balance="${Number(u.balance)}">
-        <span><span>${escapeUpgradeText(u.first_name || (u.username ? '@' + u.username : '—'))}</span><small class="user-id">${u.user_id}</small></span>
-        <strong>${Number(u.balance).toFixed(2)} GRAM</strong>
-        <span class="user-pick-hint">Выбрать</span>
-      </button>
+      <div class="user-row">
+        <div>
+          <div>${u.first_name || u.username || '—'}</div>
+          <div class="user-id">${u.user_id}</div>
+        </div>
+        <div style="font-family:var(--mono)">${Number(u.balance).toFixed(1)}</div>
+      </div>
     `).join('');
-    list.querySelectorAll('[data-user-id]').forEach(row => row.addEventListener('click', () => {
-      document.getElementById('adminUserId').value = row.dataset.userId;
-      document.getElementById('adminBalance').value = Number(row.dataset.balance).toFixed(2);
-      document.getElementById('adminUserId').scrollIntoView({behavior:'smooth',block:'center'});
-      toast('Пользователь выбран для изменения баланса');
-    }));
   } catch (e) {
     console.error(e);
   }
@@ -669,7 +621,6 @@ document.getElementById('setBalanceBtn').addEventListener('click', async () => {
   }
   try {
     await api('/admin/set-balance', { user_id: uid, balance: bal });
-    state.user && Number(state.user.user_id) === uid && (state.user.balance = bal, updateBalanceUI(bal));
     toast(`Баланс ${uid} = ${bal}`);
     loadAdmin();
   } catch (e) {
@@ -677,36 +628,7 @@ document.getElementById('setBalanceBtn').addEventListener('click', async () => {
   }
 });
 
-
-// Admin case builder uses only gifts returned by Telegram/market catalogs.
-function renderAdminGiftChoices() {
-  const box = document.getElementById('adminCaseGiftList');
-  if (!box) return;
-  const gifts = [...(state.regularGifts || []), ...(state.uniqueGifts || [])];
-  if (!gifts.length) { box.textContent = 'Каталог подарков сейчас недоступен'; return; }
-  box.innerHTML = gifts.map(g => `<label class="admin-gift-option"><input type="checkbox" value="${escapeUpgradeText(g.id)}"><span>${escapeUpgradeText(g.name)}</span><small>${g.price_stars ? (Number(g.price_stars) / STARS_PER_GRAM).toFixed(2) + ' GRAM' : (g.market_price_gram ? Number(g.market_price_gram).toFixed(2) + ' GRAM' : '')}</small></label>`).join('');
-}
-document.getElementById('createCaseBtn')?.addEventListener('click', async () => {
-  const gift_ids = [...document.querySelectorAll('#adminCaseGiftList input:checked')].map(x => x.value);
-  const payload = {
-    case_id: document.getElementById('newCaseId').value.trim(),
-    name: document.getElementById('newCaseName').value.trim(),
-    description: document.getElementById('newCaseDescription').value.trim(),
-    price: Number(document.getElementById('newCasePrice').value),
-    image: document.getElementById('newCaseImage').value.trim() || '🎁',
-    gift_ids
-  };
-  try {
-    const result = await api('/admin/create-case', payload);
-    toast('Кейс «' + result.case.name + '» создан');
-    const casesRes = await fetch(API_BASE + '/api/cases');
-    const casesData = await casesRes.json();
-    state.cases = casesData.cases || [];
-    renderCases();
-    loadAdmin();
-  } catch (e) { toast(e.message || 'Не удалось создать кейс', true); }
-});
-\n// ====================== Start ======================
+// ====================== Start ======================
 init();
 
 // ====================== Daily ======================
@@ -751,31 +673,13 @@ async function loadTasks() {
     list.innerHTML = (data.tasks || []).map(function(t) {
       var btn = t.claimed
         ? '<button class="btn secondary" disabled style="padding:6px 12px;font-size:12px">✓</button>'
-        : t.id === 'invite'
-          ? '<button class="btn secondary" style="padding:6px 12px;font-size:11px" onclick="shareReferral()">Поделиться</button>' + (t.available ? '<button class="btn primary" style="padding:6px 12px;font-size:12px" onclick="claimTask(\'' + t.id + '\')">Забрать</button>' : '')
-          : !t.available
-            ? '<button class="btn secondary" disabled style="padding:6px 12px;font-size:11px">Недоступно</button>'
-            : '<button class="btn primary" style="padding:6px 12px;font-size:12px" onclick="claimTask(\'' + t.id + '\')">Забрать</button>';
-      return '<div class="task-card"><div class="task-info"><div class="task-title">' + escapeUpgradeText(t.title) + '</div><div class="task-desc">' + escapeUpgradeText(t.reason || t.desc) + '</div></div><div class="task-reward">+' + t.reward + ' GRAM</div>' + btn + '</div>';
+        : '<button class="btn primary" style="padding:6px 12px;font-size:12px" onclick="claimTask(\'' + t.id + '\')">Забрать</button>';
+      return '<div class="task-card"><div class="task-info"><div class="task-title">' + t.title + '</div><div class="task-desc">' + t.desc + '</div></div><div class="task-reward">+' + t.reward + ' GRAM</div>' + btn + '</div>';
     }).join('');
   } catch (e) { console.error(e); }
 }
 
-
-function shareReferral() {
-  const uid = Number(state.user?.user_id || 0);
-  if (!uid) { toast('Не удалось получить ID пользователя', true); return; }
-  const link = 'https://t.me/TonGiftapp_bot?start=ref_' + uid;
-  const text = 'Заходи в TonGift — открывай кейсы с подарками Telegram!';
-  if (tg?.openTelegramLink) {
-    tg.openTelegramLink('https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(text));
-  } else if (navigator.share) {
-    navigator.share({ title: 'TonGift', text, url: link }).catch(() => {});
-  } else {
-    navigator.clipboard?.writeText(link).then(() => toast('Реферальная ссылка скопирована')).catch(() => toast(link));
-  }
-}
-\nasync function claimTask(taskId) {
+async function claimTask(taskId) {
   try {
     const res = await api('/claim-task', { task_id: taskId });
     state.user.balance = res.new_balance;
