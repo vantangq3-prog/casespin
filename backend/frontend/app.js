@@ -129,10 +129,34 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
     if (btn.dataset.tab === 'inventory') loadInventory();
     if (btn.dataset.tab === 'admin') loadAdmin();
     if (btn.dataset.tab === 'tasks') loadTasks();
-    if (btn.dataset.tab === 'upgrade') loadUpgrade();
+    if (btn.dataset.tab === 'upgrade') {
+      document.getElementById('gamesLobby')?.removeAttribute('hidden');
+      document.getElementById('upgradePlayScreen')?.setAttribute('hidden', '');
+      startGameCardSpin();
+    }
     if (btn.dataset.tab === 'cases') { loadDailyStatus(); loadLive(); }
     if (btn.dataset.tab === 'profile') { loadProfile(); updateProfileBonusUI(); }
   });
+});
+
+
+// ====================== Games lobby ======================
+let gameCardSpinTimer = null;
+function startGameCardSpin() {
+  const ring = document.querySelector('.feature-orbit');
+  if (ring) ring.classList.add('is-spinning');
+}
+document.getElementById('openUpgradeGame')?.addEventListener('click', () => {
+  haptic('medium');
+  document.getElementById('gamesLobby')?.setAttribute('hidden', '');
+  document.getElementById('upgradePlayScreen')?.removeAttribute('hidden');
+  loadUpgrade();
+});
+document.getElementById('upgradeBackBtn')?.addEventListener('click', () => {
+  if (upgradeState.isSpinning) return toast('Дождись завершения апгрейда');
+  document.getElementById('upgradePlayScreen')?.setAttribute('hidden', '');
+  document.getElementById('gamesLobby')?.removeAttribute('hidden');
+  startGameCardSpin();
 });
 
 // ====================== Cases ======================
