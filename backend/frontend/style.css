@@ -1350,3 +1350,210 @@ body {
   border-color: #168de2;
   box-shadow: 0 0 0 1px rgba(22,141,226,.35);
 }
+
+
+/* TonGift visual refresh: graphite, sage and warm brass */
+:root {
+  --bg: #151713;
+  --bg-elevated: #1b1e18;
+  --bg-card: #22261f;
+  --bg-hover: #2b3026;
+  --border: #343a2e;
+  --border-light: #4a5540;
+  --text: #eeeede;
+  --text-secondary: #b7b9a7;
+  --text-muted: #858a78;
+  --accent: #87976a;
+  --accent-2: #a4ad7c;
+  --success: #9baa70;
+  --danger: #c87568;
+  --gold: #d6b879;
+}
+#app { background: linear-gradient(180deg,#1d211a 0%,#151713 48%); }
+.header {
+  background: rgba(21,23,19,.94);
+  border-bottom-color: #343a2e;
+}
+.logo {
+  background: none;
+  color: #e8e7d8;
+  -webkit-text-fill-color: currentColor;
+}
+.logo span { color: #a9b18a; }
+.balance-box {
+  background: #252a20;
+  border-color: #4b5540;
+}
+.balance-value { color: #d6b879; }
+.nav-btn.active {
+  background: #65764d;
+  color: #fff;
+  box-shadow: none;
+}
+.daily-banner,
+.result-card,
+.upgrade-panel {
+  background: #252a21;
+  border-color: #4a5540;
+}
+.daily-banner::before { background: radial-gradient(circle at 50% 0%,rgba(151,166,111,.13),transparent 65%); }
+.case-card {
+  background: #22261f;
+  border-color: #343a2e;
+  box-shadow: none;
+}
+.case-card:hover { border-color: #697957; box-shadow: 0 5px 16px rgba(0,0,0,.18); }
+.case-price {
+  background: rgba(135,151,106,.16);
+  color: #c4d09e;
+}
+.btn.primary {
+  background: #718257;
+  color: #fff;
+  box-shadow: none;
+}
+.btn.primary:active { background: #5e7047; }
+.modal-content {
+  background: #20241d;
+  border-color: #414938;
+}
+.roulette-window { background: #171a15; border-color: #414938; }
+.roulette-pointer {
+  background: #c7b17e;
+  box-shadow: 0 0 8px rgba(199,177,126,.45);
+}
+.roulette-pointer::before { border-top-color: #c7b17e; }
+.result-icon {
+  background: #65764d;
+  box-shadow: none;
+}
+.inv-item,.upgrade-item,.task-card,.settings-list,.stat-card {
+  background: #22261f;
+  border-color: #383e31;
+}
+.task-reward,.stat-value,.highlight-gram { color: #d6b879; }
+.gift-card {
+  background: #292e23;
+  border-color: #65764d;
+}
+.gift-glow { background: linear-gradient(135deg,rgba(135,151,106,.18),rgba(214,184,121,.08)); }
+.gift-content { background: rgba(20,23,18,.62); }
+.gift-step,.wallet-status { background: #191d17; border-color: #3a4132; }
+.step-num { background: #718257; }
+.toast {
+  background: #65764d;
+  box-shadow: 0 6px 18px rgba(0,0,0,.28);
+}
+.toast.error { background: #a9574d; }
+
+/* Upgrade screen: calmer olive/graphite surfaces; keep the blue win sector and white pointer */
+.upgrade-screen {
+  --up-blue: #87976a;
+  --up-cyan: #b7c28f;
+  --up-violet: #87976a;
+  background:
+    radial-gradient(ellipse at 50% 18%,rgba(135,151,106,.10),transparent 43%),
+    linear-gradient(180deg,#191d17 0%,#151813 55%,#141611 100%);
+}
+.upgrade-screen::before { border-color: rgba(150,166,116,.12); box-shadow: 0 0 55px rgba(100,120,70,.06); }
+.upgrade-screen::after { border-color: rgba(174,151,102,.12); }
+.upgrade-top-icons span {
+  background: #252a21;
+  border-color: #3b4333;
+  box-shadow: none;
+}
+.dial {
+  background:
+    radial-gradient(circle at center,#20271d 0 57%,transparent 58%),
+    conic-gradient(from -90deg,#303a28,#68794d 22%,#3b4630 48%,#252b20 72%,#68794d 88%,#303a28);
+  box-shadow: 0 0 0 7px #171b14,0 0 0 9px rgba(135,151,106,.22),0 0 34px rgba(0,0,0,.34),inset 0 0 35px rgba(0,0,0,.65);
+}
+.dial::before {
+  border-color: rgba(176,190,139,.24);
+  box-shadow: inset 0 0 18px rgba(135,151,106,.07);
+}
+.dial-tick { background: rgba(186,194,158,.42); }
+.dial-tick.major { background: #c0c99d; }
+.dial-inner {
+  background: radial-gradient(circle at 50% 28%,#303a29,#171c14 72%);
+  border-color: rgba(151,169,112,.25);
+  box-shadow: inset 0 0 30px rgba(0,0,0,.6);
+}
+.dial-label { color: #e0e3d1; }
+.chance-text { color: #b8bca9; }
+.chance-text span { color: #d6b879; text-shadow: none; }
+.sel-card {
+  background: linear-gradient(145deg,#292f24,#1d221a);
+  border-color: #424b37;
+  box-shadow: 0 5px 16px rgba(0,0,0,.18);
+}
+#stakeCard { border-bottom-color: #87976a; }
+#targetCard { border-bottom-color: #b69a64; }
+.sel-card:hover,.sel-card.active {
+  border-color: #87976a;
+  box-shadow: 0 0 14px rgba(135,151,106,.12);
+}
+.sel-title { color: #a8b095; }
+.sel-plus {
+  background: rgba(135,151,106,.12);
+  border-color: rgba(160,178,122,.35);
+  color: #c0cc9a;
+}
+.sel-hint { color: #929985; }
+.sel-arrow { color: #c3ad78; text-shadow: none; }
+.sel-item-name { color: #eeeede; }
+.sel-item-price { color: #d6b879; }
+.multi-btn {
+  background: #252a21;
+  border-color: #414938;
+  color: #d0d2c2;
+}
+.multi-btn.active {
+  background: #65764d;
+  border-color: #87976a;
+  box-shadow: none;
+}
+.multi-btn.gift { background: #2a3023; }
+.multi-btn.all { background: #4d5e3b; }
+.multi-toggle {
+  background: #303a27;
+  border-color: #68794d;
+  color: #d2dcb2;
+}
+.balance-chip {
+  background: #242a20;
+  border-color: #46513a;
+  color: #d6b879;
+}
+.amount-box { background: rgba(35,41,31,.88); border-color: #3d4633; }
+.amount-box input[type=range] { accent-color: #87976a; }
+.amount-hint { color: #9ba18c; }
+.upgrade-btn {
+  background: linear-gradient(180deg,#30382a,#22291e);
+  border-color: #4b5840;
+  color: #c4c9b4;
+}
+.upgrade-btn:not(:disabled) {
+  background: #65764d;
+  border-color: #87976a;
+  box-shadow: 0 6px 18px rgba(0,0,0,.24);
+}
+.gift-upgrade-overlay { background: rgba(10,12,9,.84); }
+.gift-upgrade-modal {
+  background: #20261c;
+  border-color: #586847;
+  box-shadow: 0 18px 55px rgba(0,0,0,.5);
+}
+.gift-picker-head { color: #eeeede; border-bottom-color: #414938; }
+.gift-picker-close { color: #e6e8d9; background: #343d2b; }
+.gift-picker-item {
+  color: #eeeede;
+  background: #292f23;
+  border-color: #424b37;
+}
+.gift-picker-item:active { border-color: #87976a; background: #35432a; }
+.gift-picker-rarity,.gift-picker-section { color: #c0cc9a; }
+.gift-picker-section {
+  background: linear-gradient(90deg,#252e20,#2d3525);
+  border-bottom-color: #4a5540;
+}
