@@ -422,7 +422,7 @@ async def api_upgrade(data: UpgradeRequest):
     user = await get_user(tg_user["id"])
     if user["balance"] < cost:
         # return item
-        await add_to_inventory(tg_user["id"], item["item_id"], item["item_name"], item["rarity"], item.get("case_id") or "upgrade")
+        await add_to_inventory(tg_user["id"], item["item_id"], item["item_name"], item["rarity"], item.get("case_id") or "upgrade", item.get("price_stars"))
         raise HTTPException(400, "Нужно 20 GRAM")
     await update_balance(tg_user["id"], -cost)
     rarity = item["rarity"]
@@ -435,7 +435,7 @@ async def api_upgrade(data: UpgradeRequest):
     if success:
         new_rarity = RARITY_ORDER[idx + 1]
         new_name = item["item_name"] + " ★"
-        await add_to_inventory(tg_user["id"], item["item_id"] + "_up", new_name, new_rarity, "upgrade")
+        await add_to_inventory(tg_user["id"], item["item_id"] + "_up", new_name, new_rarity, "upgrade", item.get("price_stars"))
         info = RARITIES.get(new_rarity, {})
         return {
             "success": True,
