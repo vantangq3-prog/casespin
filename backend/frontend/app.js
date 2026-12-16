@@ -735,15 +735,31 @@ async function loadTasks() {
     list.innerHTML = (data.tasks || []).map(function(t) {
       var btn = t.claimed
         ? '<button class="btn secondary" disabled style="padding:6px 12px;font-size:12px">✓</button>'
-        : !t.available
-          ? '<button class="btn secondary" disabled style="padding:6px 12px;font-size:11px">Недоступно</button>'
-          : '<button class="btn primary" style="padding:6px 12px;font-size:12px" onclick="claimTask(\'' + t.id + '\')">Забрать</button>';
+        : t.id === 'invite'
+          ? '<button class="btn secondary" style="padding:6px 12px;font-size:11px" onclick="shareReferral()">Поделиться</button>' + (t.available ? '<button class="btn primary" style="padding:6px 12px;font-size:12px" onclick="claimTask(\'' + t.id + '\')">Забрать</button>' : '')
+          : !t.available
+            ? '<button class="btn secondary" disabled style="padding:6px 12px;font-size:11px">Недоступно</button>'
+            : '<button class="btn primary" style="padding:6px 12px;font-size:12px" onclick="claimTask(\'' + t.id + '\')">Забрать</button>';
       return '<div class="task-card"><div class="task-info"><div class="task-title">' + escapeUpgradeText(t.title) + '</div><div class="task-desc">' + escapeUpgradeText(t.reason || t.desc) + '</div></div><div class="task-reward">+' + t.reward + ' GRAM</div>' + btn + '</div>';
     }).join('');
   } catch (e) { console.error(e); }
 }
 
-async function claimTask(taskId) {
+
+function shareReferral() {
+  const uid = Number(state.user?.user_id || 0);
+  if (!uid) { toast('Не удалось получить ID пользователя', true); return; }
+  const link = 'https://t.me/TonGiftapp_bot?start=ref_' + uid;
+  const text = 'Заходи в TonGift — открывай кейсы с подарками Telegram!';
+  if (tg?.openTelegramLink) {
+    tg.openTelegramLink('https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(text));
+  } else if (navigator.share) {
+    navigator.share({ title: 'TonGift', text, url: link }).catch(() => {});
+  } else {
+    navigator.clipboard?.writeText(link).then(() => toast('Реферальная ссылка скопирована')).catch(() => toast(link));
+  }
+}
+\nasync function claimTask(taskId) {
   try {
     const res = await api('/claim-task', { task_id: taskId });
     state.user.balance = res.new_balance;
