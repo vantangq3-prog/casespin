@@ -624,6 +624,7 @@ async function loadAdmin() {
     document.getElementById('statBalance').textContent = stats.total_balance;
 
     const casesData = await fetch(`${API_BASE}/api/cases`).then(r => r.json());
+    renderAdminGiftChoices();
     const editor = document.getElementById('adminCasePrices');
     if (editor) editor.innerHTML = (casesData.cases || []).map(c => `<div class="admin-case-price"><span>${escapeUpgradeText(c.name)}</span><input type="number" min="0.01" step="0.01" data-case-id="${escapeUpgradeText(c.id)}" value="${Number(c.price).toFixed(2)}"><button class="btn secondary" data-save-case="${escapeUpgradeText(c.id)}">Сохранить</button></div>`).join('');
     editor?.querySelectorAll('[data-save-case]').forEach(btn => btn.addEventListener('click', async () => { const input=editor.querySelector(`[data-case-id="${btn.dataset.saveCase}"]`); try { await api('/admin/set-case-price',{case_id:btn.dataset.saveCase,price:Number(input.value)}); toast('Цена кейса обновлена'); } catch(e) { toast(e.message,true); } }));
@@ -659,7 +660,36 @@ document.getElementById('setBalanceBtn').addEventListener('click', async () => {
   }
 });
 
-// ====================== Start ======================
+
+// Admin case builder uses only gifts returned by Telegram/market catalogs.
+function renderAdminGiftChoices() {
+  const box = document.getElementById('adminCaseGiftList');
+  if (!box) return;
+  const gifts = [...(state.regularGifts || []), ...(state.uniqueGifts || [])];
+  if (!gifts.length) { box.textContent = 'Каталог подарков сейчас недоступен'; return; }
+  box.innerHTML = gifts.map(g => `<label class="admin-gift-option"><input type="checkbox" value="${escapeUpgradeText(g.id)}"><span>${escapeUpgradeText(g.name)}</span><small>${g.price_stars ? (Number(g.price_stars) / STARS_PER_GRAM).toFixed(2) + ' GRAM' : (g.market_price_gram ? Number(g.market_price_gram).toFixed(2) + ' GRAM' : '')}</small></label>`).join('');
+}
+document.getElementById('createCaseBtn')?.addEventListener('click', async () => {
+  const gift_ids = [...document.querySelectorAll('#adminCaseGiftList input:checked')].map(x => x.value);
+  const payload = {
+    case_id: document.getElementById('newCaseId').value.trim(),
+    name: document.getElementById('newCaseName').value.trim(),
+    description: document.getElementById('newCaseDescription').value.trim(),
+    price: Number(document.getElementById('newCasePrice').value),
+    image: document.getElementById('newCaseImage').value.trim() || '🎁',
+    gift_ids
+  };
+  try {
+    const result = await api('/admin/create-case', payload);
+    toast('Кейс «' + result.case.name + '» создан');
+    const casesRes = await fetch(API_BASE + '/api/cases');
+    const casesData = await casesRes.json();
+    state.cases = casesData.cases || [];
+    renderCases();
+    loadAdmin();
+  } catch (e) { toast(e.message || 'Не удалось создать кейс', true); }
+});
+\n// ====================== Start ======================
 init();
 
 // ====================== Daily ======================
