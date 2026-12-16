@@ -426,7 +426,6 @@ async def api_open_case(data: OpenCaseRequest):
                 slug = result_id.split(":", 1)[1]
                 result["slug"] = slug
                 result["kind"] = "unique"
-                result["image_url"] = "https://fragment.com/file/gifts/" + slug + "/thumb.webp"
             results.append(result)
         await db.execute("UPDATE users SET balance = balance - ?, updated_at = CURRENT_TIMESTAMP WHERE user_id = ?", (total, tg_user["id"]))
         await db.execute(
