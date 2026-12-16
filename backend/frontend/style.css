@@ -2919,3 +2919,12 @@ html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
   .game-feature-card { width:94%; }
   .game-feature-art { height:56vw; min-height:180px; }
 }
+
+
+/* Vector icons for case catalog and case contents */
+.case-icon-art { display:grid; place-items:center; }
+.case-vector-icon { width:64%; height:64%; display:block; overflow:visible; filter:drop-shadow(0 5px 12px rgba(0,152,234,.28)); }
+.case-strip-item .case-vector-icon { width:30px; height:30px; }
+.case-prize-art .case-vector-icon { width:48px; height:48px; }
+#modalCaseEmoji .case-vector-icon { width:82px; height:82px; }
+.case-prize-art { display:grid; place-items:center; }
