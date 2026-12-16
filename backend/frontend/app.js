@@ -426,6 +426,8 @@ async function loadProfile() {
     const data = await api('/profile');
     const u = data.user || {};
     const display = u.first_name || (u.username ? '@' + u.username : 'Пользователь');
+    const avatar = document.getElementById('profileAvatar');
+    if (avatar) avatar.textContent = (u.first_name || u.username || '👤').slice(0,1).toUpperCase();
     document.getElementById('profileName').textContent = display;
     document.getElementById('profileHandle').textContent = u.username ? '@' + u.username : 'TonGift';
     document.getElementById('profileBalance').textContent = Number(u.balance || 0).toFixed(2) + ' GRAM';
@@ -469,7 +471,7 @@ function renderInventory() {
   const grid = document.getElementById('inventoryGrid');
   const count = document.getElementById('invCount');
   count.textContent = `${state.inventory.length} предметов`;
-  const filtered = inventoryFilter === 'all' ? state.inventory : state.inventory.filter(it => inventoryFilter === 'unique' ? (it.case_id === 'unique' || it.rarity === 'epic' || it.rarity === 'legendary') : it.case_id === inventoryFilter);
+  const filtered = inventoryFilter === 'all' ? state.inventory : state.inventory.filter(it => inventoryFilter === 'unique' ? it.case_id === 'unique' : it.case_id === 'daily');
 
   if (!state.inventory.length) {
     grid.innerHTML = '<div class="empty-state">Пока пусто. Открой кейс!</div>';
@@ -482,13 +484,26 @@ function renderInventory() {
       <div class="inv-item">
         <div class="inv-rarity" style="color:${r.color || '#aaa'}">${escapeUpgradeText(r.name || it.rarity)}</div>
         <div class="inv-name">${escapeUpgradeText(it.item_name)}</div>
-        <div class="inv-item-actions"><button class="btn secondary inv-exchange" data-id="${it.id}">Улучшить</button></div>
+        <div class="inv-item-price">${it.price_stars ? (Number(it.price_stars) / STARS_PER_GRAM).toFixed(2) + ' GRAM' : 'Цена не указана'}</div>
+        <div class="inv-item-actions"><button class="btn secondary inv-exchange" data-id="${it.id}">Улучшить</button><button class="btn secondary inv-sell" data-id="${it.id}" ${Number(it.price_stars || 0) <= 0 ? 'disabled' : ''}>Продать</button></div>
       </div>
     `;
   }).join('') || '<div class="empty-state">В этой категории пока пусто</div>';
   grid.querySelectorAll('.inv-exchange').forEach(btn => btn.addEventListener('click', () => {
     document.querySelector('[data-tab="upgrade"]')?.click();
     setTimeout(() => { upgradeState.selectedInvId = Number(btn.dataset.id); updateUpgradeUI(); }, 80);
+  }));
+  grid.querySelectorAll('.inv-sell').forEach(btn => btn.addEventListener('click', async () => {
+    if (!confirm('Продать подарок за указанную стоимость в GRAM?')) return;
+    btn.disabled = true;
+    try {
+      const result = await api('/inventory/sell', { inv_id: Number(btn.dataset.id) });
+      state.user.balance = result.new_balance;
+      updateBalanceUI(result.new_balance);
+      toast('Продано за ' + Number(result.payout).toFixed(2) + ' GRAM');
+      await loadInventory();
+      if (document.getElementById('tab-profile')?.classList.contains('active')) loadProfile();
+    } catch (e) { toast(e.message || 'Не удалось продать', true); btn.disabled = false; }
   }));
 }
 
@@ -616,10 +631,10 @@ async function loadAdmin() {
     list.innerHTML = (usersData.users || []).map(u => `
       <div class="user-row">
         <div>
-          <div>${u.first_name || u.username || '—'}</div>
+          <div>${escapeUpgradeText(u.first_name || (u.username ? '@' + u.username : '—'))}</div>
           <div class="user-id">${u.user_id}</div>
         </div>
-        <div style="font-family:var(--mono)">${Number(u.balance).toFixed(1)}</div>
+        <div style="font-family:var(--mono)">${Number(u.balance).toFixed(1)} GRAM</div>
       </div>
     `).join('');
   } catch (e) {
