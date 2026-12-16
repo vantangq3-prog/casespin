@@ -10,6 +10,15 @@ RARITIES = {
 }
 
 
+GIFT_PRICES_STARS = {
+    "c1": 15, "p1": 15,   # Heart / Teddy
+    "c2": 25,             # Rose
+    "c3": 50,             # Cake
+    "p4": 100, "l1": 100, # Diamond
+    "p3": 100,            # Ring
+    "p5": 100,            # Trophy
+}
+
 CASES: Dict[str, Dict[str, Any]] = {
     "start": {
         "id": "start",
@@ -101,6 +110,7 @@ def open_case(case_id: str) -> Dict | None:
         "value": rarity_info.get("value", 0),
         "case_id": case_id,
         "case_name": case["name"],
+        "price_stars": GIFT_PRICES_STARS.get(chosen["id"]),
     }
 
 def get_rarity_info():
