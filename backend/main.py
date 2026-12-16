@@ -20,7 +20,7 @@ from database import (
     can_claim_daily, set_daily_claimed, claim_task, get_user_meta,
     remove_inventory_item
 )
-from cases import get_all_cases, get_case, open_case, get_rarity_info, RARITIES
+from cases import get_all_cases, get_case, open_case, get_rarity_info, RARITIES, get_unique_gifts
 from bot import start_bot, ADMIN_IDS, BOT_TOKEN
 import random
 
@@ -65,6 +65,7 @@ class UpgradeBalanceRequest(BaseModel):
 class GiftUpgradeRequest(BaseModel):
     inv_id: int
     multi: float
+    target_id: str | None = None
     initData: str
 
 class TaskClaimRequest(BaseModel):
@@ -157,7 +158,8 @@ async def api_get_user(data: InitData):
 async def api_cases():
     return {
         "cases": get_all_cases(),
-        "rarities": get_rarity_info()
+        "rarities": get_rarity_info(),
+        "unique_gifts": get_unique_gifts()
     }
 
 @app.post("/api/open")
@@ -360,23 +362,32 @@ async def api_upgrade_gift(data: GiftUpgradeRequest):
     for case in get_all_cases():
         for gift in case.get("items", []):
             info = RARITIES.get(gift.get("rarity"), {})
-            value = int(info.get("value", 0))
+            value = int(gift.get("value", info.get("value", 0)))
             if value >= stake_value * multi and value > stake_value:
                 candidates.append({
-                    "id": gift["id"],
-                    "name": gift["name"],
-                    "rarity": gift["rarity"],
+                    "id": gift["id"], "name": gift["name"], "rarity": gift["rarity"],
                     "rarity_name": info.get("name", gift["rarity"]),
-                    "color": info.get("color", "#ffffff"),
-                    "value": value,
-                    "case_id": case["id"],
+                    "color": info.get("color", "#ffffff"), "value": value, "case_id": case["id"],
+                    "kind": "regular",
                 })
+    for gift in get_unique_gifts():
+        info = RARITIES.get(gift.get("rarity"), {})
+        value = int(gift["value"])
+        if value >= stake_value * multi and value > stake_value:
+            candidates.append({
+                "id": gift["id"], "name": gift["name"], "rarity": gift["rarity"],
+                "rarity_name": "Уникальный подарок", "color": info.get("color", "#ffffff"),
+                "value": value, "case_id": "unique", "kind": "unique",
+            })
     if not candidates:
         raise HTTPException(400, "Для этого подарка и множителя пока нет подходящей цели")
 
-    # Keep the actual target identical to the lowest eligible target shown in the UI.
     candidates.sort(key=lambda gift: gift["value"])
-    target = candidates[0]
+    target = next((gift for gift in candidates if str(gift["id"]) == str(data.target_id)), None) if data.target_id else None
+    if data.target_id and not target:
+        raise HTTPException(400, "Выбранная цель недоступна для этой ставки")
+    if not target:
+        target = candidates[0]
     # The selected multiplier controls the real server-side odds in both upgrade modes.
     chance = min(95.0, (1.0 / multi) * 0.92 * 100.0)
     win = random.random() < (chance / 100.0)
