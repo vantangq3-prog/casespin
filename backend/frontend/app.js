@@ -18,6 +18,7 @@ if (tg) {
 }
 
 // ====================== State ======================
+let inventoryFilter = 'all';
 let state = {
   user: null,
   cases: [],
@@ -77,6 +78,8 @@ async function init() {
     state.rarities = casesData.rarities;
     renderCases();
     loadLive();
+    sendPresence();
+    setInterval(sendPresence, 30000);
 
     // Inventory
     await loadInventory();
@@ -433,12 +436,13 @@ async function loadProfile() {
     history.innerHTML = (data.history || []).map(x => '<div class="history-row"><span>🎁 '+escapeUpgradeText(x.item_name || 'Подарок')+'</span><small>'+escapeUpgradeText(x.case_id || 'Кейс')+'</small></div>').join('') || '<div class="empty-state">История пока пуста</div>';
   } catch(e) { toast(e.message || 'Не удалось загрузить профиль', true); }
 }
+async function sendPresence() { try { await api('/presence'); } catch(e) { /* presence is best effort */ } }
 async function loadLive() {
   try {
     const data = await api('/live');
     const events = data.events || [];
     document.getElementById('liveTrack').innerHTML = events.map(x => '<div class="live-user"><div class="live-user-art">🎁</div><strong>'+escapeUpgradeText(x.first_name || (x.username ? '@'+x.username : 'Игрок'))+'</strong><span>'+escapeUpgradeText(x.item_name || 'Подарок')+'</span></div>').join('') || '<span class="live-empty">Пока нет открытий</span>';
-    document.getElementById('onlineCount').textContent = events.length ? events.length + ' событий' : 'в сети';
+    if (data.online_count !== undefined) document.getElementById('onlineCount').textContent = data.online_count + ' в сети';
   } catch(e) { console.warn('LIVE unavailable', e); }
 }
 document.getElementById('profileAvatarBtn')?.addEventListener('click', () => document.querySelector('[data-tab="profile"]')?.click());
@@ -450,6 +454,7 @@ document.getElementById('topupBtn')?.addEventListener('click', () => toast('По
 
 
 // ====================== Inventory ======================
+document.getElementById('inventoryFilters')?.addEventListener('click', event => { const btn=event.target.closest('[data-filter]'); if(!btn)return; inventoryFilter=btn.dataset.filter; document.querySelectorAll('#inventoryFilters [data-filter]').forEach(x=>x.classList.toggle('active',x===btn)); renderInventory(); });
 async function loadInventory() {
   try {
     const data = await api('/inventory');
@@ -464,21 +469,27 @@ function renderInventory() {
   const grid = document.getElementById('inventoryGrid');
   const count = document.getElementById('invCount');
   count.textContent = `${state.inventory.length} предметов`;
+  const filtered = inventoryFilter === 'all' ? state.inventory : state.inventory.filter(it => inventoryFilter === 'unique' ? (it.case_id === 'unique' || it.rarity === 'epic' || it.rarity === 'legendary') : it.case_id === inventoryFilter);
 
   if (!state.inventory.length) {
     grid.innerHTML = '<div class="empty-state">Пока пусто. Открой кейс!</div>';
     return;
   }
 
-  grid.innerHTML = state.inventory.map(it => {
+  grid.innerHTML = filtered.map(it => {
     const r = state.rarities[it.rarity] || {};
     return `
       <div class="inv-item">
-        <div class="inv-rarity" style="color:${r.color || '#aaa'}">${r.name || it.rarity}</div>
-        <div class="inv-name">${it.item_name}</div>
+        <div class="inv-rarity" style="color:${r.color || '#aaa'}">${escapeUpgradeText(r.name || it.rarity)}</div>
+        <div class="inv-name">${escapeUpgradeText(it.item_name)}</div>
+        <div class="inv-item-actions"><button class="btn secondary inv-exchange" data-id="${it.id}">Улучшить</button></div>
       </div>
     `;
-  }).join('');
+  }).join('') || '<div class="empty-state">В этой категории пока пусто</div>';
+  grid.querySelectorAll('.inv-exchange').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelector('[data-tab="upgrade"]')?.click();
+    setTimeout(() => { upgradeState.selectedInvId = Number(btn.dataset.id); updateUpgradeUI(); }, 80);
+  }));
 }
 
 // ====================== Gift / Wallet / TON Connect ======================
@@ -596,6 +607,10 @@ async function loadAdmin() {
     document.getElementById('statOpens').textContent = stats.opens;
     document.getElementById('statBalance').textContent = stats.total_balance;
 
+    const casesData = await fetch(`${API_BASE}/api/cases`).then(r => r.json());
+    const editor = document.getElementById('adminCasePrices');
+    if (editor) editor.innerHTML = (casesData.cases || []).map(c => `<div class="admin-case-price"><span>${escapeUpgradeText(c.name)}</span><input type="number" min="0.01" step="0.01" data-case-id="${escapeUpgradeText(c.id)}" value="${Number(c.price).toFixed(2)}"><button class="btn secondary" data-save-case="${escapeUpgradeText(c.id)}">Сохранить</button></div>`).join('');
+    editor?.querySelectorAll('[data-save-case]').forEach(btn => btn.addEventListener('click', async () => { const input=editor.querySelector(`[data-case-id="${btn.dataset.saveCase}"]`); try { await api('/admin/set-case-price',{case_id:btn.dataset.saveCase,price:Number(input.value)}); toast('Цена кейса обновлена'); } catch(e) { toast(e.message,true); } }));
     const usersData = await api('/admin/users');
     const list = document.getElementById('adminUsersList');
     list.innerHTML = (usersData.users || []).map(u => `
