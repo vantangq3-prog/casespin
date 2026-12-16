@@ -2485,7 +2485,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-#app { isolation: isolate; overflow: clip; }
+#app { isolation: auto; overflow: visible !important; }
 .header { gap: 9px; }
 .header-back, .avatar-btn {
   flex: 0 0 auto;
@@ -2696,3 +2696,48 @@ input, select, textarea { min-height: 44px; }
   .bottom-nav .nav-btn { min-width: 59px; padding-left: 8px; padding-right: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .bottom-nav .nav-btn { transition:none; } }
+
+
+/* Hotfix: keep the app content visible and prevent the bottom bar becoming a full-screen layer. */
+html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
+#app {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  height: auto;
+  overflow: visible !important;
+  isolation: auto !important;
+}
+.main { display: block; min-height: 1px; padding-bottom: 104px; }
+.tab { display: none; }
+.tab.active { display: block !important; }
+.bottom-nav {
+  position: fixed !important;
+  inset: auto auto calc(12px + env(safe-area-inset-bottom)) 50% !important;
+  transform: translateX(-50%) !important;
+  display: inline-flex !important;
+  width: max-content !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: 76px !important;
+  max-width: calc(100vw - 24px) !important;
+  padding: 5px !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 20px !important;
+}
+.bottom-nav .nav-btn {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: 54px !important;
+  min-height: 54px !important;
+  max-height: 54px !important;
+  min-width: 62px !important;
+  padding: 6px 10px !important;
+  margin: 0 !important;
+}
+.modal:not(.open) { display: none !important; }
