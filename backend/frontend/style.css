@@ -2741,3 +2741,23 @@ html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
   margin: 0 !important;
 }
 .modal:not(.open) { display: none !important; }
+
+/* TON game screen — purple and gold medallion inspired by the supplied reference */
+.upgrade-game-heading { width:100%; display:flex; flex-direction:column; align-items:center; gap:4px; padding:3px 0 0; text-align:center; }
+.upgrade-game-kicker { color:#8e91c7; font-size:9px; font-weight:800; letter-spacing:3px; }
+.upgrade-game-heading strong { color:#f5f2ff; font-size:22px; line-height:1.1; letter-spacing:1.8px; text-shadow:0 0 22px rgba(139,113,255,.35); }
+.upgrade-game-heading > span:last-child { color:#8f98bd; font-size:11px; }
+.upgrade-screen .dial-wrap { margin-top:8px; }
+.upgrade-screen .dial {
+  width:min(74vw,260px); height:min(74vw,260px); border:5px solid #f6d46b;
+  background:radial-gradient(circle at 34% 23%,rgba(255,255,255,.16),transparent 25%),radial-gradient(circle at 50% 50%,#30247a 0%,#171746 60%,#090e27 100%);
+  box-shadow:0 0 0 4px #241e53,0 0 0 7px #c99e3e,0 0 0 10px rgba(255,220,117,.25),0 0 34px rgba(255,198,75,.32),0 18px 42px rgba(0,0,0,.52),inset 0 0 28px rgba(255,255,255,.10);
+}
+.upgrade-screen .dial::before { content:""; position:absolute; inset:9px; border-radius:50%; border:1px solid rgba(255,221,130,.65); box-shadow:inset 0 0 0 5px rgba(8,10,35,.28),0 0 18px rgba(255,215,100,.18); pointer-events:none; z-index:4; }
+.upgrade-screen .dial-inner { inset:31px; background:radial-gradient(circle at 38% 28%,rgba(116,102,255,.45),transparent 38%),radial-gradient(circle,#29216f 0%,#14143d 72%,#0c102c 100%); border:1px solid rgba(159,151,255,.55); box-shadow:inset 0 0 26px rgba(0,0,0,.5),0 0 22px rgba(92,75,220,.25); }
+.upgrade-screen .dial-ton-logo { width:88px; height:88px; margin-bottom:8px; border:4px solid #f2cf65; background:linear-gradient(145deg,#27206c,#11143d); box-shadow:0 0 0 4px rgba(255,219,119,.18),0 7px 22px rgba(0,0,0,.45),0 0 25px rgba(0,152,234,.25); filter:none; }
+.upgrade-screen .dial-ton-logo svg { width:68%; height:68%; filter:drop-shadow(0 2px 6px rgba(0,152,234,.35)); }
+.upgrade-screen .dial-label { color:#d6d2ff; font-size:12px; font-weight:700; text-shadow:0 1px 5px rgba(0,0,0,.7); }
+.upgrade-screen .dial-tick { background:rgba(215,204,255,.48); }
+.upgrade-screen .dial-tick.major { background:#ffe08a; }
+@media (max-width:380px) { .upgrade-screen .dial-inner { inset:28px; } .upgrade-screen .dial-ton-logo { width:76px; height:76px; } }
