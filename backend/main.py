@@ -641,6 +641,7 @@ async def api_profile(data: InitData):
 async def api_live(data: InitData):
     get_user_from_init(data.initData)
     db = await get_db()
+    await db.execute("CREATE TABLE IF NOT EXISTS online_sessions (user_id INTEGER PRIMARY KEY, seen_at TEXT NOT NULL)")
     async with db.execute("SELECT o.item_name, o.opened_at, u.username, u.first_name FROM opens o LEFT JOIN users u ON u.user_id=o.user_id ORDER BY o.opened_at DESC LIMIT 25") as c:
         rows = [dict(row) for row in await c.fetchall()]
     async with db.execute("SELECT COUNT(*) AS n FROM online_sessions WHERE seen_at >= datetime('now', '-90 seconds')") as c:
