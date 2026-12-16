@@ -363,7 +363,6 @@ async def api_open_case(data: OpenCaseRequest):
                 raise HTTPException(500, "Ошибка открытия кейса")
             results.append(result)
         await db.execute("UPDATE users SET balance = balance - ?, updated_at = CURRENT_TIMESTAMP WHERE user_id = ?", (total, tg_user["id"]))
-        await db.execute("INSERT INTO transactions(user_id,amount,description) VALUES(?,?,?)", (tg_user["id"], -total, f"Открытие кейса «{case['name']}» ×{quantity}"))
         for result in results:
             await db.execute(
                 "INSERT INTO inventory (user_id,item_id,item_name,rarity,price_stars,case_id) VALUES (?,?,?,?,?,?)",
@@ -781,7 +780,17 @@ async def api_profile(data: InitData):
         opens_count = (await c.fetchone())["n"]
     async with db.execute("SELECT COUNT(*) AS n FROM inventory WHERE user_id = ?", (tg_user["id"],)) as c:
         items_count = (await c.fetchone())["n"]
-    async with db.execute("SELECT amount, description, created_at FROM transactions WHERE user_id = ? ORDER BY created_at DESC, id DESC LIMIT 20", (tg_user["id"],)) as c:
+    async with db.execute("""
+        SELECT amount, description, created_at FROM (
+            SELECT amount, description, created_at, id AS sort_id
+            FROM transactions WHERE user_id = ?
+            UNION ALL
+            SELECT -cost AS amount, 'Кейс ' || case_id || ': ' || item_name AS description,
+                   opened_at AS created_at, id AS sort_id
+            FROM opens WHERE user_id = ?
+        )
+        ORDER BY created_at DESC, sort_id DESC LIMIT 20
+    """, (tg_user["id"], tg_user["id"])) as c:
         history = [dict(row) for row in await c.fetchall()]
     await db.close()
     return {"user": {"username": user.get("username"), "first_name": user.get("first_name"), "balance": user.get("balance", 0)}, "opens": opens_count, "items": items_count, "wins": None, "history": history}
