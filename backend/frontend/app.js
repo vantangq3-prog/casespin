@@ -620,7 +620,8 @@ function getEligibleUpgradeTargets() {
   const regular = (state.regularGifts || []).map(g => ({ ...g, value: Number(g.price_stars || 0), kind: 'regular' }))
     .filter(g => g.value >= minValue && g.value > stakeValue)
     .sort((a,b) => Number(a.price_stars)-Number(b.price_stars));
-  const unique = (state.uniqueGifts || []).map(g => ({ ...g, kind: 'unique' }))
+  const unique = (state.uniqueGifts || []).map(g => ({ ...g, value: Number(g.value_stars || (Number(g.market_price_gram || 0) / 9)), kind: 'unique' }))
+    .filter(g => g.value >= minValue)
     .sort((a,b) => Number(a.market_price_gram)-Number(b.market_price_gram));
   regular.sort((a,b) => a.value-b.value);
   return [...regular, ...unique];
@@ -643,7 +644,10 @@ function updateUpgradeUI() {
   });
 
   const chanceEl = document.getElementById('chanceValue');
-  const chance = (gramMode || (stake && target)) ? Math.min(95, (100 / upgradeState.multi) * 0.92) : 0;
+  const stakeValue = stake ? (RARITY_VALUES[stake.rarity] || 0) : 0;
+  const targetValue = target ? Number(target.value || target.price_stars || target.value_stars || 0) : 0;
+  const chance = gramMode ? Math.min(95, (100 / upgradeState.multi) * 0.92)
+    : (stake && target && targetValue > 0 ? Math.min(95, 92 * stakeValue / targetValue) : 0);
   const dialEl = document.querySelector('.dial');
   if (dialEl) {
     const safeChance = Math.max(0, Math.min(100, chance));
