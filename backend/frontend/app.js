@@ -164,7 +164,7 @@ function renderCases() {
   const grid = document.getElementById('casesGrid');
   grid.innerHTML = state.cases.map(c => `
     <div class="case-card" data-id="${escapeUpgradeText(c.id)}" role="button" tabindex="0">
-      <div class="case-emoji">${escapeUpgradeText(c.image || '📦')}</div>
+      <div class="case-emoji case-icon-art" aria-hidden="true">${caseIconSvg(c.name, c.image)}</div>
       <div class="case-name">${escapeUpgradeText(c.name)}</div>
       <div class="case-desc">${escapeUpgradeText(c.description || '')}</div>
       <div class="case-card-meta">${(c.items || []).length} призов</div>
@@ -184,8 +184,21 @@ function renderCases() {
   });
 }
 
+function caseIconSvg(name, fallback = '') {
+  const value = String(name || '').toLowerCase();
+  let art = '<path d="M12 3 21 8v8l-9 5-9-5V8l9-5Z"/><path d="m3 8 9 5 9-5M12 13v8M8 5l9 5"/>';
+  if (/heart|серд|люб/.test(value)) art = '<path d="M20.8 8.8c0 5-8.8 11-8.8 11s-8.8-6-8.8-11A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.8 2.8Z"/>';
+  else if (/rose|роз|цвет|flower|букет/.test(value)) art = '<path d="M12 20v-8m0 2c-5 0-7-3-7-6 4 0 7 2 7 6Zm0-3c0-4 3-7 7-7 0 4-2 7-7 7Zm0-2c-4-1-5-4-4-7 4 1 6 3 4 7Z"/>';
+  else if (/diamond|брилл|алмаз/.test(value)) art = '<path d="m3 8 4-5h10l4 5-9 13L3 8Z"/><path d="M3 8h18M7 3l5 18 5-18M7 3l-4 5m14-5 4 5"/>';
+  else if (/ring|кольц/.test(value)) art = '<circle cx="12" cy="14" r="7"/><path d="m9 6 3-3 3 3-3 3-3-3Z"/>';
+  else if (/cake|торт/.test(value)) art = '<path d="M4 12h16v8H4zM4 12c0-2 2-3 4-2 2-2 6-2 8 0 2-1 4 0 4 2M8 4v3m4-4v4m4-3v3"/>';
+  else if (/trophy|куб|champ|побед/.test(value)) art = '<path d="M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4m-4 1v4m-4 3h8"/>';
+  else if (/bear|мишка|teddy/.test(value)) art = '<circle cx="7" cy="6" r="3"/><circle cx="17" cy="6" r="3"/><circle cx="12" cy="12" r="8"/><circle cx="9" cy="11" r="1"/><circle cx="15" cy="11" r="1"/><path d="M10 15q2 2 4 0"/>';
+  else if (/snow|снег|зим|ice/.test(value)) art = '<path d="M12 2v20M4 7l16 10M20 7 4 17M8 4l4 3 4-3M8 20l4-3 4 3"/>';
+  return '<svg viewBox="0 0 24 24" class="case-vector-icon" aria-hidden="true" focusable="false"><defs><linearGradient id="caseIconGradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#70d7ff"/><stop offset="1" stop-color="#8374ff"/></linearGradient></defs><g fill="url(#caseIconGradient)" fill-opacity=".2" stroke="url(#caseIconGradient)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+art+'</g></svg>';
+}
 function giftEmoji(name) {
-  return String(name || '').trim().split(' ')[0] || '🎁';
+  return caseIconSvg(name);
 }
 
 function renderCaseStrip() {
@@ -215,7 +228,7 @@ function openCaseModal(caseId) {
   state.caseStripIndex = 0;
   renderCaseStrip();
 
-  document.getElementById('modalCaseEmoji').textContent = c.image || '📦';
+  document.getElementById('modalCaseEmoji').innerHTML = caseIconSvg(c.name, c.image);
   document.getElementById('modalCaseName').textContent = c.name;
   document.getElementById('modalCaseDesc').textContent = c.description || '';
   const prizesEl = document.getElementById('casePrizes');
