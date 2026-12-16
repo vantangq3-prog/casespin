@@ -58,7 +58,14 @@
               <div class="dial-ticks" id="dialTicks"></div>
               <div class="dial-inner">
                 <div class="dial-center">
-                  <div class="dial-plus">+</div>
+                  <div class="dial-ton-logo" role="img" aria-label="TON">
+                    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                      <circle cx="24" cy="24" r="24" fill="#0098EA"/>
+                      <path d="M11 14.5 24 8l13 6.5-13 25-13-25Z" fill="#fff"/>
+                      <path d="M11 14.5h26L24 22 11 14.5Z" fill="#0098EA"/>
+                      <path d="M24 22v17.5" stroke="#0098EA" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                  </div>
                   <div class="dial-label" id="dialLabel">Выберите цель</div>
                 </div>
               </div>
@@ -73,7 +80,7 @@
               <div class="sel-title">Ваш скин</div>
               <div class="sel-body" id="stakeBody">
                 <div class="sel-plus">+</div>
-                <div class="sel-hint">Выбрать<br>скины или ₽</div>
+                <div class="sel-hint">Выбрать<br>сумму GRAM</div>
               </div>
             </div>
             <div class="sel-arrow">→</div>
@@ -98,7 +105,7 @@
 
           <div class="multi-active-row">
             <button class="multi-toggle active" id="multiToggle">× Множитель</button>
-            <div class="balance-chip">₽ <span id="stakeAmountDisplay">0</span></div>
+            <div class="balance-chip">GRAM <span id="stakeAmountDisplay">0</span></div>
           </div>
 
           <!-- Amount slider / input -->
