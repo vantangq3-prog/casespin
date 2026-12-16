@@ -12,11 +12,11 @@ RARITIES = {
 
 GIFT_PRICES_STARS = {
     "c1": 15, "c4": 15, "p1": 15,   # Heart / Teddy
-    "c2": 25,             # Rose
-    "c3": 50,             # Cake
-    "p4": 100, "l1": 100, # Diamond
-    "p3": 100,            # Ring
-    "p5": 100,            # Trophy
+    "c2": 25, "c5": 25,         # Rose / Gift
+    "c3": 50, "c6": 50,        # Cake / Flowers
+    "p4": 100, "l1": 100,      # Diamond
+    "p3": 100,                 # Ring
+    "p5": 100,                 # Cup
 }
 
 CASES: Dict[str, Dict[str, Any]] = {
@@ -31,8 +31,8 @@ CASES: Dict[str, Dict[str, Any]] = {
             {"id": "c2", "name": "🌹 Rose", "rarity": "common"},
             {"id": "c3", "name": "🎂 Cake", "rarity": "common"},
             {"id": "c4", "name": "🧸 Teddy", "rarity": "uncommon"},
-            {"id": "c5", "name": "🍾 Champagne", "rarity": "uncommon"},
-            {"id": "c6", "name": "💎 Gem", "rarity": "rare"},
+            {"id": "c5", "name": "🎁 Подарок", "rarity": "uncommon"},
+            {"id": "c6", "name": "💐 Цветы", "rarity": "rare"},
         ]
     },
     "premium": {
@@ -46,7 +46,7 @@ CASES: Dict[str, Dict[str, Any]] = {
             {"id": "p2", "name": "🚀 Rocket", "rarity": "uncommon"},
             {"id": "p3", "name": "💍 Ring", "rarity": "uncommon"},
             {"id": "p4", "name": "💎 Diamond", "rarity": "rare"},
-            {"id": "p5", "name": "🏆 Trophy", "rarity": "rare"},
+            {"id": "p5", "name": "🏆 Кубок", "rarity": "rare"},
             {"id": "p6", "name": "👑 Crown", "rarity": "epic"},
             {"id": "p7", "name": "⭐ Star", "rarity": "legendary"},
         ]
