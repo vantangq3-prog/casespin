@@ -374,8 +374,11 @@ async def api_upgrade_gift(data: GiftUpgradeRequest):
     if not candidates:
         raise HTTPException(400, "Для этого подарка и множителя пока нет подходящей цели")
 
-    target = random.choice(candidates)
-    chance = min(95.0, (stake_value / target["value"]) * 0.92 * 100.0)
+    # Keep the actual target identical to the lowest eligible target shown in the UI.
+    candidates.sort(key=lambda gift: gift["value"])
+    target = candidates[0]
+    # The selected multiplier controls the real server-side odds in both upgrade modes.
+    chance = min(95.0, (1.0 / multi) * 0.92 * 100.0)
     win = random.random() < (chance / 100.0)
 
     consumed = await remove_inventory_item(tg_user["id"], data.inv_id)
