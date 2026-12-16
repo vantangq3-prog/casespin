@@ -475,23 +475,69 @@ async function loadInventory() {
 function renderInventory() {
   const grid = document.getElementById('inventoryGrid');
   const count = document.getElementById('invCount');
-  count.textContent = `${state.inventory.length} предметов`;
-
-  if (!state.inventory.length) {
-    grid.innerHTML = '<div class="empty-state">Пока пусто. Открой кейс!</div>';
+  const filter = state.inventoryFilter || 'all';
+  const allItems = state.inventory || [];
+  const visible = allItems.filter(item => {
+    const unique = String(item.item_id || '').startsWith('market:');
+    if (filter === 'unique') return unique;
+    if (filter === 'daily') return item.case_id === 'daily';
+    if (filter === 'regular') return !unique && item.case_id !== 'daily';
+    return true;
+  });
+  count.textContent = `${visible.length} из ${allItems.length} предметов`;
+  document.querySelectorAll('#inventoryFilters [data-filter]').forEach(button => {
+    button.classList.toggle('active', button.dataset.filter === filter);
+  });
+  if (!visible.length) {
+    grid.innerHTML = allItems.length
+      ? '<div class="empty-state">В этой категории пока нет подарков.</div>'
+      : '<div class="empty-state">Пока пусто. Открой кейс!</div>';
     return;
   }
-
-  grid.innerHTML = state.inventory.map(it => {
-    const r = state.rarities[it.rarity] || {};
+  grid.innerHTML = visible.map(item => {
+    const rarity = state.rarities[item.rarity] || {};
+    const stars = Number(item.price_stars || 0);
+    const payout = stars > 0 ? (stars / STARS_PER_GRAM).toFixed(2) : null;
     return `
       <div class="inv-item">
-        <div class="inv-rarity" style="color:${r.color || '#aaa'}">${r.name || it.rarity}</div>
-        <div class="inv-name">${it.item_name}</div>
+        <div class="inv-rarity" style="color:${rarity.color || '#aaa'}">${escapeUpgradeText(rarity.name || item.rarity)}</div>
+        <div class="inv-art">${escapeUpgradeText(giftEmoji(item.item_name))}</div>
+        <div class="inv-name">${escapeUpgradeText(item.item_name)}</div>
+        <div class="inv-price">${stars > 0 ? stars + ' ⭐' : 'Цена не указана'}</div>
+        ${payout ? `<button class="btn secondary inv-sell-btn" data-inv-id="${Number(item.id)}">Продать · ${payout} GRAM</button>` : '<div class="inv-no-price">Продажа недоступна</div>'}
       </div>
     `;
   }).join('');
+  grid.querySelectorAll('.inv-sell-btn').forEach(button => {
+    button.addEventListener('click', () => sellInventoryItem(Number(button.dataset.invId), button));
+  });
 }
+
+async function sellInventoryItem(invId, button) {
+  if (!Number.isInteger(invId) || invId <= 0) return;
+  button.disabled = true;
+  try {
+    const result = await api('/inventory/sell', { inv_id: invId });
+    state.user = state.user || {};
+    state.user.balance = result.new_balance;
+    updateBalanceUI(result.new_balance);
+    toast(`Продано за ${Number(result.payout).toFixed(2)} GRAM`);
+    haptic('medium');
+    await loadInventory();
+    if (document.querySelector('[data-tab="profile"]')?.classList.contains('active')) loadProfile();
+  } catch (error) {
+    button.disabled = false;
+    toast(error.message || 'Не удалось продать подарок', true);
+  }
+}
+
+// Inventory category filters
+document.querySelectorAll('#inventoryFilters [data-filter]').forEach(button => {
+  button.addEventListener('click', () => {
+    state.inventoryFilter = button.dataset.filter || 'all';
+    renderInventory();
+  });
+});
 
 // ====================== Gift / Wallet / TON Connect ======================
 function initTonConnect() {
