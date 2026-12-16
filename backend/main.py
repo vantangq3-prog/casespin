@@ -19,7 +19,7 @@ from database import (
     set_wallet, add_to_inventory, get_inventory, get_stats,
     admin_set_balance, get_all_users,
     can_claim_daily, set_daily_claimed, claim_task, get_user_meta,
-    remove_inventory_item
+    remove_inventory_item, get_db
 )
 from cases import get_all_cases, get_case, open_case, get_rarity_info, RARITIES
 from bot import start_bot, ADMIN_IDS, BOT_TOKEN
@@ -576,6 +576,33 @@ async def api_upgrade_balance(data: UpgradeBalanceRequest):
             "chance": round(chance * 100, 1),
             "new_balance": new_bal
         }
+
+
+
+@app.post("/api/profile")
+async def api_profile(data: InitData):
+    tg_user = get_user_from_init(data.initData)
+    user = await get_user(tg_user["id"])
+    if not user:
+        raise HTTPException(404, "User not found")
+    db = await get_db()
+    async with db.execute("SELECT COUNT(*) AS n FROM opens WHERE user_id = ?", (tg_user["id"],)) as c:
+        opens_count = (await c.fetchone())["n"]
+    async with db.execute("SELECT COUNT(*) AS n FROM inventory WHERE user_id = ?", (tg_user["id"],)) as c:
+        items_count = (await c.fetchone())["n"]
+    async with db.execute("SELECT item_name, case_id, opened_at, cost FROM opens WHERE user_id = ? ORDER BY opened_at DESC LIMIT 20", (tg_user["id"],)) as c:
+        history = [dict(row) for row in await c.fetchall()]
+    await db.close()
+    return {"user": {"username": user.get("username"), "first_name": user.get("first_name"), "balance": user.get("balance", 0)}, "opens": opens_count, "items": items_count, "wins": None, "history": history}
+
+@app.post("/api/live")
+async def api_live(data: InitData):
+    get_user_from_init(data.initData)
+    db = await get_db()
+    async with db.execute("SELECT o.item_name, o.opened_at, u.username, u.first_name FROM opens o LEFT JOIN users u ON u.user_id=o.user_id ORDER BY o.opened_at DESC LIMIT 25") as c:
+        rows = [dict(row) for row in await c.fetchall()]
+    await db.close()
+    return {"events": rows}
 
 # Раздача фронтенда (если хочешь всё в одном)
 _base = os.path.dirname(__file__)
