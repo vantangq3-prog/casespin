@@ -200,6 +200,7 @@ function caseIconSvg(name, fallback = '') {
 
 function uniqueGiftImageMarkup(gift, className = 'unique-gift-image') {
   if (!gift) return '';
+  if (gift.image_url) return '<img class="' + className + '" src="' + API_BASE + gift.image_url + '" alt="' + String(gift.name || 'Подарок').replace(/[&<>\"']/g, '') + '" loading="lazy">';
   const id = String(gift.id || gift.item_id || '');
   const slug = String(gift.slug || (id.startsWith('market:') ? id.slice(7) : '')).toLowerCase();
   if (!slug || !/^[a-z0-9-]+$/.test(slug)) return '';
