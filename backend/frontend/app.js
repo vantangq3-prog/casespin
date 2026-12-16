@@ -623,6 +623,9 @@ function getGiftTargetPreview() {
 function updateUpgradeUI() {
   const stake = getSelectedGift();
   const target = getGiftTargetPreview();
+  const gramMode = upgradeState.mode === 'gram';
+  const slider = document.getElementById('stakeSlider');
+  const gramAmount = Math.max(10, Number(slider?.value || 100));
   document.querySelectorAll('.multi-btn[data-multi]').forEach(btn => {
     const val = Number(btn.dataset.multi);
     btn.classList.toggle('active', Number.isFinite(val) && val === upgradeState.multi);
@@ -630,14 +633,12 @@ function updateUpgradeUI() {
 
   const chanceEl = document.getElementById('chanceValue');
   if (chanceEl) {
-    const chance = stake && target
-      ? Math.min(95, (RARITY_VALUES[stake.rarity] / target.value) * 92)
-      : 0;
+    const chance = gramMode ? (100 / upgradeState.multi) * 0.92 : (stake && target ? Math.min(95, (RARITY_VALUES[stake.rarity] / target.value) * 92) : 0);
     chanceEl.textContent = chance ? chance.toFixed(1) : '0';
   }
 
   const label = document.getElementById('dialLabel');
-  if (label) label.textContent = stake ? `×${upgradeState.multi}` : 'Выберите подарок';
+  if (label) label.textContent = gramMode ? `×${upgradeState.multi}` : (stake ? `×${upgradeState.multi}` : 'Выберите подарок');
 
   const stakeBody = document.getElementById('stakeBody');
   if (stakeBody) {
@@ -654,20 +655,20 @@ function updateUpgradeUI() {
   }
 
   const amountDisp = document.getElementById('stakeAmountDisplay');
-  if (amountDisp) amountDisp.textContent = stake ? (RARITY_VALUES[stake.rarity] || 0) : '—';
+  if (amountDisp) amountDisp.textContent = gramMode ? gramAmount : (stake ? (RARITY_VALUES[stake.rarity] || 0) : '—');
 
   const sliderBox = document.querySelector('.amount-box');
-  if (sliderBox) sliderBox.style.display = 'none';
+  if (sliderBox) sliderBox.style.display = gramMode ? 'block' : 'none';
   const chip = document.querySelector('.balance-chip');
-  if (chip) chip.innerHTML = stake ? 'СТАВКА: <span id="stakeAmountDisplay">' + (RARITY_VALUES[stake.rarity] || 0) + '</span>' : 'ВЫБЕРИ ПОДАРОК';
+  if (chip) chip.innerHTML = gramMode ? 'СТАВКА: <span id="stakeAmountDisplay">' + gramAmount + '</span> GRAM' : (stake ? 'СТАВКА: <span id="stakeAmountDisplay">' + (RARITY_VALUES[stake.rarity] || 0) + '</span>' : 'ВЫБЕРИ ПОДАРОК');
 
   const btn = document.getElementById('doUpgradeBtn');
   const btnText = document.getElementById('upgradeBtnText');
-  const canPlay = !!stake && !!target && !upgradeState.isSpinning;
+  const canPlay = (gramMode ? gramAmount >= 10 : (!!stake && !!target)) && !upgradeState.isSpinning;
   if (btn) btn.disabled = !canPlay;
   if (btnText) {
     btnText.innerHTML = canPlay
-      ? `Апгрейд подарка<br><small>шанс ${document.getElementById('chanceValue')?.textContent || '0'}%</small>`
+      ? (gramMode ? `Поставить ${gramAmount} GRAM<br><small>выигрыш ${Math.round(gramAmount * upgradeState.multi * 100) / 100} GRAM · шанс ${document.getElementById('chanceValue')?.textContent || '0'}%</small>` : `Апгрейд подарка<br><small>шанс ${document.getElementById('chanceValue')?.textContent || '0'}%</small>`)
       : '<span>Выбери подарок и множитель</span>';
   }
 }
