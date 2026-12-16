@@ -281,7 +281,7 @@
       </div>
 
       <div class="case-prizes-wrap">
-        <div class="case-prizes-heading"><span>СОДЕРЖИМОЕ КЕЙСА</span><span>ШАНС</span></div>
+        <div class="case-prizes-heading"><span>ЧТО МОЖЕТ ВЫПАСТЬ</span><span>${' '}</span></div>
         <div id="casePrizes" class="case-prizes"></div>
       </div>
 
@@ -294,13 +294,15 @@
       </div>
 
       <!-- Result -->
-      <div class="result-card" id="resultCard" style="display:none">
+      <div class="result-card case-result" id="resultCard" style="display:none">
         <div class="result-rarity" id="resultRarity"></div>
         <div class="result-name" id="resultName"></div>
-        <div class="result-label">Выпало</div>
+        <div class="result-label">Добавлено в инвентарь</div>
+        <div class="result-gift-art" id="resultGiftArt" aria-label="Выпавший подарок"></div>
       </div>
 
-      <button class="btn primary full" id="openCaseBtn">Открыть кейс</button>
+      <button class="btn primary full" id="openCaseBtn">Открыть за 0 GRAM</button>
+      <button class="btn primary full" id="doneCaseBtn" style="display:none">Готово</button>
       <button class="btn secondary full" id="openAgainBtn" style="display:none">Открыть ещё</button>
     </div>
   </div>
@@ -308,6 +310,6 @@
   <!-- Toast -->
   <div id="toast" class="toast"></div>
 
-  <script src="app.js?v=20261216-rubup-cases"></script>
+  <script src="app.js?v=20261216-case-flow-final"></script>
 </body>
 </html>
