@@ -706,6 +706,19 @@ function openGiftPicker() {
 async function loadUpgrade() {
   await loadInventory();
   buildDialTicks();
+  upgradeState.selectedInvId=null; upgradeState.multi=3; upgradeState.isSpinning=false; upgradeState.mode='gift';
+  const screen=document.querySelector('.upgrade-screen');
+  if(screen&&!document.getElementById('upgradeModeSwitch')) { const mode=document.createElement('div'); mode.id='upgradeModeSwitch'; mode.className='multi-row'; mode.innerHTML='<button type="button" class="multi-btn active" id="giftModeBtn">🎁 Подарок</button><button type="button" class="multi-btn" id="gramModeBtn">💎 Ставка GRAM</button>'; screen.insertBefore(mode,document.querySelector('.upgrade-selectors')); }
+  const giftBtn=document.getElementById('giftModeBtn'), gramBtn=document.getElementById('gramModeBtn');
+  const setMode=mode=>{ upgradeState.mode=mode; const sel=document.querySelector('.upgrade-selectors'); if(sel) sel.style.display=mode==='gram'?'none':'flex'; const box=document.querySelector('.amount-box'); if(box) box.style.display=mode==='gram'?'block':'none'; if(giftBtn) giftBtn.classList.toggle('active',mode==='gift'); if(gramBtn) gramBtn.classList.toggle('active',mode==='gram'); const hint=document.querySelector('.amount-hint'); if(hint) hint.textContent='Ставка от 10 GRAM · выигрыш зависит от множителя'; updateUpgradeUI(); };
+  if(giftBtn) giftBtn.onclick=()=>setMode('gift'); if(gramBtn) gramBtn.onclick=()=>setMode('gram');
+  document.querySelectorAll('.multi-btn[data-multi]').forEach(btn=>{btn.onclick=()=>{const v=Number(btn.dataset.multi); if(!GIFT_MULTIPLIERS.includes(v))return; upgradeState.multi=v; updateUpgradeUI(); haptic('light');};});
+  const slider=document.getElementById('stakeSlider'); if(slider){slider.min='10';slider.max='5000';slider.step='10';slider.value='100';slider.oninput=updateUpgradeUI;}
+  const card=document.getElementById('stakeCard'); if(card)card.onclick=openGiftPicker; const play=document.getElementById('doUpgradeBtn'); if(play)play.onclick=performUpgrade;
+  const old=document.querySelector('.multi-btn[data-multi="gift"]'); if(old)old.style.display='none'; const all=document.getElementById('allSkinsBtn'); if(all)all.style.display='none'; const toggle=document.getElementById('multiToggle'); if(toggle)toggle.style.display='none'; updateUpgradeUI();
+}
+  await loadInventory();
+  buildDialTicks();
   upgradeState.selectedInvId = null;
   upgradeState.multi = 3;
   upgradeState.isSpinning = false;
@@ -736,11 +749,11 @@ async function loadUpgrade() {
 
 async function performUpgrade() {
   if (upgradeState.isSpinning) return;
-  if (!getSelectedGift()) {
+  if (upgradeState.mode !== 'gram' && !getSelectedGift()) {
     toast('Сначала выбери подарок', true);
     return;
   }
-  if (!getGiftTargetPreview()) {
+  if (upgradeState.mode !== 'gram' && !getGiftTargetPreview()) {
     toast('Для этого множителя нет подходящего подарка', true);
     return;
   }
@@ -755,10 +768,7 @@ async function performUpgrade() {
 
   try {
     // Win/loss and inventory changes are decided only by the backend.
-    const result = await api('/upgrade_gift', {
-      inv_id: upgradeState.selectedInvId,
-      multi: upgradeState.multi
-    });
+    const slider=document.getElementById('stakeSlider'); const amount=Math.max(10,Number(slider&&slider.value||100)); const result=upgradeState.mode==='gram' ? await api('/upgrade_balance',{amount:amount,multi:upgradeState.multi}) : await api('/upgrade_gift',{inv_id:upgradeState.selectedInvId,multi:upgradeState.multi});
 
     const duration = 2200;
     const start = performance.now();
@@ -774,13 +784,14 @@ async function performUpgrade() {
         requestAnimationFrame(spinFrame);
       } else {
         if (result.win) {
-          toast(`🎉 Выиграл ${result.target.name}!`);
+          toast(upgradeState.mode==='gram' ? '🎉 Выигрыш '+result.payout+' GRAM!' : '🎉 Выиграл '+result.target.name+'!');
           haptic('rigid');
         } else {
           toast('Не повезло — подарок проигран');
           haptic('light');
         }
-        upgradeState.selectedInvId = null;
+        if(upgradeState.mode!=='gram') upgradeState.selectedInvId=null;
+        if(result.new_balance!==undefined){state.user.balance=result.new_balance;updateBalanceUI(result.new_balance);}
         loadInventory();
       }
     }
