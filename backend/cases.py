@@ -11,7 +11,7 @@ RARITIES = {
 
 
 GIFT_PRICES_STARS = {
-    "c1": 15, "p1": 15,   # Heart / Teddy
+    "c1": 15, "c4": 15, "p1": 15,   # Heart / Teddy
     "c2": 25,             # Rose
     "c3": 50,             # Cake
     "p4": 100, "l1": 100, # Diamond
