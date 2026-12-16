@@ -574,15 +574,15 @@ async function claimTask(taskId) {
 setTimeout(function() { try { loadDailyStatus(); } catch(e) {} }, 800);
 
 
-// ========== UPGRADE (RubUP / MoonUp style) ==========
+// ========== GIFT UPGRADE: gift for gift ==========
 let upgradeState = {
-  multi: 4,
-  stakeAmount: 100,
+  multi: 3,
   selectedInvId: null,
   isSpinning: false,
 };
 
-const HOUSE_EDGE = 0.08; // 8% house edge like typical upgraders
+const GIFT_MULTIPLIERS = [1.5, 2, 3, 4, 8];
+const RARITY_VALUES = { common: 5, uncommon: 15, rare: 40, epic: 90, legendary: 200 };
 
 function buildDialTicks() {
   const el = document.getElementById('dialTicks');
@@ -595,132 +595,153 @@ function buildDialTicks() {
   el.innerHTML = html;
 }
 
-function calcChance(multi) {
-  // classic formula: chance ≈ (1 / multi) * (1 - house_edge)
-  const raw = 1 / multi;
-  const chance = Math.max(0.5, Math.min(95, raw * (1 - HOUSE_EDGE) * 100));
-  return Math.round(chance * 10) / 10;
+function escapeUpgradeText(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+}
+
+function getSelectedGift() {
+  return state.inventory.find(x => Number(x.id) === Number(upgradeState.selectedInvId)) || null;
+}
+
+function getGiftTargetPreview() {
+  const stake = getSelectedGift();
+  if (!stake) return null;
+  const stakeValue = RARITY_VALUES[stake.rarity] || 0;
+  const minValue = stakeValue * upgradeState.multi;
+  const possible = [];
+  (state.cases || []).forEach(c => (c.items || []).forEach(g => {
+    const value = RARITY_VALUES[g.rarity] || 0;
+    if (value >= minValue && value > stakeValue) possible.push({ ...g, value });
+  }));
+  if (!possible.length) return null;
+  possible.sort((x, y) => x.value - y.value);
+  return possible[0];
 }
 
 function updateUpgradeUI() {
-  const multi = upgradeState.multi;
-  const chance = calcChance(multi);
-  const chanceEl = document.getElementById('chanceValue');
-  if (chanceEl) chanceEl.textContent = chance;
-
-  // multi buttons
+  const stake = getSelectedGift();
+  const target = getGiftTargetPreview();
   document.querySelectorAll('.multi-btn[data-multi]').forEach(btn => {
-    const m = btn.dataset.multi;
-    btn.classList.toggle('active', String(m) === String(multi));
+    const val = Number(btn.dataset.multi);
+    btn.classList.toggle('active', Number.isFinite(val) && val === upgradeState.multi);
   });
 
-  const amountDisp = document.getElementById('stakeAmountDisplay');
-  if (amountDisp) amountDisp.textContent = upgradeState.stakeAmount;
-
-  const slider = document.getElementById('stakeSlider');
-  if (slider) slider.value = upgradeState.stakeAmount;
-
-  // dial label
-  const label = document.getElementById('dialLabel');
-  if (label) {
-    label.textContent = multi ? `×${multi}` : 'Выберите цель';
+  const chanceEl = document.getElementById('chanceValue');
+  if (chanceEl) {
+    const chance = stake && target
+      ? Math.min(95, (RARITY_VALUES[stake.rarity] / target.value) * 92)
+      : 0;
+    chanceEl.textContent = chance ? chance.toFixed(1) : '0';
   }
 
-  // stake body
+  const label = document.getElementById('dialLabel');
+  if (label) label.textContent = stake ? `×${upgradeState.multi}` : 'Выберите подарок';
+
   const stakeBody = document.getElementById('stakeBody');
   if (stakeBody) {
-    if (upgradeState.selectedInvId) {
-      const item = state.inventory.find(x => x.id === upgradeState.selectedInvId);
-      if (item) {
-        stakeBody.innerHTML = `<div class="sel-item-name">${item.item_name}</div><div class="sel-item-price">${upgradeState.stakeAmount} GRAM</div>`;
-      }
-    } else {
-      stakeBody.innerHTML = `<div class="sel-plus">+</div><div class="sel-hint">Выбрать<br>скины или ₽</div>`;
-    }
+    stakeBody.innerHTML = stake
+      ? `<div class="sel-item-name">${escapeUpgradeText(stake.item_name)}</div><div class="sel-item-price">${escapeUpgradeText(state.rarities?.[stake.rarity]?.name || stake.rarity)}</div>`
+      : '<div class="sel-plus">+</div><div class="sel-hint">Выбрать подарок<br>из инвентаря</div>';
   }
 
-  // target body
   const targetBody = document.getElementById('targetBody');
   if (targetBody) {
-    const targetVal = Math.round(upgradeState.stakeAmount * multi);
-    targetBody.innerHTML = `<div class="sel-item-name">Цель ×${multi}</div><div class="sel-item-price">${targetVal} GRAM</div>`;
+    targetBody.innerHTML = target
+      ? `<div class="sel-item-name">${escapeUpgradeText(target.name)}</div><div class="sel-item-price">от ×${upgradeState.multi} ценности</div>`
+      : '<div class="sel-plus">?</div><div class="sel-hint">Подарок дороже<br>вашей ставки</div>';
   }
 
-  // button state
+  const amountDisp = document.getElementById('stakeAmountDisplay');
+  if (amountDisp) amountDisp.textContent = stake ? (RARITY_VALUES[stake.rarity] || 0) : '—';
+
+  const sliderBox = document.querySelector('.amount-box');
+  if (sliderBox) sliderBox.style.display = 'none';
+  const chip = document.querySelector('.balance-chip');
+  if (chip) chip.innerHTML = stake ? 'СТАВКА: <span id="stakeAmountDisplay">' + (RARITY_VALUES[stake.rarity] || 0) + '</span>' : 'ВЫБЕРИ ПОДАРОК';
+
   const btn = document.getElementById('doUpgradeBtn');
   const btnText = document.getElementById('upgradeBtnText');
-  if (btn && btnText) {
-    const canPlay = upgradeState.stakeAmount >= 10 && state.user && state.user.balance >= upgradeState.stakeAmount;
-    btn.disabled = !canPlay || upgradeState.isSpinning;
-    if (canPlay) {
-      btnText.innerHTML = `Улучшить<br><small>шанс ${chance}%</small>`;
-    } else {
-      btnText.innerHTML = `Улучшить<br><small>недостаточно GRAM</small>`;
-    }
+  const canPlay = !!stake && !!target && !upgradeState.isSpinning;
+  if (btn) btn.disabled = !canPlay;
+  if (btnText) {
+    btnText.innerHTML = canPlay
+      ? `Апгрейд подарка<br><small>шанс ${document.getElementById('chanceValue')?.textContent || '0'}%</small>`
+      : '<span>Выбери подарок и множитель</span>';
   }
+}
+
+function openGiftPicker() {
+  const old = document.getElementById('giftUpgradePicker');
+  if (old) old.remove();
+  const overlay = document.createElement('div');
+  overlay.id = 'giftUpgradePicker';
+  overlay.className = 'gift-upgrade-overlay';
+  const rows = state.inventory.map(item => {
+    const rarity = state.rarities?.[item.rarity]?.name || item.rarity;
+    const value = RARITY_VALUES[item.rarity] || 0;
+    return `<button class="gift-picker-item" data-id="${Number(item.id)}">
+      <span class="gift-picker-name">${escapeUpgradeText(item.item_name)}</span>
+      <span class="gift-picker-rarity">${escapeUpgradeText(rarity)} · ${value} ед.</span>
+    </button>`;
+  }).join('');
+  overlay.innerHTML = `<div class="gift-upgrade-modal">
+    <div class="gift-picker-head"><strong>Выбери подарок для ставки</strong><button class="gift-picker-close" type="button">✕</button></div>
+    <div class="gift-picker-list">${rows || '<div class="gift-picker-empty">Инвентарь пуст. Сначала открой кейс.</div>'}</div>
+  </div>`;
+  document.body.appendChild(overlay);
+  overlay.querySelector('.gift-picker-close').onclick = () => overlay.remove();
+  overlay.addEventListener('click', event => { if (event.target === overlay) overlay.remove(); });
+  overlay.querySelectorAll('.gift-picker-item').forEach(button => {
+    button.onclick = () => {
+      upgradeState.selectedInvId = Number(button.dataset.id);
+      overlay.remove();
+      updateUpgradeUI();
+      haptic('light');
+    };
+  });
 }
 
 async function loadUpgrade() {
   await loadInventory();
   buildDialTicks();
   upgradeState.selectedInvId = null;
-  upgradeState.stakeAmount = 100;
-  upgradeState.multi = 4;
+  upgradeState.multi = 3;
   upgradeState.isSpinning = false;
 
-  // bind multi buttons
   document.querySelectorAll('.multi-btn[data-multi]').forEach(btn => {
     btn.onclick = () => {
-      const m = btn.dataset.multi;
-      if (m === 'gift') {
-        toast('Режим подарков скоро');
-        return;
-      }
-      upgradeState.multi = parseFloat(m) || 4;
+      const value = Number(btn.dataset.multi);
+      if (!GIFT_MULTIPLIERS.includes(value)) return;
+      upgradeState.multi = value;
       updateUpgradeUI();
       haptic('light');
     };
   });
 
-  const slider = document.getElementById('stakeSlider');
-  if (slider) {
-    slider.oninput = () => {
-      upgradeState.stakeAmount = parseInt(slider.value, 10) || 100;
-      updateUpgradeUI();
-    };
-  }
-
-  const doBtn = document.getElementById('doUpgradeBtn');
-  if (doBtn) {
-    doBtn.onclick = () => performUpgrade();
-  }
-
-  // quick stake from inventory click (optional)
   const stakeCard = document.getElementById('stakeCard');
-  if (stakeCard) {
-    stakeCard.onclick = () => {
-      if (!state.inventory.length) {
-        toast('Сначала открой кейс или поставь сумму слайдером');
-        return;
-      }
-      // pick first item as example
-      const item = state.inventory[0];
-      upgradeState.selectedInvId = item.id;
-      upgradeState.stakeAmount = Math.max(10, Math.min(5000, Math.round((state.user?.balance || 100) * 0.2)));
-      updateUpgradeUI();
-      haptic('light');
-    };
-  }
+  if (stakeCard) stakeCard.onclick = openGiftPicker;
+  const doBtn = document.getElementById('doUpgradeBtn');
+  if (doBtn) doBtn.onclick = performUpgrade;
 
+  const oldGift = document.querySelector('.multi-btn[data-multi="gift"]');
+  if (oldGift) oldGift.style.display = 'none';
+  const allBtn = document.getElementById('allSkinsBtn');
+  if (allBtn) allBtn.style.display = 'none';
+  const multiToggle = document.getElementById('multiToggle');
+  if (multiToggle) multiToggle.style.display = 'none';
   updateUpgradeUI();
 }
 
 async function performUpgrade() {
   if (upgradeState.isSpinning) return;
-  const amount = upgradeState.stakeAmount;
-  const multi = upgradeState.multi;
-  if (!state.user || state.user.balance < amount) {
-    toast('Недостаточно GRAM', true);
+  if (!getSelectedGift()) {
+    toast('Сначала выбери подарок', true);
+    return;
+  }
+  if (!getGiftTargetPreview()) {
+    toast('Для этого множителя нет подходящего подарка', true);
     return;
   }
 
@@ -728,81 +749,69 @@ async function performUpgrade() {
   updateUpgradeUI();
   haptic('medium');
 
+  const pointer = document.getElementById('dialPointer');
   const dial = document.querySelector('.dial');
   if (dial) dial.classList.add('spinning');
 
-  // animate pointer spin
-  const pointer = document.getElementById('dialPointer');
-  const chance = calcChance(multi);
-  const win = Math.random() * 100 < chance;
-
-  // visual spin ~2.5s
-  let angle = 0;
-  const duration = 2500;
-  const start = performance.now();
-  const finalAngle = win ? 180 + Math.random() * 40 : 20 + Math.random() * 60; // just visual
-
-  function spinFrame(now) {
-    const t = Math.min(1, (now - start) / duration);
-    const ease = 1 - Math.pow(1 - t, 3);
-    angle = ease * (720 + finalAngle);
-    if (pointer) {
-      pointer.style.transform = `translateX(-50%) rotate(${angle}deg)`;
-      pointer.style.transformOrigin = '50% -110px';
-    }
-    if (t < 1) {
-      requestAnimationFrame(spinFrame);
-    } else {
-      finishUpgrade(win, amount, multi);
-    }
-  }
-  requestAnimationFrame(spinFrame);
-}
-
-async function finishUpgrade(win, amount, multi) {
   try {
-    // call backend — we send amount + multi; backend will deduct and decide
-    const res = await api('/upgrade_balance', {
-      amount: amount,
-      multi: multi,
-      inv_id: upgradeState.selectedInvId || 0
+    // Win/loss and inventory changes are decided only by the backend.
+    const result = await api('/upgrade_gift', {
+      inv_id: upgradeState.selectedInvId,
+      multi: upgradeState.multi
     });
 
-    state.user.balance = res.new_balance;
-    updateBalanceUI(res.new_balance);
-
-    if (res.win) {
-      toast(`🎉 Выигрыш! +${res.payout} GRAM (×${multi})`);
-      haptic('rigid');
-    } else {
-      toast('Не повезло — ставка сгорела');
-      haptic('light');
+    const duration = 2200;
+    const start = performance.now();
+    const finalAngle = result.win ? 180 : 35;
+    function spinFrame(now) {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      if (pointer) {
+        pointer.style.transform = `translateX(-50%) rotate(${eased * (720 + finalAngle)}deg)`;
+        pointer.style.transformOrigin = '50% -110px';
+      }
+      if (t < 1) {
+        requestAnimationFrame(spinFrame);
+      } else {
+        if (result.win) {
+          toast(`🎉 Выиграл ${result.target.name}!`);
+          haptic('rigid');
+        } else {
+          toast('Не повезло — подарок проигран');
+          haptic('light');
+        }
+        upgradeState.selectedInvId = null;
+        loadInventory();
+      }
     }
-  } catch (e) {
-    // fallback local if endpoint not ready yet
-    if (win) {
-      const payout = Math.round(amount * multi);
-      try {
-        // try old endpoint or just update UI optimistically
-        toast(`🎉 Выигрыш! +${payout} GRAM`);
-        state.user.balance = (state.user.balance - amount) + payout;
-        updateBalanceUI(state.user.balance);
-      } catch (_) {}
-    } else {
-      state.user.balance = Math.max(0, state.user.balance - amount);
-      updateBalanceUI(state.user.balance);
-      toast('Не повезло — ставка сгорела');
+    requestAnimationFrame(spinFrame);
+  } catch (error) {
+    toast(error.message || 'Ошибка апгрейда', true);
+    upgradeState.isSpinning = false;
+    if (dial) dial.classList.remove('spinning');
+    if (pointer) {
+      pointer.style.transform = 'translateX(-50%)';
+      pointer.style.transformOrigin = '';
     }
+    updateUpgradeUI();
+    return;
   }
 
-  upgradeState.isSpinning = false;
-  const dial = document.querySelector('.dial');
-  if (dial) dial.classList.remove('spinning');
-  const pointer = document.getElementById('dialPointer');
-  if (pointer) {
-    pointer.style.transform = 'translateX(-50%)';
-    pointer.style.transformOrigin = '';
-  }
-  updateUpgradeUI();
-  loadInventory();
+  // Keep the controls locked until the result animation completes.
+  const waitForAnimation = () => new Promise(resolve => {
+    const check = () => {
+      if (!upgradeState.isSpinning) resolve();
+      else requestAnimationFrame(check);
+    };
+    requestAnimationFrame(check);
+  });
+  setTimeout(() => {
+    upgradeState.isSpinning = false;
+    if (dial) dial.classList.remove('spinning');
+    if (pointer) {
+      pointer.style.transform = 'translateX(-50%)';
+      pointer.style.transformOrigin = '';
+    }
+    updateUpgradeUI();
+  }, 2350);
 }
