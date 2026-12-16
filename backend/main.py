@@ -20,7 +20,7 @@ from database import (
     set_wallet, add_to_inventory, get_inventory, get_stats,
     admin_set_balance, get_all_users,
     can_claim_daily, set_daily_claimed, claim_task, get_user_meta,
-    remove_inventory_item, get_db
+    remove_inventory_item, get_db, get_referral_count
 )
 from cases import get_all_cases, get_case, open_case, get_rarity_info, RARITIES
 from bot import start_bot, ADMIN_IDS, BOT_TOKEN
@@ -559,6 +559,7 @@ async def api_tasks(data: InitData):
     async with db.execute("SELECT COUNT(*) AS n FROM opens WHERE user_id = ?", (tg_user["id"],)) as c:
         opened_count = (await c.fetchone())["n"]
     await db.close()
+    referrals_count = await get_referral_count(tg_user["id"])
     tasks = []
     for t in TASKS:
         done = (f"daily_visit:{date.today().isoformat()}" in claimed) if t["id"] == "daily_visit" else t["id"] in claimed
@@ -570,10 +571,10 @@ async def api_tasks(data: InitData):
         elif t["id"] == "link_wallet" and not (user and user.get("wallet_linked")):
             available = False
             reason = "Сначала привяжи TON-кошелёк"
-        elif t["id"] == "invite":
+        elif t["id"] == "invite" and referrals_count < 1:
             available = False
-            reason = "Реферальная система ещё не подключена"
-        tasks.append({**t, "claimed": done, "available": available, "reason": reason})
+            reason = "Пригласи друга по своей ссылке"
+        tasks.append({**t, "claimed": done, "available": available, "reason": reason, **({"referrals": referrals_count} if t["id"] == "invite" else {})})
     return {"tasks": tasks}
 
 @app.post("/api/claim-task")
@@ -593,8 +594,8 @@ async def api_claim_task(data: TaskClaimRequest):
         user = await get_user(tg_user["id"])
         if not user or not user.get("wallet_linked"):
             raise HTTPException(400, "Сначала привяжи TON-кошелёк")
-    if task["id"] == "invite":
-        raise HTTPException(400, "Реферальная система ещё не подключена")
+    if task["id"] == "invite" and await get_referral_count(tg_user["id"]) < 1:
+        raise HTTPException(400, "Сначала пригласи друга по своей ссылке")
     task_key = f"daily_visit:{date.today().isoformat()}" if data.task_id == "daily_visit" else data.task_id
     ok = await claim_task(tg_user["id"], task_key)
     if not ok:
