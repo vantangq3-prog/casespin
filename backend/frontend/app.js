@@ -143,6 +143,7 @@ function renderCases() {
       <div class="case-emoji">${c.image || '📦'}</div>
       <div class="case-name">${c.name}</div>
       <div class="case-desc">${c.description || ''}</div>
+      <div class="case-card-meta">${(c.items || []).length} призов</div>
       <div class="case-price">${c.price} GRAM</div>
     </div>
   `).join('');
@@ -164,6 +165,31 @@ function openCaseModal(caseId) {
   document.getElementById('modalCaseName').textContent = c.name;
   document.getElementById('modalCaseDesc').textContent = c.description || '';
   document.getElementById('modalCasePrice').textContent = c.price;
+
+  // Показать полный состав кейса и точные шансы, совпадающие с серверным весом выпадения.
+  const prizesEl = document.getElementById('casePrizes');
+  if (prizesEl) {
+    const poolWeight = (c.items || []).reduce((sum, item) => sum + Number(state.rarities[item.rarity]?.weight || 1), 0);
+    const sortedItems = [...(c.items || [])].sort((a, b) =>
+      (Number(state.rarities[b.rarity]?.weight || 1) - Number(state.rarities[a.rarity]?.weight || 1))
+    );
+    prizesEl.innerHTML = sortedItems.map(item => {
+      const weight = Number(state.rarities[item.rarity]?.weight || 1);
+      const chance = poolWeight ? (weight / poolWeight * 100) : 0;
+      const rarity = state.rarities[item.rarity] || {};
+      const priceStars = Number(item.price_stars || 0);
+      const priceText = priceStars > 0
+        ? `<span class="case-prize-price">${(priceStars / 33).toFixed(2)} GRAM</span>`
+        : '';
+      const safeName = String(item.name || 'Подарок').replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+      return `<div class="case-prize-row">
+        <span class="case-prize-dot" style="background:${rarity.color || '#87976a'}"></span>
+        <span class="case-prize-name">${safeName}</span>
+        ${priceText}
+        <span class="case-prize-chance">${chance.toFixed(2)}%</span>
+      </div>`;
+    }).join('');
+  }
 
   document.getElementById('rouletteContainer').style.display = 'none';
   document.getElementById('resultCard').style.display = 'none';
