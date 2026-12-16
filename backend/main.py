@@ -59,6 +59,15 @@ class AdminCasePriceRequest(BaseModel):
     price: float
     initData: str
 
+class AdminCreateCaseRequest(BaseModel):
+    case_id: str
+    name: str
+    description: str = ""
+    price: float
+    image: str = "🎁"
+    gift_ids: list[str]
+    initData: str
+
 class InventorySellRequest(BaseModel):
     inv_id: int
     initData: str
@@ -288,6 +297,18 @@ async def api_cases():
         if row:
             try: case["price"] = float(row["value"])
             except (TypeError, ValueError): pass
+    async with db.execute("SELECT value FROM settings WHERE key LIKE 'custom_case:%' ORDER BY key") as cur:
+        custom_rows = await cur.fetchall()
+    for row in custom_rows:
+        try:
+            custom_case = json.loads(row["value"])
+            async with db.execute("SELECT value FROM settings WHERE key = ?", ("case_price:" + str(custom_case["id"]),)) as cur:
+                override = await cur.fetchone()
+            if override:
+                custom_case["price"] = float(override["value"])
+            cases.append(custom_case)
+        except (ValueError, TypeError, KeyError):
+            continue
     await db.close()
     return {
         "cases": cases,
@@ -303,12 +324,16 @@ async def api_open_case(data: OpenCaseRequest):
     if quantity < 1 or quantity > 5:
         raise HTTPException(400, "Можно открыть от 1 до 5 кейсов за раз")
     case = get_case(data.case_id)
-    if not case:
-        raise HTTPException(404, "Case not found")
-
     db = await get_db()
     try:
         await db.execute("BEGIN IMMEDIATE")
+        if not case:
+            async with db.execute("SELECT value FROM settings WHERE key = ?", ("custom_case:" + str(data.case_id),)) as cur:
+                custom_row = await cur.fetchone()
+            if custom_row:
+                case = json.loads(custom_row["value"])
+        if not case:
+            raise HTTPException(404, "Case not found")
         async with db.execute("SELECT balance FROM users WHERE user_id = ?", (tg_user["id"],)) as cur:
             user = await cur.fetchone()
         if not user:
@@ -321,7 +346,18 @@ async def api_open_case(data: OpenCaseRequest):
             raise HTTPException(400, "Недостаточно GRAM для выбранного количества")
         results = []
         for _ in range(quantity):
-            result = open_case(data.case_id)
+            if str(data.case_id).startswith("custom_"):
+                chosen = random.choice(case["items"])
+                rarity = chosen.get("rarity", "common")
+                rarity_info = RARITIES.get(rarity, RARITIES["common"])
+                result = {
+                    "id": chosen["id"], "name": chosen["name"], "rarity": rarity,
+                    "rarity_name": rarity_info["name"], "color": rarity_info["color"],
+                    "value": rarity_info.get("value", 0), "case_id": data.case_id,
+                    "case_name": case["name"], "price_stars": chosen.get("price_stars")
+                }
+            else:
+                result = open_case(data.case_id)
             if not result:
                 raise HTTPException(500, "Ошибка открытия кейса")
             results.append(result)
@@ -412,6 +448,43 @@ async def api_admin_set_case_price(data: AdminCasePriceRequest):
     await db.execute("INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", ("case_price:" + data.case_id, str(round(data.price, 2))))
     await db.commit(); await db.close()
     return {"success": True, "case_id": data.case_id, "price": round(data.price,2)}
+
+@app.post("/api/admin/create-case")
+async def api_admin_create_case(data: AdminCreateCaseRequest):
+    tg_user = get_user_from_init(data.initData)
+    if tg_user["id"] not in ADMIN_IDS:
+        raise HTTPException(403, "Forbidden")
+    case_id = data.case_id.strip().lower()
+    if not case_id.startswith("custom_") or len(case_id) > 40 or not all(ch.isalnum() or ch == "_" for ch in case_id):
+        raise HTTPException(400, "ID кейса должен начинаться с custom_ и содержать только латинские буквы, цифры и _")
+    if get_case(case_id):
+        raise HTTPException(400, "Такой ID уже занят")
+    if len(data.name.strip()) < 2 or len(data.name) > 40:
+        raise HTTPException(400, "Название должно быть от 2 до 40 символов")
+    if not (0.01 <= data.price <= 1000000):
+        raise HTTPException(400, "Цена должна быть от 0.01 до 1000000 GRAM")
+    selected = list(dict.fromkeys(data.gift_ids or []))
+    if len(selected) < 2 or len(selected) > 100:
+        raise HTTPException(400, "Выбери от 2 до 100 подарков")
+    regular = await get_telegram_regular_gifts()
+    unique = await get_market_unique_gifts()
+    catalog = {str(g["id"]): g for g in regular + unique}
+    missing = [gift_id for gift_id in selected if gift_id not in catalog]
+    if missing:
+        raise HTTPException(400, "Некоторые подарки больше недоступны в каталоге. Обнови страницу.")
+    items = []
+    for gift_id in selected:
+        gift = catalog[gift_id]
+        item = {"id": gift["id"], "name": gift["name"], "rarity": "epic" if gift.get("kind") == "unique" else "common", "price_stars": gift.get("price_stars")}
+        if gift.get("market_price_gram") is not None:
+            item["market_price_gram"] = gift["market_price_gram"]
+        items.append(item)
+    custom_case = {"id": case_id, "name": data.name.strip(), "description": data.description[:100], "price": round(data.price, 2), "image": data.image[:8] or "🎁", "items": items}
+    db = await get_db()
+    await db.execute("INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", ("custom_case:" + case_id, json.dumps(custom_case, ensure_ascii=False)))
+    await db.commit()
+    await db.close()
+    return {"success": True, "case": custom_case}
 
 @app.post("/api/admin/stats")
 async def api_admin_stats(data: InitData):
