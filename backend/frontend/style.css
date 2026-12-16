@@ -1622,3 +1622,91 @@ body {
   text-align: right;
   white-space: nowrap;
 }
+
+
+/* Case opening flow: gift tiles with chance badges and a clear win screen */
+.case-prizes-wrap { margin-top: 12px; }
+.case-prizes-heading { justify-content: flex-start; }
+.case-prizes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  max-height: 270px;
+  overflow-y: auto;
+  padding: 2px 1px 5px;
+}
+.case-prize-tile {
+  position: relative;
+  min-width: 0;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 15px 5px 8px;
+  overflow: hidden;
+  border: 1px solid #3b4432;
+  border-radius: 12px;
+  background: linear-gradient(155deg,#292f24,#1b2019);
+}
+.case-prize-chance {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  z-index: 1;
+  padding: 3px 5px;
+  border-radius: 5px;
+  color: #f0d39a;
+  background: #11150f;
+  border: 1px solid rgba(214,184,121,.28);
+  font-size: 9px;
+  line-height: 1.2;
+  font-weight: 800;
+}
+.case-prize-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 48px;
+  font-size: 34px;
+  line-height: 1;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,.24));
+}
+.case-prize-tile .case-prize-name {
+  width: 100%;
+  text-align: center;
+  font-size: 10px;
+}
+.case-prize-tile .case-prize-price { font-size: 9px; }
+.case-prize-rarity {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+.case-result {
+  margin: 15px 0;
+  padding: 15px 12px 12px;
+  text-align: center;
+}
+.result-gift-art {
+  width: 116px;
+  height: 116px;
+  margin: 12px auto 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  border: 1px solid #65764d;
+  background: radial-gradient(circle at 50% 35%,#3b482d,#20271b 72%);
+  box-shadow: inset 0 0 25px rgba(135,151,106,.13), 0 9px 24px rgba(0,0,0,.22);
+  font-size: 66px;
+}
+#doneCaseBtn { margin-top: 8px; }
+@media (max-width: 360px) {
+  .case-prizes { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
