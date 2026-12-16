@@ -416,6 +416,17 @@ async def api_open_case(data: OpenCaseRequest):
                 result = open_case(data.case_id)
             if not result:
                 raise HTTPException(500, "Ошибка открытия кейса")
+            # Enrich the actual winning item with the same image metadata used by
+            # the gift picker and case-prize preview. The open_case() result can
+            # contain only id/name, so the client otherwise cannot resolve a
+            # Fragment thumbnail for a unique gift.
+            result = dict(result)
+            result_id = str(result.get("id") or result.get("item_id") or "")
+            if result_id.startswith("market:"):
+                slug = result_id.split(":", 1)[1]
+                result["slug"] = slug
+                result["kind"] = "unique"
+                result["image_url"] = "https://fragment.com/file/gifts/" + slug + "/thumb.webp"
             results.append(result)
         await db.execute("UPDATE users SET balance = balance - ?, updated_at = CURRENT_TIMESTAMP WHERE user_id = ?", (total, tg_user["id"]))
         await db.execute(
