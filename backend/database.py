@@ -76,7 +76,7 @@ async def init_db():
         WHEN 'p3' THEN 100 WHEN 'p4' THEN 100
         WHEN 'p5' THEN 100 WHEN 'l1' THEN 100
         ELSE price_stars END
-        WHERE price_stars IS NULL""")
+        WHERE item_id IN ('c1','c2','c3','c4','c5','c6','p1','p3','p4','p5','l1')""")
     await db.commit()
     await db.close()
 
