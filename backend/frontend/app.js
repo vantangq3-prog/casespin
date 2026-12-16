@@ -22,6 +22,7 @@ let state = {
   user: null,
   cases: [],
   uniqueGifts: [],
+  regularGifts: [],
   rarities: {},
   inventory: [],
   currentCase: null,
@@ -69,6 +70,7 @@ async function init() {
     const casesData = await casesRes.json();
     state.cases = casesData.cases;
     state.uniqueGifts = casesData.unique_gifts || [];
+    state.regularGifts = casesData.regular_gifts || [];
     state.rarities = casesData.rarities;
     renderCases();
 
@@ -95,6 +97,8 @@ async function init() {
       const casesRes = await fetch(`${API_BASE}/api/cases`);
       const casesData = await casesRes.json();
       state.cases = casesData.cases;
+      state.regularGifts = casesData.regular_gifts || [];
+      state.uniqueGifts = casesData.unique_gifts || [];
       state.rarities = casesData.rarities;
       renderCases();
     } catch(err) {
@@ -613,11 +617,9 @@ function getEligibleUpgradeTargets() {
   if (!stake) return [];
   const stakeValue = RARITY_VALUES[stake.rarity] || 0;
   const minValue = stakeValue * upgradeState.multi;
-  const regular = [];
-  (state.cases || []).forEach(c => (c.items || []).forEach(g => {
-    const value = Number(g.value || RARITY_VALUES[g.rarity] || 0);
-    if (value >= minValue && value > stakeValue) regular.push({ ...g, value, kind: 'regular' });
-  }));
+  const regular = (state.regularGifts || []).map(g => ({ ...g, value: Number(g.price_stars || 0), kind: 'regular' }))
+    .filter(g => g.value >= minValue && g.value > stakeValue)
+    .sort((a,b) => Number(a.price_stars)-Number(b.price_stars));
   const unique = (state.uniqueGifts || []).map(g => ({ ...g, kind: 'unique' }))
     .sort((a,b) => Number(a.market_price_gram)-Number(b.market_price_gram));
   regular.sort((a,b) => a.value-b.value);
@@ -696,7 +698,7 @@ function openTargetPicker() {
     const rarity = g.kind === 'unique' ? 'Уникальный подарок' : (state.rarities?.[g.rarity]?.name || g.rarity);
     return `<button class="gift-picker-item" data-id="${escapeUpgradeText(g.id)}">
       <span class="gift-picker-name">${escapeUpgradeText(g.name)}</span>
-      <span class="gift-picker-rarity">${escapeUpgradeText(rarity)} · ${g.kind === 'unique' ? Number(g.market_price_gram).toLocaleString('ru-RU') + ' GRAM · Fragment' : Number(g.value).toLocaleString('ru-RU') + ' ед.'}</span>
+      <span class="gift-picker-rarity">${escapeUpgradeText(rarity)} · ${g.kind === 'unique' ? Number(g.market_price_gram).toLocaleString('ru-RU') + ' GRAM · Fragment' : Number(g.price_stars).toLocaleString('ru-RU') + ' ⭐'}</span>
     </button>`;
   }).join('');
   const overlay = document.createElement('div');
