@@ -1282,9 +1282,9 @@ body {
     rgba(72, 91, 126, .28) var(--win-angle, 0deg),
     rgba(72, 91, 126, .28) 360deg
   );
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 13px), #000 calc(100% - 12px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 13px), #000 calc(100% - 12px));
-  filter: drop-shadow(0 0 7px rgba(21, 156, 255, .75));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 43px), #000 calc(100% - 40px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 43px), #000 calc(100% - 40px));
+  filter: drop-shadow(0 0 10px rgba(21, 156, 255, .95)) drop-shadow(0 0 20px rgba(21, 156, 255, .55));
 }
 .upgrade-screen .dial-ticks { z-index: 2; }
 .upgrade-screen .dial-inner { z-index: 3; }
