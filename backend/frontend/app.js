@@ -452,7 +452,7 @@ function showResult(input) {
     `<div class="result-item-line"><span>${escapeUpgradeText(gift.name || 'Подарок')}</span>${items.length > 1 ? `<small>#${index + 1}</small>` : ''}</div>`
   ).join('');
   const art = document.getElementById('resultGiftArt');
-  art.textContent = items.length > 1 ? giftEmoji(item.name) + ` +${items.length - 1}` : giftEmoji(item.name);
+  art.innerHTML = (uniqueGiftImageMarkup(item, 'result-gift-image') || giftEmoji(item.name)) + (items.length > 1 ? `<span class="result-extra-count">+${items.length - 1}</span>` : '');
   art.setAttribute('aria-label', items.map(g => g.name).join(', '));
   const resultLabel = card.querySelector('.result-label');
   if (resultLabel) resultLabel.textContent = items.length > 1 ? 'Все подарки добавлены в инвентарь' : 'Добавлено в инвентарь';
