@@ -234,10 +234,11 @@ def validate_init_data(init_data: str) -> dict:
         calculated_hash = hmac.new(secret_key, data_check_string.encode(), hashlib.sha256).hexdigest()
         
         if not hmac.compare_digest(calculated_hash, received_hash):
-            # В dev-режиме можно ослабить, но лучше оставить
-            # raise HTTPException(401, "Invalid hash")
-            pass  # для удобства тестирования оставляем (в проде раскомментируй)
-        
+            raise HTTPException(401, "Invalid Telegram signature")
+        import time
+        auth_date = int(parsed.get("auth_date", "0") or 0)
+        if auth_date <= 0 or abs(int(time.time()) - auth_date) > 86400:
+            raise HTTPException(401, "Telegram session expired")
         user = json.loads(parsed.get("user", "{}"))
         return user
     except Exception as e:
@@ -254,6 +255,16 @@ def get_user_from_init(init_data: str) -> dict:
 @app.on_event("startup")
 async def startup():
     await init_db()
+    db = await get_db()
+    await db.execute("""CREATE TABLE IF NOT EXISTS upgrade_history (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL,
+        mode TEXT NOT NULL,
+        won INTEGER NOT NULL,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    )""")
+    await db.commit()
+    await db.close()
     # Бот в фоне; ошибки polling не роняют веб-сервис
     async def _run_bot():
         try:
@@ -415,19 +426,34 @@ async def api_inventory(data: InitData):
 @app.post("/api/inventory/sell")
 async def api_inventory_sell(data: InventorySellRequest):
     tg_user = get_user_from_init(data.initData)
-    inventory = await get_inventory(tg_user["id"])
-    item = next((x for x in inventory if int(x["id"]) == int(data.inv_id)), None)
-    if not item:
-        raise HTTPException(404, "Подарок не найден в инвентаре")
-    stars_value = float(item.get("price_stars") or 0)
-    if stars_value <= 0:
-        raise HTTPException(400, "Для этого подарка пока не указана цена")
-    removed = await remove_inventory_item(tg_user["id"], data.inv_id)
-    if not removed:
-        raise HTTPException(409, "Подарок уже продан или использован")
-    payout = round(stars_value / STARS_PER_GRAM, 2)
-    new_balance = await update_balance(tg_user["id"], payout)
-    return {"success": True, "payout": payout, "new_balance": new_balance, "item_name": item["item_name"]}
+    db = await get_db()
+    try:
+        await db.execute("BEGIN IMMEDIATE")
+        async with db.execute("SELECT * FROM inventory WHERE id=? AND user_id=?", (data.inv_id, tg_user["id"])) as cur:
+            item = await cur.fetchone()
+        if not item:
+            raise HTTPException(404, "Подарок не найден в инвентаре")
+        stars_value = float(item["price_stars"] or 0)
+        if stars_value <= 0:
+            raise HTTPException(400, "Для этого подарка пока не указана цена")
+        payout = round(stars_value / STARS_PER_GRAM, 2)
+        cur = await db.execute("DELETE FROM inventory WHERE id=? AND user_id=?", (data.inv_id, tg_user["id"]))
+        if cur.rowcount != 1:
+            raise HTTPException(409, "Подарок уже продан или использован")
+        await db.execute("UPDATE users SET balance=balance+?, updated_at=CURRENT_TIMESTAMP WHERE user_id=?", (payout, tg_user["id"]))
+        await db.execute("INSERT INTO transactions(user_id,amount,description) VALUES(?,?,?)", (tg_user["id"], payout, f"Продажа подарка «{item['item_name']}»"))
+        async with db.execute("SELECT balance FROM users WHERE user_id=?", (tg_user["id"],)) as cur:
+            new_balance = (await cur.fetchone())["balance"]
+        await db.commit()
+        return {"success": True, "payout": payout, "new_balance": new_balance, "item_name": item["item_name"]}
+    except HTTPException:
+        await db.rollback()
+        raise
+    except Exception:
+        await db.rollback()
+        raise
+    finally:
+        await db.close()
 
 @app.post("/api/presence")
 async def api_presence(data: InitData):
@@ -532,15 +558,29 @@ async def api_admin_set_balance(data: AdminBalanceRequest):
 @app.post("/api/daily")
 async def api_daily(data: InitData):
     tg_user = get_user_from_init(data.initData)
-    if not await can_claim_daily(tg_user["id"]):
-        raise HTTPException(400, "Уже получено сегодня")
-    # free gift from gift_box
     result = open_case("start")
     if not result:
         raise HTTPException(500, "Ошибка")
-    await set_daily_claimed(tg_user["id"])
-    await add_to_inventory(tg_user["id"], result["id"], result["name"], result["rarity"], "daily", result.get("price_stars"))
-    return {"success": True, "item": result}
+    db = await get_db()
+    try:
+        await db.execute("BEGIN IMMEDIATE")
+        async with db.execute("SELECT last_daily FROM user_meta WHERE user_id=?", (tg_user["id"],)) as cur:
+            meta = await cur.fetchone()
+        if meta and meta["last_daily"] and str(meta["last_daily"])[:10] == date.today().isoformat():
+            raise HTTPException(400, "Уже получено сегодня")
+        await db.execute("INSERT INTO user_meta(user_id,last_daily,tasks_claimed) VALUES(?,?, '[]') ON CONFLICT(user_id) DO UPDATE SET last_daily=excluded.last_daily", (tg_user["id"], date.today().isoformat()))
+        await db.execute("INSERT INTO inventory(user_id,item_id,item_name,rarity,price_stars,case_id) VALUES(?,?,?,?,?,?)", (tg_user["id"], result["id"], result["name"], result["rarity"], result.get("price_stars"), "daily"))
+        await db.execute("INSERT INTO transactions(user_id,amount,description) VALUES(?,?,?)", (tg_user["id"], 0, f"Ежедневный подарок: {result['name']}"))
+        await db.commit()
+        return {"success": True, "item": result}
+    except HTTPException:
+        await db.rollback()
+        raise
+    except Exception:
+        await db.rollback()
+        raise
+    finally:
+        await db.close()
 
 @app.post("/api/daily-status")
 async def api_daily_status(data: InitData):
@@ -582,25 +622,43 @@ async def api_claim_task(data: TaskClaimRequest):
     task = next((t for t in TASKS if t["id"] == data.task_id), None)
     if not task:
         raise HTTPException(404, "Задание не найдено")
-    if task["id"] == "open_3":
-        db = await get_db()
-        async with db.execute("SELECT COUNT(*) AS n FROM opens WHERE user_id = ?", (tg_user["id"],)) as c:
+    db = await get_db()
+    try:
+        await db.execute("BEGIN IMMEDIATE")
+        async with db.execute("SELECT COUNT(*) AS n FROM opens WHERE user_id=?", (tg_user["id"],)) as c:
             opened_count = (await c.fetchone())["n"]
-        await db.close()
-        if opened_count < 3:
+        async with db.execute("SELECT wallet_linked FROM users WHERE user_id=?", (tg_user["id"],)) as c:
+            user = await c.fetchone()
+        async with db.execute("SELECT COUNT(*) AS n FROM referrals WHERE referrer_id=?", (tg_user["id"],)) as c:
+            referrals_count = (await c.fetchone())["n"]
+        if task["id"] == "open_3" and opened_count < 3:
             raise HTTPException(400, "Сначала открой 3 кейса")
-    if task["id"] == "link_wallet":
-        user = await get_user(tg_user["id"])
-        if not user or not user.get("wallet_linked"):
+        if task["id"] == "link_wallet" and (not user or not user["wallet_linked"]):
             raise HTTPException(400, "Сначала привяжи TON-кошелёк")
-    if task["id"] == "invite" and await get_referral_count(tg_user["id"]) < 1:
-        raise HTTPException(400, "Сначала пригласи друга по своей ссылке")
-    task_key = f"daily_visit:{date.today().isoformat()}" if data.task_id == "daily_visit" else data.task_id
-    ok = await claim_task(tg_user["id"], task_key)
-    if not ok:
-        raise HTTPException(400, "Уже получено")
-    new_bal = await update_balance(tg_user["id"], task["reward"])
-    return {"success": True, "reward": task["reward"], "new_balance": new_bal}
+        if task["id"] == "invite" and referrals_count < 1:
+            raise HTTPException(400, "Сначала пригласи друга по своей ссылке")
+        task_key = f"daily_visit:{date.today().isoformat()}" if data.task_id == "daily_visit" else data.task_id
+        async with db.execute("SELECT tasks_claimed FROM user_meta WHERE user_id=?", (tg_user["id"],)) as c:
+            meta = await c.fetchone()
+        claimed = json.loads(meta["tasks_claimed"] or "[]") if meta else []
+        if task_key in claimed:
+            raise HTTPException(400, "Уже получено")
+        claimed.append(task_key)
+        await db.execute("INSERT INTO user_meta(user_id,tasks_claimed) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET tasks_claimed=excluded.tasks_claimed", (tg_user["id"], json.dumps(claimed)))
+        await db.execute("UPDATE users SET balance=balance+?, updated_at=CURRENT_TIMESTAMP WHERE user_id=?", (task["reward"], tg_user["id"]))
+        await db.execute("INSERT INTO transactions(user_id,amount,description) VALUES(?,?,?)", (tg_user["id"], task["reward"], "Награда за задание: " + task["title"]))
+        async with db.execute("SELECT balance FROM users WHERE user_id=?", (tg_user["id"],)) as c:
+            new_bal = (await c.fetchone())["balance"]
+        await db.commit()
+        return {"success": True, "reward": task["reward"], "new_balance": new_bal}
+    except HTTPException:
+        await db.rollback()
+        raise
+    except Exception:
+        await db.rollback()
+        raise
+    finally:
+        await db.close()
 
 @app.post("/api/upgrade")
 async def api_upgrade(data: UpgradeRequest):
@@ -703,11 +761,13 @@ async def api_upgrade_gift(data: GiftUpgradeRequest):
     if not consumed:
         raise HTTPException(409, "Не удалось забрать подарок. Обнови инвентарь и попробуй снова")
 
+    db = await get_db()
+    await db.execute("INSERT INTO upgrade_history(user_id,mode,won) VALUES(?,?,?)", (tg_user["id"], "gift", 1 if win else 0))
+    await db.execute("INSERT INTO transactions(user_id,amount,description) VALUES(?,?,?)", (tg_user["id"], 0, ("Победа" if win else "Неудача") + " в апгрейде подарка: " + str(target["name"])))
     if win:
-        await add_to_inventory(
-            tg_user["id"], target["id"], target["name"],
-            target["rarity"], "upgrade", target.get("price_stars")
-        )
+        await db.execute("INSERT INTO inventory(user_id,item_id,item_name,rarity,price_stars,case_id) VALUES(?,?,?,?,?,?)", (tg_user["id"], target["id"], target["name"], target["rarity"], target.get("price_stars"), "upgrade"))
+    await db.commit()
+    await db.close()
 
     return {
         "success": True,
@@ -727,45 +787,40 @@ async def api_upgrade_gift(data: GiftUpgradeRequest):
 
 @app.post("/api/upgrade_balance")
 async def api_upgrade_balance(data: UpgradeBalanceRequest):
-    """Balance-based upgrade (RubUP style): stake amount, choose multi, chance = 1/multi * (1-edge)"""
     tg_user = get_user_from_init(data.initData)
     amount = float(data.amount)
     multi = float(data.multi)
-    if amount < 10:
-        raise HTTPException(400, "Минимум 10 GRAM")
-    if multi < 1.1 or multi > 50:
+    if not (10 <= amount <= 1000000):
+        raise HTTPException(400, "Ставка от 10 до 1000000 GRAM")
+    if not (1.1 <= multi <= 50):
         raise HTTPException(400, "Множитель от 1.1 до 50")
-    user = await get_user(tg_user["id"])
-    if not user or user["balance"] < amount:
-        raise HTTPException(400, "Недостаточно GRAM")
-
-    # deduct stake
-    await update_balance(tg_user["id"], -amount)
-
-    # chance with ~8% house edge
-    edge = 0.08
-    chance = (1.0 / multi) * (1.0 - edge)
+    chance = (1.0 / multi) * 0.92
     win = random.random() < chance
-
-    if win:
-        payout = round(amount * multi, 2)
-        new_bal = await update_balance(tg_user["id"], payout)
-        return {
-            "success": True,
-            "win": True,
-            "payout": payout,
-            "chance": round(chance * 100, 1),
-            "new_balance": new_bal
-        }
-    else:
-        new_bal = (await get_user(tg_user["id"]))["balance"]
-        return {
-            "success": True,
-            "win": False,
-            "payout": 0,
-            "chance": round(chance * 100, 1),
-            "new_balance": new_bal
-        }
+    payout = round(amount * multi, 2) if win else 0
+    db = await get_db()
+    try:
+        await db.execute("BEGIN IMMEDIATE")
+        async with db.execute("SELECT balance FROM users WHERE user_id=?", (tg_user["id"],)) as c:
+            user = await c.fetchone()
+        if not user or float(user["balance"] or 0) < amount:
+            raise HTTPException(400, "Недостаточно GRAM")
+        await db.execute("UPDATE users SET balance=balance-?+?, updated_at=CURRENT_TIMESTAMP WHERE user_id=?", (amount, payout, tg_user["id"]))
+        await db.execute("INSERT INTO transactions(user_id,amount,description) VALUES(?,?,?)", (tg_user["id"], -amount, "Ставка в апгрейде GRAM"))
+        if payout:
+            await db.execute("INSERT INTO transactions(user_id,amount,description) VALUES(?,?,?)", (tg_user["id"], payout, "Выигрыш в апгрейде GRAM"))
+        await db.execute("INSERT INTO upgrade_history(user_id,mode,won) VALUES(?,?,?)", (tg_user["id"], "gram", 1 if win else 0))
+        async with db.execute("SELECT balance FROM users WHERE user_id=?", (tg_user["id"],)) as c:
+            new_bal = (await c.fetchone())["balance"]
+        await db.commit()
+        return {"success": True, "win": win, "payout": payout, "chance": round(chance * 100, 1), "new_balance": new_bal}
+    except HTTPException:
+        await db.rollback()
+        raise
+    except Exception:
+        await db.rollback()
+        raise
+    finally:
+        await db.close()
 
 
 
@@ -780,20 +835,15 @@ async def api_profile(data: InitData):
         opens_count = (await c.fetchone())["n"]
     async with db.execute("SELECT COUNT(*) AS n FROM inventory WHERE user_id = ?", (tg_user["id"],)) as c:
         items_count = (await c.fetchone())["n"]
-    async with db.execute("""
-        SELECT amount, description, created_at FROM (
-            SELECT amount, description, created_at, id AS sort_id
-            FROM transactions WHERE user_id = ?
-            UNION ALL
-            SELECT -cost AS amount, 'Кейс ' || case_id || ': ' || item_name AS description,
-                   opened_at AS created_at, id AS sort_id
-            FROM opens WHERE user_id = ?
-        )
-        ORDER BY created_at DESC, sort_id DESC LIMIT 20
-    """, (tg_user["id"], tg_user["id"])) as c:
+    async with db.execute("SELECT COUNT(*) AS n FROM upgrade_history WHERE user_id=? AND won=1", (tg_user["id"],)) as c:
+        wins_count = (await c.fetchone())["n"]
+    async with db.execute("SELECT amount, description, created_at FROM transactions WHERE user_id = ? ORDER BY created_at DESC, id DESC LIMIT 30", (tg_user["id"],)) as c:
         history = [dict(row) for row in await c.fetchall()]
     await db.close()
-    return {"user": {"username": user.get("username"), "first_name": user.get("first_name"), "balance": user.get("balance", 0)}, "opens": opens_count, "items": items_count, "wins": None, "history": history}
+    photo_url = tg_user.get("photo_url")
+    if not isinstance(photo_url, str) or not photo_url.startswith("https://"):
+        photo_url = None
+    return {"user": {"username": user.get("username"), "first_name": user.get("first_name"), "balance": user.get("balance", 0), "photo_url": photo_url}, "opens": opens_count, "items": items_count, "wins": wins_count, "history": history}
 
 @app.post("/api/live")
 async def api_live(data: InitData):
