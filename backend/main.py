@@ -119,6 +119,48 @@ MARKET_GIFT_NAMES = {
 "winterwreath":"Winter Wreath","witchhat":"Witch Hat","xmasstocking":"Xmas Stocking"
 }
 
+
+
+_telegram_gifts_cache = {"at": 0.0, "items": []}
+
+async def get_telegram_regular_gifts():
+    now = asyncio.get_running_loop().time()
+    if _telegram_gifts_cache["items"] and now - _telegram_gifts_cache["at"] < 600:
+        return [dict(x) for x in _telegram_gifts_cache["items"]]
+    if not BOT_TOKEN:
+        raise HTTPException(503, "Telegram gift catalog is not configured")
+    def _load():
+        url = f"https://api.telegram.org/bot{BOT_TOKEN}/getAvailableGifts"
+        req = urllib.request.Request(url, headers={"User-Agent": "TonGift/1.0"})
+        with urllib.request.urlopen(req, timeout=12) as response:
+            return json.loads(response.read().decode("utf-8"))
+    try:
+        payload = await asyncio.to_thread(_load)
+        if not payload.get("ok"):
+            raise ValueError("Telegram getAvailableGifts returned an error")
+        items = []
+        for gift in payload.get("result", {}).get("gifts", []):
+            if int(gift.get("unique_gift_variant_count") or 0) > 0:
+                continue
+            sticker = gift.get("sticker") or {}
+            items.append({
+                "id": "telegram:" + str(gift["id"]),
+                "telegram_gift_id": str(gift["id"]),
+                "name": sticker.get("emoji") or "🎁",
+                "rarity": "common",
+                "value": int(gift.get("star_count") or 0),
+                "price_stars": int(gift.get("star_count") or 0),
+                "kind": "regular"
+            })
+        items.sort(key=lambda x: (x["price_stars"], x["name"]))
+        _telegram_gifts_cache.update({"at": now, "items": items})
+        return [dict(x) for x in items]
+    except Exception as exc:
+        print(f"[telegram gifts] refresh failed: {exc}")
+        if _telegram_gifts_cache["items"]:
+            return [dict(x) for x in _telegram_gifts_cache["items"]]
+        raise HTTPException(503, "Не удалось загрузить список подарков Telegram")
+
 async def get_market_unique_gifts():
     now = asyncio.get_running_loop().time()
     if _market_gifts_cache["items"] and now - _market_gifts_cache["at"] < 600:
@@ -229,6 +271,7 @@ async def api_cases():
     return {
         "cases": get_all_cases(),
         "rarities": get_rarity_info(),
+        "regular_gifts": await get_telegram_regular_gifts(),
         "unique_gifts": await get_market_unique_gifts()
     }
 
@@ -429,17 +472,14 @@ async def api_upgrade_gift(data: GiftUpgradeRequest):
         raise HTTPException(400, "Нельзя использовать этот подарок")
 
     candidates = []
-    for case in get_all_cases():
-        for gift in case.get("items", []):
-            info = RARITIES.get(gift.get("rarity"), {})
-            value = int(gift.get("value", info.get("value", 0)))
-            if value >= stake_value * multi and value > stake_value:
-                candidates.append({
-                    "id": gift["id"], "name": gift["name"], "rarity": gift["rarity"],
-                    "rarity_name": info.get("name", gift["rarity"]),
-                    "color": info.get("color", "#ffffff"), "value": value, "case_id": case["id"],
-                    "kind": "regular",
-                })
+    for gift in await get_telegram_regular_gifts():
+        value = int(gift["price_stars"])
+        if value >= stake_value * multi and value > stake_value:
+            candidates.append({
+                "id": gift["id"], "name": gift["name"], "rarity": "common",
+                "rarity_name": "Обычный подарок", "color": RARITIES["common"]["color"],
+                "value": value, "price_stars": value, "case_id": "telegram", "kind": "regular",
+            })
     for gift in await get_market_unique_gifts():
         info = RARITIES.get("epic", {})
         candidates.append({
