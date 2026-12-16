@@ -10,6 +10,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from dotenv import load_dotenv
 import asyncio
+import urllib.request
 
 load_dotenv()
 
@@ -20,7 +21,7 @@ from database import (
     can_claim_daily, set_daily_claimed, claim_task, get_user_meta,
     remove_inventory_item
 )
-from cases import get_all_cases, get_case, open_case, get_rarity_info, RARITIES, get_unique_gifts
+from cases import get_all_cases, get_case, open_case, get_rarity_info, RARITIES
 from bot import start_bot, ADMIN_IDS, BOT_TOKEN
 import random
 
@@ -80,6 +81,75 @@ TASKS = [
 ]
 
 RARITY_ORDER = ["common", "uncommon", "rare", "epic", "legendary"]
+
+MARKET_GIFTS_URL = "https://atlannn.github.io/telegram-gifts-floor-price/api/v1/latest.json"
+_market_gifts_cache = {"at": 0.0, "items": []}
+MARKET_GIFT_NAMES = {
+"algorithmcup":"Algorithm Cup","artisanbrick":"Artisan Brick","astralshard":"Astral Shard","bdaycandle":"Birthday Candle",
+"berrybox":"Berry Box","bigyear":"Big Year","blingbinky":"Bling Binky","bondedring":"Bonded Ring","bowtie":"Bow Tie",
+"bunnymuffin":"Bunny Muffin","candycane":"Candy Cane","chillflame":"Chill Flame","cloverpin":"Clover Pin",
+"cookieheart":"Cookie Heart","crystalball":"Crystal Ball","cupidcharm":"Cupid Charm","deskcalendar":"Desk Calendar",
+"diamondring":"Diamond Ring","durovscap":"Durov's Cap","durovsglasses":"Durov's Glasses","easteregg":"Easter Egg",
+"electricskull":"Electric Skull","eternalcandle":"Eternal Candle","eternalrose":"Eternal Rose","evileye":"Evil Eye",
+"faithamulet":"Faith Amulet","finepen":"Fine Pen","flyingbroom":"Flying Broom","freshsocks":"Fresh Socks",
+"gemsignet":"Gem Signet","genielamp":"Genie Lamp","gingercookie":"Ginger Cookie","hangingstar":"Hanging Star",
+"happybrownie":"Happy Brownie","heartlocket":"Heart Locket","heroichelmet":"Heroic Helmet","hexpot":"Hex Pot",
+"hoarsehorse":"Hoarse Horse","holidaydrink":"Holiday Drink","homemadecake":"Homemade Cake",
+"hypnolollipop":"Hypno Lollipop","icecream":"Ice Cream","inputkey":"Input Key","instantramen":"Instant Ramen",
+"intelligencecup":"Intelligence Cup","iongem":"Ion Gem","ionicdryer":"Ionic Dryer","jackinthebox":"Jack-in-the-Box",
+"jellybunny":"Jelly Bunny","jesterhat":"Jester Hat","jinglebells":"Jingle Bells","jollychimp":"Jolly Chimp",
+"joyfulbundle":"Joyful Bundle","khabibspapakha":"Khabib's Papakha","kissedfrog":"Kissed Frog",
+"libertyfigure":"Liberty Figure","lightsword":"Light Sword","lolpop":"Lol Pop","lootbag":"Loot Bag",
+"lovecandle":"Love Candle","lovepotion":"Love Potion","lowrider":"Lowrider","luckylocket":"Lucky Locket",
+"lunarsnake":"Lunar Snake","lushbouquet":"Lush Bouquet","madpumpkin":"Mad Pumpkin","magicpotion":"Magic Potion",
+"mightyarm":"Mighty Arm","minioscar":"Mini Oscar","miragelamp":"Mirage Lamp","moneypot":"Money Pot",
+"moodpack":"Mood Pack","moonpendant":"Moon Pendant","moussecake":"Mousse Cake","mythmask":"Myth Mask",
+"nailbracelet":"Nail Bracelet","nekohelmet":"Neko Helmet","partysparkler":"Party Sparkler",
+"perfumebottle":"Perfume Bottle","petsnake":"Pet Snake","plushpepe":"Plush Pepe","poolfloat":"Pool Float",
+"preciouspeach":"Precious Peach","prettyposy":"Pretty Posy","rarebird":"Rare Bird","recordplayer":"Record Player",
+"resistancedog":"Resistance Dog","restlessjar":"Restless Jar","sakuraflower":"Sakura Flower","santahat":"Santa Hat",
+"scaredcat":"Scared Cat","sharptongue":"Sharp Tongue","signetring":"Signet Ring","skullflower":"Skull Flower",
+"skystilettos":"Sky Stilettos","sleighbell":"Sleigh Bell","snakebox":"Snake Box","snoopcigar":"Snoop Cigar",
+"snoopdogg":"Snoop Dogg","snowglobe":"Snow Globe","snowmittens":"Snow Mittens","spicedwine":"Spiced Wine",
+"springbasket":"Spring Basket","spyagaric":"Spy Agaric","starnotepad":"Star Notepad","stellarrocket":"Stellar Rocket",
+"surgeboard":"Surge Board","swagbag":"Swag Bag","swisswatch":"Swiss Watch","tamagadget":"Tama Gadget",
+"timelessbook":"Timeless Book","tophat":"Top Hat","toybear":"Toy Bear","trappedheart":"Trapped Heart",
+"ufcstrike":"UFC Strike","valentinebox":"Valentine Box","vicecream":"Vice Cream","victorymedal":"Victory Medal",
+"vintagecigar":"Vintage Cigar","voodoodoll":"Voodoo Doll","westsidesign":"Westside Sign","whipcupcake":"Whip Cupcake",
+"winterwreath":"Winter Wreath","witchhat":"Witch Hat","xmasstocking":"Xmas Stocking"
+}
+
+async def get_market_unique_gifts():
+    now = asyncio.get_running_loop().time()
+    if _market_gifts_cache["items"] and now - _market_gifts_cache["at"] < 600:
+        return [dict(x) for x in _market_gifts_cache["items"]]
+    def _load():
+        req = urllib.request.Request(MARKET_GIFTS_URL, headers={"User-Agent": "TonGift/1.0"})
+        with urllib.request.urlopen(req, timeout=12) as response:
+            return json.loads(response.read().decode("utf-8"))
+    try:
+        payload = await asyncio.to_thread(_load)
+        items = []
+        for slug, price_data in payload.get("floors", {}).items():
+            if not isinstance(price_data, dict) or price_data.get("floor_gram") is None:
+                continue
+            items.append({
+                "id": "market:" + slug, "slug": slug,
+                "name": MARKET_GIFT_NAMES.get(slug, slug.replace("-", " ").title()),
+                "rarity": "epic", "value": 201,
+                "market_price_gram": float(price_data["floor_gram"]),
+                "price_source": "Fragment", "price_date": payload.get("date"), "kind": "unique"
+            })
+        items.sort(key=lambda x: (x["market_price_gram"], x["name"]))
+        if items:
+            _market_gifts_cache.update({"at": now, "items": items})
+        return [dict(x) for x in items]
+    except Exception as exc:
+        print(f"[market gifts] refresh failed: {exc}")
+        if _market_gifts_cache["items"]:
+            return [dict(x) for x in _market_gifts_cache["items"]]
+        raise HTTPException(503, "Не удалось загрузить рыночные цены подарков. Попробуй позже")
+
 
 # === Auth helpers ===
 
@@ -159,7 +229,7 @@ async def api_cases():
     return {
         "cases": get_all_cases(),
         "rarities": get_rarity_info(),
-        "unique_gifts": get_unique_gifts()
+        "unique_gifts": await get_market_unique_gifts()
     }
 
 @app.post("/api/open")
@@ -370,19 +440,19 @@ async def api_upgrade_gift(data: GiftUpgradeRequest):
                     "color": info.get("color", "#ffffff"), "value": value, "case_id": case["id"],
                     "kind": "regular",
                 })
-    for gift in get_unique_gifts():
-        info = RARITIES.get(gift.get("rarity"), {})
-        value = int(gift["value"])
-        if value >= stake_value * multi and value > stake_value:
-            candidates.append({
-                "id": gift["id"], "name": gift["name"], "rarity": gift["rarity"],
-                "rarity_name": "Уникальный подарок", "color": info.get("color", "#ffffff"),
-                "value": value, "case_id": "unique", "kind": "unique",
-            })
+    for gift in await get_market_unique_gifts():
+        info = RARITIES.get("epic", {})
+        candidates.append({
+            "id": gift["id"], "name": gift["name"], "rarity": "epic",
+            "rarity_name": "Коллекционный подарок", "color": info.get("color", "#ffffff"),
+            "value": max(201, int(stake_value * multi)), "case_id": "unique", "kind": "unique",
+            "market_price_gram": gift["market_price_gram"],
+            "price_source": gift["price_source"], "price_date": gift["price_date"],
+        })
     if not candidates:
         raise HTTPException(400, "Для этого подарка и множителя пока нет подходящей цели")
 
-    candidates.sort(key=lambda gift: gift["value"])
+    candidates.sort(key=lambda gift: (0, gift["value"]) if gift["kind"] == "regular" else (1, gift.get("market_price_gram", float("inf"))))
     target = next((gift for gift in candidates if str(gift["id"]) == str(data.target_id)), None) if data.target_id else None
     if data.target_id and not target:
         raise HTTPException(400, "Выбранная цель недоступна для этой ставки")
