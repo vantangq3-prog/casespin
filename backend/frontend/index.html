@@ -213,6 +213,17 @@
             </div>
           </div>
 
+          <div class="admin-users"><h3>Создать кейс</h3>
+            <div class="admin-create-case">
+              <input id="newCaseId" placeholder="ID: custom_mycase" maxlength="40">
+              <input id="newCaseName" placeholder="Название кейса" maxlength="40">
+              <input id="newCaseDescription" placeholder="Описание" maxlength="100">
+              <div class="admin-case-fields"><input id="newCasePrice" type="number" min="0.01" step="0.01" placeholder="Цена GRAM"><input id="newCaseImage" placeholder="Эмодзи" value="🎁" maxlength="8"></div>
+              <div class="admin-case-gift-title">Выбери реальные подарки из каталога Telegram</div>
+              <div id="adminCaseGiftList" class="admin-case-gift-list">Загрузка каталога…</div>
+              <button class="btn primary" id="createCaseBtn">Создать кейс</button>
+            </div>
+          </div>
           <div class="admin-users"><h3>Цены кейсов</h3><div id="adminCasePrices" class="admin-case-prices"></div></div>
           <div class="admin-users">
             <h3>Последние пользователи</h3>
