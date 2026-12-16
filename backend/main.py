@@ -53,6 +53,11 @@ class AdminBalanceRequest(BaseModel):
     balance: float
     initData: str
 
+class AdminCasePriceRequest(BaseModel):
+    case_id: str
+    price: float
+    initData: str
+
 class UpgradeRequest(BaseModel):
     inv_id: int
     initData: str
@@ -270,8 +275,17 @@ async def api_get_user(data: InitData):
 
 @app.get("/api/cases")
 async def api_cases():
+    cases = get_all_cases()
+    db = await get_db()
+    for case in cases:
+        async with db.execute("SELECT value FROM settings WHERE key = ?", ("case_price:" + str(case["id"]),)) as cur:
+            row = await cur.fetchone()
+        if row:
+            try: case["price"] = float(row["value"])
+            except (TypeError, ValueError): pass
+    await db.close()
     return {
-        "cases": get_all_cases(),
+        "cases": cases,
         "rarities": get_rarity_info(),
         "regular_gifts": await get_telegram_regular_gifts(),
         "unique_gifts": await get_market_unique_gifts()
@@ -288,6 +302,13 @@ async def api_open_case(data: OpenCaseRequest):
     if not case:
         raise HTTPException(404, "Case not found")
     
+    db = await get_db()
+    async with db.execute("SELECT value FROM settings WHERE key = ?", ("case_price:" + str(case["id"]),)) as cur:
+        price_row = await cur.fetchone()
+    await db.close()
+    if price_row:
+        try: case = {**case, "price": float(price_row["value"])}
+        except (TypeError, ValueError): pass
     if user["balance"] < case["price"]:
         raise HTTPException(400, "Недостаточно GRAM")
     
@@ -343,6 +364,27 @@ async def api_inventory(data: InitData):
     tg_user = get_user_from_init(data.initData)
     items = await get_inventory(tg_user["id"])
     return {"items": items}
+
+@app.post("/api/presence")
+async def api_presence(data: InitData):
+    tg_user = get_user_from_init(data.initData)
+    db = await get_db()
+    await db.execute("CREATE TABLE IF NOT EXISTS online_sessions (user_id INTEGER PRIMARY KEY, seen_at TEXT NOT NULL)")
+    await db.execute("INSERT INTO online_sessions(user_id,seen_at) VALUES(?,CURRENT_TIMESTAMP) ON CONFLICT(user_id) DO UPDATE SET seen_at=CURRENT_TIMESTAMP", (tg_user["id"],))
+    await db.commit()
+    await db.close()
+    return {"success": True}
+
+@app.post("/api/admin/set-case-price")
+async def api_admin_set_case_price(data: AdminCasePriceRequest):
+    tg_user = get_user_from_init(data.initData)
+    if tg_user["id"] not in ADMIN_IDS: raise HTTPException(403, "Forbidden")
+    if not get_case(data.case_id): raise HTTPException(404, "Case not found")
+    if not (0.01 <= data.price <= 1000000): raise HTTPException(400, "Цена должна быть от 0.01 до 1000000 GRAM")
+    db = await get_db()
+    await db.execute("INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", ("case_price:" + data.case_id, str(round(data.price, 2))))
+    await db.commit(); await db.close()
+    return {"success": True, "case_id": data.case_id, "price": round(data.price,2)}
 
 @app.post("/api/admin/stats")
 async def api_admin_stats(data: InitData):
@@ -601,8 +643,10 @@ async def api_live(data: InitData):
     db = await get_db()
     async with db.execute("SELECT o.item_name, o.opened_at, u.username, u.first_name FROM opens o LEFT JOIN users u ON u.user_id=o.user_id ORDER BY o.opened_at DESC LIMIT 25") as c:
         rows = [dict(row) for row in await c.fetchall()]
+    async with db.execute("SELECT COUNT(*) AS n FROM online_sessions WHERE seen_at >= datetime('now', '-90 seconds')") as c:
+        online_count = (await c.fetchone())["n"]
     await db.close()
-    return {"events": rows}
+    return {"events": rows, "online_count": online_count}
 
 # Раздача фронтенда (если хочешь всё в одном)
 _base = os.path.dirname(__file__)
