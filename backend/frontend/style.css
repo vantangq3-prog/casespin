@@ -1995,3 +1995,39 @@ button:focus-visible, .case-card:focus-visible { outline:2px solid #a99cff; outl
 .inv-sell-btn { width:100%; min-height:34px; padding:7px 8px; font-size:11px; }
 .inv-sell-btn:disabled { opacity:.55; }
 .inv-no-price { color:var(--text-muted); font-size:10px; text-align:center; }
+
+
+/* Admin workspace */
+.admin-user-select {
+  width:100%; display:flex; align-items:center; justify-content:space-between;
+  gap:12px; text-align:left; color:inherit; border:0; border-bottom:1px solid var(--border);
+  background:transparent; padding:12px 8px; cursor:pointer;
+}
+.admin-user-select:hover { background:rgba(123,108,255,.08); }
+.admin-user-select > span { display:flex; flex-direction:column; min-width:0; }
+.admin-user-select strong { white-space:nowrap; font-size:12px; color:var(--gold); }
+.admin-user-name { overflow-wrap:anywhere; }
+.admin-price-row {
+  display:grid; grid-template-columns:minmax(0,1fr) 92px auto; align-items:center;
+  gap:8px; padding:10px 0; border-bottom:1px solid var(--border);
+}
+.admin-price-row label { display:flex; flex-direction:column; min-width:0; font-size:12px; }
+.admin-price-row label small { color:var(--text-muted); font-size:10px; }
+.admin-price-row input { min-width:0; width:100%; padding:8px; }
+.admin-price-row button { padding:8px 10px; font-size:11px; }
+.admin-case-gift-list {
+  max-height:320px; overflow:auto; display:grid; grid-template-columns:1fr;
+  gap:2px; padding:8px; border:1px solid var(--border); border-radius:12px;
+}
+.admin-gift-option {
+  display:grid; grid-template-columns:18px minmax(0,1fr) auto; align-items:center;
+  gap:8px; padding:8px; border-bottom:1px solid rgba(168,176,216,.1);
+  font-size:12px;
+}
+.admin-gift-option span { overflow-wrap:anywhere; }
+.admin-gift-option small { color:var(--text-muted); white-space:nowrap; font-size:10px; }
+.admin-gift-option input { accent-color:var(--accent); }
+@media (max-width:380px) {
+  .admin-price-row { grid-template-columns:minmax(0,1fr) 78px; }
+  .admin-price-row button { grid-column:1 / -1; width:100%; }
+}
