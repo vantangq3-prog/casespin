@@ -71,7 +71,8 @@ async function init() {
     const userData = await api('/user');
     state.user = userData;
     updateBalanceUI(userData.balance);
-    if (userData.is_admin) document.getElementById('adminTab').style.display = 'block';
+    if (userData.is_admin) document.getElementById('adminTab').style.display = 'flex';
+    updateProfileBonusUI();
     if (document.getElementById('settingsUserId')) {
       document.getElementById('settingsUserId').textContent = userData.user_id || '—';
     }
@@ -130,7 +131,7 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
     if (btn.dataset.tab === 'tasks') loadTasks();
     if (btn.dataset.tab === 'upgrade') loadUpgrade();
     if (btn.dataset.tab === 'cases') { loadDailyStatus(); loadLive(); }
-    if (btn.dataset.tab === 'profile') loadProfile();
+    if (btn.dataset.tab === 'profile') { loadProfile(); updateProfileBonusUI(); }
   });
 });
 
@@ -579,6 +580,7 @@ async function handleWalletConnected(address) {
     state.user.balance = res.new_balance;
     updateBalanceUI(res.new_balance);
     updateGiftWalletUI();
+    updateProfileBonusUI();
 
     if (res.bonus_given) {
       toast(`+${res.bonus_amount} GRAM за привязку!`);
@@ -613,6 +615,7 @@ function updateGiftWalletUI() {
     status.style.color = '';
     if (addrRow) addrRow.style.display = 'none';
   }
+  updateProfileBonusUI();
 }
 
 function shortenAddress(addr) {
@@ -621,17 +624,33 @@ function shortenAddress(addr) {
 }
 
 // Gift button + modal
-document.getElementById('giftBtn')?.addEventListener('click', () => {
+function openGiftBonus() {
   haptic('medium');
   document.getElementById('giftModal').classList.add('open');
   updateGiftWalletUI();
+  updateProfileBonusUI();
   initGiftTonConnect();
-  
-  // Show user id in settings
-  if (state.user) {
+  if (state.user && document.getElementById('settingsUserId')) {
     document.getElementById('settingsUserId').textContent = state.user.user_id || '—';
   }
-});
+}
+document.getElementById('giftBtn')?.addEventListener('click', openGiftBonus);
+document.getElementById('profileBonusBtn')?.addEventListener('click', openGiftBonus);
+
+function updateProfileBonusUI() {
+  const telegram = document.getElementById('bonusTelegramStatus');
+  const wallet = document.getElementById('bonusWalletStatus');
+  const button = document.getElementById('profileBonusBtn');
+  const modalTelegram = document.getElementById('giftTelegramStatus');
+  const telegramLinked = Boolean(state.user?.user_id && getInitData());
+  if (telegram) telegram.textContent = telegramLinked ? 'Привязан ✓' : 'Открой в Telegram';
+  if (modalTelegram) modalTelegram.textContent = telegramLinked ? 'Привязан ✓' : 'Не подтверждён';
+  if (wallet) wallet.textContent = state.user?.wallet_linked ? 'Привязан ✓' : 'Не привязан';
+  if (button) {
+    button.disabled = Boolean(state.user?.wallet_linked);
+    button.textContent = state.user?.wallet_linked ? 'Бонус уже получен' : 'Привязать кошелёк и получить бонус';
+  }
+}
 
 document.getElementById('closeGiftModal')?.addEventListener('click', () => {
   document.getElementById('giftModal').classList.remove('open');
