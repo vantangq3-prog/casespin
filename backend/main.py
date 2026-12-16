@@ -766,9 +766,9 @@ async def api_upgrade_gift(data: GiftUpgradeRequest):
         "win": win,
         "chance": round(chance, 2),
         "stake": {
-            "id": consumed["id"],
-            "name": consumed["item_name"],
-            "rarity": consumed["rarity"],
+            "id": item["id"],
+            "name": item["item_name"],
+            "rarity": item["rarity"],
             "value": stake_value,
             "price_stars": stake_value,
         },
