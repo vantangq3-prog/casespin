@@ -354,10 +354,16 @@ async def api_cases():
     await db.close()
     regular_gifts = await get_telegram_regular_gifts()
     image_by_emoji = {str(g.get("name") or ""): g.get("image_file_id") for g in regular_gifts if g.get("image_file_id")}
+    image_by_id = {str(g.get("id") or ""): g.get("image_file_id") for g in regular_gifts if g.get("image_file_id")}
+    for gift in regular_gifts:
+        if gift.get("image_file_id"):
+            gift["image_url"] = "/api/telegram-gift-image?file_id=" + urllib.parse.quote(gift["image_file_id"], safe="")
     for case in cases:
         for item in case.get("items", []):
-            emoji = str(item.get("name") or "").split(" ")[0]
-            file_id = image_by_emoji.get(emoji)
+            file_id = image_by_id.get(str(item.get("id") or ""))
+            if not file_id:
+                emoji = str(item.get("name") or "").split(" ")[0]
+                file_id = image_by_emoji.get(emoji)
             if file_id:
                 item["image_url"] = "/api/telegram-gift-image?file_id=" + urllib.parse.quote(file_id, safe="")
     return {
