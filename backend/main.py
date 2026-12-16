@@ -442,6 +442,11 @@ async def api_presence(data: InitData):
 async def api_admin_set_case_price(data: AdminCasePriceRequest):
     tg_user = get_user_from_init(data.initData)
     if tg_user["id"] not in ADMIN_IDS: raise HTTPException(403, "Forbidden")
+    if data.balance < 0 or data.balance > 1000000000:
+        raise HTTPException(400, "Баланс должен быть от 0 до 1000000000 GRAM")
+    user = await get_user(data.user_id)
+    if not user:
+        raise HTTPException(404, "Пользователь не найден")
     db = await get_db()
     exists = bool(get_case(data.case_id))
     if not exists:
