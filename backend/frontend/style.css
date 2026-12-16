@@ -1277,14 +1277,14 @@ body {
   z-index: 1;
   pointer-events: none;
   background: conic-gradient(
-    from calc(-90deg - var(--win-half-angle, 0deg)),
-    #159cff 0deg,
+    from calc(0deg - var(--win-half-angle, 0deg)),
+     #159cff 0deg,
     #159cff var(--win-angle, 0deg),
     rgba(72, 91, 126, .28) var(--win-angle, 0deg),
     rgba(72, 91, 126, .28) 360deg
   );
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 43px), #000 calc(100% - 40px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 43px), #000 calc(100% - 40px));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 47px), #000 calc(100% - 42px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 47px), #000 calc(100% - 42px));
   filter: drop-shadow(0 0 10px rgba(21, 156, 255, .95)) drop-shadow(0 0 20px rgba(21, 156, 255, .55));
 }
 .upgrade-screen .dial-ticks { z-index: 2; }
