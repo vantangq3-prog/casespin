@@ -992,14 +992,14 @@ function updateUpgradeUI() {
   const stakeBody = document.getElementById('stakeBody');
   if (stakeBody) {
     stakeBody.innerHTML = stake
-      ? `<div class="sel-item-name">${escapeUpgradeText(stake.item_name)}</div><div class="sel-item-price">${stakeValue} ⭐</div>`
+      ? `<div class="upgrade-gift-image-frame">${uniqueGiftImageMarkup(stake, "upgrade-selected-gift-image") || giftEmoji(stake.item_name)}</div><div class="sel-item-name">${escapeUpgradeText(stake.item_name)}</div><div class="sel-item-price">${stakeValue} ⭐</div>`
       : '<div class="sel-plus">+</div><div class="sel-hint">Выбрать подарок<br>из инвентаря</div>';
   }
 
   const targetBody = document.getElementById('targetBody');
   if (targetBody) {
     targetBody.innerHTML = target
-      ? `${uniqueGiftImageMarkup(target, "selected-unique-image")}<div class="sel-item-name">${escapeUpgradeText(target.name)}</div><div class="sel-item-price">от ×${upgradeState.multi} ценности</div>`
+      ? `<div class="upgrade-gift-image-frame">${uniqueGiftImageMarkup(target, "upgrade-selected-gift-image") || giftEmoji(target.name)}</div><div class="sel-item-name">${escapeUpgradeText(target.name)}</div><div class="sel-item-price">от ×${upgradeState.multi} ценности</div>`
       : '<div class="sel-plus">?</div><div class="sel-hint">Подарок дороже<br>вашей ставки</div>';
   }
 
@@ -1071,7 +1071,7 @@ function openGiftPicker() {
     const rarity = state.rarities?.[item.rarity]?.name || item.rarity;
     const value = Number(item.price_stars || 0);
     return `<button class="gift-picker-item" data-id="${Number(item.id)}">
-      <span class="gift-picker-name">${escapeUpgradeText(item.item_name)}</span>
+      ${uniqueGiftImageMarkup(item, "picker-unique-image") || '<span class="picker-gift-fallback">🎁</span>'}<span class="gift-picker-name">${escapeUpgradeText(item.item_name)}</span>
       <span class="gift-picker-rarity">${escapeUpgradeText(rarity)} · ${value} ед.</span>
     </button>`;
   }).join('');
