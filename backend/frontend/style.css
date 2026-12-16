@@ -1806,3 +1806,100 @@ body {
     border-right: 1px solid #30264b;
   }
 }
+
+
+/* === TonGift unified blue-violet mobile theme === */
+:root {
+  --bg: #090b1b;
+  --bg-elevated: #11132a;
+  --bg-card: #171936;
+  --bg-hover: #22234a;
+  --border: rgba(130, 116, 255, .22);
+  --border-light: rgba(151, 139, 255, .42);
+  --text: #fbfaff;
+  --text-secondary: #b9b8dc;
+  --text-muted: #8584ad;
+  --accent: #7B61FF;
+  --accent-2: #ed65bd;
+  --success: #42e69a;
+  --radius: 22px;
+  --radius-sm: 16px;
+}
+html, body {
+  background:
+    radial-gradient(ellipse at 12% -8%, rgba(74, 91, 220, .28), transparent 42%),
+    radial-gradient(ellipse at 100% 20%, rgba(123, 97, 255, .20), transparent 38%),
+    linear-gradient(145deg, #080b1b 0%, #11102a 52%, #160e2b 100%);
+}
+#app {
+  background: transparent;
+  min-height: 100dvh;
+}
+.header {
+  background: rgba(10, 11, 30, .88);
+  border-bottom-color: rgba(137, 126, 255, .18);
+  padding-top: max(14px, env(safe-area-inset-top));
+}
+.logo {
+  background-image: linear-gradient(100deg, #fff 12%, #c8bdff 58%, #9f8cff);
+}
+.balance-box, .case-card, .daily-banner, .sel-card, .stat-card,
+.settings-item, .task-card, .inventory-item, .inv-card, .gift-card,
+.admin-panel > div, .case-prize, .case-prize-card {
+  border-radius: 22px;
+  border-color: rgba(139, 127, 255, .24);
+  box-shadow: 0 9px 24px rgba(48, 177, 255, .075), inset 0 1px rgba(255,255,255,.025);
+}
+.case-card, .daily-banner, .sel-card, .stat-card, .settings-item,
+.task-card, .inventory-item, .inv-card, .gift-card {
+  background: linear-gradient(150deg, rgba(31, 32, 72, .96), rgba(17, 18, 43, .98));
+}
+.case-card:hover, .case-card:focus-visible {
+  border-color: rgba(123, 97, 255, .72);
+  box-shadow: 0 10px 30px rgba(55, 190, 255, .13), 0 0 22px rgba(123, 97, 255, .13);
+}
+.btn.primary, .nav-btn.active, .upgrade-btn {
+  background: linear-gradient(115deg, #7257ff 0%, #9160ff 55%, #df63c5 100%);
+  box-shadow: 0 7px 22px rgba(123, 97, 255, .32);
+}
+.btn.secondary {
+  border-radius: 18px;
+}
+.nav {
+  background: rgba(9, 10, 27, .42);
+}
+.nav-btn {
+  border-radius: 999px;
+}
+.modal-content {
+  background: linear-gradient(155deg, #1d1b46 0%, #11132d 58%, #1b1033 100%);
+  border-color: rgba(142, 128, 255, .3);
+  border-radius: 28px 28px 0 0;
+}
+.case-modal-content {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(123, 97, 255, .2), transparent 48%),
+    linear-gradient(160deg, #1b1a45, #10132e 68%, #190f32);
+}
+.case-open-main {
+  background: linear-gradient(110deg, #7055ff, #9562ff) !important;
+}
+.case-battle-btn, .btn.secondary.pink, .case-turbo {
+  background: linear-gradient(110deg, #795cff, #e35ebd);
+}
+input, select, textarea {
+  color: var(--text);
+  border-radius: 16px;
+}
+button {
+  font-family: var(--font);
+}
+@media (max-width: 380px) {
+  .main { padding-left: 10px; padding-right: 10px; }
+  .cases-grid { gap: 9px; }
+  .case-card { padding: 15px 10px 13px; }
+  .header { padding-left: 12px; padding-right: 12px; }
+}
+@media (min-width: 481px) {
+  #app { max-width: 520px; }
+}
