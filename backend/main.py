@@ -263,6 +263,10 @@ async def startup():
         won INTEGER NOT NULL,
         created_at TEXT DEFAULT CURRENT_TIMESTAMP
     )""")
+    await db.execute("""CREATE TABLE IF NOT EXISTS online_sessions (
+        user_id INTEGER PRIMARY KEY,
+        seen_at TEXT NOT NULL
+    )""")
     await db.commit()
     await db.close()
     # Бот в фоне; ошибки polling не роняют веб-сервис
@@ -839,15 +843,23 @@ async def api_profile(data: InitData):
 
 @app.post("/api/live")
 async def api_live(data: InitData):
-    get_user_from_init(data.initData)
+    tg_user = get_user_from_init(data.initData)
     db = await get_db()
-    await db.execute("CREATE TABLE IF NOT EXISTS online_sessions (user_id INTEGER PRIMARY KEY, seen_at TEXT NOT NULL)")
-    async with db.execute("SELECT o.item_name, o.opened_at, u.username, u.first_name FROM opens o LEFT JOIN users u ON u.user_id=o.user_id ORDER BY o.opened_at DESC LIMIT 25") as c:
-        rows = [dict(row) for row in await c.fetchall()]
-    async with db.execute("SELECT COUNT(*) AS n FROM online_sessions WHERE seen_at >= datetime('now', '-90 seconds')") as c:
-        online_count = (await c.fetchone())["n"]
-    await db.close()
-    return {"events": rows, "online_count": online_count}
+    try:
+        # Каждый запрос от открытого приложения обновляет heartbeat пользователя.
+        await db.execute(
+            "INSERT INTO online_sessions(user_id, seen_at) VALUES(?, datetime('now')) "
+            "ON CONFLICT(user_id) DO UPDATE SET seen_at=excluded.seen_at",
+            (tg_user["id"],)
+        )
+        async with db.execute("SELECT o.item_name, o.opened_at, u.username, u.first_name FROM opens o LEFT JOIN users u ON u.user_id=o.user_id ORDER BY o.opened_at DESC, o.id DESC LIMIT 25") as c:
+            rows = [dict(row) for row in await c.fetchall()]
+        async with db.execute("SELECT COUNT(*) AS n FROM online_sessions WHERE seen_at >= datetime('now', '-90 seconds')") as c:
+            online_count = (await c.fetchone())["n"]
+        await db.commit()
+        return {"events": rows, "online_count": online_count}
+    finally:
+        await db.close()
 
 # Раздача фронтенда (если хочешь всё в одном)
 _base = os.path.dirname(__file__)
