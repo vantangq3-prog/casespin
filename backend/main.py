@@ -414,7 +414,7 @@ async def api_link_wallet(data: LinkWalletRequest):
     
     address = (data.address or "").strip()
     # Accept only TON friendly (base64url) or raw workchain:hex addresses.
-    if not re.fullmatch(r"(?:-?\\d+:[0-9a-fA-F]{64}|[A-Za-z0-9_-]{46,50})", address):
+    if not re.fullmatch(r"(?:-?\d+:[0-9a-fA-F]{64}|[A-Za-z0-9_-]{46,50})", address):
         raise HTTPException(400, "Некорректный TON-адрес")
     
     bonus_given = await set_wallet(tg_user["id"], address)
