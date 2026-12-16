@@ -62,6 +62,14 @@ async def init_db():
             tasks_claimed TEXT DEFAULT '[]',
             FOREIGN KEY (user_id) REFERENCES users(user_id)
         );
+
+        CREATE TABLE IF NOT EXISTS transactions (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            amount REAL NOT NULL,
+            description TEXT NOT NULL,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP
+        );
     """)
     # Migrate existing databases without losing inventory rows.
     async with db.execute("PRAGMA table_info(inventory)") as cursor:
@@ -121,6 +129,9 @@ async def update_balance(user_id: int, amount: float) -> float:
         "UPDATE users SET balance = balance + ?, updated_at = ? WHERE user_id = ?",
         (amount, datetime.utcnow().isoformat(), user_id)
     )
+    if abs(float(amount)) > 0:
+        description = "Начисление GRAM" if amount > 0 else "Списание GRAM"
+        await db.execute("INSERT INTO transactions(user_id,amount,description) VALUES(?,?,?)", (user_id, amount, description))
     await db.commit()
     async with db.execute("SELECT balance FROM users WHERE user_id = ?", (user_id,)) as cursor:
         row = await cursor.fetchone()
@@ -150,6 +161,7 @@ async def set_wallet(user_id: int, address: str) -> bool:
             "UPDATE users SET balance = balance + 10, bonus_claimed = 1 WHERE user_id = ?",
             (user_id,)
         )
+        await db.execute("INSERT INTO transactions(user_id,amount,description) VALUES(?,?,?)", (user_id, 10, "Бонус за привязку кошелька"))
     
     await db.commit()
     await db.close()
