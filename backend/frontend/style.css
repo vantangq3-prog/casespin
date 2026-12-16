@@ -1265,27 +1265,32 @@ body {
 .gift-picker-empty { padding:28px 14px; color:#aabbd2; text-align:center; }
 
 
-/* Upgrade dial: blue arc is the complete winning probability range. */
-.upgrade-screen .dial {
-  background: #101a2d !important;
-}
+/* Upgrade dial: winning arc begins exactly under the fixed 12 o'clock pointer. */
 .upgrade-screen .dial::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  z-index: 1;
+  z-index: 4;
   pointer-events: none;
   background: conic-gradient(
-    from calc(0deg - var(--win-half-angle, 0deg)),
-     #159cff 0deg,
+    from 0deg,
+    #159cff 0deg,
     #159cff var(--win-angle, 0deg),
-    rgba(72, 91, 126, .28) var(--win-angle, 0deg),
-    rgba(72, 91, 126, .28) 360deg
+    rgba(72, 91, 126, .22) var(--win-angle, 0deg),
+    rgba(72, 91, 126, .22) 360deg
   );
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 47px), #000 calc(100% - 42px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 47px), #000 calc(100% - 42px));
-  filter: drop-shadow(0 0 10px rgba(21, 156, 255, .95)) drop-shadow(0 0 20px rgba(21, 156, 255, .55));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 49px), #000 calc(100% - 35px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 49px), #000 calc(100% - 35px));
+  filter: drop-shadow(0 0 12px rgba(21, 156, 255, 1)) drop-shadow(0 0 22px rgba(21, 156, 255, .7));
+}
+.upgrade-screen .dial-pointer {
+  border-bottom-color: #159cff !important;
+  filter: drop-shadow(0 0 12px rgba(21, 156, 255, 1)) !important;
+}
+.upgrade-screen .dial-pointer::after {
+  background: #159cff !important;
+  box-shadow: 0 0 12px rgba(21, 156, 255, 1) !important;
 }
 .upgrade-screen .dial-ticks { z-index: 2; }
 .upgrade-screen .dial-inner { z-index: 3; }
