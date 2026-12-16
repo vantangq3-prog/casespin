@@ -66,51 +66,52 @@ async function api(path, body = {}) {
 
 // ====================== Init ======================
 async function init() {
+  // Authenticate first. Never fabricate a demo user, balance, or admin session.
   try {
-    // Load user
     const userData = await api('/user');
     state.user = userData;
     updateBalanceUI(userData.balance);
-    
-    if (userData.is_admin || userData.user_id === ADMIN_ID) {
-      document.getElementById('adminTab').style.display = 'block';
+    if (userData.is_admin) document.getElementById('adminTab').style.display = 'block';
+    if (document.getElementById('settingsUserId')) {
+      document.getElementById('settingsUserId').textContent = userData.user_id || '—';
     }
+  } catch (error) {
+    console.error('TonGift authentication failed:', error);
+    updateBalanceUI(0);
+    const grid = document.getElementById('casesGrid');
+    if (grid) grid.innerHTML = '<div class="empty-state">Открой TonGift внутри Telegram, чтобы войти в аккаунт.</div>';
+    toast(error.message || 'Не удалось войти в TonGift', true);
+    return;
+  }
 
-    // Load cases
-    const casesRes = await fetch(`${API_BASE}/api/cases`);
-    const casesData = await casesRes.json();
-    state.cases = casesData.cases;
+  // Catalog failure should not erase a successfully authenticated session.
+  try {
+    const response = await fetch(`${API_BASE}/api/cases`);
+    if (!response.ok) throw new Error(`Каталог временно недоступен (${response.status})`);
+    const casesData = await response.json();
+    state.cases = Array.isArray(casesData.cases) ? casesData.cases : [];
     state.uniqueGifts = casesData.unique_gifts || [];
     state.regularGifts = casesData.regular_gifts || [];
-    state.rarities = casesData.rarities;
+    state.rarities = casesData.rarities || {};
     renderCases();
-    loadLive();
-    if (!window.__tonGiftLiveTimer) window.__tonGiftLiveTimer = setInterval(() => {
-      if (document.visibilityState === 'visible') loadLive();
-    }, 30000);
-
-    // Inventory
-    await loadInventory();
-
-    // Settings user id
-    if (document.getElementById('settingsUserId')) {
-      document.getElementById('settingsUserId').textContent = state.user.user_id || '—';
+    if (!state.cases.length) {
+      document.getElementById('casesGrid').innerHTML = '<div class="empty-state">Пока нет доступных кейсов.</div>';
     }
-
-  } catch (e) {
-    console.error('TonGift initialization failed:', e);
-    state.user = null;
-    updateBalanceUI(0);
-    const adminTab = document.getElementById('adminTab');
-    if (adminTab) adminTab.style.display = 'none';
-    const grid = document.getElementById('casesGrid');
-    if (grid && !grid.children.length) {
-      grid.innerHTML = '<div class="empty-state">Не удалось загрузить данные. Открой TonGift внутри Telegram и обнови приложение.</div>';
-    }
-    toast(e.message || 'Не удалось загрузить TonGift', true);
+  } catch (error) {
+    console.error('TonGift catalog failed:', error);
+    document.getElementById('casesGrid').innerHTML = '<div class="empty-state">Не удалось загрузить каталог. Попробуй обновить приложение позже.</div>';
+    toast(error.message || 'Ошибка каталога', true);
   }
-}
 
+  loadLive();
+  if (!window.__tonGiftLiveTimer) window.__tonGiftLiveTimer = setInterval(() => {
+    if (document.visibilityState === 'visible') loadLive();
+  }, 30000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') loadLive();
+  });
+  await loadInventory();
+}
 function updateBalanceUI(bal) {
   document.getElementById('balanceValue').textContent = Number(bal || 0).toFixed(2);
 }
