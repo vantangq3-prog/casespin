@@ -718,35 +718,6 @@ async function loadUpgrade() {
   const card=document.getElementById('stakeCard'); if(card)card.onclick=openGiftPicker; const play=document.getElementById('doUpgradeBtn'); if(play)play.onclick=performUpgrade;
   const old=document.querySelector('.multi-btn[data-multi="gift"]'); if(old)old.style.display='none'; const all=document.getElementById('allSkinsBtn'); if(all)all.style.display='none'; const toggle=document.getElementById('multiToggle'); if(toggle)toggle.style.display='none'; updateUpgradeUI();
 }
-  await loadInventory();
-  buildDialTicks();
-  upgradeState.selectedInvId = null;
-  upgradeState.multi = 3;
-  upgradeState.isSpinning = false;
-
-  document.querySelectorAll('.multi-btn[data-multi]').forEach(btn => {
-    btn.onclick = () => {
-      const value = Number(btn.dataset.multi);
-      if (!GIFT_MULTIPLIERS.includes(value)) return;
-      upgradeState.multi = value;
-      updateUpgradeUI();
-      haptic('light');
-    };
-  });
-
-  const stakeCard = document.getElementById('stakeCard');
-  if (stakeCard) stakeCard.onclick = openGiftPicker;
-  const doBtn = document.getElementById('doUpgradeBtn');
-  if (doBtn) doBtn.onclick = performUpgrade;
-
-  const oldGift = document.querySelector('.multi-btn[data-multi="gift"]');
-  if (oldGift) oldGift.style.display = 'none';
-  const allBtn = document.getElementById('allSkinsBtn');
-  if (allBtn) allBtn.style.display = 'none';
-  const multiToggle = document.getElementById('multiToggle');
-  if (multiToggle) multiToggle.style.display = 'none';
-  updateUpgradeUI();
-}
 
 async function performUpgrade() {
   if (upgradeState.isSpinning) return;
