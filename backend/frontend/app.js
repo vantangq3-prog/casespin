@@ -202,12 +202,12 @@ function openCaseModal(caseId) {
   const prizesEl = document.getElementById('casePrizes');
   if (prizesEl) {
     const poolWeight = (c.items || []).reduce((sum, item) =>
-      sum + Number(state.rarities[item.rarity]?.weight || 1), 0);
+      sum + (String(c.id).startsWith('custom_') ? 1 : Number(state.rarities[item.rarity]?.weight || 1)), 0);
     const sortedItems = [...(c.items || [])].sort((a, b) =>
       Number(state.rarities[b.rarity]?.weight || 1) - Number(state.rarities[a.rarity]?.weight || 1)
     );
     prizesEl.innerHTML = sortedItems.map(item => {
-      const weight = Number(state.rarities[item.rarity]?.weight || 1);
+      const weight = String(c.id).startsWith('custom_') ? 1 : Number(state.rarities[item.rarity]?.weight || 1);
       const chance = poolWeight ? weight / poolWeight * 100 : 0;
       const rarity = state.rarities[item.rarity] || {};
       const safeName = String(item.name || 'Подарок').replace(/[&<>"]/g, ch =>
@@ -473,7 +473,7 @@ function renderInventory() {
   const grid = document.getElementById('inventoryGrid');
   const count = document.getElementById('invCount');
   count.textContent = `${state.inventory.length} предметов`;
-  const filtered = inventoryFilter === 'all' ? state.inventory : state.inventory.filter(it => inventoryFilter === 'unique' ? it.case_id === 'unique' : inventoryFilter === 'daily' ? it.case_id === 'daily' : it.case_id !== 'unique' && it.case_id !== 'daily');
+  const filtered = inventoryFilter === 'all' ? state.inventory : state.inventory.filter(it => inventoryFilter === 'unique' ? (it.case_id === 'unique' || String(it.item_id || '').startsWith('market:')) : inventoryFilter === 'daily' ? it.case_id === 'daily' : it.case_id !== 'unique' && it.case_id !== 'daily' && !String(it.item_id || '').startsWith('market:'));
 
   if (!state.inventory.length) {
     grid.innerHTML = '<div class="empty-state">Пока пусто. Открой кейс!</div>';
@@ -628,7 +628,7 @@ async function loadAdmin() {
     renderAdminGiftChoices();
     const editor = document.getElementById('adminCasePrices');
     if (editor) editor.innerHTML = (casesData.cases || []).map(c => `<div class="admin-case-price"><span>${escapeUpgradeText(c.name)}</span><input type="number" min="0.01" step="0.01" data-case-id="${escapeUpgradeText(c.id)}" value="${Number(c.price).toFixed(2)}"><button class="btn secondary" data-save-case="${escapeUpgradeText(c.id)}">Сохранить</button></div>`).join('');
-    editor?.querySelectorAll('[data-save-case]').forEach(btn => btn.addEventListener('click', async () => { const input=editor.querySelector(`[data-case-id="${btn.dataset.saveCase}"]`); try { await api('/admin/set-case-price',{case_id:btn.dataset.saveCase,price:Number(input.value)}); toast('Цена кейса обновлена'); } catch(e) { toast(e.message,true); } }));
+    editor?.querySelectorAll('[data-save-case]').forEach(btn => btn.addEventListener('click', async () => { const input=editor.querySelector(`[data-case-id="${btn.dataset.saveCase}"]`); try { await api('/admin/set-case-price',{case_id:btn.dataset.saveCase,price:Number(input.value)}); const current=state.cases.find(x=>String(x.id)===String(btn.dataset.saveCase)); if(current)current.price=Number(input.value); renderCases(); toast('Цена кейса обновлена'); } catch(e) { toast(e.message,true); } }));
     const usersData = await api('/admin/users');
     const list = document.getElementById('adminUsersList');
     list.innerHTML = (usersData.users || []).map(u => `
