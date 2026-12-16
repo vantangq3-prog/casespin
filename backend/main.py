@@ -710,64 +710,56 @@ async def api_upgrade_gift(data: GiftUpgradeRequest):
     if multi not in allowed_multipliers:
         raise HTTPException(400, "Недопустимый множитель")
 
-    inventory = await get_inventory(tg_user["id"])
-    item = next((x for x in inventory if int(x["id"]) == int(data.inv_id)), None)
-    if not item:
-        raise HTTPException(404, "Подарок уже отсутствует в инвентаре")
-
-    # Only the stored/catalog price matters; rarity is deliberately ignored.
-    stake_value = float(item.get("price_stars") or 0)
-    if stake_value <= 0:
-        raise HTTPException(400, "У этого подарка не задана цена в звёздах")
-
-    candidates = []
-    for gift in await get_telegram_regular_gifts():
-        value = float(gift["price_stars"])
-        if value >= stake_value * multi and value > stake_value:
-            candidates.append({
-                "id": gift["id"], "name": gift["name"], "rarity": "common",
-                "rarity_name": "Подарок", "color": RARITIES["common"]["color"],
-                "value": value, "price_stars": value, "case_id": "telegram", "kind": "regular",
-            })
-    for gift in await get_market_unique_gifts():
-        comparable_value = float(gift.get("price_stars") or gift.get("value_stars") or 0)
-        if comparable_value < stake_value * multi:
-            continue
-        candidates.append({
-            "id": gift["id"], "name": gift["name"], "rarity": "epic",
-            "rarity_name": "Уникальный подарок", "color": RARITIES["epic"]["color"],
-            "value": comparable_value, "price_stars": comparable_value,
-            "case_id": "unique", "kind": "unique",
-            "market_price_gram": gift["market_price_gram"],
-            "price_source": gift["price_source"], "price_date": gift["price_date"],
-        })
-    if not candidates:
-        raise HTTPException(400, "Для этой цены и множителя пока нет подходящей цели")
-
-    # Ordinary gifts first, then unique gifts; each group is ordered by ascending price.
-    candidates.sort(key=lambda gift: (0 if gift["kind"] == "regular" else 1, gift["price_stars"]))
-    target = next((gift for gift in candidates if str(gift["id"]) == str(data.target_id)), None) if data.target_id else None
-    if data.target_id and not target:
-        raise HTTPException(400, "Выбранная цель недоступна для этой ставки")
-    if not target:
-        target = candidates[0]
-    target_value = float(target.get("price_stars") or 0)
-    if target_value <= 0:
-        raise HTTPException(400, "Не удалось определить стоимость выбранного подарка")
-    chance = min(95.0, (92.0 * stake_value / target_value))
-    win = random.random() < (chance / 100.0)
-
-    consumed = await remove_inventory_item(tg_user["id"], data.inv_id)
-    if not consumed:
-        raise HTTPException(409, "Не удалось забрать подарок. Обнови инвентарь и попробуй снова")
-
+    # Lock the inventory row and consume it in the same transaction as the result.
     db = await get_db()
-    await db.execute("INSERT INTO upgrade_history(user_id,mode,won) VALUES(?,?,?)", (tg_user["id"], "gift", 1 if win else 0))
-    await db.execute("INSERT INTO transactions(user_id,amount,description) VALUES(?,?,?)", (tg_user["id"], 0, ("Победа" if win else "Неудача") + " в апгрейде подарка: " + str(target["name"])))
-    if win:
-        await db.execute("INSERT INTO inventory(user_id,item_id,item_name,rarity,price_stars,case_id) VALUES(?,?,?,?,?,?)", (tg_user["id"], target["id"], target["name"], target["rarity"], target.get("price_stars"), "upgrade"))
-    await db.commit()
-    await db.close()
+    try:
+        await db.execute("BEGIN IMMEDIATE")
+        async with db.execute("SELECT * FROM inventory WHERE id=? AND user_id=?", (data.inv_id, tg_user["id"])) as cur:
+            item = await cur.fetchone()
+        if not item:
+            raise HTTPException(404, "Подарок уже отсутствует в инвентаре")
+        stake_value = float(item["price_stars"] or 0)
+        if stake_value <= 0:
+            raise HTTPException(400, "У этого подарка не задана цена в звёздах")
+        candidates = []
+        for gift in await get_telegram_regular_gifts():
+            value = float(gift["price_stars"])
+            if value >= stake_value * multi and value > stake_value:
+                candidates.append({"id": gift["id"], "name": gift["name"], "rarity": "common", "rarity_name": "Подарок", "color": RARITIES["common"]["color"], "value": value, "price_stars": value, "case_id": "telegram", "kind": "regular"})
+        for gift in await get_market_unique_gifts():
+            comparable_value = float(gift.get("price_stars") or gift.get("value_stars") or 0)
+            if comparable_value < stake_value * multi:
+                continue
+            candidates.append({"id": gift["id"], "name": gift["name"], "rarity": "epic", "rarity_name": "Уникальный подарок", "color": RARITIES["epic"]["color"], "value": comparable_value, "price_stars": comparable_value, "case_id": "unique", "kind": "unique", "market_price_gram": gift["market_price_gram"], "price_source": gift["price_source"], "price_date": gift["price_date"]})
+        if not candidates:
+            raise HTTPException(400, "Для этой цены и множителя пока нет подходящей цели")
+        candidates.sort(key=lambda gift: (0 if gift["kind"] == "regular" else 1, gift["price_stars"]))
+        target = next((gift for gift in candidates if str(gift["id"]) == str(data.target_id)), None) if data.target_id else None
+        if data.target_id and not target:
+            raise HTTPException(400, "Выбранная цель недоступна для этой ставки")
+        if not target:
+            target = candidates[0]
+        target_value = float(target.get("price_stars") or 0)
+        if target_value <= 0:
+            raise HTTPException(400, "Не удалось определить стоимость выбранного подарка")
+        chance = min(95.0, 92.0 * stake_value / target_value)
+        win = random.random() < chance / 100.0
+        cur = await db.execute("DELETE FROM inventory WHERE id=? AND user_id=?", (data.inv_id, tg_user["id"]))
+        if cur.rowcount != 1:
+            raise HTTPException(409, "Не удалось забрать подарок. Обнови инвентарь")
+        await db.execute("INSERT INTO upgrade_history(user_id,mode,won) VALUES(?,?,?)", (tg_user["id"], "gift", 1 if win else 0))
+        await db.execute("INSERT INTO transactions(user_id,amount,description) VALUES(?,?,?)", (tg_user["id"], 0, ("Победа" if win else "Неудача") + " в апгрейде подарка: " + str(target["name"])))
+        if win:
+            await db.execute("INSERT INTO inventory(user_id,item_id,item_name,rarity,price_stars,case_id) VALUES(?,?,?,?,?,?)", (tg_user["id"], target["id"], target["name"], target["rarity"], target.get("price_stars"), "upgrade"))
+        await db.commit()
+    except HTTPException:
+        await db.rollback()
+        raise
+    except Exception:
+        await db.rollback()
+        raise
+    finally:
+        await db.close()
 
     return {
         "success": True,
