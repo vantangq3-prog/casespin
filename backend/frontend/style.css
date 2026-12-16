@@ -1217,3 +1217,14 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .dial-ton-logo { animation: none; }
 }
+
+
+/* Case roulette: clearly mark the exact item stopped under the pointer */
+.roulette-item.selected {
+  border: 1px solid #7b6cff;
+  box-shadow: 0 0 0 2px rgba(123, 108, 255, .22), 0 0 22px rgba(123, 108, 255, .55);
+  transform: scale(1.04);
+}
+.roulette-item.roulette-winner {
+  border-color: rgba(123, 108, 255, .45);
+}
