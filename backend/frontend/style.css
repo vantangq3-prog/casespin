@@ -3431,3 +3431,23 @@ html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
   .case-opening-stage .case-strip-item { height:86px; }
   .case-opening-stage .case-strip-item.is-selected { flex-basis:112px;width:112px;height:126px; }
 }
+
+
+/* Never truncate gift names in prize tiles or roulette */
+.case-prize-tile .case-prize-name,
+.featured-prize-card strong {
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+  overflow-wrap:anywhere;word-break:normal;display:block;width:100%;min-height:2.5em;
+  line-height:1.28;text-align:left;
+}
+.case-prize-tile { min-height:180px;height:auto; }
+.case-prize-tile .case-prize-name { font-size:11px; }
+.roulette-item-name {
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+  overflow-wrap:anywhere;word-break:normal;display:-webkit-box;-webkit-line-clamp:3;
+  -webkit-box-orient:vertical;min-height:3.3em;padding:0 4px;line-height:1.1;
+  font-size:9px;text-align:center;
+}
+.featured-prize-card { min-height:182px;height:auto; }
+.case-prize-tile .case-prize-price { white-space:normal; }
+.case-turbo.active { border-color:#9c85ff!important;color:#fff!important;background:linear-gradient(110deg,#704bdf,#397de8)!important;box-shadow:0 0 16px rgba(111,95,255,.35); }
