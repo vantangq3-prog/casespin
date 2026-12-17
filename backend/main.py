@@ -353,7 +353,10 @@ async def api_cases():
             continue
     await db.close()
     regular_gifts = await get_telegram_regular_gifts()
-    image_by_emoji = {str(g.get("name") or ""): g.get("image_file_id") for g in regular_gifts if g.get("image_file_id")}
+    def normalize_gift_emoji(value):
+        value = str(value or "").strip()
+        return re.sub(r"[\ufe0e\ufe0f]", "", value.split()[0] if value else "")
+    image_by_emoji = {normalize_gift_emoji(g.get("name")): g.get("image_file_id") for g in regular_gifts if g.get("image_file_id")}
     image_by_id = {str(g.get("id") or ""): g.get("image_file_id") for g in regular_gifts if g.get("image_file_id")}
     for gift in regular_gifts:
         if gift.get("image_file_id"):
@@ -362,7 +365,7 @@ async def api_cases():
         for item in case.get("items", []):
             file_id = image_by_id.get(str(item.get("id") or ""))
             if not file_id:
-                emoji = str(item.get("name") or "").split(" ")[0]
+                emoji = normalize_gift_emoji(item.get("name"))
                 file_id = image_by_emoji.get(emoji)
             if file_id:
                 item["image_url"] = "/api/telegram-gift-image?file_id=" + urllib.parse.quote(file_id, safe="")
@@ -437,11 +440,11 @@ async def api_open_case(data: OpenCaseRequest):
                 regular_gifts = await get_telegram_regular_gifts()
                 regular_id = result_id.removeprefix("telegram:")
                 result_name = str(result.get("name") or "").strip()
-                result_emoji = result_name.split(" ", 1)[0] if result_name else ""
+                result_emoji = re.sub(r"[\ufe0e\ufe0f]", "", result_name.split()[0]) if result_name else ""
                 regular_gift = next((g for g in regular_gifts
                                      if str(g.get("telegram_gift_id") or "") == regular_id
                                      or str(g.get("id") or "") == result_id
-                                     or (result_emoji and str(g.get("name") or "") == result_emoji)
+                                     or (result_emoji and re.sub(r"[\ufe0e\ufe0f]", "", str(g.get("name") or "").split()[0]) == result_emoji)
                                      or str(g.get("name") or "") == result_name), None)
                 if regular_gift and regular_gift.get("image_file_id"):
                     result["image_url"] = "/api/telegram-gift-image?file_id=" + urllib.parse.quote(
