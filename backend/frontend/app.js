@@ -266,6 +266,31 @@ function openCaseModal(caseId) {
   document.getElementById('modalCaseEmoji').innerHTML = caseIconSvg(c.name, c.image);
   document.getElementById('modalCaseName').textContent = c.name;
   document.getElementById('modalCaseDesc').textContent = c.description || '';
+  const prizesEl = document.getElementById('casePrizes');
+  if (prizesEl) {
+    const poolWeight = (c.items || []).reduce((sum, item) =>
+      sum + Number(state.rarities[item.rarity]?.weight || 1), 0);
+    const sortedItems = [...(c.items || [])].sort((a, b) =>
+      Number(state.rarities[b.rarity]?.weight || 1) - Number(state.rarities[a.rarity]?.weight || 1)
+    );
+    prizesEl.innerHTML = sortedItems.map(item => {
+      const weight = Number(state.rarities[item.rarity]?.weight || 1);
+      const chance = poolWeight ? weight / poolWeight * 100 : 0;
+      const rarity = state.rarities[item.rarity] || {};
+      const safeName = String(item.name || 'Подарок').replace(/[&<>"]/g, ch =>
+        ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+      const priceStars = Number(item.price_stars || 0);
+      const priceText = priceStars > 0 ? `<span class="case-prize-price">${(priceStars / 33).toFixed(2)} GRAM</span>` : '';
+      return `<div class="case-prize-tile" title="${safeName}">
+        <span class="case-prize-chance">${chance.toFixed(2)}%</span>
+        <span class="case-prize-art">${uniqueGiftImageMarkup(item, "case-unique-image") || giftEmoji(item.name)}</span>
+        <span class="case-prize-name">${safeName}</span>
+        ${priceText}
+        <span class="case-prize-rarity" style="background:${rarity.color || '#87976a'}"></span>
+      </div>`;
+    }).join('');
+  }
+  document.querySelector('.case-prizes-wrap').style.display = 'block';
   document.getElementById('rouletteContainer').style.display = 'none';
   document.getElementById('resultCard').style.display = 'none';
   document.querySelector('.case-actions').style.display = 'flex';
@@ -312,6 +337,7 @@ document.getElementById('caseBattleBtn').addEventListener('click', () => toast('
 function resetCaseModal() {
   if (state.isSpinning) return false;
   document.getElementById('caseModal').classList.remove('open');
+  document.querySelector('.case-prizes-wrap').style.display = 'none';
   document.getElementById('rouletteContainer').style.display = 'none';
   document.getElementById('resultCard').style.display = 'none';
   document.querySelector('.case-actions').style.display = 'flex';
@@ -352,6 +378,7 @@ async function doOpenCase() {
     state.user = state.user || {};
     state.user.balance = res.new_balance;
     updateBalanceUI(res.new_balance);
+    document.querySelector('.case-prizes-wrap').style.display = 'none';
     actions.style.display = 'none';
     controls.style.display = 'none';
     await playRoulette(wonItems[wonItems.length - 1]);
@@ -362,6 +389,7 @@ async function doOpenCase() {
     toast(e.message || 'Ошибка открытия', true);
     btn.disabled = false;
     btn.style.display = 'block';
+    document.querySelector('.case-prizes-wrap').style.display = 'block';
     actions.style.display = 'flex';
     controls.style.display = 'flex';
     document.getElementById('rouletteContainer').style.display = 'none';
