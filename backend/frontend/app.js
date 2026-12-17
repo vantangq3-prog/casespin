@@ -331,6 +331,7 @@ document.getElementById('caseTurboBtn').addEventListener('click', () => {
   const button = document.getElementById('caseTurboBtn');
   button.classList.toggle('active', state.caseTurbo);
   button.setAttribute('aria-pressed', String(state.caseTurbo));
+  button.textContent = state.caseTurbo ? '⚡ Турбо ×2 ВКЛ' : '⚡ Турбо ×2';
 });
 document.getElementById('caseStripPrev')?.addEventListener('click', () => {
   if (!state.currentCase?.items?.length) return;
@@ -470,7 +471,8 @@ async function playRoulette(wonItem) {
   const offset = winnerRect.left + winnerRect.width / 2
     - (windowRect.left + windowRect.width / 2);
 
-  track.style.transition = `transform ${state.caseTurbo ? 1.25 : 7.2}s cubic-bezier(0.08, 0.78, 0.12, 1)`;
+  const spinDuration = state.caseTurbo ? 3.6 : 7.2; // Turbo = exactly 2× faster
+  track.style.transition = `transform ${spinDuration}s cubic-bezier(0.08, 0.78, 0.12, 1)`;
   track.style.transform = `translate3d(-${offset}px, 0, 0)`;
   haptic('heavy');
 
@@ -486,7 +488,7 @@ async function playRoulette(wonItem) {
     const onEnd = event => {
       if (event.target === track && event.propertyName === 'transform') finish();
     };
-    const fallback = setTimeout(finish, state.caseTurbo ? 2100 : 7800);
+    const fallback = setTimeout(finish, spinDuration * 1000 + 600);
     track.addEventListener('transitionend', onEnd);
   });
 
