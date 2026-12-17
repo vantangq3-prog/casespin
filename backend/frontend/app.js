@@ -235,7 +235,7 @@ function uniqueGiftImageMarkup(gift, className = 'unique-gift-image') {
     '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">';
 }
 function gramImageMarkup(className = 'gram-prize-image') {
-  return '<img class="' + className + '" src="/gram-coin.svg?v=1" alt="GRAM" loading="eager" decoding="async">';
+  return '<img class="' + className + '" src="/ton-symbol.svg?v=1" alt="TON / GRAM" loading="eager" decoding="async">';
 }
 function casePrizeArt(item, className = 'case-unique-image') {
   if (item?.kind === 'balance' || String(item?.id || '').startsWith('gram_')) return gramImageMarkup('gram-prize-image ' + className);
@@ -616,12 +616,12 @@ function renderInventory() {
     return `
       <article class="inv-item">
         <div class="inv-card-top"><span class="inv-rarity" style="color:${rarity.color || '#aaa'}">${escapeUpgradeText(rarity.name || item.rarity || 'Подарок')}</span><span class="inv-card-id">#${itemId}</span></div>
-        <div class="inv-art">${uniqueGiftImageMarkup(item, "inventory-unique-image") || giftEmoji(item.item_name)}</div>
+        <div class="inv-art">${(item.kind === "balance" || String(item.item_id || "").startsWith("gram_") ? gramImageMarkup("inventory-unique-image") : uniqueGiftImageMarkup(item, "inventory-unique-image") || giftEmoji(item.item_name))}</div>
         <div class="inv-name">${escapeUpgradeText(item.item_name)}</div>
         <div class="inv-price">${stars > 0 ? stars + ' ⭐' : 'Цена не указана'}</div>
         <div class="inv-actions">
           ${payout ? `<button class="btn secondary inv-sell-btn" data-inv-id="${itemId}">Продать · ${payout} GRAM</button>` : '<div class="inv-no-price">Продажа недоступна</div>'}
-          <button type="button" class="inv-exchange-btn" data-exchange-id="${itemId}">↗ Обменять</button>
+          <button type="button" class="inv-exchange-btn" data-exchange-id="${itemId}">✦ Улучшить</button>
         </div>
         <div class="inv-withdraw-note" title="Отправка подарков ещё не подключена">Вывод скоро</div>
       </article>
