@@ -28,7 +28,7 @@ let state = {
   currentCase: null,
   isSpinning: false,
   tonConnectUI: null,
-  caseOpenCount: 1,
+  caseRouletteRounds: 1,
   caseTurbo: false,
   caseStripIndex: 0,
 };
@@ -309,7 +309,7 @@ function openCaseModal(caseId) {
   document.getElementById('openCaseBtn').style.display = 'block';
   document.getElementById('openAgainBtn').style.display = 'none';
   document.getElementById('doneCaseBtn').style.display = 'none';
-  document.getElementById('openCaseBtn').textContent = `Открыть за ${c.price * state.caseOpenCount} GRAM`;
+  document.getElementById('openCaseBtn').textContent = `Открыть за ${c.price} GRAM`;
   document.getElementById('openCaseBtn').style.display = 'block';
   document.getElementById('openAgainBtn').style.display = 'none';
   document.getElementById('doneCaseBtn').style.display = 'none';
@@ -318,37 +318,18 @@ function openCaseModal(caseId) {
   document.getElementById('caseModal').classList.add('open');
 }
 
-document.getElementById('caseMultipliers').querySelectorAll('[data-count]').forEach(button => {
+document.getElementById('caseMultipliers').querySelectorAll('[data-rounds]').forEach(button => {
   button.addEventListener('click', () => {
-    state.caseOpenCount = Number(button.dataset.count);
+    state.caseRouletteRounds = Math.max(1, Math.min(5, Number(button.dataset.rounds) || 1));
     document.querySelectorAll('.case-multiplier').forEach(el => el.classList.toggle('active', el === button));
-    if (state.currentCase) document.getElementById('openCaseBtn').textContent =
-      `Открыть за ${state.currentCase.price * state.caseOpenCount} GRAM`;
   });
 });
-state.caseSpinSpeed = state.caseSpinSpeed || 1;
 state.caseTurbo = Boolean(state.caseTurbo);
-document.getElementById('caseSpeedOptions').querySelectorAll('[data-speed]').forEach(button => {
-  button.addEventListener('click', () => {
-    state.caseSpinSpeed = Number(button.dataset.speed);
-    state.caseTurbo = false;
-    document.querySelectorAll('.case-speed').forEach(el => el.classList.toggle('active', el === button));
-    const turbo = document.getElementById('caseTurboBtn');
-    turbo.classList.remove('active');
-    turbo.setAttribute('aria-pressed', 'false');
-  });
-});
 document.getElementById('caseTurboBtn').addEventListener('click', () => {
   state.caseTurbo = !state.caseTurbo;
   const button = document.getElementById('caseTurboBtn');
   button.classList.toggle('active', state.caseTurbo);
   button.setAttribute('aria-pressed', String(state.caseTurbo));
-  if (state.caseTurbo) {
-    document.querySelectorAll('.case-speed').forEach(el => el.classList.remove('active'));
-  } else {
-    state.caseSpinSpeed = 1;
-    document.querySelectorAll('.case-speed').forEach(el => el.classList.toggle('active', el.dataset.speed === '1'));
-  }
 });
 document.getElementById('caseStripPrev')?.addEventListener('click', () => {
   if (!state.currentCase?.items?.length) return;
@@ -401,7 +382,7 @@ async function doOpenCase() {
   haptic('medium');
   try {
     // One atomic request prevents partial ×2…×5 openings if the balance is insufficient.
-    const res = await api('/open', { case_id: state.currentCase.id, quantity: state.caseOpenCount });
+    const res = await api('/open', { case_id: state.currentCase.id, quantity: 1 });
     const wonItems = Array.isArray(res.items) && res.items.length ? res.items : [res.item];
     state.user = state.user || {};
     state.user.balance = res.new_balance;
@@ -450,8 +431,9 @@ async function playRoulette(wonItem) {
     { name: 'Легендарный подарок', rarity: 'legendary' },
   ];
   const pool = allItems.length ? allItems : fallbackItems;
-  const targetIndex = 62;
-  const totalItems = 72;
+  const rounds = Math.max(1, Math.min(5, Number(state.caseRouletteRounds) || 1));
+  const targetIndex = 62 + (rounds - 1) * 72;
+  const totalItems = targetIndex + 10;
   const items = [];
 
   for (let i = 0; i < totalItems; i++) {
@@ -492,8 +474,8 @@ async function playRoulette(wonItem) {
   const offset = winnerRect.left + winnerRect.width / 2
     - (windowRect.left + windowRect.width / 2);
 
-  const speedMultiplier = state.caseTurbo ? 5 : Math.max(1, Math.min(4, Number(state.caseSpinSpeed) || 1));
-  const spinDuration = 7.2 / speedMultiplier;
+  const speedMultiplier = state.caseTurbo ? 2 : 1;
+  const spinDuration = (7.2 * rounds) / speedMultiplier;
   track.style.transition = `transform ${spinDuration}s cubic-bezier(0.10, 0.76, 0.08, 1)`;
   track.style.transform = `translate3d(-${offset}px, 0, 0)`;
   haptic('heavy');
