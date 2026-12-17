@@ -269,6 +269,7 @@ function openCaseModal(caseId) {
   const featuredCase = state.cases[0];
   document.getElementById('caseModal')?.classList.toggle('rubup-inspired-case', !!featuredCase && featuredCase.id === c.id);
   renderCaseStrip();
+  document.getElementById('caseStripItems').style.display = 'flex';
 
   document.getElementById('modalCaseEmoji').innerHTML = caseIconSvg(c.name, c.image);
   document.getElementById('modalCaseName').textContent = c.name;
@@ -419,6 +420,8 @@ async function playRoulette(wonItem) {
   const track = document.getElementById('rouletteTrack');
   const windowEl = document.querySelector('.roulette-window');
   container.style.display = 'block';
+  const previewStrip = document.getElementById('caseStripItems');
+  if (previewStrip) previewStrip.style.display = 'none';
   document.getElementById('openCaseBtn').style.display = 'none';
 
   const allItems = (state.currentCase.items || []).filter(Boolean);
