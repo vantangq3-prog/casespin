@@ -17,7 +17,7 @@ RARITIES = {
 
 # Prices supplied for the real Telegram gifts in this project (Telegram Stars).
 GIFT_PRICES_STARS = {
-    "c1": 15, "c4": 15, "p1": 15,   # Heart, Teddy
+    "c4": 15, "p1": 15,   # Teddy
     "c2": 25, "c5": 25,             # Rose, Gift
     "c3": 50, "c6": 50,             # Cake, Flowers
     "p4": 100, "p3": 100, "p5": 100,  # Diamond, Ring, Cup
@@ -25,7 +25,6 @@ GIFT_PRICES_STARS = {
 
 # No invented gift names: every item below is from the project's confirmed list.
 GIFT_ITEMS = {
-    "heart": {"id": "c1", "name": "❤️ Сердце", "rarity": "common"},
     "teddy": {"id": "c4", "name": "🧸 Мишка", "rarity": "common"},
     "rose": {"id": "c2", "name": "🌹 Роза", "rarity": "uncommon"},
     "gift": {"id": "c5", "name": "🎁 Подарок", "rarity": "uncommon"},
@@ -34,6 +33,10 @@ GIFT_ITEMS = {
     "diamond": {"id": "p4", "name": "💎 Бриллиант", "rarity": "epic"},
     "ring": {"id": "p3", "name": "💍 Кольцо", "rarity": "epic"},
     "cup": {"id": "p5", "name": "🏆 Кубок", "rarity": "epic"},
+    "gram_001": {"id": "gram_001", "name": "0.01 GRAM", "rarity": "common", "kind": "balance", "gram_amount": 0.01},
+    "gram_002": {"id": "gram_002", "name": "0.02 GRAM", "rarity": "uncommon", "kind": "balance", "gram_amount": 0.02},
+    "gram_010": {"id": "gram_010", "name": "0.1 GRAM", "rarity": "rare", "kind": "balance", "gram_amount": 0.1},
+    "gram_020": {"id": "gram_020", "name": "0.2 GRAM", "rarity": "epic", "kind": "balance", "gram_amount": 0.2},
 }
 
 def _items(*keys: str) -> List[Dict[str, str]]:
@@ -42,13 +45,13 @@ def _items(*keys: str) -> List[Dict[str, str]]:
 CASES: Dict[str, Dict[str, Any]] = {
     "start": {
         "id": "start", "name": "Старт", "description": "Проверенные подарки Telegram",
-        "price": 10, "image": "🎁",
-        "items": _items("heart", "teddy", "rose", "gift", "cake", "flowers"),
+        "price": 0.3, "image": "🎁",
+        "items": _items("teddy", "gram_001", "gram_002", "gram_010", "gram_020", "rose", "cake"),
     },
     "premium": {
         "id": "premium", "name": "Премиум", "description": "Подарки от 15 до 100 звёзд",
         "price": 35, "image": "✨",
-        "items": _items("heart", "teddy", "rose", "gift", "cake", "flowers", "diamond", "ring", "cup"),
+        "items": _items("teddy", "rose", "gift", "cake", "flowers", "diamond", "ring", "cup"),
     },
     "unique": {
         "id": "unique", "name": "Коллекция", "description": "Ценные подарки Telegram",
@@ -67,7 +70,7 @@ def get_all_cases() -> List[Dict]:
     for case in CASES.values():
         copied = {**case}
         copied["items"] = [
-            {**item, "price_stars": GIFT_PRICES_STARS[item["id"]]}
+            {**item, "price_stars": GIFT_PRICES_STARS.get(item["id"])}
             for item in case["items"]
         ]
         result.append(copied)
@@ -96,6 +99,8 @@ def open_case(case_id: str) -> Dict | None:
         "case_id": case_id,
         "case_name": case["name"],
         "price_stars": GIFT_PRICES_STARS.get(chosen["id"]),
+        "kind": chosen.get("kind"),
+        "gram_amount": chosen.get("gram_amount"),
     }
 
 def get_rarity_info():
