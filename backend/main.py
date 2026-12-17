@@ -426,6 +426,24 @@ async def api_open_case(data: OpenCaseRequest):
                 slug = result_id.split(":", 1)[1]
                 result["slug"] = slug
                 result["kind"] = "unique"
+                market_gift = next((g for g in await get_market_unique_gifts()
+                                    if str(g.get("id") or "") == result_id
+                                    or str(g.get("slug") or "") == slug), None)
+                if market_gift:
+                    result["image_url"] = market_gift.get("image_url")
+            else:
+                # The roulette and result screen need the real Telegram sticker
+                # thumbnail too; /api/cases enriches only the case preview.
+                regular_gifts = await get_telegram_regular_gifts()
+                regular_id = result_id.removeprefix("telegram:")
+                regular_gift = next((g for g in regular_gifts
+                                     if str(g.get("telegram_gift_id") or "") == regular_id
+                                     or str(g.get("id") or "") == result_id
+                                     or str(g.get("name") or "") == str(result.get("name") or "")), None)
+                if regular_gift and regular_gift.get("image_file_id"):
+                    result["image_url"] = "/api/telegram-gift-image?file_id=" + urllib.parse.quote(
+                        regular_gift["image_file_id"], safe=""
+                    )
             results.append(result)
         await db.execute("UPDATE users SET balance = balance - ?, updated_at = CURRENT_TIMESTAMP WHERE user_id = ?", (total, tg_user["id"]))
         await db.execute(
