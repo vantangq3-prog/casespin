@@ -284,7 +284,9 @@ function openCaseModal(caseId) {
       const safeName = String(item.name || 'Подарок').replace(/[&<>"]/g, ch =>
         ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
       const priceStars = Number(item.price_stars || 0);
-      const priceText = priceStars > 0 ? `<span class="case-prize-price">${(priceStars / 33).toFixed(2)} GRAM</span>` : '';
+      const priceText = item.kind === 'balance'
+        ? '<span class="case-prize-price">Сразу на баланс</span>'
+        : (priceStars > 0 ? `<span class="case-prize-price">${(priceStars / 33).toFixed(2)} GRAM</span>` : '');
       return `<div class="case-prize-tile" title="${safeName}">
         <span class="case-prize-chance">${chance.toFixed(2)}%</span>
         <span class="case-prize-art">${uniqueGiftImageMarkup(item, "case-unique-image") || giftEmoji(item.name)}</span>
@@ -497,13 +499,15 @@ function showResult(input) {
   art.innerHTML = (uniqueGiftImageMarkup(item, 'result-gift-image') || giftEmoji(item.name)) + (items.length > 1 ? `<span class="result-extra-count">+${items.length - 1}</span>` : '');
   art.setAttribute('aria-label', items.map(g => g.name).join(', '));
   const resultLabel = card.querySelector('.result-label');
-  if (resultLabel) resultLabel.textContent = items.length > 1 ? 'Все подарки добавлены в инвентарь' : 'Добавлено в инвентарь';
+  if (resultLabel) resultLabel.textContent = item.kind === 'balance'
+    ? 'GRAM зачислены на баланс'
+    : (items.length > 1 ? 'Все подарки добавлены в инвентарь' : 'Добавлено в инвентарь');
   card.style.display = 'block';
   document.getElementById('openCaseBtn').style.display = 'none';
   document.getElementById('openAgainBtn').style.display = 'block';
   document.getElementById('doneCaseBtn').style.display = 'block';
   haptic('rigid');
-  toast(items.length > 1 ? `Открыто ${items.length} кейсов` : 'Подарок добавлен в инвентарь');
+  toast(item.kind === 'balance' ? `Получено ${item.name} на баланс` : (items.length > 1 ? `Открыто ${items.length} кейсов` : 'Подарок добавлен в инвентарь'));
 }
 
 document.getElementById('doneCaseBtn').addEventListener('click', resetCaseModal);
