@@ -234,6 +234,13 @@ function uniqueGiftImageMarkup(gift, className = 'unique-gift-image') {
     (giftName || 'Уникальный подарок').replace(/[&<>"']/g, '') +
     '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">';
 }
+function gramImageMarkup(className = 'gram-prize-image') {
+  return '<img class="' + className + '" src="/gram-coin.svg?v=1" alt="GRAM" loading="eager" decoding="async">';
+}
+function casePrizeArt(item, className = 'case-unique-image') {
+  if (item?.kind === 'balance' || String(item?.id || '').startsWith('gram_')) return gramImageMarkup('gram-prize-image ' + className);
+  return uniqueGiftImageMarkup(item, className) || giftEmoji(item?.name);
+}
 function giftEmoji(name) {
   return caseIconSvg(name);
 }
@@ -249,7 +256,7 @@ function renderCaseStrip() {
     const idx = (center + offset + items.length) % items.length;
     const item = items[idx];
     return `<button class="case-strip-item ${offset === 0 ? 'is-selected' : ''}" data-index="${idx}" aria-label="${String(item.name || 'Предмет').replace(/"/g,'&quot;')}">
-      <span>${uniqueGiftImageMarkup(item, "case-unique-image") || giftEmoji(item.name)}</span>
+      <span>${casePrizeArt(item, "case-unique-image")}</span>
     </button>`;
   }).join('');
   strip.querySelectorAll('.case-strip-item').forEach(button => button.addEventListener('click', () => {
@@ -289,7 +296,7 @@ function openCaseModal(caseId) {
         : (priceStars > 0 ? `<span class="case-prize-price">${(priceStars / 33).toFixed(2)} GRAM</span>` : '');
       return `<div class="case-prize-tile" title="${safeName}">
         <span class="case-prize-chance">${chance.toFixed(2)}%</span>
-        <span class="case-prize-art">${uniqueGiftImageMarkup(item, "case-unique-image") || giftEmoji(item.name)}</span>
+        <span class="case-prize-art">${casePrizeArt(item, "case-unique-image")}</span>
         <span class="case-prize-name">${safeName}</span>
         ${priceText}
         <span class="case-prize-rarity" style="background:${rarity.color || '#87976a'}"></span>
@@ -384,6 +391,12 @@ async function doOpenCase() {
     state.user = state.user || {};
     state.user.balance = res.new_balance;
     updateBalanceUI(res.new_balance);
+    if (Array.isArray(res.inventory)) {
+      state.inventory = res.inventory;
+      renderInventory();
+    } else {
+      await loadInventory();
+    }
     document.querySelector('.case-prizes-wrap').style.display = 'none';
     actions.style.display = 'none';
     controls.style.display = 'none';
@@ -436,7 +449,7 @@ async function playRoulette(wonItem) {
   track.innerHTML = items.map(it => {
     const rarity = state.rarities[it.rarity] || {};
     const color = it.color || rarity.color || '#7887ff';
-    const art = uniqueGiftImageMarkup(it, 'roulette-gift-image') || giftEmoji(it.name);
+    const art = casePrizeArt(it, 'roulette-gift-image');
     const safeName = escapeUpgradeText(it.name || 'Подарок');
     return `
       <div class="roulette-item${it.isWinner ? ' roulette-winner' : ''}" style="--roulette-rarity:${color}">
@@ -496,7 +509,7 @@ function showResult(input) {
     `<div class="result-item-line"><span>${escapeUpgradeText(gift.name || 'Подарок')}</span>${items.length > 1 ? `<small>#${index + 1}</small>` : ''}</div>`
   ).join('');
   const art = document.getElementById('resultGiftArt');
-  art.innerHTML = (uniqueGiftImageMarkup(item, 'result-gift-image') || giftEmoji(item.name)) + (items.length > 1 ? `<span class="result-extra-count">+${items.length - 1}</span>` : '');
+  art.innerHTML = (casePrizeArt(item, 'result-gift-image')) + (items.length > 1 ? `<span class="result-extra-count">+${items.length - 1}</span>` : '');
   art.setAttribute('aria-label', items.map(g => g.name).join(', '));
   const resultLabel = card.querySelector('.result-label');
   if (resultLabel) resultLabel.textContent = item.kind === 'balance'
@@ -558,12 +571,17 @@ document.getElementById('topupBtn')?.addEventListener('click', () => toast('По
 
 // ====================== Inventory ======================
 async function loadInventory() {
+  const grid = document.getElementById('inventoryGrid');
   try {
     const data = await api('/inventory');
-    state.inventory = data.items || [];
+    state.inventory = Array.isArray(data.items) ? data.items : [];
     renderInventory();
+    return state.inventory;
   } catch (e) {
-    console.error(e);
+    console.error('Inventory load failed:', e);
+    if (grid) grid.innerHTML = '<div class="inventory-load-error">Не удалось загрузить инвентарь. Нажми, чтобы повторить.</div><button type="button" class="btn secondary" id="inventoryRetry">Повторить</button>';
+    document.getElementById('inventoryRetry')?.addEventListener('click', loadInventory);
+    return [];
   }
 }
 
@@ -598,7 +616,7 @@ function renderInventory() {
     return `
       <article class="inv-item">
         <div class="inv-card-top"><span class="inv-rarity" style="color:${rarity.color || '#aaa'}">${escapeUpgradeText(rarity.name || item.rarity || 'Подарок')}</span><span class="inv-card-id">#${itemId}</span></div>
-        <div class="inv-art">${uniqueGiftImageMarkup(item, "inventory-unique-image") || escapeUpgradeText(giftEmoji(item.item_name))}</div>
+        <div class="inv-art">${uniqueGiftImageMarkup(item, "inventory-unique-image") || giftEmoji(item.item_name)}</div>
         <div class="inv-name">${escapeUpgradeText(item.item_name)}</div>
         <div class="inv-price">${stars > 0 ? stars + ' ⭐' : 'Цена не указана'}</div>
         <div class="inv-actions">
