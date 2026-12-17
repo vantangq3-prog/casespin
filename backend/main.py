@@ -336,9 +336,11 @@ async def api_cases():
     for case in cases:
         async with db.execute("SELECT value FROM settings WHERE key = ?", ("case_price:" + str(case["id"]),)) as cur:
             row = await cur.fetchone()
-        if row:
+        if row and case["id"] != "start":
             try: case["price"] = float(row["value"])
             except (TypeError, ValueError): pass
+        if case["id"] == "start":
+            case["price"] = 0.3
     async with db.execute("SELECT value FROM settings WHERE key LIKE 'custom_case:%' ORDER BY key") as cur:
         custom_rows = await cur.fetchall()
     for row in custom_rows:
@@ -399,7 +401,7 @@ async def api_open_case(data: OpenCaseRequest):
             raise HTTPException(404, "User not found")
         async with db.execute("SELECT value FROM settings WHERE key = ?", ("case_price:" + str(case["id"]),)) as cur:
             price_row = await cur.fetchone()
-        price = float(price_row["value"]) if price_row else float(case["price"])
+        price = 0.3 if str(case["id"]) == "start" else (float(price_row["value"]) if price_row else float(case["price"]))
         total = round(price * quantity, 2)
         if float(user["balance"] or 0) < total:
             raise HTTPException(400, "Недостаточно GRAM для выбранного количества")
@@ -425,6 +427,9 @@ async def api_open_case(data: OpenCaseRequest):
             # Fragment thumbnail for a unique gift.
             result = dict(result)
             result_id = str(result.get("id") or result.get("item_id") or "")
+            if result.get("kind") == "balance":
+                results.append(result)
+                continue
             if result_id.startswith("market:"):
                 slug = result_id.split(":", 1)[1]
                 result["slug"] = slug
@@ -457,10 +462,21 @@ async def api_open_case(data: OpenCaseRequest):
             (tg_user["id"], -total, f"Открытие кейса «{case['name']}» ×{quantity}")
         )
         for result in results:
-            await db.execute(
-                "INSERT INTO inventory (user_id,item_id,item_name,rarity,price_stars,case_id) VALUES (?,?,?,?,?,?)",
-                (tg_user["id"], result["id"], result["name"], result["rarity"], result.get("price_stars"), data.case_id)
-            )
+            gram_reward = float(result.get("gram_amount") or 0) if result.get("kind") == "balance" else 0
+            if gram_reward > 0:
+                await db.execute(
+                    "UPDATE users SET balance = balance + ?, updated_at = CURRENT_TIMESTAMP WHERE user_id = ?",
+                    (gram_reward, tg_user["id"])
+                )
+                await db.execute(
+                    "INSERT INTO transactions(user_id,amount,description) VALUES(?,?,?)",
+                    (tg_user["id"], gram_reward, f"Выигрыш в кейсе «{case['name']}»: {result['name']}")
+                )
+            else:
+                await db.execute(
+                    "INSERT INTO inventory (user_id,item_id,item_name,rarity,price_stars,case_id) VALUES (?,?,?,?,?,?)",
+                    (tg_user["id"], result["id"], result["name"], result["rarity"], result.get("price_stars"), data.case_id)
+                )
             await db.execute(
                 "INSERT INTO opens (user_id,case_id,item_id,item_name,rarity,cost) VALUES (?,?,?,?,?,?)",
                 (tg_user["id"], data.case_id, result["id"], result["name"], result["rarity"], price)
