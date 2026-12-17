@@ -169,7 +169,36 @@ document.getElementById('upgradeBackBtn')?.addEventListener('click', () => {
 // ====================== Cases ======================
 function renderCases() {
   const grid = document.getElementById('casesGrid');
-  grid.innerHTML = state.cases.map(c => `
+  const featured = document.getElementById('featuredCase');
+  const first = state.cases[0];
+  if (featured && first) {
+    const preview = (first.items || []).slice(0, 5);
+    const price = Number(first.price || 0);
+    featured.innerHTML = `
+      <section class="featured-case-card" data-featured-case="${escapeUpgradeText(first.id)}">
+        <div class="featured-case-head">
+          <div class="featured-case-icon">${caseIconSvg(first.name, first.image)}</div>
+          <div class="featured-case-title-wrap"><span class="featured-case-kicker">TON GIFT • CASES</span><h2>${escapeUpgradeText(first.name)}</h2><p>${escapeUpgradeText(first.description || 'Открой и получи подарок')}</p></div>
+          <span class="featured-case-count">${(first.items || []).length} <small>призов</small></span>
+        </div>
+        <div class="featured-case-roulette">
+          <span class="featured-case-pointer">⌄</span>
+          <div class="featured-case-items">${preview.map((item, index) => `<div class="featured-case-item ${index === 2 ? 'featured-selected' : ''}"><span>${casePrizeArt(item, 'featured-prize-image')}</span></div>`).join('')}</div>
+          <span class="featured-case-pointer bottom">⌃</span>
+        </div>
+        <button type="button" class="featured-case-open" data-open-featured="${escapeUpgradeText(first.id)}">Открыть · ${price === 0 ? 'БЕСПЛАТНО' : price.toFixed(2) + ' GRAM'}</button>
+      </section>
+      <div class="featured-prizes-title">Что может выпасть</div>
+      <div class="featured-prizes-grid">${(first.items || []).map(item => {
+        const rarity = state.rarities[item.rarity] || {};
+        const itemName = escapeUpgradeText(item.name || 'Подарок');
+        const cost = item.kind === 'balance' ? 'На баланс' : (Number(item.price_stars || 0) > 0 ? (Number(item.price_stars) / 33).toFixed(2) + ' GRAM' : '');
+        return `<article class="featured-prize-card"><div class="featured-prize-art">${casePrizeArt(item, 'featured-prize-image')}</div><strong>${itemName}</strong>${cost ? `<span>${cost}</span>` : ''}<i style="background:${rarity.color || '#7888ff'}"></i></article>`;
+      }).join('')}</div>`;
+    featured.querySelector('[data-open-featured]')?.addEventListener('click', () => { haptic('medium'); openCaseModal(first.id); });
+  } else if (featured) featured.innerHTML = '';
+  const rest = state.cases.slice(1);
+  grid.innerHTML = rest.map(c => `
     <div class="case-card" data-id="${escapeUpgradeText(c.id)}" role="button" tabindex="0">
       <div class="case-emoji case-icon-art" aria-hidden="true">${caseIconSvg(c.name, c.image)}</div>
       <div class="case-name">${escapeUpgradeText(c.name)}</div>
@@ -178,15 +207,11 @@ function renderCases() {
       <div class="case-price">${Number(c.price || 0).toFixed(2)} GRAM</div>
     </div>
   `).join('');
-
   grid.querySelectorAll('.case-card').forEach(card => {
     const activate = () => { haptic('medium'); openCaseModal(card.dataset.id); };
     card.addEventListener('click', activate);
     card.addEventListener('keydown', event => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        activate();
-      }
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); activate(); }
     });
   });
 }
