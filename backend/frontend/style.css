@@ -3174,3 +3174,20 @@ html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
   #tab-inventory .inventory-grid { gap:8px; }
   #tab-inventory .inv-item { padding:9px 7px; }
 }
+
+
+/* Real GRAM reward artwork */
+.gram-prize-image {
+  display:block;
+  width:76px;
+  height:76px;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  filter:drop-shadow(0 8px 18px rgba(0,177,255,.28));
+}
+.case-prize-art .gram-prize-image { width:62px;height:62px; }
+.roulette-art .gram-prize-image { width:68px;height:68px; }
+.result-gift-art .gram-prize-image { width:100px;height:100px; }
+.inventory-load-error { grid-column:1/-1;padding:20px;text-align:center;color:#ffb6c1;font-size:12px; }
+#inventoryRetry { grid-column:1/-1;justify-self:center; }
