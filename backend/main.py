@@ -436,10 +436,13 @@ async def api_open_case(data: OpenCaseRequest):
                 # thumbnail too; /api/cases enriches only the case preview.
                 regular_gifts = await get_telegram_regular_gifts()
                 regular_id = result_id.removeprefix("telegram:")
+                result_name = str(result.get("name") or "").strip()
+                result_emoji = result_name.split(" ", 1)[0] if result_name else ""
                 regular_gift = next((g for g in regular_gifts
                                      if str(g.get("telegram_gift_id") or "") == regular_id
                                      or str(g.get("id") or "") == result_id
-                                     or str(g.get("name") or "") == str(result.get("name") or "")), None)
+                                     or (result_emoji and str(g.get("name") or "") == result_emoji)
+                                     or str(g.get("name") or "") == result_name), None)
                 if regular_gift and regular_gift.get("image_file_id"):
                     result["image_url"] = "/api/telegram-gift-image?file_id=" + urllib.parse.quote(
                         regular_gift["image_file_id"], safe=""
