@@ -352,14 +352,23 @@
         <button class="btn primary case-open-main" id="openCaseBtn">Открыть за 0 GRAM</button>
       </div>
       <div class="case-controls">
-        <div class="case-multipliers" id="caseMultipliers">
+        <div class="case-multipliers" id="caseMultipliers" aria-label="Количество кейсов">
           <button class="case-multiplier active" data-count="1">×1</button>
           <button class="case-multiplier" data-count="2">×2</button>
           <button class="case-multiplier" data-count="3">×3</button>
           <button class="case-multiplier" data-count="4">×4</button>
           <button class="case-multiplier" data-count="5">×5</button>
         </div>
-        <button class="case-turbo" id="caseTurboBtn" aria-pressed="false">⚡ Турбо ×2</button>
+        <div class="case-speed-row" aria-label="Скорость прокрутки">
+          <span class="case-speed-caption">СКОРОСТЬ</span>
+          <div class="case-speed-options" id="caseSpeedOptions">
+            <button type="button" class="case-speed active" data-speed="1">×1</button>
+            <button type="button" class="case-speed" data-speed="2">×2</button>
+            <button type="button" class="case-speed" data-speed="3">×3</button>
+            <button type="button" class="case-speed" data-speed="4">×4</button>
+          </div>
+          <button class="case-turbo" id="caseTurboBtn" aria-pressed="false">⚡ TURBO ×5</button>
+        </div>
       </div>
       <div class="case-prizes-wrap">
         <div class="case-prizes-heading"><span>ЧТО МОЖЕТ ВЫПАСТЬ</span></div>
@@ -382,6 +391,6 @@
   <!-- Toast -->
   <div id="toast" class="toast"></div>
 
-  <script src="app.js?v=20261217-gift-names-turbo-x2-v8"></script>
+  <script src="app.js?v=20261217-rubup-speed-controls-v10"></script>
 </body>
 </html>
