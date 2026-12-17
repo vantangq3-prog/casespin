@@ -579,33 +579,51 @@ function renderInventory() {
     if (filter === 'regular') return !unique && item.case_id !== 'daily';
     return true;
   });
-  count.textContent = `${visible.length} из ${allItems.length} предметов`;
+  if (count) count.textContent = String(allItems.length);
   document.querySelectorAll('#inventoryFilters [data-filter]').forEach(button => {
     button.classList.toggle('active', button.dataset.filter === filter);
   });
   if (!visible.length) {
     grid.innerHTML = allItems.length
       ? '<div class="empty-state">В этой категории пока нет подарков.</div>'
-      : '<div class="empty-state">Пока пусто. Открой кейс!</div>';
+      : '<div class="inventory-empty"><div class="inventory-empty-art">🎁</div><strong>Здесь пока пусто</strong><span>Открой кейс — и твои подарки появятся здесь</span><button type="button" class="btn primary" id="inventoryGoCases">Открыть кейсы</button></div>';
+    document.getElementById('inventoryGoCases')?.addEventListener('click', () => document.querySelector('[data-tab="cases"]')?.click());
     return;
   }
   grid.innerHTML = visible.map(item => {
     const rarity = state.rarities[item.rarity] || {};
     const stars = Number(item.price_stars || 0);
     const payout = stars > 0 ? (stars / STARS_PER_GRAM).toFixed(2) : null;
+    const itemId = Number(item.id);
     return `
-      <div class="inv-item">
-        <div class="inv-rarity" style="color:${rarity.color || '#aaa'}">${escapeUpgradeText(rarity.name || item.rarity)}</div>
+      <article class="inv-item">
+        <div class="inv-card-top"><span class="inv-rarity" style="color:${rarity.color || '#aaa'}">${escapeUpgradeText(rarity.name || item.rarity || 'Подарок')}</span><span class="inv-card-id">#${itemId}</span></div>
         <div class="inv-art">${uniqueGiftImageMarkup(item, "inventory-unique-image") || escapeUpgradeText(giftEmoji(item.item_name))}</div>
         <div class="inv-name">${escapeUpgradeText(item.item_name)}</div>
         <div class="inv-price">${stars > 0 ? stars + ' ⭐' : 'Цена не указана'}</div>
-        ${payout ? `<button class="btn secondary inv-sell-btn" data-inv-id="${Number(item.id)}">Продать · ${payout} GRAM</button>` : '<div class="inv-no-price">Продажа недоступна</div>'}
-      </div>
+        <div class="inv-actions">
+          ${payout ? `<button class="btn secondary inv-sell-btn" data-inv-id="${itemId}">Продать · ${payout} GRAM</button>` : '<div class="inv-no-price">Продажа недоступна</div>'}
+          <button type="button" class="inv-exchange-btn" data-exchange-id="${itemId}">↗ Обменять</button>
+        </div>
+        <div class="inv-withdraw-note" title="Отправка подарков ещё не подключена">Вывод скоро</div>
+      </article>
     `;
   }).join('');
   grid.querySelectorAll('.inv-sell-btn').forEach(button => {
     button.addEventListener('click', () => sellInventoryItem(Number(button.dataset.invId), button));
   });
+  grid.querySelectorAll('.inv-exchange-btn').forEach(button => {
+    button.addEventListener('click', () => exchangeInventoryItem(Number(button.dataset.exchangeId)));
+  });
+}
+
+let pendingUpgradeInvId = null;
+function exchangeInventoryItem(invId) {
+  if (!Number.isInteger(invId) || !state.inventory.some(item => Number(item.id) === invId)) return;
+  pendingUpgradeInvId = invId;
+  document.querySelector('[data-tab="upgrade"]')?.click();
+  document.getElementById('openUpgradeGame')?.click();
+  haptic('light');
 }
 
 async function sellInventoryItem(invId, button) {
@@ -1140,7 +1158,9 @@ function openGiftPicker() {
 async function loadUpgrade() {
   await loadInventory();
   buildDialTicks();
-  upgradeState.selectedInvId=null; upgradeState.selectedTargetId=null; upgradeState.multi=3; upgradeState.isSpinning=false; upgradeState.mode='gift';
+  upgradeState.selectedInvId=pendingUpgradeInvId && state.inventory.some(item => Number(item.id) === Number(pendingUpgradeInvId)) ? Number(pendingUpgradeInvId) : null;
+  pendingUpgradeInvId=null;
+  upgradeState.selectedTargetId=null; upgradeState.multi=3; upgradeState.isSpinning=false; upgradeState.mode='gift';
   const screen=document.querySelector('.upgrade-screen');
   if(screen&&!document.getElementById('upgradeModeSwitch')) { const mode=document.createElement('div'); mode.id='upgradeModeSwitch'; mode.className='multi-row'; mode.innerHTML='<button type="button" class="multi-btn active" id="giftModeBtn">🎁 Подарок</button><button type="button" class="multi-btn" id="gramModeBtn">💎 Ставка GRAM</button>'; screen.insertBefore(mode,document.querySelector('.upgrade-selectors')); }
   const giftBtn=document.getElementById('giftModeBtn'), gramBtn=document.getElementById('gramModeBtn');
