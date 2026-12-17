@@ -2732,7 +2732,7 @@ input, select, textarea { min-height: 44px; }
 .bottom-nav .nav-btn.active .bottom-nav-icon { color: #a99cff; text-shadow: 0 0 16px rgba(139,119,255,.7); }
 .bottom-nav .admin-nav-btn { display: none; }
 #topupBtn { display: none !important; }
-#tab-tasks, #tab-inventory, #tab-settings { display: none !important; }
+#tab-tasks, #tab-settings { display: none !important; }
 #tab-upgrade .upgrade-screen { position: relative; overflow: hidden; padding-top: 16px; }
 #tab-upgrade .upgrade-screen::before {
   content: "🎁";
