@@ -331,17 +331,17 @@ document.getElementById('caseTurboBtn').addEventListener('click', () => {
   button.classList.toggle('active', state.caseTurbo);
   button.setAttribute('aria-pressed', String(state.caseTurbo));
 });
-document.getElementById('caseStripPrev').addEventListener('click', () => {
+document.getElementById('caseStripPrev')?.addEventListener('click', () => {
   if (!state.currentCase?.items?.length) return;
   state.caseStripIndex = (state.caseStripIndex - 1 + state.currentCase.items.length) % state.currentCase.items.length;
   renderCaseStrip();
 });
-document.getElementById('caseStripNext').addEventListener('click', () => {
+document.getElementById('caseStripNext')?.addEventListener('click', () => {
   if (!state.currentCase?.items?.length) return;
   state.caseStripIndex = (state.caseStripIndex + 1) % state.currentCase.items.length;
   renderCaseStrip();
 });
-document.getElementById('caseBattleBtn').addEventListener('click', () => toast('Режим батлов скоро появится'));
+document.getElementById('caseBattleBtn')?.addEventListener('click', () => toast('Режим батлов скоро появится'));
 
 function resetCaseModal() {
   if (state.isSpinning) return false;
