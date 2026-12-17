@@ -326,12 +326,29 @@ document.getElementById('caseMultipliers').querySelectorAll('[data-count]').forE
       `Открыть за ${state.currentCase.price * state.caseOpenCount} GRAM`;
   });
 });
+state.caseSpinSpeed = state.caseSpinSpeed || 1;
+state.caseTurbo = Boolean(state.caseTurbo);
+document.getElementById('caseSpeedOptions').querySelectorAll('[data-speed]').forEach(button => {
+  button.addEventListener('click', () => {
+    state.caseSpinSpeed = Number(button.dataset.speed);
+    state.caseTurbo = false;
+    document.querySelectorAll('.case-speed').forEach(el => el.classList.toggle('active', el === button));
+    const turbo = document.getElementById('caseTurboBtn');
+    turbo.classList.remove('active');
+    turbo.setAttribute('aria-pressed', 'false');
+  });
+});
 document.getElementById('caseTurboBtn').addEventListener('click', () => {
   state.caseTurbo = !state.caseTurbo;
   const button = document.getElementById('caseTurboBtn');
   button.classList.toggle('active', state.caseTurbo);
   button.setAttribute('aria-pressed', String(state.caseTurbo));
-  button.textContent = state.caseTurbo ? '⚡ Турбо ×2 ВКЛ' : '⚡ Турбо ×2';
+  if (state.caseTurbo) {
+    document.querySelectorAll('.case-speed').forEach(el => el.classList.remove('active'));
+  } else {
+    state.caseSpinSpeed = 1;
+    document.querySelectorAll('.case-speed').forEach(el => el.classList.toggle('active', el.dataset.speed === '1'));
+  }
 });
 document.getElementById('caseStripPrev')?.addEventListener('click', () => {
   if (!state.currentCase?.items?.length) return;
@@ -475,7 +492,8 @@ async function playRoulette(wonItem) {
   const offset = winnerRect.left + winnerRect.width / 2
     - (windowRect.left + windowRect.width / 2);
 
-  const spinDuration = state.caseTurbo ? 3.6 : 7.2; // Turbo = exactly 2× faster
+  const speedMultiplier = state.caseTurbo ? 5 : Math.max(1, Math.min(4, Number(state.caseSpinSpeed) || 1));
+  const spinDuration = 7.2 / speedMultiplier;
   track.style.transition = `transform ${spinDuration}s cubic-bezier(0.10, 0.76, 0.08, 1)`;
   track.style.transform = `translate3d(-${offset}px, 0, 0)`;
   haptic('heavy');
