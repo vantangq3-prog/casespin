@@ -414,46 +414,45 @@ async function playRoulette(wonItem) {
     { name: 'Легендарный подарок', rarity: 'legendary' },
   ];
   const pool = allItems.length ? allItems : fallbackItems;
-  const targetIndex = 46;
+  const targetIndex = 54;
+  const totalItems = 64;
   const items = [];
 
-  for (let i = 0; i < 56; i++) {
+  for (let i = 0; i < totalItems; i++) {
     if (i === targetIndex) {
       items.push({ ...wonItem, isWinner: true });
     } else {
       const rnd = pool[Math.floor(Math.random() * pool.length)];
-      items.push({
-        ...rnd,
-        color: rnd.color || state.rarities[rnd.rarity]?.color || '#888',
-        isWinner: false
-      });
+      items.push({ ...rnd, isWinner: false });
     }
   }
 
-  track.innerHTML = items.map(it => `
-    <div class="roulette-item${it.isWinner ? ' roulette-winner' : ''}">
-      <div class="rarity-dot" style="background:${it.color || state.rarities[it.rarity]?.color || '#888'}"></div>
-      <div class="item-name"></div>
-    </div>
-  `).join('');
-
-  track.querySelectorAll('.roulette-item').forEach((el, i) => {
-    el.querySelector('.item-name').textContent = items[i].name || 'Подарок';
-  });
+  track.innerHTML = items.map(it => {
+    const rarity = state.rarities[it.rarity] || {};
+    const color = it.color || rarity.color || '#7887ff';
+    const art = uniqueGiftImageMarkup(it, 'roulette-gift-image') || giftEmoji(it.name);
+    const safeName = escapeUpgradeText(it.name || 'Подарок');
+    return `
+      <div class="roulette-item${it.isWinner ? ' roulette-winner' : ''}" style="--roulette-rarity:${color}">
+        <div class="roulette-art">${art}</div>
+        <div class="roulette-item-name">${safeName}</div>
+      </div>
+    `;
+  }).join('');
 
   track.style.transition = 'none';
   track.style.transform = 'translate3d(0, 0, 0)';
   track.querySelectorAll('.roulette-item').forEach(el => el.classList.remove('selected'));
   void track.offsetWidth;
 
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   const winnerEl = track.children[targetIndex];
   const windowRect = windowEl.getBoundingClientRect();
   const winnerRect = winnerEl.getBoundingClientRect();
   const offset = winnerRect.left + winnerRect.width / 2
     - (windowRect.left + windowRect.width / 2);
 
-  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-  track.style.transition = `transform ${state.caseTurbo ? 1.15 : 6.4}s cubic-bezier(0.10, 0.82, 0.18, 1)`;
+  track.style.transition = `transform ${state.caseTurbo ? 1.25 : 7.2}s cubic-bezier(0.08, 0.78, 0.12, 1)`;
   track.style.transform = `translate3d(-${offset}px, 0, 0)`;
   haptic('heavy');
 
@@ -469,11 +468,12 @@ async function playRoulette(wonItem) {
     const onEnd = event => {
       if (event.target === track && event.propertyName === 'transform') finish();
     };
-    const fallback = setTimeout(finish, state.caseTurbo ? 1800 : 7000);
+    const fallback = setTimeout(finish, state.caseTurbo ? 2100 : 7800);
     track.addEventListener('transitionend', onEnd);
   });
 
   winnerEl.classList.add('selected');
+  haptic('rigid');
 }
 
 function showResult(input) {
