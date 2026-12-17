@@ -257,7 +257,7 @@ function renderCaseStrip() {
   }).join('');
   strip.querySelectorAll('.case-strip-item').forEach(button => button.addEventListener('click', () => {
     state.caseStripIndex = Number(button.dataset.index);
-    renderCaseStrip();
+    // The opening carousel is animated only after the user presses Open.
   }));
 }
 
