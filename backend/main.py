@@ -364,6 +364,11 @@ async def api_cases():
         if gift.get("image_file_id"):
             gift["image_url"] = "/api/telegram-gift-image?file_id=" + urllib.parse.quote(gift["image_file_id"], safe="")
     for case in cases:
+        case["items"] = [
+            item for item in case.get("items", [])
+            if str(item.get("id") or "") != "c1"
+            and not str(item.get("name") or "").strip().startswith("❤️")
+        ]
         for item in case.get("items", []):
             file_id = image_by_id.get(str(item.get("id") or ""))
             if not file_id:
@@ -393,6 +398,11 @@ async def api_open_case(data: OpenCaseRequest):
                 custom_row = await cur.fetchone()
             if custom_row:
                 case = json.loads(custom_row["value"])
+                case["items"] = [
+                    item for item in case.get("items", [])
+                    if str(item.get("id") or "") != "c1"
+                    and not str(item.get("name") or "").strip().startswith("❤️")
+                ]
         if not case:
             raise HTTPException(404, "Case not found")
         async with db.execute("SELECT balance FROM users WHERE user_id = ?", (tg_user["id"],)) as cur:
