@@ -416,102 +416,90 @@ async function doOpenCase() {
 
 async function playRoulette(wonItem) {
   const container = document.getElementById('rouletteContainer');
-  const track = document.getElementById('rouletteTrack');
-  const windowEl = document.querySelector('.roulette-window');
-  container.style.display = 'block';
   const previewStrip = document.getElementById('caseStripItems');
-  if (previewStrip) previewStrip.style.display = 'none';
-  document.getElementById('openCaseBtn').style.display = 'none';
-
-  const allItems = (state.currentCase.items || []).filter(Boolean);
+  const rounds = Math.max(1, Math.min(5, Number(state.caseRouletteRounds) || 1));
+  const turboFactor = state.caseTurbo ? 2 : 1;
+  const duration = 2.8 / turboFactor;
+  const stopIndex = 62;
+  const totalItems = 72;
+  const pool = (state.currentCase.items || []).filter(Boolean);
   const fallbackItems = [
     { name: 'Обычный подарок', rarity: 'common' },
     { name: 'Редкий подарок', rarity: 'rare' },
     { name: 'Эпический подарок', rarity: 'epic' },
     { name: 'Легендарный подарок', rarity: 'legendary' },
   ];
-  const pool = allItems.length ? allItems : fallbackItems;
-  const rounds = Math.max(1, Math.min(5, Number(state.caseRouletteRounds) || 1));
-  const firstStopIndex = 62;
-  const stepItems = 72;
-  const stopIndexes = Array.from({ length: rounds }, (_, round) => firstStopIndex + round * stepItems);
-  const totalItems = stopIndexes[rounds - 1] + 10;
-  const items = [];
+  const prizes = pool.length ? pool : fallbackItems;
 
-  for (let i = 0; i < totalItems; i++) {
-    if (i === stopIndexes[rounds - 1]) {
-      items.push({ ...wonItem, isWinner: true });
-    } else {
-      const rnd = pool[Math.floor(Math.random() * pool.length)];
-      items.push({ ...rnd, isWinner: false });
-    }
-  }
+  container.innerHTML = '<div class="roulette-lanes">' + Array.from({ length: rounds }, (_, laneIndex) =>
+    '<div class="roulette-lane"><div class="roulette-lane-label">ПРОКРУТКА ' + (laneIndex + 1) + ' / ' + rounds + '</div>' +
+    '<div class="roulette-window"><div class="roulette-track" data-lane="' + laneIndex + '"></div><div class="roulette-pointer"></div></div></div>'
+  ).join('') + '</div>';
+  container.style.display = 'block';
+  if (previewStrip) previewStrip.style.display = 'none';
+  document.getElementById('openCaseBtn').style.display = 'none';
 
-  track.innerHTML = items.map(it => {
-    const rarity = state.rarities[it.rarity] || {};
-    const color = it.color || rarity.color || '#7887ff';
-    const art = casePrizeArt(it, 'roulette-gift-image');
-    const safeName = escapeUpgradeText(it.name || 'Подарок');
-    return `
-      <div class="roulette-item${it.isWinner ? ' roulette-winner' : ''}" style="--roulette-rarity:${color}">
-        <div class="roulette-item-shine"></div>
-        <div class="roulette-art">${art}</div>
-        <div class="roulette-item-name">${safeName}</div>
-        <div class="roulette-item-rarity">${escapeUpgradeText(rarity.name || it.rarity || 'ПРИЗ')}</div>
-      </div>
-    `;
-  }).join('');
+  const tracks = [...container.querySelectorAll('.roulette-track')];
+  tracks.forEach((track, laneIndex) => {
+    const laneItems = Array.from({ length: totalItems }, (_, index) => {
+      // Только последняя дорожка показывает фактический выигрыш, чтобы не изображать
+      // несколько выданных подарков при одном открытии кейса.
+      const isWinner = laneIndex === rounds - 1 && index === stopIndex;
+      return isWinner ? { ...wonItem, isWinner: true } : {
+        ...prizes[Math.floor(Math.random() * prizes.length)],
+        isWinner: false,
+      };
+    });
+    track.innerHTML = laneItems.map(item => {
+      const rarity = state.rarities[item.rarity] || {};
+      const color = item.color || rarity.color || '#7887ff';
+      const art = casePrizeArt(item, 'roulette-gift-image');
+      return '<div class="roulette-item' + (item.isWinner ? ' roulette-winner' : '') +
+        '" style="--roulette-rarity:' + color + '">' +
+        '<div class="roulette-item-shine"></div><div class="roulette-art">' + art + '</div>' +
+        '<div class="roulette-item-name">' + escapeUpgradeText(item.name || 'Подарок') + '</div>' +
+        '<div class="roulette-item-rarity">' + escapeUpgradeText(rarity.name || item.rarity || 'ПРИЗ') + '</div></div>';
+    }).join('');
+    track.style.transition = 'none';
+    track.style.transform = 'translate3d(0,0,0)';
+  });
 
   container.classList.add('is-spinning');
-  track.classList.add('is-spinning');
-  track.style.transition = 'none';
-  track.style.transform = 'translate3d(0, 0, 0)';
-  track.querySelectorAll('.roulette-item').forEach(el => el.classList.remove('selected'));
-  void track.offsetWidth;
+  tracks.forEach(track => track.classList.add('is-spinning'));
+  void container.offsetWidth;
   await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 
-  const turboFactor = state.caseTurbo ? 2 : 1;
-  const perRoundDuration = 1.55 / turboFactor;
-  let translateX = 0;
-
-  // Каждая выбранная прокрутка видна отдельно: лента останавливается на промежуточной карточке,
-  // затем сразу продолжает следующий круг. Последняя остановка всегда на реальном выигрыше.
-  for (let round = 0; round < rounds; round++) {
-    const stopEl = track.children[stopIndexes[round]];
-    if (!stopEl) throw new Error('Не удалось построить прокрутку');
+  // Все выбранные дорожки стартуют одновременно и останавливаются независимо.
+  await Promise.all(tracks.map((track, laneIndex) => new Promise(resolve => {
+    const windowEl = track.parentElement;
+    const stopEl = track.children[stopIndex];
+    if (!stopEl) { resolve(); return; }
     const windowRect = windowEl.getBoundingClientRect();
     const stopRect = stopEl.getBoundingClientRect();
-    const delta = stopRect.left + stopRect.width / 2
-      - (windowRect.left + windowRect.width / 2);
-    translateX -= delta;
-
-    track.style.transition = `transform ${perRoundDuration}s cubic-bezier(0.10, 0.76, 0.08, 1)`;
-    track.style.transform = `translate3d(${translateX}px, 0, 0)`;
-    haptic(round === 0 ? 'heavy' : 'medium');
-
-    await new Promise(resolve => {
-      let done = false;
-      const finish = () => {
-        if (done) return;
-        done = true;
-        track.removeEventListener('transitionend', onEnd);
-        clearTimeout(fallback);
-        resolve();
-      };
-      const onEnd = event => {
-        if (event.target === track && event.propertyName === 'transform') finish();
-      };
-      const fallback = setTimeout(finish, perRoundDuration * 1000 + 500);
-      track.addEventListener('transitionend', onEnd);
+    const delta = stopRect.left + stopRect.width / 2 -
+      (windowRect.left + windowRect.width / 2);
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      track.removeEventListener('transitionend', onEnd);
+      clearTimeout(fallback);
+      track.classList.remove('is-spinning');
+      if (laneIndex === rounds - 1) stopEl.classList.add('selected');
+      resolve();
+    };
+    const onEnd = event => {
+      if (event.target === track && event.propertyName === 'transform') finish();
+    };
+    const fallback = setTimeout(finish, duration * 1000 + 900);
+    track.addEventListener('transitionend', onEnd);
+    requestAnimationFrame(() => {
+      track.style.transition = 'transform ' + duration + 's cubic-bezier(0.10, 0.76, 0.08, 1)';
+      track.style.transform = 'translate3d(' + (-delta) + 'px,0,0)';
     });
-    if (round < rounds - 1) {
-      await new Promise(resolve => setTimeout(resolve, 120));
-    }
-  }
+  })));
 
-  track.classList.remove('is-spinning');
   container.classList.remove('is-spinning');
-  track.children[stopIndexes[rounds - 1]].classList.add('selected');
   haptic('rigid');
 }
 
