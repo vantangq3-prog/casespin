@@ -121,6 +121,13 @@ function updateBalanceUI(bal) {
 document.querySelectorAll('.nav-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     haptic('light');
+    if (state.isSpinning) {
+      toast('Дождись завершения открытия кейса');
+      return;
+    }
+    if (btn.dataset.tab !== 'cases' && document.getElementById('caseModal')?.classList.contains('open')) {
+      resetCaseModal();
+    }
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
     btn.classList.add('active');
@@ -259,35 +266,14 @@ function openCaseModal(caseId) {
   document.getElementById('modalCaseEmoji').innerHTML = caseIconSvg(c.name, c.image);
   document.getElementById('modalCaseName').textContent = c.name;
   document.getElementById('modalCaseDesc').textContent = c.description || '';
-  const prizesEl = document.getElementById('casePrizes');
-  if (prizesEl) {
-    const poolWeight = (c.items || []).reduce((sum, item) =>
-      sum + Number(state.rarities[item.rarity]?.weight || 1), 0);
-    const sortedItems = [...(c.items || [])].sort((a, b) =>
-      Number(state.rarities[b.rarity]?.weight || 1) - Number(state.rarities[a.rarity]?.weight || 1)
-    );
-    prizesEl.innerHTML = sortedItems.map(item => {
-      const weight = Number(state.rarities[item.rarity]?.weight || 1);
-      const chance = poolWeight ? weight / poolWeight * 100 : 0;
-      const rarity = state.rarities[item.rarity] || {};
-      const safeName = String(item.name || 'Подарок').replace(/[&<>"]/g, ch =>
-        ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
-      const emoji = giftEmoji(item.name);
-      const priceStars = Number(item.price_stars || 0);
-      const priceText = priceStars > 0 ? `<span class="case-prize-price">${(priceStars / 33).toFixed(2)} GRAM</span>` : '';
-      return `<div class="case-prize-tile" title="${safeName}">
-        <span class="case-prize-chance">${chance.toFixed(2)}%</span>
-        <span class="case-prize-art">${uniqueGiftImageMarkup(item, "case-unique-image") || emoji}</span>
-        <span class="case-prize-name">${safeName}</span>
-        ${priceText}
-        <span class="case-prize-rarity" style="background:${rarity.color || '#87976a'}"></span>
-      </div>`;
-    }).join('');
-  }
-
   document.getElementById('rouletteContainer').style.display = 'none';
   document.getElementById('resultCard').style.display = 'none';
-  document.getElementById('casePrizes').style.display = 'grid';
+  document.querySelector('.case-actions').style.display = 'flex';
+  document.querySelector('.case-controls').style.display = 'flex';
+  document.getElementById('openCaseBtn').disabled = false;
+  document.getElementById('openCaseBtn').style.display = 'block';
+  document.getElementById('openAgainBtn').style.display = 'none';
+  document.getElementById('doneCaseBtn').style.display = 'none';
   document.getElementById('openCaseBtn').textContent = `Открыть за ${c.price * state.caseOpenCount} GRAM`;
   document.getElementById('openCaseBtn').style.display = 'block';
   document.getElementById('openAgainBtn').style.display = 'none';
@@ -323,9 +309,23 @@ document.getElementById('caseStripNext').addEventListener('click', () => {
 });
 document.getElementById('caseBattleBtn').addEventListener('click', () => toast('Режим батлов скоро появится'));
 
-document.getElementById('closeModal').addEventListener('click', () => {
-  if (state.isSpinning) { toast('Дождись завершения открытия'); return; }
+function resetCaseModal() {
+  if (state.isSpinning) return false;
   document.getElementById('caseModal').classList.remove('open');
+  document.getElementById('rouletteContainer').style.display = 'none';
+  document.getElementById('resultCard').style.display = 'none';
+  document.querySelector('.case-actions').style.display = 'flex';
+  document.querySelector('.case-controls').style.display = 'flex';
+  const openBtn = document.getElementById('openCaseBtn');
+  openBtn.style.display = 'block';
+  openBtn.disabled = false;
+  document.getElementById('openAgainBtn').style.display = 'none';
+  document.getElementById('doneCaseBtn').style.display = 'none';
+  state.currentCase = null;
+  return true;
+}
+document.getElementById('closeModal').addEventListener('click', () => {
+  if (!resetCaseModal()) toast('Дождись завершения открытия');
 });
 
 document.getElementById('openCaseBtn').addEventListener('click', doOpenCase);
@@ -333,7 +333,6 @@ document.getElementById('openAgainBtn').addEventListener('click', () => {
   document.getElementById('rouletteContainer').style.display = 'none';
   document.getElementById('resultCard').style.display = 'none';
   document.getElementById('openAgainBtn').style.display = 'none';
-  document.getElementById('casePrizes').style.display = 'grid';
   document.getElementById('openCaseBtn').style.display = 'block';
   doOpenCase();
 });
@@ -353,7 +352,6 @@ async function doOpenCase() {
     state.user = state.user || {};
     state.user.balance = res.new_balance;
     updateBalanceUI(res.new_balance);
-    document.getElementById('casePrizes').style.display = 'none';
     actions.style.display = 'none';
     controls.style.display = 'none';
     await playRoulette(wonItems[wonItems.length - 1]);
@@ -368,7 +366,6 @@ async function doOpenCase() {
     controls.style.display = 'flex';
     document.getElementById('rouletteContainer').style.display = 'none';
     document.getElementById('resultCard').style.display = 'none';
-    document.getElementById('casePrizes').style.display = 'grid';
   } finally {
     state.isSpinning = false;
   }
@@ -477,15 +474,7 @@ function showResult(input) {
   toast(items.length > 1 ? `Открыто ${items.length} кейсов` : 'Подарок добавлен в инвентарь');
 }
 
-document.getElementById('doneCaseBtn').addEventListener('click', () => {
-  document.getElementById('caseModal').classList.remove('open');
-  document.getElementById('rouletteContainer').style.display = 'none';
-  document.getElementById('resultCard').style.display = 'none';
-  document.getElementById('casePrizes').style.display = 'grid';
-  document.querySelector('.case-actions').style.display = 'flex';
-  document.querySelector('.case-controls').style.display = 'flex';
-});
-
+document.getElementById('doneCaseBtn').addEventListener('click', resetCaseModal);
 
 
 // Profile, live activity and global header controls
