@@ -329,19 +329,22 @@
   <div id="caseModal" class="modal">
     <div class="modal-content case-modal-content">
       <button class="modal-close case-back-btn" id="closeModal">← Назад</button>
+      <div class="case-info case-info-top">
+        <div class="case-emoji" id="modalCaseEmoji" style="display:none">📦</div>
+        <div class="case-title-block">
+          <h2 id="modalCaseName">Case</h2>
+          <p id="modalCaseDesc"></p>
+        </div>
+      </div>
       <div class="case-showcase">
         <div class="case-showcase-strip case-opening-stage">
+          <div class="case-strip-items" id="caseStripItems"></div>
           <div class="roulette-container" id="rouletteContainer" style="display:none">
             <div class="roulette-window">
               <div class="roulette-track" id="rouletteTrack"></div>
               <div class="roulette-pointer"></div>
             </div>
           </div>
-        </div>
-        <div class="case-info">
-          <div class="case-emoji" id="modalCaseEmoji">📦</div>
-          <h2 id="modalCaseName">Case</h2>
-          <p id="modalCaseDesc"></p>
         </div>
       </div>
 
