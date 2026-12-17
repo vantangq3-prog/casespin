@@ -432,12 +432,14 @@ async function playRoulette(wonItem) {
   ];
   const pool = allItems.length ? allItems : fallbackItems;
   const rounds = Math.max(1, Math.min(5, Number(state.caseRouletteRounds) || 1));
-  const targetIndex = 62 + (rounds - 1) * 72;
-  const totalItems = targetIndex + 10;
+  const firstStopIndex = 62;
+  const stepItems = 72;
+  const stopIndexes = Array.from({ length: rounds }, (_, round) => firstStopIndex + round * stepItems);
+  const totalItems = stopIndexes[rounds - 1] + 10;
   const items = [];
 
   for (let i = 0; i < totalItems; i++) {
-    if (i === targetIndex) {
+    if (i === stopIndexes[rounds - 1]) {
       items.push({ ...wonItem, isWinner: true });
     } else {
       const rnd = pool[Math.floor(Math.random() * pool.length)];
@@ -466,39 +468,50 @@ async function playRoulette(wonItem) {
   track.style.transform = 'translate3d(0, 0, 0)';
   track.querySelectorAll('.roulette-item').forEach(el => el.classList.remove('selected'));
   void track.offsetWidth;
-
   await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-  const winnerEl = track.children[targetIndex];
-  const windowRect = windowEl.getBoundingClientRect();
-  const winnerRect = winnerEl.getBoundingClientRect();
-  const offset = winnerRect.left + winnerRect.width / 2
-    - (windowRect.left + windowRect.width / 2);
 
-  const speedMultiplier = state.caseTurbo ? 2 : 1;
-  const spinDuration = (7.2 * rounds) / speedMultiplier;
-  track.style.transition = `transform ${spinDuration}s cubic-bezier(0.10, 0.76, 0.08, 1)`;
-  track.style.transform = `translate3d(-${offset}px, 0, 0)`;
-  haptic('heavy');
+  const turboFactor = state.caseTurbo ? 2 : 1;
+  const perRoundDuration = 1.55 / turboFactor;
+  let translateX = 0;
 
-  await new Promise(resolve => {
-    let done = false;
-    const finish = () => {
-      if (done) return;
-      done = true;
-      track.removeEventListener('transitionend', onEnd);
-      clearTimeout(fallback);
-      resolve();
-    };
-    const onEnd = event => {
-      if (event.target === track && event.propertyName === 'transform') finish();
-    };
-    const fallback = setTimeout(finish, spinDuration * 1000 + 600);
-    track.addEventListener('transitionend', onEnd);
-  });
+  // Каждая выбранная прокрутка видна отдельно: лента останавливается на промежуточной карточке,
+  // затем сразу продолжает следующий круг. Последняя остановка всегда на реальном выигрыше.
+  for (let round = 0; round < rounds; round++) {
+    const stopEl = track.children[stopIndexes[round]];
+    if (!stopEl) throw new Error('Не удалось построить прокрутку');
+    const windowRect = windowEl.getBoundingClientRect();
+    const stopRect = stopEl.getBoundingClientRect();
+    const delta = stopRect.left + stopRect.width / 2
+      - (windowRect.left + windowRect.width / 2);
+    translateX -= delta;
+
+    track.style.transition = `transform ${perRoundDuration}s cubic-bezier(0.10, 0.76, 0.08, 1)`;
+    track.style.transform = `translate3d(${translateX}px, 0, 0)`;
+    haptic(round === 0 ? 'heavy' : 'medium');
+
+    await new Promise(resolve => {
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        track.removeEventListener('transitionend', onEnd);
+        clearTimeout(fallback);
+        resolve();
+      };
+      const onEnd = event => {
+        if (event.target === track && event.propertyName === 'transform') finish();
+      };
+      const fallback = setTimeout(finish, perRoundDuration * 1000 + 500);
+      track.addEventListener('transitionend', onEnd);
+    });
+    if (round < rounds - 1) {
+      await new Promise(resolve => setTimeout(resolve, 120));
+    }
+  }
 
   track.classList.remove('is-spinning');
   container.classList.remove('is-spinning');
-  winnerEl.classList.add('selected');
+  track.children[stopIndexes[rounds - 1]].classList.add('selected');
   haptic('rigid');
 }
 
