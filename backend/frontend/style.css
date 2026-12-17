@@ -3375,7 +3375,7 @@ html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
   border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:14px solid #fff;
   filter:drop-shadow(0 0 7px rgba(255,255,255,.75));
 }
-.case-opening-stage:has(.roulette-container[style*="display: none"]) { display:none; }
+
 
 
 /* Case header stays above the prize carousel; preview items recede like RubUP */
