@@ -155,10 +155,11 @@
 
       <!-- Inventory Tab -->
       <section id="tab-inventory" class="tab">
-        <div class="inventory-header">
-          <h2>Инвентарь</h2>
-          <span id="invCount">0 предметов</span>
+        <div class="inventory-hero">
+          <div><span class="inventory-kicker">МОИ ПРЕДМЕТЫ</span><h2>Инвентарь</h2><p>Управляй своими подарками</p></div>
+          <div class="inventory-total"><strong id="invCount">0</strong><span>предметов</span></div>
         </div>
+        <div class="inventory-action-hint"><span>↗</span> Продавай подарки за GRAM или используй их в апгрейде. <b>Вывод пока недоступен.</b></div>
         <div class="inventory-filters" id="inventoryFilters"><button class="active" data-filter="all">Все</button><button data-filter="regular">Обычные</button><button data-filter="unique">Уникальные</button><button data-filter="daily">Ежедневные</button></div>
         <div class="inventory-grid" id="inventoryGrid">
           <div class="empty-state">Пока пусто. Открой кейс!</div>
@@ -266,6 +267,7 @@
     <nav class="nav bottom-nav" aria-label="Основная навигация">
       <button class="nav-btn active" data-tab="cases" aria-label="Кейсы"><span class="bottom-nav-icon">▦</span><span>Кейсы</span></button>
       <button class="nav-btn" data-tab="upgrade" aria-label="Игры"><span class="bottom-nav-icon">✦</span><span>Игры</span></button>
+      <button class="nav-btn" data-tab="inventory" aria-label="Инвентарь"><span class="bottom-nav-icon">▣</span><span>Инвентарь</span></button>
       <button class="nav-btn" data-tab="profile" aria-label="Профиль"><span class="bottom-nav-icon">◉</span><span>Профиль</span></button>
       <button class="nav-btn admin-nav-btn" data-tab="admin" id="adminTab" style="display:none" aria-label="Админ"><span class="bottom-nav-icon">⌘</span><span>Админ</span></button>
     </nav>
