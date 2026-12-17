@@ -44,7 +44,7 @@ def _items(*keys: str) -> List[Dict[str, str]]:
 
 CASES: Dict[str, Dict[str, Any]] = {
     "start": {
-        "id": "start", "name": "Старт", "description": "Проверенные подарки Telegram",
+        "id": "start", "name": "Начало", "description": "Подарки Telegram и призы в GRAM",
         "price": 0.3, "image": "🎁",
         "items": _items("teddy", "gram_001", "gram_002", "gram_010", "gram_020", "rose", "cake"),
     },
