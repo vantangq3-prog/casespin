@@ -210,7 +210,7 @@ function uniqueGiftImageMarkup(gift, className = 'unique-gift-image') {
   const inventoryItemId = String(gift.item_id || '');
   const rawId = inventoryItemId.startsWith('market:') ? inventoryItemId : String(gift.id || gift.item_id || '');
   const giftName = String(gift.name || gift.item_name || '').trim();
-  const giftEmojiKey = giftName.split(/\\s+/)[0];
+  const giftEmojiKey = giftName.split(/\s+/)[0];
   const catalogGift = [...(state.regularGifts || []), ...(state.uniqueGifts || [])].find(candidate =>
     String(candidate.id || '') === rawId ||
     String(candidate.slug || '') === rawId.replace(/^market:/, '') ||
