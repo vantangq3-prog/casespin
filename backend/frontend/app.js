@@ -433,8 +433,8 @@ async function playRoulette(wonItem) {
     { name: 'Легендарный подарок', rarity: 'legendary' },
   ];
   const pool = allItems.length ? allItems : fallbackItems;
-  const targetIndex = 54;
-  const totalItems = 64;
+  const targetIndex = 62;
+  const totalItems = 72;
   const items = [];
 
   for (let i = 0; i < totalItems; i++) {
@@ -453,12 +453,16 @@ async function playRoulette(wonItem) {
     const safeName = escapeUpgradeText(it.name || 'Подарок');
     return `
       <div class="roulette-item${it.isWinner ? ' roulette-winner' : ''}" style="--roulette-rarity:${color}">
+        <div class="roulette-item-shine"></div>
         <div class="roulette-art">${art}</div>
         <div class="roulette-item-name">${safeName}</div>
+        <div class="roulette-item-rarity">${escapeUpgradeText(rarity.name || it.rarity || 'ПРИЗ')}</div>
       </div>
     `;
   }).join('');
 
+  container.classList.add('is-spinning');
+  track.classList.add('is-spinning');
   track.style.transition = 'none';
   track.style.transform = 'translate3d(0, 0, 0)';
   track.querySelectorAll('.roulette-item').forEach(el => el.classList.remove('selected'));
@@ -472,7 +476,7 @@ async function playRoulette(wonItem) {
     - (windowRect.left + windowRect.width / 2);
 
   const spinDuration = state.caseTurbo ? 3.6 : 7.2; // Turbo = exactly 2× faster
-  track.style.transition = `transform ${spinDuration}s cubic-bezier(0.08, 0.78, 0.12, 1)`;
+  track.style.transition = `transform ${spinDuration}s cubic-bezier(0.10, 0.76, 0.08, 1)`;
   track.style.transform = `translate3d(-${offset}px, 0, 0)`;
   haptic('heavy');
 
@@ -492,6 +496,8 @@ async function playRoulette(wonItem) {
     track.addEventListener('transitionend', onEnd);
   });
 
+  track.classList.remove('is-spinning');
+  container.classList.remove('is-spinning');
   winnerEl.classList.add('selected');
   haptic('rigid');
 }
