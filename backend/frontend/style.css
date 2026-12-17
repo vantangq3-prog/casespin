@@ -3191,3 +3191,19 @@ html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
 .result-gift-art .gram-prize-image { width:100px;height:100px; }
 .inventory-load-error { grid-column:1/-1;padding:20px;text-align:center;color:#ffb6c1;font-size:12px; }
 #inventoryRetry { grid-column:1/-1;justify-self:center; }
+
+
+/* Compact premium inventory cards and TON mark */
+.inv-item { padding:10px 9px; border-radius:16px; background:linear-gradient(155deg,rgba(26,39,75,.96),rgba(12,18,37,.98)); border-color:rgba(95,143,230,.2); box-shadow:0 8px 22px rgba(0,0,0,.16); }
+.inv-card-top { display:flex; align-items:center; justify-content:space-between; gap:4px; }
+.inv-art { height:92px; display:flex; align-items:center; justify-content:center; margin:4px 0 7px; border-radius:12px; background:radial-gradient(circle,rgba(0,157,232,.12),transparent 68%); }
+.inv-art .inventory-unique-image { max-width:82px; max-height:82px; object-fit:contain; }
+.inv-name { font-size:12px; line-height:1.25; min-height:30px; overflow-wrap:anywhere; }
+.inv-price { font-size:11px; color:var(--text-secondary); margin-top:3px; }
+.inv-actions { display:flex; flex-direction:column; gap:6px; margin-top:9px; }
+.inv-actions button { min-height:32px; padding:7px 8px; border-radius:10px; font-size:11px; font-weight:700; }
+.inv-exchange-btn { border:1px solid rgba(0,169,245,.36); color:#75d5ff; background:linear-gradient(110deg,rgba(0,149,220,.2),rgba(65,111,255,.16)); box-shadow:inset 0 1px rgba(255,255,255,.06); }
+.inv-sell-btn { font-size:10px !important; }
+.inv-withdraw-note { margin-top:7px; font-size:10px; color:var(--text-muted); text-align:center; }
+.gram-prize-image { object-fit:contain; }
+.inv-art .inventory-unique-image[src*="ton-symbol"] { width:68px; height:68px; }
