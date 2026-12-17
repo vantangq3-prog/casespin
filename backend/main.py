@@ -494,7 +494,8 @@ async def api_open_case(data: OpenCaseRequest):
         await db.commit()
         async with db.execute("SELECT balance FROM users WHERE user_id = ?", (tg_user["id"],)) as cur:
             new_balance = (await cur.fetchone())["balance"]
-        return {"success": True, "item": results[-1], "items": results, "new_balance": new_balance, "case_price": price, "total_cost": total}
+        inventory_items = await get_inventory(tg_user["id"])
+        return {"success": True, "item": results[-1], "items": results, "inventory": inventory_items, "new_balance": new_balance, "case_price": price, "total_cost": total}
     except HTTPException:
         await db.rollback()
         raise
