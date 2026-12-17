@@ -210,13 +210,15 @@ function uniqueGiftImageMarkup(gift, className = 'unique-gift-image') {
   const inventoryItemId = String(gift.item_id || '');
   const rawId = inventoryItemId.startsWith('market:') ? inventoryItemId : String(gift.id || gift.item_id || '');
   const giftName = String(gift.name || gift.item_name || '').trim();
-  const giftEmojiKey = giftName.split(/\s+/)[0];
-  const catalogGift = [...(state.regularGifts || []), ...(state.uniqueGifts || [])].find(candidate =>
-    String(candidate.id || '') === rawId ||
-    String(candidate.slug || '') === rawId.replace(/^market:/, '') ||
-    String(candidate.name || '').trim() === giftName ||
-    (giftEmojiKey && String(candidate.name || '').trim() === giftEmojiKey)
-  );
+  const giftEmojiKey = giftName.split(/\s+/)[0].replace(/[\uFE0E\uFE0F]/g, '');
+  const normalizeGiftEmoji = value => String(value || '').trim().split(/\s+/)[0].replace(/[\uFE0E\uFE0F]/g, '');
+  const catalogGift = [...(state.regularGifts || []), ...(state.uniqueGifts || [])].find(candidate => {
+    const candidateName = String(candidate.name || '').trim();
+    return String(candidate.id || '') === rawId ||
+      String(candidate.slug || '') === rawId.replace(/^market:/, '') ||
+      candidateName === giftName ||
+      (giftEmojiKey && normalizeGiftEmoji(candidateName) === giftEmojiKey);
+  });
   const slug = String(gift.slug || catalogGift?.slug ||
     (rawId.startsWith('market:') ? rawId.slice(7) : '')).toLowerCase();
   const imageUrl = gift.image_url || catalogGift?.image_url;
