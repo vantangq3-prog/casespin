@@ -470,37 +470,50 @@ async function playRoulette(wonItemsInput) {
   await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 
   // Each paid opening has its own lane and its own actual server-selected prize.
-  await Promise.all(tracks.map((track, laneIndex) => new Promise(resolve => {
+  // Animate all lanes from one requestAnimationFrame loop. This avoids
+  // iOS Telegram WebView occasionally dropping CSS transitionend events.
+  const laneDeltas = tracks.map(track => {
     const windowEl = track.parentElement;
     const stopEl = track.children[stopIndex];
-    if (!stopEl) { resolve(); return; }
+    if (!stopEl) return 0;
     const windowRect = windowEl.getBoundingClientRect();
     const stopRect = stopEl.getBoundingClientRect();
-    const delta = stopRect.left + stopRect.width / 2 -
+    return stopRect.left + stopRect.width / 2 -
       (windowRect.left + windowRect.width / 2);
-    let finished = false;
-    const finish = () => {
-      if (finished) return;
-      finished = true;
-      track.removeEventListener('transitionend', onEnd);
-      clearTimeout(fallback);
-      track.classList.remove('is-spinning');
-      // Force the final position even if iOS WebView misses transitionend.
-      track.style.transition = 'none';
-      track.style.transform = 'translate3d(' + (-delta) + 'px,0,0)';
-      stopEl.classList.add('selected');
+  });
+  await new Promise(resolve => {
+    const startedAt = performance.now();
+    let completed = false;
+    const complete = () => {
+      if (completed) return;
+      completed = true;
+      clearTimeout(watchdog);
+      tracks.forEach((track, index) => {
+        track.style.transition = 'none';
+        track.style.transform = 'translate3d(' + (-laneDeltas[index]) + 'px,0,0)';
+        track.classList.remove('is-spinning');
+        track.children[stopIndex]?.classList.add('selected');
+      });
       resolve();
     };
-    const onEnd = event => {
-      if (event.target === track && event.propertyName === 'transform') finish();
+    const watchdog = setTimeout(complete, duration * 1000 + 1400);
+    const frame = now => {
+      if (completed) return;
+      const progress = Math.min(1, (now - startedAt) / (duration * 1000));
+      const eased = 1 - Math.pow(1 - progress, 3);
+      tracks.forEach((track, index) => {
+        track.style.transform = 'translate3d(' + (-laneDeltas[index] * eased) + 'px,0,0)';
+      });
+      if (progress >= 1) complete();
+      else requestAnimationFrame(frame);
     };
-    const fallback = setTimeout(finish, duration * 1000 + 900);
-    track.addEventListener('transitionend', onEnd);
-    requestAnimationFrame(() => {
-      track.style.transition = 'transform ' + duration + 's cubic-bezier(0.10, 0.76, 0.08, 1)';
-      track.style.transform = 'translate3d(' + (-delta) + 'px,0,0)';
+    tracks.forEach(track => {
+      track.style.transition = 'none';
+      track.style.willChange = 'transform';
     });
-  })));
+    requestAnimationFrame(frame);
+  });
+  tracks.forEach(track => { track.style.willChange = 'auto'; });
 
   container.classList.remove('is-spinning');
   haptic('rigid');
