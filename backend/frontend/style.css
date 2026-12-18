@@ -3559,3 +3559,25 @@ html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
 .result-prize-art { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; width:76px; min-width:0; }
 .result-prize-art img,.result-prize-art .result-gift-image,.result-prize-art .gram-prize-image { width:62px; height:62px; max-width:100%; object-fit:contain; }
 .result-prize-art small { color:#b8c8ed; font-size:9px; font-weight:800; }
+
+
+/* Extra compact multi-open roulette layout */
+.roulette-lanes { gap: 3px !important; padding: 1px 0 3px !important; }
+.roulette-lane-label { padding: 0 8px 1px !important; font-size: 6px !important; line-height: 1 !important; letter-spacing: .8px !important; }
+.roulette-lane .roulette-window { height: 66px !important; border-radius: 8px !important; }
+.roulette-lane .roulette-track { gap: 3px !important; padding: 0 50vw !important; }
+.roulette-lane .roulette-item {
+  flex: 0 0 58px !important; width: 58px !important; min-width: 58px !important;
+  height: 58px !important; border-radius: 7px !important; padding: 3px 2px !important; gap: 2px !important;
+}
+.roulette-lane .roulette-art { width: 34px !important; height: 34px !important; font-size: 23px !important; }
+.roulette-lane .roulette-art img,
+.roulette-lane .roulette-art .case-vector-icon { width: 31px !important; height: 31px !important; }
+.roulette-lane .roulette-item-name { font-size: 6px !important; line-height: 1 !important; -webkit-line-clamp: 1 !important; }
+.roulette-lane .roulette-item-rarity { font-size: 5px !important; line-height: 1 !important; }
+.roulette-lane .roulette-pointer { width: 2px !important; }
+.roulette-container { margin-top: 7px !important; margin-bottom: 7px !important; }
+.case-result .result-gift-art { min-height: 76px !important; padding: 5px !important; gap: 5px !important; }
+.result-prize-art { width: 54px !important; gap: 1px !important; }
+.result-prize-art img,.result-prize-art .result-gift-image,.result-prize-art .gram-prize-image { width: 42px !important; height: 42px !important; }
+.result-prize-art small { font-size: 7px !important; }
