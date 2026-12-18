@@ -3698,3 +3698,15 @@ html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
   .roulette-lane .roulette-art img,
   .roulette-lane .roulette-art .case-vector-icon { width: 19px !important; height: 19px !important; }
 }
+
+
+/* Restore large visible roulette while keeping original site styling */
+.roulette-lanes { gap: 7px !important; padding: 8px 4px 10px !important; }
+.roulette-lane .roulette-window { height: 94px !important; border-radius: 12px !important; }
+.roulette-lane .roulette-track { height: 92px !important; gap: 5px !important; }
+.roulette-lane .roulette-item { flex: 0 0 76px !important; width: 76px !important; min-width: 76px !important; height: 82px !important; padding: 5px 4px !important; gap: 4px !important; border-radius: 10px !important; }
+.roulette-lane .roulette-art { width: 48px !important; height: 48px !important; min-height: 48px !important; }
+.roulette-lane .roulette-art img, .roulette-lane .roulette-art .case-vector-icon { width: 44px !important; height: 44px !important; }
+.roulette-lane .roulette-item-name { font-size: 8px !important; line-height: 1.05 !important; max-height: 2.1em !important; min-height: 0 !important; -webkit-line-clamp: 2 !important; }
+.case-opening-stage .roulette-window::after { width: 82px !important; height: 82px !important; border-radius: 10px !important; }
+@media (max-width: 360px) { .roulette-lane .roulette-window { height: 82px !important; } .roulette-lane .roulette-track { height: 80px !important; } .roulette-lane .roulette-item { flex-basis: 66px !important; width: 66px !important; min-width: 66px !important; height: 72px !important; } .roulette-lane .roulette-art, .roulette-lane .roulette-art img, .roulette-lane .roulette-art .case-vector-icon { width: 39px !important; height: 39px !important; min-height: 39px !important; } }
