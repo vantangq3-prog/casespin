@@ -3506,7 +3506,9 @@ html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
 /* Simultaneous multi-lane case roulette */
 .case-opening-stage { min-height: 0; overflow: visible; }
 .case-opening-stage .roulette-container { margin: 0 -12px; width: calc(100% + 24px); }
-.roulette-lanes { display: flex; flex-direction: column; gap: 7px; padding: 3px 0 8px; }
+.roulette-lanes { display: flex; flex-direction: column; gap: 7px; padding: 3px 0 8px; contain: layout paint; }
+.roulette-lane { contain: layout paint; }
+.roulette-lane .roulette-track { backface-visibility: hidden; transform: translateZ(0); }
 .roulette-lane { min-width: 0; }
 .roulette-lane-label {
   padding: 0 14px 3px;
