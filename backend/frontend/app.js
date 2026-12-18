@@ -433,8 +433,9 @@ async function playRoulette(wonItemsInput) {
   ];
   const prizes = pool.length ? pool : fallbackItems;
 
-  container.innerHTML = '<div class="roulette-lanes">' + wonItems.slice(0, rounds).map((_, laneIndex) =>
-    '<div class="roulette-lane"><div class="roulette-lane-label">ПРОКРУТКА ' + (laneIndex + 1) + ' / ' + rounds + '</div>' +
+  const laneColumns = rounds <= 2 ? rounds : (rounds === 4 ? 2 : 3);
+  container.innerHTML = '<div class="roulette-lanes" style="--roulette-columns:' + laneColumns + '">' + wonItems.slice(0, rounds).map((_, laneIndex) =>
+    '<div class="roulette-lane" aria-label="Прокрутка ' + (laneIndex + 1) + '">' +
     '<div class="roulette-window"><div class="roulette-track" data-lane="' + laneIndex + '"></div><div class="roulette-pointer"></div></div></div>'
   ).join('') + '</div>';
   container.style.display = 'block';
