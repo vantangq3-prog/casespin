@@ -421,7 +421,7 @@ async function playRoulette(wonItemsInput) {
   const wonItems = Array.isArray(wonItemsInput) ? wonItemsInput.filter(Boolean) : [wonItemsInput].filter(Boolean);
   const rounds = Math.max(1, Math.min(5, wonItems.length || 1));
   const turboFactor = state.caseTurbo ? 2 : 1;
-  const duration = 3.4 / turboFactor;
+  const duration = state.caseTurbo ? 3 : 6;
   const stopIndex = 30;
   const totalItems = 36;
   const pool = (state.currentCase.items || []).filter(Boolean);
