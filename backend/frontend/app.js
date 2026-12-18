@@ -418,10 +418,10 @@ async function playRoulette(wonItemsInput) {
   const previewStrip = document.getElementById('caseStripItems');
   const wonItems = Array.isArray(wonItemsInput) ? wonItemsInput.filter(Boolean) : [wonItemsInput].filter(Boolean);
   const rounds = Math.max(1, Math.min(5, wonItems.length || 1));
-  const turboFactor = state.caseTurbo ? 2 : 1;
   const duration = state.caseTurbo ? 3 : 6;
-  const stopIndex = 30;
-  const totalItems = 36;
+  // Fewer DOM nodes keep 5 simultaneous lanes smooth on mobile Telegram WebView.
+  const stopIndex = 20;
+  const totalItems = 24;
   const pool = (state.currentCase.items || []).filter(Boolean);
   const fallbackItems = [
     { name: 'Обычный подарок', rarity: 'common' },
@@ -485,6 +485,9 @@ async function playRoulette(wonItemsInput) {
       track.removeEventListener('transitionend', onEnd);
       clearTimeout(fallback);
       track.classList.remove('is-spinning');
+      // Force the final position even if iOS WebView misses transitionend.
+      track.style.transition = 'none';
+      track.style.transform = 'translate3d(' + (-delta) + 'px,0,0)';
       stopEl.classList.add('selected');
       resolve();
     };
