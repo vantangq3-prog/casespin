@@ -3758,3 +3758,7 @@ html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
 .case-howto-title { color:#edf1ff; font-size:12px; font-weight:800; letter-spacing:.45px; }
 .case-howto-text { color:rgba(202,213,242,.68); font-size:11px; line-height:1.4; margin-top:3px; }
 @media(max-width:370px){ .case-howto { margin-left:20px; margin-right:20px; } }
+
+/* Avoid dozens of simultaneous infinite child animations during multi-open */
+.case-opening-stage .roulette-track.is-spinning .roulette-item-shine,
+.case-opening-stage .roulette-track.is-spinning .roulette-art { animation: none !important; }
