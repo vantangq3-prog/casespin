@@ -218,17 +218,15 @@ function uniqueGiftImageMarkup(gift, className = 'unique-gift-image') {
   const slug = String(gift.slug || catalogGift?.slug ||
     (rawId.startsWith('market:') ? rawId.slice(7) : '')).toLowerCase();
   const imageUrl = gift.image_url || catalogGift?.image_url;
+  // Lazy images may never start loading while the roulette track is translated.
+  const loadingMode = String(className).includes('roulette') ? 'eager' : 'lazy';
   if (imageUrl) {
     const src = imageUrl.startsWith('http') ? imageUrl : API_BASE + imageUrl;
-    return '<img class="' + className + '" src="' + src + '" alt="' +
-      giftName.replace(/[&<>"']/g, '') +
-      '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">';
+    return `<img class="${className}" src="${src}" alt="${giftName.replace(/[&<>"']/g, '')}" loading="${loadingMode}" decoding="async" onerror="this.style.display='none'">`;
   }
   if (!slug || !/^[a-z0-9-]+$/.test(slug)) return '';
   const url = 'https://fragment.com/file/gifts/' + slug + '/thumb.webp';
-  return '<img class="' + className + '" src="' + url + '" alt="' +
-    (giftName || 'Уникальный подарок').replace(/[&<>"']/g, '') +
-    '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">';
+  return `<img class="${className}" src="${url}" alt="${(giftName || 'Уникальный подарок').replace(/[&<>"']/g, '')}" loading="${loadingMode}" decoding="async" onerror="this.style.display='none'">`;
 }
 function gramImageMarkup(className = 'gram-prize-image') {
   return '<img class="' + className + '" src="/ton-symbol.svg?v=1" alt="TON / GRAM" loading="eager" decoding="async">';
