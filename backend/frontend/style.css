@@ -3729,3 +3729,32 @@ html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
 
 /* Remove the dark glass frame overlay from the roulette while spinning */
 .case-opening-stage .roulette-window::after { display: none !important; }
+
+
+/* Mobile roulette performance and clean window: remove dark mirror/fade overlays */
+.roulette-lanes { contain: layout; }
+.roulette-lane { contain: layout; }
+.roulette-lane .roulette-track { backface-visibility: visible; transform: none; }
+.roulette-track { will-change: auto; }
+.roulette-track.is-spinning { will-change: transform; }
+.case-opening-stage .roulette-window::before,
+.case-opening-stage .roulette-window::after,
+.roulette-window::before,
+.roulette-window::after { display: none !important; content: none !important; }
+
+/* Small useful panel fills the unused space under the case controls */
+.case-howto {
+  display:flex; align-items:center; gap:12px;
+  margin: 14px 28px 20px; padding: 14px 15px;
+  border:1px solid rgba(126,151,255,.2); border-radius:16px;
+  background:linear-gradient(115deg,rgba(37,57,103,.42),rgba(22,31,62,.58));
+}
+.case-howto-icon {
+  flex:0 0 38px; width:38px; height:38px; border-radius:12px;
+  display:grid; place-items:center; font-size:19px;
+  background:rgba(95,127,255,.15); border:1px solid rgba(130,155,255,.2);
+}
+.case-howto-copy { min-width:0; }
+.case-howto-title { color:#edf1ff; font-size:12px; font-weight:800; letter-spacing:.45px; }
+.case-howto-text { color:rgba(202,213,242,.68); font-size:11px; line-height:1.4; margin-top:3px; }
+@media(max-width:370px){ .case-howto { margin-left:20px; margin-right:20px; } }
