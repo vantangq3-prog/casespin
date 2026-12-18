@@ -518,7 +518,9 @@ function showResult(input) {
     `<div class="result-item-line"><span>${escapeUpgradeText(gift.name || 'Подарок')}</span>${items.length > 1 ? `<small>#${index + 1}</small>` : ''}</div>`
   ).join('');
   const art = document.getElementById('resultGiftArt');
-  art.innerHTML = (casePrizeArt(item, 'result-gift-image')) + (items.length > 1 ? `<span class="result-extra-count">+${items.length - 1}</span>` : '');
+  art.innerHTML = items.map((gift, index) =>
+    `<div class="result-prize-art">${casePrizeArt(gift, 'result-gift-image')}<small>#${index + 1}</small></div>`
+  ).join('');
   art.setAttribute('aria-label', items.map(g => g.name).join(', '));
   const resultLabel = card.querySelector('.result-label');
   if (resultLabel) resultLabel.textContent = item.kind === 'balance'
