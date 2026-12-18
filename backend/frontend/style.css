@@ -3725,3 +3725,7 @@ html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
   .roulette-lane .roulette-item { flex-basis: 72px !important; width: 72px !important; min-width: 72px !important; height: 80px !important; }
   .roulette-lane .roulette-art, .roulette-lane .roulette-art img, .roulette-lane .roulette-art .case-vector-icon { width: 43px !important; height: 43px !important; min-height: 43px !important; }
 }
+
+
+/* Remove the dark glass frame overlay from the roulette while spinning */
+.case-opening-stage .roulette-window::after { display: none !important; }
