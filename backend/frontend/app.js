@@ -504,34 +504,14 @@ async function playRoulette(wonItemsInput) {
   haptic('rigid');
 }
 
-function showResult(input) {
-  const items = Array.isArray(input) ? input : [input];
-  const item = items[items.length - 1];
-  if (!item) return;
-  const card = document.getElementById('resultCard');
-  const rarityEl = document.getElementById('resultRarity');
-  const nameEl = document.getElementById('resultName');
-  const rarityInfo = state.rarities[item.rarity] || { name: item.rarity, color: '#fff' };
-  rarityEl.textContent = items.length > 1 ? `Открыто кейсов: ${items.length}` : (rarityInfo.name || item.rarity_name || item.rarity);
-  rarityEl.style.color = item.color || rarityInfo.color || '#a8b4ff';
-  nameEl.innerHTML = items.map((gift, index) =>
-    `<div class="result-item-line"><span>${escapeUpgradeText(gift.name || 'Подарок')}</span>${items.length > 1 ? `<small>#${index + 1}</small>` : ''}</div>`
-  ).join('');
-  const art = document.getElementById('resultGiftArt');
-  art.innerHTML = items.map((gift, index) =>
-    `<div class="result-prize-art">${casePrizeArt(gift, 'result-gift-image')}<small>#${index + 1}</small></div>`
-  ).join('');
-  art.setAttribute('aria-label', items.map(g => g.name).join(', '));
-  const resultLabel = card.querySelector('.result-label');
-  if (resultLabel) resultLabel.textContent = item.kind === 'balance'
-    ? 'GRAM зачислены на баланс'
-    : (items.length > 1 ? 'Все подарки добавлены в инвентарь' : 'Добавлено в инвентарь');
-  card.style.display = 'block';
+function showResult() {
+  // После прокрутки не показываем отдельную карточку с выпавшими предметами.
+  document.getElementById('resultCard').style.display = 'none';
   document.getElementById('openCaseBtn').style.display = 'none';
-  document.getElementById('openAgainBtn').style.display = 'block';
+  document.getElementById('openAgainBtn').style.display = 'none';
   document.getElementById('doneCaseBtn').style.display = 'block';
+  document.getElementById('doneCaseBtn').textContent = 'Готово';
   haptic('rigid');
-  toast(item.kind === 'balance' ? `Получено ${item.name} на баланс` : (items.length > 1 ? `Открыто ${items.length} кейсов` : 'Подарок добавлен в инвентарь'));
 }
 
 document.getElementById('doneCaseBtn').addEventListener('click', resetCaseModal);
