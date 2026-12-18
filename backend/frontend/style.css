@@ -3762,3 +3762,23 @@ html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
 /* Avoid dozens of simultaneous infinite child animations during multi-open */
 .case-opening-stage .roulette-track.is-spinning .roulette-item-shine,
 .case-opening-stage .roulette-track.is-spinning .roulette-art { animation: none !important; }
+
+/* Completely remove the dark mirror/glass effect from every roulette lane */
+.case-opening-stage .roulette-window,
+.roulette-lane .roulette-window {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.case-opening-stage .roulette-window::before,
+.case-opening-stage .roulette-window::after,
+.roulette-lane .roulette-window::before,
+.roulette-lane .roulette-window::after,
+.roulette-window::before,
+.roulette-window::after { display:none !important; content:none !important; }
+.case-opening-stage .roulette-pointer,
+.roulette-lane .roulette-pointer { display:none !important; }
+.case-opening-stage .roulette-item { box-shadow: none; }
+.case-opening-stage .roulette-track.is-spinning .roulette-item-shine,
+.case-opening-stage .roulette-track.is-spinning .roulette-art { animation:none !important; }
