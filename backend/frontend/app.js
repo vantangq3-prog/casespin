@@ -421,9 +421,9 @@ async function playRoulette(wonItemsInput) {
   const wonItems = Array.isArray(wonItemsInput) ? wonItemsInput.filter(Boolean) : [wonItemsInput].filter(Boolean);
   const rounds = Math.max(1, Math.min(5, wonItems.length || 1));
   const turboFactor = state.caseTurbo ? 2 : 1;
-  const duration = 2.8 / turboFactor;
-  const stopIndex = 24;
-  const totalItems = 30;
+  const duration = 3.4 / turboFactor;
+  const stopIndex = 30;
+  const totalItems = 36;
   const pool = (state.currentCase.items || []).filter(Boolean);
   const fallbackItems = [
     { name: 'Обычный подарок', rarity: 'common' },
