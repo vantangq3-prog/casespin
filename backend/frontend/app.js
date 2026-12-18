@@ -382,7 +382,8 @@ async function doOpenCase() {
   haptic('medium');
   try {
     // One atomic request prevents partial ×2…×5 openings if the balance is insufficient.
-    const res = await api('/open', { case_id: state.currentCase.id, quantity: 1 });
+    const requestedQuantity = Math.max(1, Math.min(5, Number(state.caseRouletteRounds) || 1));
+    const res = await api('/open', { case_id: state.currentCase.id, quantity: requestedQuantity });
     const wonItems = Array.isArray(res.items) && res.items.length ? res.items : [res.item];
     state.user = state.user || {};
     state.user.balance = res.new_balance;
@@ -396,7 +397,7 @@ async function doOpenCase() {
     document.querySelector('.case-prizes-wrap').style.display = 'none';
     actions.style.display = 'none';
     controls.style.display = 'none';
-    await playRoulette(wonItems[wonItems.length - 1]);
+    await playRoulette(wonItems);
     await loadInventory();
     showResult(wonItems);
     loadProfile();
@@ -414,10 +415,11 @@ async function doOpenCase() {
   }
 }
 
-async function playRoulette(wonItem) {
+async function playRoulette(wonItemsInput) {
   const container = document.getElementById('rouletteContainer');
   const previewStrip = document.getElementById('caseStripItems');
-  const rounds = Math.max(1, Math.min(5, Number(state.caseRouletteRounds) || 1));
+  const wonItems = Array.isArray(wonItemsInput) ? wonItemsInput.filter(Boolean) : [wonItemsInput].filter(Boolean);
+  const rounds = Math.max(1, Math.min(5, wonItems.length || 1));
   const turboFactor = state.caseTurbo ? 2 : 1;
   const duration = 2.8 / turboFactor;
   const stopIndex = 62;
@@ -431,7 +433,7 @@ async function playRoulette(wonItem) {
   ];
   const prizes = pool.length ? pool : fallbackItems;
 
-  container.innerHTML = '<div class="roulette-lanes">' + Array.from({ length: rounds }, (_, laneIndex) =>
+  container.innerHTML = '<div class="roulette-lanes">' + wonItems.slice(0, rounds).map((_, laneIndex) =>
     '<div class="roulette-lane"><div class="roulette-lane-label">ПРОКРУТКА ' + (laneIndex + 1) + ' / ' + rounds + '</div>' +
     '<div class="roulette-window"><div class="roulette-track" data-lane="' + laneIndex + '"></div><div class="roulette-pointer"></div></div></div>'
   ).join('') + '</div>';
@@ -441,11 +443,10 @@ async function playRoulette(wonItem) {
 
   const tracks = [...container.querySelectorAll('.roulette-track')];
   tracks.forEach((track, laneIndex) => {
+    const winner = wonItems[laneIndex];
     const laneItems = Array.from({ length: totalItems }, (_, index) => {
-      // Только последняя дорожка показывает фактический выигрыш, чтобы не изображать
-      // несколько выданных подарков при одном открытии кейса.
-      const isWinner = laneIndex === rounds - 1 && index === stopIndex;
-      return isWinner ? { ...wonItem, isWinner: true } : {
+      const isWinner = index === stopIndex;
+      return isWinner ? { ...winner, isWinner: true } : {
         ...prizes[Math.floor(Math.random() * prizes.length)],
         isWinner: false,
       };
@@ -469,7 +470,7 @@ async function playRoulette(wonItem) {
   void container.offsetWidth;
   await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 
-  // Все выбранные дорожки стартуют одновременно и останавливаются независимо.
+  // Each paid opening has its own lane and its own actual server-selected prize.
   await Promise.all(tracks.map((track, laneIndex) => new Promise(resolve => {
     const windowEl = track.parentElement;
     const stopEl = track.children[stopIndex];
@@ -485,7 +486,7 @@ async function playRoulette(wonItem) {
       track.removeEventListener('transitionend', onEnd);
       clearTimeout(fallback);
       track.classList.remove('is-spinning');
-      if (laneIndex === rounds - 1) stopEl.classList.add('selected');
+      stopEl.classList.add('selected');
       resolve();
     };
     const onEnd = event => {
