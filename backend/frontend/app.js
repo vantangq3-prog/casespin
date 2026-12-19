@@ -418,10 +418,10 @@ async function playRoulette(wonItemsInput) {
   const previewStrip = document.getElementById('caseStripItems');
   const wonItems = Array.isArray(wonItemsInput) ? wonItemsInput.filter(Boolean) : [wonItemsInput].filter(Boolean);
   const rounds = Math.max(1, Math.min(5, wonItems.length || 1));
-  const duration = state.caseTurbo ? 3 : 6;
-  // Fewer DOM nodes keep 5 simultaneous lanes smooth on mobile Telegram WebView.
-  const stopIndex = 20;
-  const totalItems = 24;
+  const duration = state.caseTurbo ? 3.2 : 6.4;
+  // Longer runway gives the reel a more substantial, casino-style spin.
+  const stopIndex = 30;
+  const totalItems = 35;
   const pool = (state.currentCase.items || []).filter(Boolean);
   const fallbackItems = [
     { name: 'Обычный подарок', rarity: 'common' },
@@ -500,7 +500,8 @@ async function playRoulette(wonItemsInput) {
     const frame = now => {
       if (completed) return;
       const progress = Math.min(1, (now - startedAt) / (duration * 1000));
-      const eased = 1 - Math.pow(1 - progress, 3);
+      // Strong initial momentum followed by a long, smooth cinematic slowdown.
+      const eased = 1 - Math.pow(1 - progress, 5);
       tracks.forEach((track, index) => {
         track.style.transform = 'translate3d(' + (-laneDeltas[index] * eased) + 'px,0,0)';
       });
