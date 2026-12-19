@@ -5031,3 +5031,173 @@ body {
 @media(prefers-reduced-motion:reduce) {
   #caseModal .case-opening-stage .roulette-lane .roulette-item.selected { animation:none !important; }
 }
+
+
+/* TONGIFT — refined luxury case UI v37. Visual-only polish; gameplay and roulette geometry stay intact. */
+#caseModal .case-modal-content {
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(181,133,255,.105),transparent 44%),
+    linear-gradient(180deg,#12101d 0%,#0b0a12 72%,#090810 100%) !important;
+  border-color:rgba(255,205,116,.15) !important;
+  box-shadow:0 22px 70px rgba(0,0,0,.52),inset 0 1px rgba(255,255,255,.045) !important;
+}
+#caseModal .case-back-btn {
+  color:#bdb5ce !important;
+  background:rgba(255,255,255,.025) !important;
+  border-color:rgba(255,255,255,.075) !important;
+}
+#caseModal .case-info-top h2,
+#caseModal .case-title-block h2 {
+  color:#fff8e9 !important;
+  letter-spacing:-.7px !important;
+  text-shadow:0 3px 22px rgba(255,196,91,.10) !important;
+}
+#caseModal .case-info-top p,
+#caseModal .case-title-block p { color:#958da8 !important; }
+#caseModal .case-showcase {
+  background:radial-gradient(ellipse at 50% 50%,rgba(155,112,226,.11),transparent 64%) !important;
+  border:1px solid rgba(255,255,255,.055) !important;
+  box-shadow:none !important;
+}
+#caseModal .case-controls {
+  background:rgba(255,255,255,.022) !important;
+  border:1px solid rgba(255,255,255,.065) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.025) !important;
+}
+#caseModal .case-multiplier {
+  background:linear-gradient(180deg,#211d2b,#171420) !important;
+  border:1px solid rgba(255,255,255,.075) !important;
+  color:#aaa2b8 !important;
+  box-shadow:none !important;
+  transition:background .22s ease,border-color .22s ease,color .22s ease,transform .22s ease,box-shadow .22s ease !important;
+}
+#caseModal .case-multiplier.active {
+  color:#ffe4a6 !important;
+  background:linear-gradient(145deg,rgba(255,205,111,.19),rgba(189,130,54,.075)) !important;
+  border-color:rgba(255,207,120,.62) !important;
+  box-shadow:0 0 0 1px rgba(255,207,120,.10),0 0 18px rgba(255,183,77,.12),inset 0 1px rgba(255,255,255,.09) !important;
+  transform:translateY(-1px);
+}
+#caseModal .case-turbo {
+  color:#d7c6ff !important;
+  background:linear-gradient(120deg,rgba(149,103,255,.14),rgba(93,120,255,.08)) !important;
+  border:1px solid rgba(173,143,255,.22) !important;
+  box-shadow:none !important;
+}
+#caseModal .case-turbo[aria-pressed="true"] {
+  color:#fff !important;
+  background:linear-gradient(110deg,#8e5cff,#626fff) !important;
+  border-color:rgba(213,190,255,.6) !important;
+  box-shadow:0 0 20px rgba(139,99,255,.24) !important;
+}
+#caseModal .case-open-main {
+  color:#24170a !important;
+  background:linear-gradient(105deg,#ffe6a5 0%,#ffc85e 48%,#e9a23d 100%) !important;
+  border:1px solid rgba(255,239,195,.72) !important;
+  box-shadow:0 8px 26px rgba(225,157,58,.19),inset 0 1px rgba(255,255,255,.68) !important;
+  letter-spacing:.15px !important;
+  transition:transform .2s ease,filter .2s ease,box-shadow .2s ease !important;
+}
+#caseModal .case-open-main:active {
+  transform:translateY(1px) scale(.985) !important;
+  filter:brightness(1.06);
+}
+#caseModal .case-prizes-wrap {
+  background:linear-gradient(150deg,rgba(25,22,35,.76),rgba(14,12,21,.78)) !important;
+  border:1px solid rgba(255,255,255,.065) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.035) !important;
+}
+#caseModal .case-prizes-heading {
+  color:#e7d8b8 !important;
+  font-weight:750 !important;
+  letter-spacing:.55px !important;
+}
+#caseModal .case-prize-tile {
+  position:relative !important;
+  isolation:isolate;
+  overflow:hidden !important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,205,116,.075),transparent 68%),
+    linear-gradient(155deg,#211d2b,#15121e) !important;
+  border:1px solid rgba(255,207,126,.13) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.045),0 5px 16px rgba(0,0,0,.13) !important;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease !important;
+}
+#caseModal .case-prize-tile:active {
+  transform:scale(.965) !important;
+  border-color:rgba(255,211,137,.42) !important;
+  box-shadow:0 0 18px rgba(255,193,90,.10) !important;
+}
+#caseModal .case-prize-art {
+  filter:drop-shadow(0 5px 12px rgba(190,145,255,.12));
+}
+#caseModal .case-prize-tile .case-prize-name {
+  color:#eee8f5 !important;
+  font-weight:650 !important;
+}
+#caseModal .case-prize-tile .case-prize-price {
+  color:#e9c985 !important;
+}
+#caseModal .case-prize-chance {
+  color:#d9c9a8 !important;
+  background:rgba(10,9,16,.82) !important;
+  border-color:rgba(255,211,139,.15) !important;
+  backdrop-filter:blur(8px);
+}
+#caseModal .case-opening-stage .roulette-lane .roulette-window {
+  border-color:rgba(255,205,116,.22) !important;
+  background:linear-gradient(180deg,rgba(23,19,32,.92),rgba(11,10,17,.96)) !important;
+  box-shadow:inset 0 0 24px rgba(172,126,255,.07),0 9px 28px rgba(0,0,0,.24) !important;
+}
+#caseModal .case-opening-stage .roulette-lane .roulette-item {
+  border-color:color-mix(in srgb,var(--roulette-rarity,#b99aff) 26%,rgba(255,255,255,.08)) !important;
+  background:
+    radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--roulette-rarity,#b99aff) 16%,transparent),transparent 68%),
+    linear-gradient(155deg,#292333,#15121e) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.055),0 5px 14px rgba(0,0,0,.18) !important;
+}
+#caseModal .case-opening-stage .roulette-lane .roulette-item.selected,
+#caseModal .case-opening-stage .roulette-lane .roulette-item.roulette-winner.selected {
+  border-color:#ffe3a0 !important;
+  box-shadow:0 0 0 1px rgba(255,226,160,.45),0 0 22px rgba(255,190,76,.38),inset 0 0 18px rgba(255,216,139,.10) !important;
+}
+#caseModal .case-opening-stage .roulette-lane .roulette-pointer {
+  background:linear-gradient(180deg,transparent,#fff0c8 16%,#ffc85c 50%,#fff0c8 84%,transparent) !important;
+  box-shadow:0 0 9px rgba(255,198,83,.8),0 0 18px rgba(255,174,55,.38) !important;
+}
+#caseModal .case-result {
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,205,116,.13),transparent 62%),linear-gradient(150deg,#211a2b,#100e18) !important;
+  border-color:rgba(255,211,137,.28) !important;
+  box-shadow:0 0 28px rgba(255,183,75,.09),inset 0 1px rgba(255,255,255,.05) !important;
+}
+#caseModal .case-done-near-roulette {
+  color:#25190b !important;
+  background:linear-gradient(105deg,#ffe6a5,#ffc85e 55%,#e9a23d) !important;
+  border:1px solid rgba(255,239,195,.7) !important;
+  box-shadow:0 7px 22px rgba(225,157,58,.16) !important;
+}
+@media (max-width:699px) {
+  #caseModal .case-prize-tile {
+    border-radius:12px !important;
+    background:
+      radial-gradient(ellipse at 50% 0%,rgba(255,205,116,.065),transparent 68%),
+      linear-gradient(155deg,#211d2b,#15121e) !important;
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #caseModal .case-opening-stage.is-spinning .roulette-window {
+    animation:caseReelAura 1.8s ease-in-out infinite alternate;
+  }
+  #caseModal .case-prize-tile:hover {
+    transform:translateY(-2px);
+    border-color:rgba(255,211,137,.28) !important;
+    box-shadow:0 7px 20px rgba(0,0,0,.2),0 0 16px rgba(255,191,91,.075) !important;
+  }
+}
+@keyframes caseReelAura {
+  from { box-shadow:inset 0 0 20px rgba(172,126,255,.06),0 8px 24px rgba(0,0,0,.2); }
+  to { box-shadow:inset 0 0 28px rgba(255,195,95,.07),0 8px 28px rgba(0,0,0,.24),0 0 14px rgba(255,195,95,.08); }
+}
+@media(prefers-reduced-motion:reduce) {
+  #caseModal .case-opening-stage.is-spinning .roulette-window { animation:none !important; }
+}
