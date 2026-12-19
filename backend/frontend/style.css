@@ -5275,3 +5275,27 @@ body {
     font-size:14px !important;
   }
 }
+
+
+/* v40 — keep the Done button out of the layout until the roulette finishes. */
+#caseModal .case-done-near-roulette {
+  display:none !important;
+}
+#caseModal .case-done-near-roulette.is-visible {
+  display:flex !important;
+}
+
+/* Three simultaneous openings use all three columns with no phantom slot. */
+#caseModal .case-opening-stage .roulette-lanes:not(.roulette-lanes-five) {
+  grid-template-columns:repeat(var(--roulette-columns, 2), minmax(0, 1fr)) !important;
+  grid-auto-flow:row !important;
+  justify-content:stretch !important;
+  width:100% !important;
+  gap:5px !important;
+  padding:2px 0 !important;
+}
+#caseModal .case-opening-stage .roulette-lanes:not(.roulette-lanes-five) .roulette-lane {
+  grid-column:auto !important;
+  width:100% !important;
+  min-width:0 !important;
+}
