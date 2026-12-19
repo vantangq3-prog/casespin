@@ -3782,3 +3782,66 @@ html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
 .case-opening-stage .roulette-item { box-shadow: none; }
 .case-opening-stage .roulette-track.is-spinning .roulette-item-shine,
 .case-opening-stage .roulette-track.is-spinning .roulette-art { animation:none !important; }
+
+/* Final clean multi-open layout: no dark glass, mirrored fades or center frame */
+.case-opening-stage::before,
+.case-opening-stage::after { display:none !important; content:none !important; }
+.case-opening-stage .roulette-window,
+.roulette-lane .roulette-window {
+  background:transparent !important;
+  background-image:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+  outline:0 !important;
+}
+.case-opening-stage .roulette-window::before,
+.case-opening-stage .roulette-window::after,
+.roulette-lane .roulette-window::before,
+.roulette-lane .roulette-window::after,
+.roulette-window::before,
+.roulette-window::after { display:none !important; content:none !important; }
+.case-opening-stage .roulette-pointer,
+.roulette-lane .roulette-pointer { display:none !important; }
+.roulette-lanes {
+  display:grid !important;
+  grid-template-columns:repeat(var(--roulette-columns,2),minmax(0,1fr)) !important;
+  gap:6px !important;
+  align-items:stretch !important;
+}
+.roulette-empty-slot {
+  min-width:0;
+  min-height:48px;
+  height:48px;
+  border:1px solid rgba(135,165,235,.16);
+  border-radius:7px;
+  background:linear-gradient(145deg,rgba(64,91,157,.28),rgba(25,38,72,.32));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+}
+.roulette-empty-logo {
+  color:#dce8ff;
+  font-size:14px;
+  line-height:1;
+  font-weight:900;
+  letter-spacing:2px;
+  text-shadow:0 0 14px rgba(104,158,255,.55);
+}
+.roulette-empty-name {
+  margin-top:3px;
+  color:rgba(193,211,247,.7);
+  font-size:7px;
+  font-weight:800;
+  letter-spacing:2.5px;
+}
+.roulette-empty-spark {
+  position:absolute;
+  right:8px;
+  top:5px;
+  color:rgba(164,192,255,.55);
+  font-size:13px;
+}
+.case-howto { display:none !important; }
