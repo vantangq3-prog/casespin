@@ -431,11 +431,11 @@ async function playRoulette(wonItemsInput) {
   ];
   const prizes = pool.length ? pool : fallbackItems;
 
-  const laneColumns = rounds <= 2 ? rounds : (rounds === 4 ? 2 : 3);
-  container.innerHTML = '<div class="roulette-lanes" style="--roulette-columns:' + laneColumns + '">' + wonItems.slice(0, rounds).map((_, laneIndex) =>
+  const laneColumns = rounds === 5 ? 6 : (rounds <= 2 ? rounds : 2);
+  container.innerHTML = '<div class="roulette-lanes' + (rounds === 5 ? ' roulette-lanes-five' : '') + '" style="--roulette-columns:' + laneColumns + '">' + wonItems.slice(0, rounds).map((_, laneIndex) =>
     '<div class="roulette-lane" aria-label="Прокрутка ' + (laneIndex + 1) + '">' +
     '<div class="roulette-window"><div class="roulette-track" data-lane="' + laneIndex + '"></div><div class="roulette-pointer" aria-label="Указатель выигрышного приза"></div></div></div>'
-  ).join('') + (rounds === 5 ? '<div class="roulette-empty-slot" aria-label="TonGift"><span class="roulette-empty-logo">TON</span><span class="roulette-empty-name">GIFT</span><span class="roulette-empty-spark">✦</span></div>' : '') + '</div>';
+  ).join('') + '</div>';
   container.style.display = 'block';
   if (previewStrip) previewStrip.style.display = 'none';
   document.getElementById('openCaseBtn').style.display = 'none';
