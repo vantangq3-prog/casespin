@@ -4107,3 +4107,65 @@ html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
     height:7px !important;
   }
 }
+
+
+/* Readable, familiar case-opening reel: clear gift art and full prize names */
+.case-opening-stage .roulette-lane .roulette-item {
+  flex: 0 0 88px !important;
+  width: 88px !important;
+  min-width: 88px !important;
+  height: 96px !important;
+  padding: 5px 4px !important;
+  gap: 3px !important;
+  border-radius: 10px !important;
+}
+.case-opening-stage .roulette-lane .roulette-art {
+  width: 52px !important;
+  height: 52px !important;
+  min-height: 52px !important;
+  flex: 0 0 52px !important;
+}
+.case-opening-stage .roulette-lane .roulette-art img,
+.case-opening-stage .roulette-lane .roulette-art .roulette-gift-image,
+.case-opening-stage .roulette-lane .roulette-art .case-unique-image {
+  width: 48px !important;
+  height: 48px !important;
+  max-width: 48px !important;
+  max-height: 48px !important;
+  object-fit: contain !important;
+}
+.case-opening-stage .roulette-lane .roulette-item-name {
+  display: -webkit-box !important;
+  width: 100% !important;
+  min-height: 2.2em !important;
+  max-height: 2.2em !important;
+  overflow: hidden !important;
+  white-space: normal !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  font-size: 9px !important;
+  line-height: 1.1 !important;
+  font-weight: 750 !important;
+  color: #f5f2e8 !important;
+}
+.case-opening-stage .roulette-lane .roulette-item-rarity { display:none !important; }
+.case-prizes-wrap { display:block !important; }
+.case-prizes-heading { font-size:14px !important; font-weight:850 !important; letter-spacing:.35px !important; }
+.case-prize-name { display:block; overflow-wrap:anywhere; line-height:1.2; }
+@media(max-width:360px) {
+  .case-opening-stage .roulette-lane .roulette-item {
+    flex-basis:76px !important; width:76px !important; min-width:76px !important;
+    height:86px !important; padding:4px 3px !important;
+  }
+  .case-opening-stage .roulette-lane .roulette-art {
+    width:45px !important; height:45px !important; min-height:45px !important; flex-basis:45px !important;
+  }
+  .case-opening-stage .roulette-lane .roulette-art img,
+  .case-opening-stage .roulette-lane .roulette-art .roulette-gift-image,
+  .case-opening-stage .roulette-lane .roulette-art .case-unique-image {
+    width:42px !important; height:42px !important; max-width:42px !important; max-height:42px !important;
+  }
+  .case-opening-stage .roulette-lane .roulette-item-name { font-size:8px !important; }
+}
