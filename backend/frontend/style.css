@@ -5423,3 +5423,134 @@ body {
   #caseModal .case-opening-stage.is-spinning .roulette-window { animation:none !important; }
   #caseModal .case-prize-tile:hover { transform:translateY(-1px) !important; }
 }
+
+
+/* v43 — extend the same understated premium design across the whole app. */
+:root {
+  --bg:#0e0d11 !important;
+  --bg-elevated:#17151a !important;
+  --bg-card:#1d1a20 !important;
+  --bg-hover:#29242b !important;
+  --border:rgba(222,198,157,.12) !important;
+  --border-light:rgba(222,198,157,.22) !important;
+  --text:#f2eee7 !important;
+  --text-secondary:#c0b9ae !important;
+  --text-muted:#898178 !important;
+  --accent:#92869c !important;
+  --accent-2:#85889a !important;
+  --gold:#d8b779 !important;
+}
+html,body {
+  background:#0e0d11 !important;
+  color:#f2eee7 !important;
+}
+body {
+  background:
+    radial-gradient(ellipse at 50% -20%,rgba(161,137,104,.09),transparent 48%),
+    #0e0d11 !important;
+}
+#app {
+  background:linear-gradient(180deg,#121115 0%,#0e0d11 72%) !important;
+}
+.header {
+  background:rgba(16,15,18,.94) !important;
+  border-bottom:1px solid rgba(222,198,157,.10) !important;
+  box-shadow:0 7px 24px rgba(0,0,0,.2) !important;
+}
+.logo {
+  background:linear-gradient(100deg,#f4eee2 10%,#d7c6a5 60%,#c49d61 100%) !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+}
+.balance-box {
+  background:linear-gradient(135deg,#28231e,#19171a) !important;
+  border:1px solid rgba(218,184,121,.22) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.04),0 5px 16px rgba(0,0,0,.18) !important;
+}
+.balance-value { color:#e7c98f !important; }
+.main { color:#f2eee7 !important; }
+.case-card,.profile-card,.profile-stats>div,.profile-bonus-card,
+.inventory-hero,.upgrade-screen,.daily-banner {
+  background:linear-gradient(150deg,#252128 0%,#18161b 72%,#141317 100%) !important;
+  border:1px solid rgba(218,194,153,.13) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.035),0 9px 24px rgba(0,0,0,.2) !important;
+}
+.case-card:before {
+  background:radial-gradient(circle at 50% 0%,rgba(191,160,111,.09),transparent 62%) !important;
+}
+.case-card:hover {
+  border-color:rgba(218,184,121,.3) !important;
+  box-shadow:0 10px 26px rgba(0,0,0,.24) !important;
+}
+.case-emoji { filter:drop-shadow(0 5px 12px rgba(190,157,103,.13)) !important; }
+.case-price {
+  background:rgba(196,157,92,.10) !important;
+  border-color:rgba(218,184,121,.2) !important;
+  color:#e4c78f !important;
+}
+.btn.primary {
+  background:linear-gradient(110deg,#f0d9a8 0%,#d7b574 52%,#b88c4d 100%) !important;
+  color:#211a11 !important;
+  border:1px solid rgba(255,236,195,.48) !important;
+  box-shadow:0 5px 16px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.45) !important;
+  text-shadow:none !important;
+}
+.btn.secondary {
+  background:linear-gradient(145deg,#29252c,#1b191e) !important;
+  border:1px solid rgba(255,255,255,.085) !important;
+  color:#d5cec3 !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.025) !important;
+}
+.bottom-nav {
+  background:rgba(17,16,19,.96) !important;
+  border-top:1px solid rgba(218,194,153,.12) !important;
+  box-shadow:0 -8px 26px rgba(0,0,0,.28) !important;
+}
+.bottom-nav .nav-btn { color:#918a82 !important; }
+.bottom-nav .nav-btn.active {
+  background:linear-gradient(135deg,rgba(191,157,103,.16),rgba(129,113,99,.09)) !important;
+  border:1px solid rgba(218,184,121,.22) !important;
+  color:#ead9b9 !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.04) !important;
+}
+.modal { background:rgba(5,5,6,.82) !important; backdrop-filter:blur(14px) !important; }
+.modal-content {
+  background:linear-gradient(160deg,#252128,#17151a 58%,#111014) !important;
+  border:1px solid rgba(218,194,153,.16) !important;
+  box-shadow:0 18px 58px rgba(0,0,0,.52) !important;
+}
+input,textarea,select {
+  background:#17151a !important;
+  border-color:rgba(255,255,255,.11) !important;
+  color:#f2eee7 !important;
+}
+input:focus,textarea:focus,select:focus {
+  border-color:rgba(218,184,121,.4) !important;
+  box-shadow:0 0 0 3px rgba(218,184,121,.07) !important;
+}
+.profile-card,.profile-stats>div,.profile-bonus-card,.inventory-hero,.upgrade-screen {
+  color:#eee8df !important;
+}
+.case-done-near-roulette.is-visible {
+  width:min(88%,224px) !important;
+  min-width:204px !important;
+  height:56px !important;
+  min-height:56px !important;
+  margin:12px auto 14px !important;
+  padding:0 30px !important;
+  border-radius:16px !important;
+  font-size:17px !important;
+  font-weight:900 !important;
+  letter-spacing:.35px !important;
+  background:linear-gradient(105deg,#f2dba9 0%,#d9b879 54%,#bc8f50 100%) !important;
+  box-shadow:0 7px 20px rgba(173,128,59,.19),inset 0 1px rgba(255,255,255,.55) !important;
+}
+@media(max-width:380px) {
+  #caseModal .case-done-near-roulette.is-visible {
+    width:min(90%,214px) !important;
+    min-width:194px !important;
+    height:53px !important;
+    min-height:53px !important;
+    font-size:16px !important;
+  }
+}
