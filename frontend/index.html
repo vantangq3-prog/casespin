@@ -201,59 +201,107 @@
 
   /* ===== COW GAME ===== */
   .cow-wrap {
-    position: relative; height: calc(100vh - 200px); min-height: 420px;
-    background: linear-gradient(180deg, #3d5a80 0%, #2c4a6e 40%, #1e3a5f 100%);
-    overflow: hidden; border-radius: 0;
+    position: relative;
+    height: min(52vh, 380px);
+    min-height: 300px;
+    overflow: hidden;
+    background: #5a7a9a;
   }
-  .cow-road {
+  .cow-bg {
     position: absolute; inset: 0;
     background:
-      repeating-linear-gradient(90deg, transparent 0 48%, rgba(255,255,255,0.15) 48% 52%, transparent 52% 100%),
-      linear-gradient(180deg, #4a6fa5 0%, #3d5a80 100%);
+      linear-gradient(90deg, #d8e6f0 0 22%, #6b8aaa 22% 24%, #5a7a9a 24% 100%);
   }
-  .cow-snow {
-    position: absolute; left: 0; top: 0; bottom: 0; width: 28%;
-    background: linear-gradient(90deg, #e8f0f8, #c8d8e8);
-    border-right: 3px solid rgba(255,255,255,0.3);
+  .cow-lanes {
+    position: absolute;
+    left: 24%; right: 0; top: 0; bottom: 0;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        transparent 0,
+        transparent calc(33.33% - 2px),
+        rgba(255,255,255,0.25) calc(33.33% - 2px),
+        rgba(255,255,255,0.25) calc(33.33% + 2px),
+        transparent calc(33.33% + 2px),
+        transparent 33.33%
+      );
   }
-  .cow-side {
-    position: absolute; left: 4px; top: 60px; font-size: 36px;
-    z-index: 5;
+  .cow-sidewalk {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 22%;
+    background: linear-gradient(180deg, #eef5fb 0%, #d0e0ec 100%);
+    border-right: 3px solid rgba(255,255,255,0.5);
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: flex-end; padding-bottom: 30px; gap: 16px;
+    z-index: 4;
   }
+  .cow-deco { font-size: 28px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
+  .cow-deco.cow { font-size: 42px; }
   .cow-player {
-    position: absolute; left: 50%; bottom: 120px;
-    transform: translateX(-50%);
-    font-size: 42px; z-index: 10;
-    transition: bottom 0.15s ease, left 0.12s ease;
-    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+    position: absolute;
+    left: 28%;
+    bottom: 18%;
+    font-size: 40px;
+    z-index: 12;
+    transition: left 0.18s ease, bottom 0.18s ease;
+    filter: drop-shadow(0 3px 5px rgba(0,0,0,0.35));
   }
   .cow-car {
-    position: absolute; font-size: 36px; z-index: 8;
-    transition: none;
+    position: absolute;
+    font-size: 34px;
+    z-index: 10;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
   }
-  .cow-lane-label {
-    position: absolute; left: 50%; transform: translateX(-50%);
-    font-size: 11px; color: rgba(255,255,255,0.5); font-weight: 700;
+  .cow-spots {
+    position: absolute; left: 26%; right: 4%; top: 0; bottom: 0;
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 8px; padding: 12% 6% 22%;
+    pointer-events: none; z-index: 6;
+  }
+  .cow-spot {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px;
+  }
+  .cow-spot .circle {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(20,28,50,0.75);
+    border: 2px solid rgba(255,255,255,0.2);
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 14px; color: #fff;
+  }
+  .cow-spot .mult {
+    background: rgba(255,255,255,0.9);
+    color: #1a2035;
+    font-size: 11px; font-weight: 800;
+    padding: 2px 8px; border-radius: 8px;
   }
   .cow-hud {
-    position: absolute; top: 10px; left: 10px; right: 10px;
+    position: absolute; top: 8px; left: 8px; right: 8px;
     display: flex; justify-content: space-between; z-index: 20;
   }
   .cow-chip {
-    background: rgba(0,0,0,0.45); backdrop-filter: blur(6px);
-    border-radius: 12px; padding: 6px 12px; font-size: 12px; font-weight: 700;
+    background: rgba(0,0,0,0.5); backdrop-filter: blur(6px);
+    border-radius: 12px; padding: 5px 11px; font-size: 12px; font-weight: 700;
   }
   .cow-controls {
-    background: var(--bg); padding: 12px 14px 16px;
-    border-radius: 20px 20px 0 0; position: relative; z-index: 30;
+    background: #121624;
+    padding: 12px 14px 10px;
+    border-radius: 18px 18px 0 0;
   }
+  .cow-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+  .cow-tabs button {
+    flex: 1; background: var(--card); border: 1px solid var(--border);
+    color: var(--muted); border-radius: 12px; padding: 9px;
+    font-weight: 700; font-size: 12px;
+  }
+  .cow-tabs button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
   .cow-bet-row {
     display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
   }
   .cow-bet-val {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 12px; padding: 8px 14px; font-weight: 800; font-size: 15px;
-    min-width: 70px; text-align: center;
+    border-radius: 12px; padding: 9px 14px; font-weight: 800; font-size: 15px;
+    min-width: 64px; text-align: center;
   }
   .cow-bet-btns { display: flex; gap: 6px; margin-left: auto; }
   .cow-bet-btns button {
@@ -261,17 +309,13 @@
     color: #fff; border-radius: 10px; padding: 8px 12px;
     font-weight: 700; font-size: 12px;
   }
-  .cow-diff {
-    display: flex; gap: 6px; margin-bottom: 10px;
-  }
+  .cow-diff { display: flex; gap: 5px; margin-bottom: 10px; }
   .cow-diff button {
     flex: 1; background: var(--card); border: 1px solid var(--border);
-    color: var(--muted); border-radius: 10px; padding: 8px 4px;
-    font-weight: 700; font-size: 11px;
+    color: var(--muted); border-radius: 10px; padding: 8px 2px;
+    font-weight: 700; font-size: 10px;
   }
-  .cow-diff button.on {
-    background: var(--accent); border-color: var(--accent); color: #fff;
-  }
+  .cow-diff button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
   .cow-start {
     width: 100%; background: linear-gradient(135deg, #5b7cfa, #8ba3ff);
     border: none; color: #fff; padding: 14px; border-radius: 14px;
@@ -279,20 +323,11 @@
   }
   .cow-jump {
     width: 100%; background: linear-gradient(135deg, #2ee59d, #00b894);
-    border: none; color: #fff; padding: 16px; border-radius: 14px;
+    border: none; color: #fff; padding: 15px; border-radius: 14px;
     font-weight: 800; font-size: 16px; display: none;
   }
-  .cow-tabs {
-    display: flex; gap: 6px; margin-bottom: 10px;
-  }
-  .cow-tabs button {
-    flex: 1; background: var(--card); border: 1px solid var(--border);
-    color: var(--muted); border-radius: 10px; padding: 8px;
-    font-weight: 700; font-size: 12px;
-  }
-  .cow-tabs button.on { background: var(--card2); color: #fff; border-color: var(--accent); }
 
-  /* PROFILE / SETTINGS */
+  /* PROFILE / SETTINGS */  /* PROFILE / SETTINGS */
   .prof-top { text-align: center; padding: 24px 14px 14px; }
   .prof-av {
     width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 8px;
@@ -519,9 +554,21 @@
     </div>
 
     <div class="cow-wrap" id="cowField">
-      <div class="cow-road"></div>
-      <div class="cow-snow"></div>
-      <div class="cow-side">🐮</div>
+      <div class="cow-bg"></div>
+      <div class="cow-lanes"></div>
+      <div class="cow-sidewalk">
+        <div class="cow-deco">🌭</div>
+        <div class="cow-deco cow">🐮</div>
+        <div class="cow-deco">🚫</div>
+      </div>
+      <div class="cow-spots" id="cowSpots">
+        <div class="cow-spot"><div class="circle">1</div><div class="mult">×1.3</div></div>
+        <div class="cow-spot"><div class="circle">2</div><div class="mult">×2.0</div></div>
+        <div class="cow-spot"><div class="circle">3</div><div class="mult">×3.2</div></div>
+        <div class="cow-spot"><div class="circle">·</div><div class="mult">×1.5</div></div>
+        <div class="cow-spot"><div class="circle">·</div><div class="mult">×2.5</div></div>
+        <div class="cow-spot"><div class="circle">·</div><div class="mult">×4.0</div></div>
+      </div>
       <div class="cow-player" id="cowPlayer">🦆</div>
       <div class="cow-hud">
         <div class="cow-chip">Счёт: <span id="cowScore">0</span></div>
@@ -531,8 +578,8 @@
 
     <div class="cow-controls">
       <div class="cow-tabs">
-        <button class="on" id="tabGift">🎁 Подарки</button>
-        <button id="tabSkin">⚔️ Скины</button>
+        <button class="on">🎁 Подарки</button>
+        <button>⚔️ Скины</button>
       </div>
       <div class="cow-bet-row">
         <div class="cow-bet-val" id="betVal">1</div>
@@ -553,7 +600,7 @@
     </div>
   </div>
 
-  <!-- TASKS -->
+  <!-- TASKS -->  <!-- TASKS -->
   <div class="screen" id="tasks">
     <div class="header">
       <div class="logo"><div class="logo-i">🦆</div> Duck</div>
@@ -812,7 +859,7 @@ function cowStart() {
   document.getElementById('cowStatus').textContent = 'Игра!';
   document.getElementById('cowStartBtn').style.display = 'none';
   document.getElementById('cowJumpBtn').style.display = 'block';
-  document.getElementById('cowPlayer').style.bottom = '120px';
+  const pl=document.getElementById('cowPlayer'); pl.style.left='28%'; pl.style.bottom='18%';
   // clear old cars
   document.querySelectorAll('.cow-car').forEach(c => c.remove());
   const d = DIFF[cow.diff];
@@ -829,10 +876,13 @@ function spawnCar(speed) {
   car.className = 'cow-car';
   car.textContent = CARS[Math.floor(Math.random()*CARS.length)];
   const fromLeft = Math.random() > 0.5;
-  car.style.top = (80 + Math.random() * (field.clientHeight - 220)) + 'px';
-  car.style.left = fromLeft ? '-50px' : (field.clientWidth + 10) + 'px';
+  // cars drive in the road zone (right 78%)
+  const rows = [22, 45, 68]; // % from top
+  const row = rows[Math.floor(Math.random()*rows.length)];
+  car.style.top = row + '%';
+  car.style.left = fromLeft ? '18%' : '102%';
   car.dataset.dir = fromLeft ? 1 : -1;
-  car.dataset.speed = speed * (0.8 + Math.random()*0.5);
+  car.dataset.speed = speed * (0.9 + Math.random()*0.4);
   field.appendChild(car);
   cow.cars.push(car);
 }
@@ -841,19 +891,27 @@ function cowLoop() {
   if (!cow.playing) return;
   const field = document.getElementById('cowField');
   const pw = field.clientWidth;
-  cow.cars.forEach((car, i) => {
+  // iterate copy because we splice
+  [...cow.cars].forEach((car) => {
+    if (!car.parentNode) return;
     let x = parseFloat(car.style.left);
-    x += car.dataset.dir * car.dataset.speed * 2.2;
+    // if left is %, convert roughly
+    if (String(car.style.left).includes('%')) {
+      x = parseFloat(car.style.left) / 100 * pw;
+    }
+    x += car.dataset.dir * car.dataset.speed * 2.5;
     car.style.left = x + 'px';
-    // collision
     const player = document.getElementById('cowPlayer');
     const pr = player.getBoundingClientRect();
     const cr = car.getBoundingClientRect();
-    if (pr.left < cr.right-10 && pr.right > cr.left+10 && pr.top < cr.bottom-10 && pr.bottom > cr.top+10) {
+    if (pr.left < cr.right-12 && pr.right > cr.left+12 && pr.top < cr.bottom-12 && pr.bottom > cr.top+12) {
       cowDie();
       return;
     }
-    if (x < -80 || x > pw + 80) { car.remove(); cow.cars.splice(i,1); }
+    if (x < -60 || x > pw + 60) {
+      car.remove();
+      cow.cars = cow.cars.filter(c => c !== car);
+    }
   });
   requestAnimationFrame(cowLoop);
 }
@@ -864,13 +922,20 @@ function cowJump() {
   cow.score++;
   document.getElementById('cowScore').textContent = cow.score;
   const player = document.getElementById('cowPlayer');
-  const field = document.getElementById('cowField');
-  const step = (field.clientHeight - 180) / 8;
-  player.style.bottom = (120 + cow.lane * step * 0.7) + 'px';
-  // win condition
-  if (cow.lane >= 7) {
-    cowWin();
-  }
+  // move across 3 lanes then up rows
+  const positions = [
+    {left:'28%', bottom:'18%'},
+    {left:'48%', bottom:'18%'},
+    {left:'68%', bottom:'18%'},
+    {left:'28%', bottom:'42%'},
+    {left:'48%', bottom:'42%'},
+    {left:'68%', bottom:'42%'},
+    {left:'48%', bottom:'68%'},
+  ];
+  const pos = positions[Math.min(cow.lane-1, positions.length-1)];
+  player.style.left = pos.left;
+  player.style.bottom = pos.bottom;
+  if (cow.lane >= 7) cowWin();
 }
 
 function cowWin() {
