@@ -307,6 +307,7 @@ function openCaseModal(caseId) {
   document.getElementById('openCaseBtn').style.display = 'block';
   document.getElementById('openAgainBtn').style.display = 'none';
   document.getElementById('doneCaseBtn').style.display = 'none';
+  document.getElementById('doneCaseBtn').classList.remove('is-visible');
   document.getElementById('openCaseBtn').textContent = `Открыть за ${c.price} GRAM`;
   document.getElementById('openCaseBtn').style.display = 'block';
   document.getElementById('openAgainBtn').style.display = 'none';
@@ -354,6 +355,7 @@ function resetCaseModal() {
   openBtn.disabled = false;
   document.getElementById('openAgainBtn').style.display = 'none';
   document.getElementById('doneCaseBtn').style.display = 'none';
+  document.getElementById('doneCaseBtn').classList.remove('is-visible');
   state.currentCase = null;
   return true;
 }
@@ -526,6 +528,7 @@ function showResult() {
   document.getElementById('openCaseBtn').style.display = 'none';
   document.getElementById('openAgainBtn').style.display = 'none';
   document.getElementById('doneCaseBtn').style.display = 'block';
+  document.getElementById('doneCaseBtn').classList.add('is-visible');
   document.getElementById('doneCaseBtn').textContent = 'Готово';
   haptic('rigid');
 }
