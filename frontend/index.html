@@ -93,10 +93,15 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
   text-align:center;font-size:10px;opacity:.55;letter-spacing:4px;
 }
 .cow-sidewalk .deco{font-size:28px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.2));z-index:1}
-.cow-sidewalk .bigcow{
-  font-size:48px;margin:auto 0;z-index:1;
-  filter:drop-shadow(0 4px 8px rgba(0,0,0,.25));
+.cow-sidewalk .bigcow-img{
+  width:72px;height:auto;margin:auto 0;z-index:1;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));
   animation:bob 2.5s ease-in-out infinite;
+  object-fit:contain;
+  /* crop to cow roughly - image is tall path, show middle cow area */
+  object-position:center 42%;
+  height:70px;width:90px;
+  border-radius:12px;
 }
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .cow-road{position:absolute;left:21%;right:0;top:0;bottom:0}
@@ -126,29 +131,34 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
   gap:6px;position:relative;
 }
 .hatch .lid{
-  width:58px;height:58px;border-radius:50%;
+  width:60px;height:60px;border-radius:50%;
   background:
-    radial-gradient(circle at 35% 30%, #6b7c8f 0%, #3d4a5c 45%, #232b36 100%);
-  border:3px solid #1a1f28;
+    radial-gradient(circle at 50% 50%, #4a5568 0%, #2d3748 40%, #1a202c 100%);
+  border:4px solid #0f1419;
   box-shadow:
-    inset 0 3px 8px rgba(255,255,255,.15),
-    inset 0 -4px 8px rgba(0,0,0,.4),
-    0 6px 14px rgba(0,0,0,.35),
-    0 0 0 4px rgba(0,0,0,.12);
+    inset 0 2px 4px rgba(255,255,255,.2),
+    inset 0 -3px 6px rgba(0,0,0,.5),
+    0 5px 12px rgba(0,0,0,.4),
+    0 0 0 3px rgba(200,210,220,.25);
   display:grid;place-items:center;
   position:relative;
   transition:transform .18s, box-shadow .18s, border-color .18s;
 }
 .hatch .lid::before{
   content:'';
-  width:36px;height:36px;border-radius:50%;
-  border:2.5px dashed rgba(255,255,255,.18);
+  width:42px;height:42px;border-radius:50%;
+  border:3px solid #3d4a5c;
+  box-shadow:inset 0 0 0 2px #1a202c;
+  background:
+    repeating-conic-gradient(from 0deg, transparent 0deg 25deg, rgba(255,255,255,.08) 25deg 30deg);
 }
 .hatch .lid::after{
   content:'';
-  position:absolute;top:8px;left:12px;
-  width:14px;height:8px;border-radius:50%;
-  background:rgba(255,255,255,.12);
+  position:absolute;
+  width:14px;height:14px;border-radius:50%;
+  background:#1a202c;
+  border:2px solid #4a5568;
+  top:50%;left:50%;transform:translate(-50%,-50%);
 }
 .hatch .mult-tag{
   background:linear-gradient(180deg,#fff,#e8eef5);
@@ -178,18 +188,17 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 }
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .cow-player{
-  position:absolute;width:48px;height:48px;
-  font-size:40px;line-height:48px;text-align:center;
+  position:absolute;width:64px;height:52px;
   z-index:15;
   transition:left .25s cubic-bezier(.34,1.56,.64,1), top .25s cubic-bezier(.34,1.56,.64,1);
-  filter:drop-shadow(0 4px 8px rgba(0,0,0,.4));
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));
   pointer-events:none;
+  object-fit:cover;
+  object-position:center 40%;
+  border-radius:10px;
+  background:transparent;
 }
-.cow-car{
-  position:absolute;font-size:36px;z-index:12;
-  filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));
-  pointer-events:none;
-}
+.cow-car{position:absolute;z-index:12;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));pointer-events:none;line-height:0}.cow-car svg{display:block}
 .cow-hud{
   position:absolute;top:8px;left:8px;right:8px;
   display:flex;justify-content:space-between;z-index:20;
@@ -329,7 +338,11 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
     </div>
     <div class="cow-wrap" id="cowField">
       <div class="cow-bg"></div>
-      <div class="cow-sidewalk"><div class="deco">🌭</div><div class="bigcow">🐮</div><div class="deco">🚫</div></div>
+      <div class="cow-sidewalk">
+        <div class="deco">🌭</div>
+        <img class="bigcow-img" src="assets/cow.jpg" alt="cow" />
+        <div class="deco">🚫</div>
+      </div>
       <div class="cow-road"><div class="cow-vlines"></div></div>
       <div class="cow-grid" id="cowGrid">
         <div class="hatch" data-i="0"><div class="lid"></div><div class="mult-tag">×1.30</div></div>
@@ -339,7 +352,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
         <div class="hatch" data-i="4"><div class="lid"></div><div class="mult-tag">×4.50</div></div>
         <div class="hatch" data-i="5"><div class="lid"></div><div class="mult-tag">×7.00</div></div>
       </div>
-      <div class="cow-player" id="cowPlayer">🦆</div>
+      <img class="cow-player" id="cowPlayer" src="assets/cow.jpg" alt="player" />
       <div class="cow-hud">
         <div class="cow-chip">Люк: <span id="cowScore">0</span>/6</div>
         <div class="cow-chip" id="cowStatus">Готов</div>
@@ -518,7 +531,18 @@ function doUp(){if(!stake||!target){alertMsg('Выберите предмет и
 /* COW */
 let cow={playing:false,score:0,bet:1,diff:'easy',pos:-1,cars:[],timer:null};
 const DIFF={easy:{speed:1.4,spawn:1600,risk:0.12},med:{speed:2.0,spawn:1100,risk:0.22},hard:{speed:2.8,spawn:800,risk:0.35},extreme:{speed:3.8,spawn:550,risk:0.50}};
-const CARS=['🚗','🚕','🚙','🚓','🏎️','🛵'];
+const CARS_SVG = [
+  // green scooter
+  `<svg xmlns="http://www.w3.org/2000/svg" width="56" height="40" viewBox="0 0 56 40"><ellipse cx="14" cy="32" rx="8" ry="6" fill="#222"/><ellipse cx="42" cy="32" rx="8" ry="6" fill="#222"/><rect x="10" y="14" width="32" height="14" rx="6" fill="#3ddc84"/><rect x="36" y="8" width="10" height="12" rx="3" fill="#2bb86a"/><circle cx="18" cy="20" r="3" fill="#fff" opacity=".4"/><path d="M20 14 L28 6 L34 6" stroke="#2bb86a" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="24" y="18" width="8" height="5" rx="1" fill="#1a1a1a"/></svg>`,
+  // red car
+  `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="36" viewBox="0 0 64 36"><ellipse cx="14" cy="28" rx="7" ry="5" fill="#222"/><ellipse cx="48" cy="28" rx="7" ry="5" fill="#222"/><path d="M8 22 L12 12 Q16 6 28 6 L42 6 Q52 6 56 14 L58 22 Z" fill="#ff4757"/><rect x="16" y="10" width="12" height="8" rx="2" fill="#a8d8ff" opacity=".85"/><rect x="34" y="10" width="12" height="8" rx="2" fill="#a8d8ff" opacity=".85"/><rect x="6" y="20" width="52" height="6" rx="2" fill="#e84118"/></svg>`,
+  // blue car
+  `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="36" viewBox="0 0 64 36"><ellipse cx="14" cy="28" rx="7" ry="5" fill="#222"/><ellipse cx="48" cy="28" rx="7" ry="5" fill="#222"/><path d="M8 22 L12 12 Q16 6 28 6 L42 6 Q52 6 56 14 L58 22 Z" fill="#3742fa"/><rect x="16" y="10" width="12" height="8" rx="2" fill="#dfe6ff" opacity=".85"/><rect x="34" y="10" width="12" height="8" rx="2" fill="#dfe6ff" opacity=".85"/><rect x="6" y="20" width="52" height="6" rx="2" fill="#2f36c9"/></svg>`,
+  // yellow taxi
+  `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="36" viewBox="0 0 64 36"><ellipse cx="14" cy="28" rx="7" ry="5" fill="#222"/><ellipse cx="48" cy="28" rx="7" ry="5" fill="#222"/><path d="M8 22 L12 12 Q16 6 28 6 L42 6 Q52 6 56 14 L58 22 Z" fill="#f1c40f"/><rect x="16" y="10" width="12" height="8" rx="2" fill="#fff" opacity=".7"/><rect x="34" y="10" width="12" height="8" rx="2" fill="#fff" opacity=".7"/><rect x="28" y="4" width="8" height="4" rx="1" fill="#e67e22"/><rect x="6" y="20" width="52" height="6" rx="2" fill="#d4ac0d"/></svg>`,
+  // purple sport
+  `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="32" viewBox="0 0 64 32"><ellipse cx="16" cy="26" rx="7" ry="5" fill="#222"/><ellipse cx="48" cy="26" rx="7" ry="5" fill="#222"/><path d="M6 20 L14 10 Q22 4 36 6 L52 10 L58 20 Z" fill="#a55eea"/><rect x="20" y="10" width="18" height="7" rx="2" fill="#e0c3ff" opacity=".8"/><rect x="4" y="18" width="56" height="5" rx="2" fill="#8854d0"/></svg>`
+];
 const MULTS=[1.30,1.80,2.50,3.20,4.50,7.00];
 
 function setBet(v){let cur=parseFloat(document.getElementById('betVal').value)||1;if(v==='max')cur=Math.max(1,Math.floor(S.bal));else if(v===0.5)cur=Math.max(1,Math.floor(cur/2));else cur=Math.min(S.bal,Math.floor(cur*2)||2);cur=Math.max(1,cur);document.getElementById('betVal').value=cur;cow.bet=cur}
@@ -531,8 +555,8 @@ function placePlayerOnHatch(idx){
  const fr=field.getBoundingClientRect();
  const hr=hatch.getBoundingClientRect();
  const player=document.getElementById('cowPlayer');
- player.style.left=(hr.left-fr.left+hr.width/2-22)+'px';
- player.style.top=(hr.top-fr.top+hr.height/2-28)+'px';
+ player.style.left=(hr.left-fr.left+hr.width/2-32)+'px';
+ player.style.top=(hr.top-fr.top+hr.height/2-26)+'px';
 }
 function resetHatches(){document.querySelectorAll('.hatch').forEach((h,i)=>{h.classList.remove('on','done','dead');h.querySelector('.mult-tag').textContent='×'+MULTS[i].toFixed(2)})}
 
@@ -559,11 +583,12 @@ function spawnCar(speed){
  const field=document.getElementById('cowField');
  const car=document.createElement('div');
  car.className='cow-car';
- car.textContent=CARS[Math.floor(Math.random()*CARS.length)];
+ car.innerHTML=CARS_SVG[Math.floor(Math.random()*CARS_SVG.length)];
  const fromLeft=Math.random()>0.5;
  const band=Math.random()>0.5?28:62;
  car.style.top=band+'%';
- car.style.left=fromLeft?'15%':'105%';
+ car.style.left=fromLeft?'12%':'102%';
+ if(!fromLeft) car.style.transform='scaleX(-1)';
  car.dataset.dir=fromLeft?1:-1;
  car.dataset.speed=String(speed*(0.85+Math.random()*0.4));
  field.appendChild(car);cow.cars.push(car);
