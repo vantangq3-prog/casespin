@@ -4169,3 +4169,123 @@ html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
   }
   .case-opening-stage .roulette-lane .roulette-item-name { font-size:8px !important; }
 }
+
+
+/* Compact clean roulette: remove dark panels around moving gifts */
+.case-opening-stage,
+.case-opening-stage .roulette-lanes,
+.case-opening-stage .roulette-lane,
+.case-opening-stage .roulette-lane .roulette-window,
+.case-opening-stage .roulette-lane .roulette-track {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.case-opening-stage .roulette-lane,
+.case-opening-stage .roulette-window,
+.case-opening-stage .roulette-track {
+  border-color: transparent !important;
+}
+.case-opening-stage .roulette-lane::before,
+.case-opening-stage .roulette-lane::after,
+.case-opening-stage .roulette-window::after,
+.case-opening-stage .roulette-track::before,
+.case-opening-stage .roulette-track::after {
+  display:none !important;
+  content:none !important;
+}
+.case-opening-stage .roulette-lanes-five {
+  column-gap:3px !important;
+  row-gap:4px !important;
+}
+.case-opening-stage .roulette-lane .roulette-window {
+  height:88px !important;
+  min-height:88px !important;
+  padding:0 !important;
+  overflow:hidden !important;
+}
+.case-opening-stage .roulette-lane .roulette-track {
+  height:86px !important;
+  min-height:86px !important;
+  gap:4px !important;
+  padding:0 !important;
+}
+.case-opening-stage .roulette-lane .roulette-item {
+  flex:0 0 72px !important;
+  width:72px !important;
+  min-width:72px !important;
+  height:82px !important;
+  min-height:82px !important;
+  padding:4px 3px !important;
+  gap:2px !important;
+  border-radius:8px !important;
+  background:linear-gradient(155deg,rgba(75,78,82,.48),rgba(43,46,50,.48)) !important;
+  border:1px solid rgba(220,220,220,.13) !important;
+  box-shadow:none !important;
+}
+.case-opening-stage .roulette-lane .roulette-art {
+  width:43px !important;
+  height:43px !important;
+  min-height:43px !important;
+  flex:0 0 43px !important;
+}
+.case-opening-stage .roulette-lane .roulette-art img,
+.case-opening-stage .roulette-lane .roulette-art .roulette-gift-image,
+.case-opening-stage .roulette-lane .roulette-art .case-unique-image {
+  width:40px !important;
+  height:40px !important;
+  max-width:40px !important;
+  max-height:40px !important;
+}
+.case-opening-stage .roulette-lane .roulette-item-name {
+  font-size:8px !important;
+  line-height:1.05 !important;
+}
+.case-opening-stage .roulette-lane .roulette-item.selected {
+  background:linear-gradient(155deg,#5b4924 0%,#342817 55%,#211b12 100%) !important;
+  border:2px solid #ffe6a0 !important;
+  box-shadow:0 0 0 1px rgba(255,218,132,.5),0 0 12px rgba(255,190,67,.62) !important;
+}
+.case-opening-stage .roulette-lanes-five .roulette-lane:nth-child(4),
+.case-opening-stage .roulette-lanes-five .roulette-lane:nth-child(5) {
+  margin-top:-1px !important;
+}
+.case-prizes-wrap {
+  margin-top:8px !important;
+  padding:8px !important;
+}
+.case-prizes-heading {
+  margin-bottom:6px !important;
+  font-size:12px !important;
+}
+@media(max-width:380px) {
+  .case-opening-stage .roulette-lane .roulette-window {
+    height:80px !important;
+    min-height:80px !important;
+  }
+  .case-opening-stage .roulette-lane .roulette-track {
+    height:78px !important;
+    min-height:78px !important;
+    gap:3px !important;
+  }
+  .case-opening-stage .roulette-lane .roulette-item {
+    flex-basis:66px !important;
+    width:66px !important;
+    min-width:66px !important;
+    height:74px !important;
+    min-height:74px !important;
+  }
+  .case-opening-stage .roulette-lane .roulette-art {
+    width:38px !important;
+    height:38px !important;
+    min-height:38px !important;
+    flex-basis:38px !important;
+  }
+  .case-opening-stage .roulette-lane .roulette-art img,
+  .case-opening-stage .roulette-lane .roulette-art .roulette-gift-image,
+  .case-opening-stage .roulette-lane .roulette-art .case-unique-image {
+    width:35px !important;
+    height:35px !important;
+    max-width:35px !important;
+    max-height:35px !important;
+  }
+}
