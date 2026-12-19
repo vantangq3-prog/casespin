@@ -123,15 +123,21 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 }
 .cow-grid{
   position:absolute;left:21%;right:0;top:0;bottom:0;
-  display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;
-  padding:12% 5% 16%;gap:8px;z-index:8;
+  display:grid;grid-template-columns:1fr;grid-template-rows:repeat(6,1fr);
+  padding:8% 28% 12%;gap:0;z-index:8;
 }
+.cow-grid .hatch:nth-child(1){grid-row:6}
+.cow-grid .hatch:nth-child(2){grid-row:5}
+.cow-grid .hatch:nth-child(3){grid-row:4}
+.cow-grid .hatch:nth-child(4){grid-row:3}
+.cow-grid .hatch:nth-child(5){grid-row:2}
+.cow-grid .hatch:nth-child(6){grid-row:1}
 .hatch{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:6px;position:relative;
 }
 .hatch .lid{
-  width:60px;height:60px;border-radius:50%;
+  width:48px;height:48px;border-radius:50%;
   background:
     radial-gradient(circle at 50% 50%, #4a5568 0%, #2d3748 40%, #1a202c 100%);
   border:4px solid #0f1419;
@@ -146,7 +152,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 }
 .hatch .lid::before{
   content:'';
-  width:42px;height:42px;border-radius:50%;
+  width:32px;height:32px;border-radius:50%;
   border:3px solid #3d4a5c;
   box-shadow:inset 0 0 0 2px #1a202c;
   background:
@@ -155,7 +161,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 .hatch .lid::after{
   content:'';
   position:absolute;
-  width:14px;height:14px;border-radius:50%;
+  width:12px;height:12px;border-radius:50%;
   background:#1a202c;
   border:2px solid #4a5568;
   top:50%;left:50%;transform:translate(-50%,-50%);
@@ -190,7 +196,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 .cow-player{
   position:absolute;width:64px;height:52px;
   z-index:15;
-  transition:left .25s cubic-bezier(.34,1.56,.64,1), top .25s cubic-bezier(.34,1.56,.64,1);
+  transition:left .28s linear, top .28s linear;
   filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));
   pointer-events:none;
   object-fit:cover;
@@ -198,6 +204,8 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
   border-radius:10px;
   background:transparent;
 }
+.cow-player.jumping{animation:cowStraightHop .28s ease-out}
+@keyframes cowStraightHop{0%,100%{translate:0 0}45%{translate:0 -13px}}
 .cow-car{position:absolute;z-index:12;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));pointer-events:none;line-height:0}.cow-car svg{display:block}
 .cow-hud{
   position:absolute;top:8px;left:8px;right:8px;
@@ -572,7 +580,9 @@ function cowStart(){
  document.getElementById('cowStartBtn').style.display='none';
  document.getElementById('cowJumpBtn').style.display='block';
  const player=document.getElementById('cowPlayer');
- player.style.left='6%';player.style.top='55%';
+ player.classList.remove('jumping');
+ player.style.left=(document.getElementById('cowField').clientWidth*.21 + (document.getElementById('cowField').clientWidth*.79)*.5 - 32)+'px';
+ player.style.top=(document.getElementById('cowField').clientHeight-58)+'px';
  document.querySelectorAll('.cow-car').forEach(c=>c.remove());
  const d=DIFF[cow.diff];
  clearInterval(cow.timer);
@@ -618,15 +628,21 @@ function cowJumpNext(){
  document.querySelectorAll('.hatch').forEach(h=>h.classList.remove('on'));
  const hatch=document.querySelector(`.hatch[data-i="${next}"]`);
  hatch.classList.add('on');
- cow.pos=next;placePlayerOnHatch(next);
+ const player=document.getElementById('cowPlayer');
+ player.classList.remove('jumping');
+ void player.offsetWidth;
+ player.classList.add('jumping');
+ cow.pos=next;
+ placePlayerOnHatch(next);
  setTimeout(()=>{
+  player.classList.remove('jumping');
   if(!cow.playing)return;
   if(Math.random()<DIFF[cow.diff].risk*0.4){hatch.classList.remove('on');hatch.classList.add('dead');cowDie();return}
   hatch.classList.remove('on');hatch.classList.add('done');
   cow.score++;document.getElementById('cowScore').textContent=cow.score;
   document.getElementById('cowStatus').textContent=`Люк ${cow.score}/6 · ×${MULTS[next].toFixed(2)}`;
   if(cow.score>=6)cowWin();
- },240);
+ },300);
 }
 function cowWin(){
  cow.playing=false;clearInterval(cow.timer);
