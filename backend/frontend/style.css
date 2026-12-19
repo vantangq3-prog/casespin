@@ -4704,3 +4704,76 @@ body {
   .case-card,.btn,.nav-btn,.case-prize-tile { transition:transform .18s ease,border-color .2s ease,box-shadow .2s ease,filter .2s ease; }
   .case-card:hover { transform:translateY(-2px); }
 }
+
+
+/* Compact RubUp-inspired case finish — visuals only; roulette geometry/timing untouched */
+#caseModal .case-info-top { text-align:center; }
+#caseModal .case-title-block h2 { font-size:19px !important; }
+#caseModal .case-title-block p { font-size:9px !important; }
+#caseModal .case-showcase { overflow:hidden; }
+#caseModal .case-opening-stage { border-radius:12px; }
+#caseModal .case-prizes-wrap { padding:6px !important; }
+#caseModal .case-prizes-heading { font-size:10px !important; }
+#caseModal .case-prizes {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(62px,1fr));
+  gap:5px !important;
+}
+#caseModal .case-prize-tile {
+  min-width:0; min-height:82px !important; padding:5px 3px !important;
+  border-radius:9px !important; gap:3px !important;
+  background:linear-gradient(155deg,rgba(42,35,65,.92),rgba(17,15,29,.98)) !important;
+  border-color:rgba(175,151,255,.16) !important;
+}
+#caseModal .case-prize-art { height:43px !important; min-height:43px !important; }
+#caseModal .case-prize-art .case-unique-image,
+#caseModal .case-prize-art .gram-prize-image {
+  width:39px !important; height:39px !important;
+}
+#caseModal .case-prize-tile .case-prize-name {
+  font-size:8px !important; line-height:1.08 !important;
+}
+#caseModal .case-prize-tile .case-prize-price { font-size:8px !important; }
+#caseModal .case-prize-chance {
+  background:rgba(9,8,18,.84) !important; color:#e4d8ff !important;
+  border:1px solid rgba(177,149,255,.18); border-radius:5px;
+}
+#caseModal .case-controls { padding:5px !important; gap:4px !important; }
+#caseModal .case-multipliers { display:flex; gap:4px !important; }
+#caseModal .case-multiplier {
+  min-width:32px !important; min-height:26px !important;
+  padding:3px 6px !important; font-size:10px !important;
+}
+#caseModal .case-speed-row { margin-top:3px !important; }
+#caseModal .case-turbo { min-height:24px !important; padding:3px 9px !important; }
+#caseModal .case-open-main { min-height:39px !important; height:39px !important; }
+#caseModal .case-result {
+  border-radius:13px !important;
+  background:radial-gradient(ellipse at 50% 10%,rgba(255,199,91,.18),transparent 58%),linear-gradient(145deg,#241b32,#100f1c) !important;
+}
+#caseModal .case-opening-stage .roulette-window {
+  background:linear-gradient(180deg,rgba(17,14,28,.94),rgba(10,9,18,.96)) !important;
+  border:1px solid rgba(175,145,255,.22) !important;
+  border-radius:12px !important;
+  box-shadow:inset 0 0 24px rgba(126,79,207,.12),0 0 20px rgba(107,73,170,.10) !important;
+}
+#caseModal .case-opening-stage .roulette-lane .roulette-item {
+  background:linear-gradient(155deg,rgba(48,39,71,.94),rgba(20,17,32,.98)) !important;
+  border:1px solid rgba(174,148,255,.2) !important;
+  border-radius:9px !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.05) !important;
+}
+#caseModal .case-opening-stage .roulette-lane .roulette-item.selected {
+  background:linear-gradient(155deg,#594321,#2a2015) !important;
+  border:2px solid #ffdc8a !important;
+  box-shadow:0 0 0 1px rgba(255,220,138,.42),0 0 18px rgba(255,185,69,.42) !important;
+}
+#caseModal .case-opening-stage .roulette-pointer {
+  filter:drop-shadow(0 0 7px rgba(255,194,81,.68));
+}
+@media(max-width:370px) {
+  #caseModal .case-prizes { grid-template-columns:repeat(auto-fit,minmax(55px,1fr)); gap:4px !important; }
+  #caseModal .case-prize-tile { min-height:76px !important; }
+  #caseModal .case-prize-art { height:39px !important; min-height:39px !important; }
+  #caseModal .case-prize-art .case-unique-image,
+  #caseModal .case-prize-art .gram-prize-image { width:35px !important; height:35px !important; }
+}
