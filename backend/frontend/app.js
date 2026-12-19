@@ -392,7 +392,7 @@ async function doOpenCase() {
     } else {
       await loadInventory();
     }
-    document.querySelector('.case-prizes-wrap').style.display = 'none';
+    document.querySelector('.case-prizes-wrap').style.display = 'block';
     actions.style.display = 'none';
     controls.style.display = 'none';
     await playRoulette(wonItems);
