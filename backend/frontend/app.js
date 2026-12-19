@@ -420,10 +420,10 @@ async function playRoulette(wonItemsInput) {
   const previewStrip = document.getElementById('caseStripItems');
   const wonItems = Array.isArray(wonItemsInput) ? wonItemsInput.filter(Boolean) : [wonItemsInput].filter(Boolean);
   const rounds = Math.max(1, Math.min(5, wonItems.length || 1));
-  const duration = state.caseTurbo ? 3.2 : 6.4;
-  // Longer runway gives the reel a more substantial, casino-style spin.
-  const stopIndex = 30;
-  const totalItems = 35;
+  const duration = state.caseTurbo ? 3.2 : 6.0;
+  // More items pass the pointer in the same six-second opening.
+  const stopIndex = 40;
+  const totalItems = 45;
   const pool = (state.currentCase.items || []).filter(Boolean);
   const fallbackItems = [
     { name: 'Обычный подарок', rarity: 'common' },
