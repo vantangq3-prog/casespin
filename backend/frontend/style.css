@@ -4513,3 +4513,39 @@ html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
     height:58px !important;
   }
 }
+
+
+/* True compact case layout — preserve roulette sizing and animation exactly */
+#caseModal .case-modal-content { padding:8px 8px 12px !important; }
+#caseModal .case-back-btn { margin:0 0 6px !important; padding:4px 8px !important; min-height:27px !important; font-size:10px !important; }
+#caseModal .case-info-top { min-height:34px !important; margin:0 0 4px !important; padding:0 4px !important; }
+#caseModal .case-info-top h2 { font-size:18px !important; line-height:1.05 !important; }
+#caseModal .case-info-top p { margin-top:2px !important; font-size:9px !important; line-height:1.15 !important; }
+#caseModal .case-showcase { margin:0 0 4px !important; padding:0 !important; border-radius:11px !important; }
+#caseModal .case-actions { margin:4px 0 !important; }
+#caseModal .case-open-main { min-height:37px !important; height:37px !important; padding:6px 10px !important; border-radius:9px !important; font-size:11px !important; }
+#caseModal .case-controls { padding:5px 6px !important; margin:0 0 5px !important; border-radius:9px !important; gap:4px !important; }
+#caseModal .case-multipliers { gap:3px !important; }
+#caseModal .case-multiplier { min-width:30px !important; min-height:25px !important; padding:3px 5px !important; border-radius:6px !important; font-size:10px !important; }
+#caseModal .case-speed-row { gap:3px !important; margin-top:3px !important; }
+#caseModal .case-speed-caption { font-size:8px !important; }
+#caseModal .case-turbo { min-height:23px !important; padding:3px 7px !important; border-radius:6px !important; font-size:9px !important; }
+#caseModal .case-prizes-wrap { margin:5px 0 0 !important; padding:6px !important; border-radius:10px !important; }
+#caseModal .case-prizes-heading { padding:0 0 5px !important; margin:0 !important; font-size:10px !important; letter-spacing:.2px !important; }
+#caseModal .case-prizes { gap:4px !important; }
+#caseModal .case-prize-tile { min-height:88px !important; padding:4px 3px !important; gap:2px !important; border-radius:8px !important; }
+#caseModal .case-prize-art { height:46px !important; min-height:46px !important; font-size:32px !important; }
+#caseModal .case-prize-art .case-unique-image,
+#caseModal .case-prize-art .gram-prize-image { width:42px !important; height:42px !important; max-width:100% !important; max-height:100% !important; }
+#caseModal .case-prize-tile .case-prize-name { min-height:0 !important; font-size:8px !important; line-height:1.05 !important; }
+#caseModal .case-prize-tile .case-prize-price { font-size:8px !important; }
+#caseModal .case-prize-chance { top:2px !important; left:2px !important; padding:1px 3px !important; font-size:7px !important; }
+#caseModal .case-result { margin:6px 0 !important; padding:8px 6px !important; border-radius:10px !important; }
+#caseModal #doneCaseBtn, #caseModal #openAgainBtn { min-height:34px !important; margin-top:5px !important; padding:6px 9px !important; font-size:10px !important; }
+@media(max-width:370px) {
+  #caseModal .case-modal-content { padding:7px 6px 10px !important; }
+  #caseModal .case-prizes { gap:3px !important; }
+  #caseModal .case-prize-tile { min-height:80px !important; padding:3px 2px !important; }
+  #caseModal .case-prize-art { height:40px !important; min-height:40px !important; }
+  #caseModal .case-prize-art .case-unique-image, #caseModal .case-prize-art .gram-prize-image { width:36px !important; height:36px !important; }
+}
