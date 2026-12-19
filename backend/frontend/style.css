@@ -3845,3 +3845,80 @@ html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
   font-size:13px;
 }
 .case-howto { display:none !important; }
+
+
+/* Clear prize indicator: the center arrow marks the item that will be won. */
+.case-opening-stage,
+.case-opening-stage .roulette-window {
+  background: transparent !important;
+}
+.case-opening-stage::before,
+.case-opening-stage::after,
+.case-opening-stage .roulette-window::after {
+  display: none !important;
+  content: none !important;
+}
+.case-opening-stage .roulette-window::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 8 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 50% !important;
+  width: 2px !important;
+  height: auto !important;
+  transform: translateX(-50%) !important;
+  background: linear-gradient(180deg, #ffe58a, #ffbd45 45%, #ffe58a) !important;
+  box-shadow: 0 0 8px rgba(255,190,69,.85) !important;
+  pointer-events: none !important;
+}
+.case-opening-stage .roulette-pointer {
+  position: absolute !important;
+  z-index: 10 !important;
+  left: 50% !important;
+  top: 0 !important;
+  bottom: auto !important;
+  width: 0 !important;
+  height: 100% !important;
+  transform: translateX(-50%) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+}
+.case-opening-stage .roulette-pointer::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  border-left: 11px solid transparent !important;
+  border-right: 11px solid transparent !important;
+  border-top: 15px solid #ffe08a !important;
+  filter: drop-shadow(0 2px 5px rgba(0,0,0,.55)) !important;
+}
+.case-opening-stage .roulette-pointer::after {
+  content: none !important;
+  display: none !important;
+}
+.case-opening-stage .roulette-pointer span {
+  position: absolute;
+  top: 17px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: #f5bd4f;
+  color: #241a08;
+  font-size: 8px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: .45px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+.case-opening-stage .roulette-item.selected {
+  border: 2px solid #ffe08a !important;
+  background: linear-gradient(155deg, #465b85, #263653) !important;
+  box-shadow: 0 0 0 2px rgba(255,213,116,.2), 0 0 20px rgba(255,190,69,.35) !important;
+}
+.case-opening-stage .roulette-window { overflow: hidden; }
