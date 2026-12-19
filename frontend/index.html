@@ -11,330 +11,372 @@
     --card: #161b2e;
     --card2: #1e2540;
     --border: #2a3355;
-    --accent: #4f7cff;
-    --accent2: #7b9dff;
+    --accent: #5b7cfa;
+    --accent2: #8ba3ff;
     --green: #2ee59d;
     --pink: #ff6b9d;
     --orange: #ffb84d;
-    --purple: #a78bfa;
     --text: #e8ecf4;
     --muted: #6b7a99;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
   body {
-    background: var(--bg);
-    color: var(--text);
+    background: var(--bg); color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    min-height: 100vh;
-    overflow-x: hidden;
+    min-height: 100vh; overflow-x: hidden;
   }
-  .app { max-width: 430px; margin: 0 auto; min-height: 100vh; position: relative; padding-bottom: 82px; }
+  .app { max-width: 430px; margin: 0 auto; min-height: 100vh; position: relative; padding-bottom: 80px; }
 
-  /* HEADER */
   .header {
-    display: flex; align-items: center; gap: 10px;
-    padding: 12px 14px; background: rgba(12,14,23,0.92);
-    position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px);
+    display: flex; align-items: center; gap: 8px;
+    padding: 11px 14px; background: rgba(12,14,23,0.94);
+    position: sticky; top: 0; z-index: 50; backdrop-filter: blur(12px);
   }
-  .logo {
-    display: flex; align-items: center; gap: 7px;
-    font-weight: 800; font-size: 19px;
-  }
-  .logo-icon {
-    width: 30px; height: 30px; border-radius: 9px;
+  .logo { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 18px; }
+  .logo-i {
+    width: 28px; height: 28px; border-radius: 8px;
     background: linear-gradient(135deg, #ff9a3c, #ff5e3a);
-    display: grid; place-items: center; font-size: 16px;
+    display: grid; place-items: center; font-size: 14px;
   }
-  .online {
-    display: flex; align-items: center; gap: 5px;
-    font-size: 12px; color: var(--green); font-weight: 600;
-  }
-  .online::before {
-    content: ''; width: 7px; height: 7px; background: var(--green);
-    border-radius: 50%; box-shadow: 0 0 6px var(--green);
-  }
-  .balance-pill {
+  .bal-pill {
     margin-left: auto; display: flex; align-items: center; gap: 5px;
-    background: var(--card); border-radius: 20px; padding: 6px 12px;
-    font-size: 14px; font-weight: 700; border: 1px solid var(--border);
+    background: var(--card); border-radius: 18px; padding: 5px 11px;
+    font-size: 13px; font-weight: 700; border: 1px solid var(--border);
   }
-  .topup-btn {
-    background: linear-gradient(135deg, #4f7cff, #7b9dff);
-    border: none; color: #fff; padding: 8px 14px; border-radius: 18px;
-    font-weight: 700; font-size: 13px;
+  .topup {
+    background: linear-gradient(135deg, #5b7cfa, #8ba3ff);
+    border: none; color: #fff; padding: 7px 13px; border-radius: 16px;
+    font-weight: 700; font-size: 12px;
   }
-  .avatar-sm {
-    width: 32px; height: 32px; border-radius: 50%;
-    background: linear-gradient(135deg, #a78bfa, #4f7cff);
-    display: grid; place-items: center; font-size: 15px; cursor: pointer;
+  .av {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: linear-gradient(135deg, #a78bfa, #5b7cfa);
+    display: grid; place-items: center; font-size: 14px; cursor: pointer;
   }
 
   .screen { display: none; }
   .screen.active { display: block; }
 
-  /* BANNER */
   .banner {
-    margin: 12px 14px; border-radius: 22px; overflow: hidden;
-    background: linear-gradient(135deg, #1a1040 0%, #2d1b6e 50%, #1e3a8a 100%);
-    position: relative; padding: 20px 18px; min-height: 150px;
+    margin: 12px 14px; border-radius: 20px;
+    background: linear-gradient(135deg, #1a1040, #2d1b6e 50%, #1e3a8a);
+    padding: 18px; position: relative; min-height: 130px;
   }
   .banner h2 {
-    font-size: 26px; font-weight: 900; line-height: 1.15;
-    background: linear-gradient(90deg, #fff, #c4b5fd);
+    font-size: 24px; font-weight: 900; line-height: 1.15;
+    background: linear-gradient(90deg,#fff,#c4b5fd);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
-  .banner p { font-size: 13px; opacity: 0.85; margin: 8px 0 16px; max-width: 60%; }
+  .banner p { font-size: 12px; opacity: 0.85; margin: 6px 0 12px; max-width: 55%; }
   .banner-btn {
-    background: linear-gradient(90deg, #4f7cff, #a78bfa);
-    border: none; color: #fff; padding: 11px 20px; border-radius: 14px;
-    font-weight: 700; font-size: 14px;
+    background: linear-gradient(90deg,#5b7cfa,#a78bfa);
+    border: none; color: #fff; padding: 9px 16px; border-radius: 12px;
+    font-weight: 700; font-size: 13px;
   }
-  .banner-char {
-    position: absolute; right: 8px; bottom: 0; font-size: 100px;
-    filter: drop-shadow(0 6px 16px rgba(0,0,0,0.4));
-    line-height: 1;
-  }
+  .banner-e { position: absolute; right: 6px; bottom: -4px; font-size: 90px; line-height: 1; }
 
-  /* LIVE */
-  .live-row {
-    display: flex; gap: 8px; padding: 4px 14px 14px; overflow-x: auto;
-  }
-  .live-item {
-    flex-shrink: 0; background: var(--card); border-radius: 14px;
-    padding: 8px 12px; display: flex; align-items: center; gap: 7px;
-    border: 1px solid var(--border); font-size: 12px;
-  }
-  .live-item .price { color: var(--green); font-weight: 700; }
-  .live-dot {
-    width: 6px; height: 6px; background: var(--green); border-radius: 50%;
-    box-shadow: 0 0 5px var(--green);
-  }
+  .sec { padding: 8px 14px 10px; font-size: 17px; font-weight: 800; }
 
-  .sec-title { padding: 6px 14px 12px; font-size: 18px; font-weight: 800; }
-
-  /* GAMES */
   .games-grid {
     display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-    padding: 0 14px 24px;
+    padding: 0 14px 20px;
   }
-  .game-card {
-    background: var(--card); border-radius: 20px; overflow: hidden;
+  .g-card {
+    background: var(--card); border-radius: 18px; overflow: hidden;
     border: 1px solid var(--border); cursor: pointer;
-    transition: transform 0.12s;
   }
-  .game-card:active { transform: scale(0.97); }
-  .game-card .art {
-    height: 115px; display: grid; place-items: center; font-size: 60px;
-    background: radial-gradient(circle at 50% 30%, rgba(79,124,255,0.18), transparent 70%);
+  .g-card:active { transform: scale(0.97); }
+  .g-card .art {
+    height: 110px; display: grid; place-items: center; font-size: 56px;
+    background: radial-gradient(circle at 50% 30%, rgba(91,124,250,0.2), transparent 70%);
   }
-  .game-card .meta { padding: 10px 12px 14px; }
-  .game-card .name { font-weight: 800; font-size: 15px; }
-  .game-card .players {
-    font-size: 12px; color: var(--green); margin-top: 4px;
-    display: flex; align-items: center; gap: 5px;
-  }
-  .game-card .players::before {
-    content: ''; width: 6px; height: 6px; background: var(--green); border-radius: 50%;
-  }
+  .g-card .meta { padding: 10px 12px 13px; }
+  .g-card .name { font-weight: 800; font-size: 15px; }
 
-  /* CASES LIST */
-  .cases-list { padding: 0 14px 20px; display: flex; flex-direction: column; gap: 11px; }
-  .case-row {
-    background: var(--card); border-radius: 18px; padding: 14px;
-    display: flex; align-items: center; gap: 14px; border: 1px solid var(--border);
+  /* CASES */
+  .cases-list { padding: 0 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .c-row {
+    background: var(--card); border-radius: 16px; padding: 13px;
+    display: flex; align-items: center; gap: 12px; border: 1px solid var(--border);
     cursor: pointer;
   }
-  .case-row .icon { font-size: 40px; width: 52px; text-align: center; }
-  .case-row .info { flex: 1; }
-  .case-row .name { font-weight: 800; font-size: 15px; }
-  .case-row .price { color: var(--accent2); font-size: 13px; margin-top: 3px; }
-  .case-row .btn {
-    background: linear-gradient(135deg, #4f7cff, #7b9dff);
-    border: none; color: #fff; padding: 10px 15px; border-radius: 13px;
-    font-weight: 700; font-size: 13px;
+  .c-row .ic { font-size: 36px; width: 48px; text-align: center; }
+  .c-row .inf { flex: 1; }
+  .c-row .nm { font-weight: 800; font-size: 14px; }
+  .c-row .pr { color: var(--accent2); font-size: 12px; margin-top: 2px; }
+  .c-row .bt {
+    background: linear-gradient(135deg,#5b7cfa,#8ba3ff);
+    border: none; color: #fff; padding: 9px 14px; border-radius: 12px;
+    font-weight: 700; font-size: 12px;
   }
 
   /* CASE OPEN */
   .back {
     background: var(--card); border: none; color: #fff;
-    width: 36px; height: 36px; border-radius: 50%; font-size: 17px;
+    width: 34px; height: 34px; border-radius: 50%; font-size: 16px;
   }
-  .case-title-bar { text-align: center; padding: 8px 14px 4px; }
-  .case-title-bar h1 { font-size: 21px; font-weight: 800; }
+  .c-title { text-align: center; padding: 6px 14px; font-size: 20px; font-weight: 800; }
 
-  .roulette-wrap {
-    margin: 12px 0 18px; overflow: hidden; position: relative; height: 128px;
+  .roule-wrap {
+    margin: 10px 0 16px; overflow: hidden; position: relative; height: 120px;
   }
-  .roulette-wrap::before, .roulette-wrap::after {
-    content: ''; position: absolute; top: 0; bottom: 0; width: 50px; z-index: 2; pointer-events: none;
+  .roule-wrap::before, .roule-wrap::after {
+    content: ''; position: absolute; top: 0; bottom: 0; width: 40px; z-index: 2; pointer-events: none;
   }
-  .roulette-wrap::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
-  .roulette-wrap::after { right: 0; background: linear-gradient(-90deg, var(--bg), transparent); }
-  .roulette {
-    display: flex; gap: 10px; padding: 8px 0;
-    will-change: transform;
-  }
-  .roulette-item {
-    width: 100px; height: 112px; flex-shrink: 0;
-    background: var(--card); border-radius: 16px;
+  .roule-wrap::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+  .roule-wrap::after { right: 0; background: linear-gradient(-90deg, var(--bg), transparent); }
+  .roule { display: flex; gap: 9px; padding: 6px 0; }
+  .roule-item {
+    width: 94px; height: 108px; flex-shrink: 0;
+    background: var(--card); border-radius: 14px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    border: 2px solid var(--border); font-size: 38px; gap: 4px;
+    border: 2px solid var(--border); font-size: 34px; gap: 3px;
   }
-  .roulette-item span { font-size: 11px; color: var(--muted); }
-  .selector {
-    position: absolute; left: 50%; top: 6px; bottom: 6px;
-    width: 106px; margin-left: -53px; border: 2.5px solid var(--pink);
-    border-radius: 18px; z-index: 3; pointer-events: none;
-    box-shadow: 0 0 18px rgba(255,107,157,0.35);
+  .roule-item span { font-size: 10px; color: var(--muted); }
+  .sel {
+    position: absolute; left: 50%; top: 4px; bottom: 4px;
+    width: 100px; margin-left: -50px; border: 2.5px solid var(--pink);
+    border-radius: 16px; z-index: 3; pointer-events: none;
+    box-shadow: 0 0 16px rgba(255,107,157,0.3);
   }
-
-  .open-actions { padding: 0 16px 12px; display: flex; gap: 10px; }
+  .open-row { padding: 0 14px 10px; display: flex; gap: 8px; }
   .open-main {
-    flex: 1; background: linear-gradient(135deg, #4f7cff, #7b9dff);
-    border: none; color: #fff; padding: 15px; border-radius: 16px;
-    font-weight: 800; font-size: 15px;
+    flex: 1; background: linear-gradient(135deg,#5b7cfa,#8ba3ff);
+    border: none; color: #fff; padding: 14px; border-radius: 14px;
+    font-weight: 800; font-size: 14px;
   }
-  .open-side {
-    background: var(--card2); border: 1px solid var(--border);
-    color: #fff; padding: 15px 16px; border-radius: 16px; font-weight: 700; font-size: 13px;
-  }
-  .mult-row {
-    display: flex; justify-content: center; gap: 7px; padding: 0 14px 18px; flex-wrap: wrap;
-  }
-  .mult-btn {
-    min-width: 42px; height: 40px; border-radius: 11px; padding: 0 10px;
+  .mults { display: flex; justify-content: center; gap: 6px; padding: 0 14px 14px; flex-wrap: wrap; }
+  .m-btn {
+    min-width: 40px; height: 36px; border-radius: 10px; padding: 0 9px;
     background: var(--card); border: 1px solid var(--border);
-    color: #fff; font-weight: 700; font-size: 13px;
+    color: #fff; font-weight: 700; font-size: 12px;
   }
-  .mult-btn.active { background: var(--accent); border-color: var(--accent); }
-  .turbo { background: linear-gradient(135deg, #ffb84d, #ff7a3c); border: none; color: #fff; }
-
-  .drops-title { padding: 0 14px 10px; font-size: 15px; font-weight: 700; }
-  .drops-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-    padding: 0 14px 28px;
+  .m-btn.on { background: var(--accent); border-color: var(--accent); }
+  .drops-t { padding: 0 14px 8px; font-size: 14px; font-weight: 700; }
+  .drops {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 8px;
+    padding: 0 14px 20px;
   }
-  .drop-card {
-    background: var(--card); border-radius: 14px; padding: 12px 6px;
+  .drop {
+    background: var(--card); border-radius: 12px; padding: 10px 4px;
     text-align: center; border: 1px solid var(--border);
   }
-  .drop-card .e { font-size: 30px; }
-  .drop-card .n { font-size: 11px; margin-top: 5px; color: var(--muted); }
-  .drop-card .p { font-size: 12px; font-weight: 700; color: var(--accent2); margin-top: 2px; }
+  .drop .e { font-size: 26px; }
+  .drop .n { font-size: 10px; color: var(--muted); margin-top: 3px; }
+  .drop .p { font-size: 11px; font-weight: 700; color: var(--accent2); }
 
   /* UPGRADE */
-  .upgrade-body { padding: 8px 14px 24px; }
-  .dial-wrap { display: flex; justify-content: center; margin: 8px 0 14px; }
+  .up-body { padding: 6px 14px 20px; }
+  .dial-w { display: flex; justify-content: center; margin: 6px 0 12px; }
   .dial {
-    width: 230px; height: 230px; border-radius: 50%;
+    width: 210px; height: 210px; border-radius: 50%;
     background: conic-gradient(var(--accent) 0deg, var(--card2) 0deg);
     display: grid; place-items: center; position: relative;
-    box-shadow: 0 0 50px rgba(79,124,255,0.15);
+    box-shadow: 0 0 40px rgba(91,124,250,0.15);
   }
-  .dial-inner {
-    width: 172px; height: 172px; border-radius: 50%;
+  .dial-in {
+    width: 156px; height: 156px; border-radius: 50%;
     background: var(--bg); display: grid; place-items: center;
     border: 3px solid var(--card);
   }
-  .dial-center { text-align: center; }
-  .dial-center .big { font-size: 32px; color: var(--muted); }
-  .dial-center .lbl { font-size: 12px; color: var(--muted); margin-top: 3px; }
-  .dial-arrow {
-    position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%);
-    font-size: 18px; color: var(--orange);
-  }
-  .chance-line {
-    text-align: center; font-size: 14px; color: var(--muted); margin-bottom: 18px;
-  }
-  .chance-line b { color: var(--accent2); font-size: 17px; }
-  .up-sels { display: flex; gap: 10px; margin-bottom: 14px; align-items: center; }
+  .dial-c { text-align: center; }
+  .dial-c .big { font-size: 28px; color: var(--muted); }
+  .dial-c .lbl { font-size: 11px; color: var(--muted); }
+  .dial-ar { position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%); font-size: 16px; color: var(--orange); }
+  .chance { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .chance b { color: var(--accent2); font-size: 16px; }
+  .up-sels { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; }
   .up-card {
-    flex: 1; background: var(--card); border-radius: 16px; padding: 14px;
+    flex: 1; background: var(--card); border-radius: 14px; padding: 12px;
     border: 1px solid var(--border); text-align: center; cursor: pointer;
   }
-  .up-card .t { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
-  .up-card .b { font-size: 26px; }
-  .up-card .h { font-size: 11px; color: var(--muted); margin-top: 4px; }
-  .up-arrow { color: var(--muted); font-size: 18px; }
-  .up-mults { display: flex; gap: 7px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+  .up-card .t { font-size: 10px; color: var(--muted); margin-bottom: 4px; }
+  .up-card .b { font-size: 24px; }
+  .up-card .h { font-size: 10px; color: var(--muted); margin-top: 3px; }
   .up-go {
-    width: 100%; background: linear-gradient(135deg, #4f7cff, #7b9dff);
-    border: none; color: #fff; padding: 15px; border-radius: 16px;
+    width: 100%; background: linear-gradient(135deg,#5b7cfa,#8ba3ff);
+    border: none; color: #fff; padding: 14px; border-radius: 14px;
+    font-weight: 800; font-size: 14px; margin-top: 8px;
+  }
+
+  /* ===== COW GAME ===== */
+  .cow-wrap {
+    position: relative; height: calc(100vh - 200px); min-height: 420px;
+    background: linear-gradient(180deg, #3d5a80 0%, #2c4a6e 40%, #1e3a5f 100%);
+    overflow: hidden; border-radius: 0;
+  }
+  .cow-road {
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 48%, rgba(255,255,255,0.15) 48% 52%, transparent 52% 100%),
+      linear-gradient(180deg, #4a6fa5 0%, #3d5a80 100%);
+  }
+  .cow-snow {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 28%;
+    background: linear-gradient(90deg, #e8f0f8, #c8d8e8);
+    border-right: 3px solid rgba(255,255,255,0.3);
+  }
+  .cow-side {
+    position: absolute; left: 4px; top: 60px; font-size: 36px;
+    z-index: 5;
+  }
+  .cow-player {
+    position: absolute; left: 50%; bottom: 120px;
+    transform: translateX(-50%);
+    font-size: 42px; z-index: 10;
+    transition: bottom 0.15s ease, left 0.12s ease;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+  }
+  .cow-car {
+    position: absolute; font-size: 36px; z-index: 8;
+    transition: none;
+  }
+  .cow-lane-label {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    font-size: 11px; color: rgba(255,255,255,0.5); font-weight: 700;
+  }
+  .cow-hud {
+    position: absolute; top: 10px; left: 10px; right: 10px;
+    display: flex; justify-content: space-between; z-index: 20;
+  }
+  .cow-chip {
+    background: rgba(0,0,0,0.45); backdrop-filter: blur(6px);
+    border-radius: 12px; padding: 6px 12px; font-size: 12px; font-weight: 700;
+  }
+  .cow-controls {
+    background: var(--bg); padding: 12px 14px 16px;
+    border-radius: 20px 20px 0 0; position: relative; z-index: 30;
+  }
+  .cow-bet-row {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+  }
+  .cow-bet-val {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 8px 14px; font-weight: 800; font-size: 15px;
+    min-width: 70px; text-align: center;
+  }
+  .cow-bet-btns { display: flex; gap: 6px; margin-left: auto; }
+  .cow-bet-btns button {
+    background: var(--card); border: 1px solid var(--border);
+    color: #fff; border-radius: 10px; padding: 8px 12px;
+    font-weight: 700; font-size: 12px;
+  }
+  .cow-diff {
+    display: flex; gap: 6px; margin-bottom: 10px;
+  }
+  .cow-diff button {
+    flex: 1; background: var(--card); border: 1px solid var(--border);
+    color: var(--muted); border-radius: 10px; padding: 8px 4px;
+    font-weight: 700; font-size: 11px;
+  }
+  .cow-diff button.on {
+    background: var(--accent); border-color: var(--accent); color: #fff;
+  }
+  .cow-start {
+    width: 100%; background: linear-gradient(135deg, #5b7cfa, #8ba3ff);
+    border: none; color: #fff; padding: 14px; border-radius: 14px;
     font-weight: 800; font-size: 15px;
   }
+  .cow-jump {
+    width: 100%; background: linear-gradient(135deg, #2ee59d, #00b894);
+    border: none; color: #fff; padding: 16px; border-radius: 14px;
+    font-weight: 800; font-size: 16px; display: none;
+  }
+  .cow-tabs {
+    display: flex; gap: 6px; margin-bottom: 10px;
+  }
+  .cow-tabs button {
+    flex: 1; background: var(--card); border: 1px solid var(--border);
+    color: var(--muted); border-radius: 10px; padding: 8px;
+    font-weight: 700; font-size: 12px;
+  }
+  .cow-tabs button.on { background: var(--card2); color: #fff; border-color: var(--accent); }
 
-  /* PROFILE */
-  .profile-top { text-align: center; padding: 28px 14px 16px; }
-  .profile-av {
-    width: 78px; height: 78px; border-radius: 50%; margin: 0 auto 10px;
-    background: linear-gradient(135deg, #a78bfa, #4f7cff);
-    display: grid; place-items: center; font-size: 34px;
+  /* PROFILE / SETTINGS */
+  .prof-top { text-align: center; padding: 24px 14px 14px; }
+  .prof-av {
+    width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 8px;
+    background: linear-gradient(135deg,#a78bfa,#5b7cfa);
+    display: grid; place-items: center; font-size: 32px;
   }
   .stats-3 {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px;
-    padding: 0 14px 18px;
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 8px;
+    padding: 0 14px 14px;
   }
-  .stat-b {
-    background: var(--card); border-radius: 14px; padding: 13px 6px;
+  .st {
+    background: var(--card); border-radius: 12px; padding: 12px 4px;
     text-align: center; border: 1px solid var(--border);
   }
-  .stat-b b { display: block; font-size: 17px; }
-  .stat-b span { font-size: 11px; color: var(--muted); }
-  .menu { padding: 0 14px; display: flex; flex-direction: column; gap: 8px; }
-  .menu-i {
-    background: var(--card); border-radius: 14px; padding: 14px;
-    display: flex; align-items: center; gap: 11px; border: 1px solid var(--border);
-    cursor: pointer; font-size: 14px;
+  .st b { display: block; font-size: 16px; }
+  .st span { font-size: 10px; color: var(--muted); }
+  .menu { padding: 0 14px; display: flex; flex-direction: column; gap: 7px; }
+  .mi {
+    background: var(--card); border-radius: 12px; padding: 13px;
+    display: flex; align-items: center; gap: 10px; border: 1px solid var(--border);
+    cursor: pointer; font-size: 13px;
   }
-  .menu-i span:last-child { margin-left: auto; color: var(--muted); }
+  .mi span:last-child { margin-left: auto; color: var(--muted); }
+  .settings-row {
+    background: var(--card); border-radius: 12px; padding: 13px;
+    display: flex; align-items: center; justify-content: space-between;
+    border: 1px solid var(--border); margin: 0 14px 8px;
+  }
+  .toggle {
+    width: 48px; height: 28px; border-radius: 14px; background: var(--border);
+    position: relative; cursor: pointer; transition: 0.2s;
+  }
+  .toggle.on { background: var(--accent); }
+  .toggle::after {
+    content: ''; position: absolute; top: 3px; left: 3px;
+    width: 22px; height: 22px; border-radius: 50%; background: #fff;
+    transition: 0.2s;
+  }
+  .toggle.on::after { left: 23px; }
 
-  /* REF */
   .ref-box {
-    margin: 14px; background: var(--card); border-radius: 20px;
-    padding: 22px; text-align: center; border: 1px solid var(--border);
+    margin: 12px 14px; background: var(--card); border-radius: 18px;
+    padding: 20px; text-align: center; border: 1px solid var(--border);
   }
   .ref-link {
-    background: var(--bg); border-radius: 12px; padding: 11px;
-    font-size: 12px; word-break: break-all; margin: 12px 0;
+    background: var(--bg); border-radius: 10px; padding: 10px;
+    font-size: 11px; word-break: break-all; margin: 10px 0;
     border: 1px dashed var(--border);
   }
 
-  /* BOTTOM NAV */
-  .bottom-nav {
+  /* BOTTOM */
+  .bot {
     position: fixed; bottom: 0; left: 0; right: 0; max-width: 430px; margin: 0 auto;
     display: flex; justify-content: space-around;
-    padding: 9px 6px 16px; background: #121624;
+    padding: 8px 4px 14px; background: #121624;
     border-top: 1px solid var(--border); z-index: 100;
-    border-radius: 18px 18px 0 0;
+    border-radius: 16px 16px 0 0;
   }
-  .nav-i {
+  .ni {
     display: flex; flex-direction: column; align-items: center; gap: 2px;
-    font-size: 10px; color: var(--muted); cursor: pointer; padding: 5px 12px; border-radius: 16px;
+    font-size: 10px; color: var(--muted); cursor: pointer;
+    padding: 5px 12px; border-radius: 14px;
   }
-  .nav-i.active { color: #fff; background: var(--accent); }
-  .nav-i .ic { font-size: 19px; }
+  .ni.on { color: #fff; background: var(--accent); }
+  .ni .ic { font-size: 18px; }
 
   /* MODAL */
   .modal {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+    position: fixed; inset: 0; background: rgba(0,0,0,0.7);
     display: none; align-items: center; justify-content: center; z-index: 200;
   }
   .modal.on { display: flex; }
-  .modal-box {
-    background: var(--card); border-radius: 22px; padding: 26px 22px;
-    text-align: center; width: 290px; border: 1px solid var(--border);
-    animation: pop 0.28s ease;
+  .mbox {
+    background: var(--card); border-radius: 20px; padding: 24px 20px;
+    text-align: center; width: 280px; border: 1px solid var(--border);
+    animation: pop 0.25s ease;
   }
-  @keyframes pop {
-    from { transform: scale(0.75); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
-  }
-  .modal-e { font-size: 60px; margin-bottom: 8px; }
-  .modal-t { font-size: 19px; font-weight: 800; margin-bottom: 4px; }
-  .modal-s { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
-  .modal-btn {
-    width: 100%; background: linear-gradient(135deg, #4f7cff, #7b9dff);
-    border: none; color: #fff; padding: 13px; border-radius: 13px; font-weight: 700;
+  @keyframes pop { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .me { font-size: 52px; margin-bottom: 6px; }
+  .mt { font-size: 17px; font-weight: 800; margin-bottom: 3px; }
+  .ms { color: var(--muted); font-size: 12px; margin-bottom: 14px; }
+  .mb {
+    width: 100%; background: linear-gradient(135deg,#5b7cfa,#8ba3ff);
+    border: none; color: #fff; padding: 12px; border-radius: 12px; font-weight: 700;
   }
 </style>
 </head>
@@ -344,39 +386,26 @@
   <!-- GAMES -->
   <div class="screen active" id="games">
     <div class="header">
-      <div class="logo"><div class="logo-icon">🦆</div> Duck</div>
-      <div class="online" id="onl">2 841</div>
-      <div class="balance-pill">💎 <span class="bal">0</span></div>
-      <button class="topup-btn" onclick="alert('Скоро')">Пополнить</button>
-      <div class="avatar-sm" onclick="show('profile')">🐸</div>
+      <div class="logo"><div class="logo-i">🦆</div> Duck</div>
+      <div class="bal-pill"><span id="curIcon">GRAM</span> <span class="bal">0</span></div>
+      <button class="topup" onclick="alertMsg('Скоро')">Пополнить</button>
+      <div class="av" onclick="show('profile')">🐸</div>
     </div>
-
     <div class="banner">
       <h2>Зимний<br>ивент</h2>
-      <p>Особые кейсы и награды до 15 января</p>
+      <p>Особые кейсы до 15 января</p>
       <button class="banner-btn" onclick="show('cases')">Смотреть ›</button>
-      <div class="banner-char">🐸</div>
+      <div class="banner-e">🐸</div>
     </div>
-
-    <div class="live-row" id="live"></div>
-
-    <div class="sec-title">Режимы</div>
+    <div class="sec">Режимы</div>
     <div class="games-grid">
-      <div class="game-card" onclick="show('upgrade')">
+      <div class="g-card" onclick="show('upgrade')">
         <div class="art">⚔️</div>
-        <div class="meta"><div class="name">Апгрейд</div><div class="players">812 онлайн</div></div>
+        <div class="meta"><div class="name">Апгрейд</div></div>
       </div>
-      <div class="game-card" onclick="show('cases')">
-        <div class="art">🎁</div>
-        <div class="meta"><div class="name">Кейсы</div><div class="players">1 940 онлайн</div></div>
-      </div>
-      <div class="game-card" onclick="openCase('marriage')">
-        <div class="art">💍</div>
-        <div class="meta"><div class="name">Marriage</div><div class="players">421 онлайн</div></div>
-      </div>
-      <div class="game-card" onclick="openCase('egg')">
-        <div class="art">🥚</div>
-        <div class="meta"><div class="name">Mystery Egg</div><div class="players">633 онлайн</div></div>
+      <div class="g-card" onclick="show('cow')">
+        <div class="art">🐮</div>
+        <div class="meta"><div class="name">Коровка</div></div>
       </div>
     </div>
   </div>
@@ -384,36 +413,36 @@
   <!-- CASES -->
   <div class="screen" id="cases">
     <div class="header">
-      <div class="logo"><div class="logo-icon">🦆</div> Duck</div>
-      <div class="balance-pill">💎 <span class="bal">0</span></div>
-      <button class="topup-btn">Пополнить</button>
+      <div class="logo"><div class="logo-i">🦆</div> Duck</div>
+      <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
+      <button class="topup">Пополнить</button>
     </div>
-    <div class="sec-title">Кейсы</div>
+    <div class="sec">Кейсы</div>
     <div class="cases-list">
-      <div class="case-row" onclick="openCase('free')">
-        <div class="icon">🎁</div>
-        <div class="info"><div class="name">Free Case</div><div class="price">Бесплатно</div></div>
-        <button class="btn">Открыть</button>
+      <div class="c-row" onclick="openCase('free')">
+        <div class="ic">🎁</div>
+        <div class="inf"><div class="nm">Free Case</div><div class="pr">Бесплатно</div></div>
+        <button class="bt">Открыть</button>
       </div>
-      <div class="case-row" onclick="openCase('marriage')">
-        <div class="icon">💍</div>
-        <div class="info"><div class="name">Marriage Union</div><div class="price">8.98 💎</div></div>
-        <button class="btn">Открыть</button>
+      <div class="c-row" onclick="openCase('marriage')">
+        <div class="ic">💍</div>
+        <div class="inf"><div class="nm">Marriage Union</div><div class="pr">8.98 GRAM</div></div>
+        <button class="bt">Открыть</button>
       </div>
-      <div class="case-row" onclick="openCase('egg')">
-        <div class="icon">🥚</div>
-        <div class="info"><div class="name">Mysterious Egg</div><div class="price">7.50 💎</div></div>
-        <button class="btn">Открыть</button>
+      <div class="c-row" onclick="openCase('egg')">
+        <div class="ic">🥚</div>
+        <div class="inf"><div class="nm">Mysterious Egg</div><div class="pr">7.50 GRAM</div></div>
+        <button class="bt">Открыть</button>
       </div>
-      <div class="case-row" onclick="openCase('spider')">
-        <div class="icon">🕷️</div>
-        <div class="info"><div class="name">Spider's Lair</div><div class="price">12.00 💎</div></div>
-        <button class="btn">Открыть</button>
+      <div class="c-row" onclick="openCase('spider')">
+        <div class="ic">🕷️</div>
+        <div class="inf"><div class="nm">Spider's Lair</div><div class="pr">12 GRAM</div></div>
+        <button class="bt">Открыть</button>
       </div>
-      <div class="case-row" onclick="openCase('pepe')">
-        <div class="icon">🐸</div>
-        <div class="info"><div class="name">Pepe Box</div><div class="price">5.00 💎</div></div>
-        <button class="btn">Открыть</button>
+      <div class="c-row" onclick="openCase('pepe')">
+        <div class="ic">🐸</div>
+        <div class="inf"><div class="nm">Pepe Box</div><div class="pr">5 GRAM</div></div>
+        <button class="bt">Открыть</button>
       </div>
     </div>
   </div>
@@ -422,118 +451,142 @@
   <div class="screen" id="caseopen">
     <div class="header">
       <button class="back" onclick="show('cases')">←</button>
-      <div class="logo" style="margin:0 auto"><div class="logo-icon">🦆</div> Duck</div>
-      <div class="balance-pill">💎 <span class="bal">0</span></div>
+      <div class="logo" style="margin:0 auto"><div class="logo-i">🦆</div> Duck</div>
+      <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
     </div>
-    <div class="case-title-bar"><h1 id="cName">Case</h1></div>
-
-    <div class="roulette-wrap">
-      <div class="selector"></div>
-      <div class="roulette" id="roulette"></div>
+    <div class="c-title" id="cName">Case</div>
+    <div class="roule-wrap">
+      <div class="sel"></div>
+      <div class="roule" id="roule"></div>
     </div>
-
-    <div class="open-actions">
+    <div class="open-row">
       <button class="open-main" id="openBtn" onclick="spin()">Открыть</button>
-      <button class="open-side">⚔ Батл</button>
     </div>
-
-    <div class="mult-row">
-      <button class="mult-btn active" data-m="1">x1</button>
-      <button class="mult-btn" data-m="2">x2</button>
-      <button class="mult-btn" data-m="3">x3</button>
-      <button class="mult-btn" data-m="5">x5</button>
-      <button class="mult-btn turbo">⚡ Турбо</button>
+    <div class="mults">
+      <button class="m-btn on" data-m="1">x1</button>
+      <button class="m-btn" data-m="2">x2</button>
+      <button class="m-btn" data-m="3">x3</button>
+      <button class="m-btn" data-m="5">x5</button>
     </div>
-
-    <div class="drops-title">Что может выпасть</div>
-    <div class="drops-grid" id="drops"></div>
+    <div class="drops-t">Что может выпасть</div>
+    <div class="drops" id="drops"></div>
   </div>
 
   <!-- UPGRADE -->
   <div class="screen" id="upgrade">
     <div class="header">
       <button class="back" onclick="show('games')">←</button>
-      <div class="logo" style="margin:0 auto"><div class="logo-icon">🦆</div> Duck</div>
-      <div class="balance-pill">💎 <span class="bal">0</span></div>
+      <div class="logo" style="margin:0 auto"><div class="logo-i">🦆</div> Duck</div>
+      <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
     </div>
-    <div class="upgrade-body">
-      <div class="dial-wrap">
+    <div class="up-body">
+      <div class="dial-w">
         <div class="dial" id="dial">
-          <div class="dial-inner">
-            <div class="dial-center">
-              <div class="big">+</div>
-              <div class="lbl">Выберите цель</div>
-            </div>
-          </div>
-          <div class="dial-arrow">▲</div>
+          <div class="dial-in"><div class="dial-c"><div class="big">+</div><div class="lbl">Выберите цель</div></div></div>
+          <div class="dial-ar">▲</div>
         </div>
       </div>
-      <div class="chance-line">Шанс улучшения <b id="chance">0</b> %</div>
-
+      <div class="chance">Шанс улучшения <b id="chance">0</b> %</div>
       <div class="up-sels">
         <div class="up-card" onclick="pickStake()">
           <div class="t">Ваш предмет</div>
           <div class="b" id="stakeE">+</div>
           <div class="h" id="stakeH">Выбрать</div>
         </div>
-        <div class="up-arrow">→</div>
+        <div class="up-arrow" style="color:var(--muted)">→</div>
         <div class="up-card" onclick="pickTarget()">
           <div class="t">Хочу получить</div>
           <div class="b" id="targetE">+</div>
           <div class="h" id="targetH">Выбрать</div>
         </div>
       </div>
-
-      <div class="up-mults">
-        <button class="mult-btn" data-u="1.5">×1.5</button>
-        <button class="mult-btn" data-u="2">×2</button>
-        <button class="mult-btn active" data-u="4">×4</button>
-        <button class="mult-btn" data-u="8">×8</button>
+      <div class="mults">
+        <button class="m-btn" data-u="1.5">×1.5</button>
+        <button class="m-btn" data-u="2">×2</button>
+        <button class="m-btn on" data-u="4">×4</button>
+        <button class="m-btn" data-u="8">×8</button>
       </div>
-
       <button class="up-go" onclick="doUp()">Улучшить</button>
+    </div>
+  </div>
+
+  <!-- COW GAME -->
+  <div class="screen" id="cow">
+    <div class="header">
+      <button class="back" onclick="cowExit()">←</button>
+      <div class="logo" style="margin:0 auto"><div class="logo-i">🦆</div> Duck</div>
+      <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
+    </div>
+
+    <div class="cow-wrap" id="cowField">
+      <div class="cow-road"></div>
+      <div class="cow-snow"></div>
+      <div class="cow-side">🐮</div>
+      <div class="cow-player" id="cowPlayer">🦆</div>
+      <div class="cow-hud">
+        <div class="cow-chip">Счёт: <span id="cowScore">0</span></div>
+        <div class="cow-chip" id="cowStatus">Готов</div>
+      </div>
+    </div>
+
+    <div class="cow-controls">
+      <div class="cow-tabs">
+        <button class="on" id="tabGift">🎁 Подарки</button>
+        <button id="tabSkin">⚔️ Скины</button>
+      </div>
+      <div class="cow-bet-row">
+        <div class="cow-bet-val" id="betVal">1</div>
+        <div class="cow-bet-btns">
+          <button onclick="setBet(0.5)">½</button>
+          <button onclick="setBet(2)">2×</button>
+          <button onclick="setBet('max')">МАКС</button>
+        </div>
+      </div>
+      <div class="cow-diff">
+        <button class="on" data-d="easy" onclick="setDiff(this)">Лёгкая</button>
+        <button data-d="med" onclick="setDiff(this)">Средняя</button>
+        <button data-d="hard" onclick="setDiff(this)">Тяжёлая</button>
+        <button data-d="extreme" onclick="setDiff(this)">Хардкор</button>
+      </div>
+      <button class="cow-start" id="cowStartBtn" onclick="cowStart()">Начать игру</button>
+      <button class="cow-jump" id="cowJumpBtn" onclick="cowJump()">ПРЫЖОК ▲</button>
     </div>
   </div>
 
   <!-- TASKS -->
   <div class="screen" id="tasks">
     <div class="header">
-      <div class="logo"><div class="logo-icon">🦆</div> Duck</div>
-      <div class="balance-pill">💎 <span class="bal">0</span></div>
+      <div class="logo"><div class="logo-i">🦆</div> Duck</div>
+      <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
     </div>
-    <div class="sec-title">Задания</div>
+    <div class="sec">Задания</div>
     <div class="cases-list">
-      <div class="case-row">
-        <div class="icon">📅</div>
-        <div class="info"><div class="name">Ежедневный бонус</div><div class="price">+1.5 💎</div></div>
-        <button class="btn" onclick="daily()">Забрать</button>
+      <div class="c-row">
+        <div class="ic">📅</div>
+        <div class="inf"><div class="nm">Ежедневный бонус</div><div class="pr">+1.5 GRAM</div></div>
+        <button class="bt" onclick="daily()">Забрать</button>
       </div>
-      <div class="case-row">
-        <div class="icon">📢</div>
-        <div class="info"><div class="name">Подписка на канал</div><div class="price">+2 💎</div></div>
-        <button class="btn" onclick="if(tg)tg.openTelegramLink('https://t.me/your_channel')">Выполнить</button>
-      </div>
-      <div class="case-row">
-        <div class="icon">👥</div>
-        <div class="info"><div class="name">Пригласи 3 друзей</div><div class="price">+5 💎</div></div>
-        <button class="btn" onclick="show('profile')">Перейти</button>
+      <div class="c-row">
+        <div class="ic">📢</div>
+        <div class="inf"><div class="nm">Подписка на канал</div><div class="pr">+2 GRAM</div></div>
+        <button class="bt" onclick="if(tg)tg.openTelegramLink('https://t.me/your_channel')">Выполнить</button>
       </div>
     </div>
   </div>
 
-  <!-- BONUSES / REF -->
+  <!-- BONUSES -->
   <div class="screen" id="bonuses">
     <div class="header">
-      <div class="logo"><div class="logo-icon">🦆</div> Duck</div>
-      <div class="balance-pill">💎 <span class="bal">0</span></div>
+      <div class="logo"><div class="logo-i">🦆</div> Duck</div>
+      <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
     </div>
-    <div class="sec-title">Бонусы</div>
+    <div class="sec">Бонусы</div>
     <div class="ref-box">
-      <div style="font-size:44px;margin-bottom:6px">🐸</div>
-      <h3 style="font-size:17px">Приглашай друзей</h3>
-      <p style="color:var(--muted);font-size:13px;margin-top:5px">10% с их пополнений</p>
+      <div style="font-size:40px;margin-bottom:4px">🐸</div>
+      <h3 style="font-size:16px">Приглашай друзей</h3>
+      <p style="color:var(--muted);font-size:12px;margin-top:4px">10% с пополнений</p>
       <div class="ref-link" id="refLink">https://t.me/TonGiftapp_bot?start=ref</div>
-      <button class="open-main" style="margin-top:8px" onclick="copyRef()">Скопировать</button>
+      <button class="open-main" style="margin-top:6px" onclick="copyRef()">Скопировать</button>
     </div>
   </div>
 
@@ -541,58 +594,58 @@
   <div class="screen" id="profile">
     <div class="header">
       <button class="back" onclick="show('games')">←</button>
-      <div class="logo" style="margin:0 auto"><div class="logo-icon">🦆</div> Duck</div>
-      <div style="width:36px"></div>
+      <div class="logo" style="margin:0 auto"><div class="logo-i">🦆</div> Duck</div>
+      <div style="width:34px"></div>
     </div>
-    <div class="profile-top">
-      <div class="profile-av">🐸</div>
-      <h2 class="uname" style="font-size:19px">User</h2>
-      <p style="color:var(--muted);font-size:12px;margin-top:3px">ID: <span id="uid">—</span></p>
+    <div class="prof-top">
+      <div class="prof-av">🐸</div>
+      <h2 class="uname" style="font-size:18px">User</h2>
+      <p style="color:var(--muted);font-size:12px">ID: <span id="uid">—</span></p>
     </div>
     <div class="stats-3">
-      <div class="stat-b"><b class="bal">0</b><span>Баланс</span></div>
-      <div class="stat-b"><b id="opn">0</b><span>Открытий</span></div>
-      <div class="stat-b"><b id="itm">0</b><span>Предметов</span></div>
+      <div class="st"><b class="bal">0</b><span>Баланс</span></div>
+      <div class="st"><b id="opn">0</b><span>Открытий</span></div>
+      <div class="st"><b id="itm">0</b><span>Предметов</span></div>
+    </div>
+    <div class="settings-row">
+      <span>Валюта: <b id="curLabel">GRAM</b></span>
+      <div class="toggle" id="curToggle" onclick="toggleCur()"></div>
     </div>
     <div class="menu">
-      <div class="menu-i" onclick="show('bonuses')"><span>👥</span> Рефералы <span>›</span></div>
-      <div class="menu-i"><span>🎒</span> Инвентарь <span>›</span></div>
-      <div class="menu-i"><span>📜</span> История <span>›</span></div>
-      <div class="menu-i" onclick="if(tg)tg.openTelegramLink('https://t.me/your_support')"><span>💬</span> Поддержка <span>›</span></div>
+      <div class="mi" onclick="show('bonuses')"><span>👥</span> Рефералы <span>›</span></div>
+      <div class="mi"><span>🎒</span> Инвентарь <span>›</span></div>
+      <div class="mi"><span>📜</span> История <span>›</span></div>
+      <div class="mi" onclick="if(tg)tg.openTelegramLink('https://t.me/your_support')"><span>💬</span> Поддержка <span>›</span></div>
     </div>
   </div>
 
-  <!-- NAV -->
-  <div class="bottom-nav">
-    <div class="nav-i active" data-s="games"><div class="ic">🎮</div>Игры</div>
-    <div class="nav-i" data-s="cases"><div class="ic">📦</div>Кейсы</div>
-    <div class="nav-i" data-s="tasks"><div class="ic">✅</div>Задания</div>
-    <div class="nav-i" data-s="bonuses"><div class="ic">🎁</div>Бонусы</div>
+  <div class="bot">
+    <div class="ni on" data-s="games"><div class="ic">🎮</div>Игры</div>
+    <div class="ni" data-s="cases"><div class="ic">📦</div>Кейсы</div>
+    <div class="ni" data-s="tasks"><div class="ic">✅</div>Задания</div>
+    <div class="ni" data-s="bonuses"><div class="ic">🎁</div>Бонусы</div>
   </div>
 </div>
 
 <div class="modal" id="modal">
-  <div class="modal-box">
-    <div class="modal-e" id="mE">🎁</div>
-    <div class="modal-t" id="mT">Поздравляем!</div>
-    <div class="modal-s" id="mS">Вы выиграли</div>
-    <button class="modal-btn" onclick="closeM()">Забрать</button>
+  <div class="mbox">
+    <div class="me" id="mE">🎁</div>
+    <div class="mt" id="mT">!</div>
+    <div class="ms" id="mS"></div>
+    <button class="mb" onclick="closeM()">OK</button>
   </div>
 </div>
 
 <script>
 const tg = window.Telegram?.WebApp;
-if (tg) {
-  tg.ready(); tg.expand();
-  try { tg.setHeaderColor('#0c0e17'); tg.setBackgroundColor('#0c0e17'); } catch(e){}
-}
+if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#0c0e17'); tg.setBackgroundColor('#0c0e17'); } catch(e){} }
 
-let S = JSON.parse(localStorage.getItem('duck_v3')) || {
-  bal: 25, opens: 0, inv: {}, daily: null, mult: 1
+let S = JSON.parse(localStorage.getItem('duck_v4')) || {
+  bal: 50, opens: 0, inv: {}, daily: null, mult: 1, currency: 'GRAM'
 };
-function save() { localStorage.setItem('duck_v3', JSON.stringify(S)); }
+function save() { localStorage.setItem('duck_v4', JSON.stringify(S)); }
 
-let uname = 'User', uid = '—';
+let uname='User', uid='—';
 if (tg?.initDataUnsafe?.user) {
   const u = tg.initDataUnsafe.user;
   uname = u.username || u.first_name || 'User';
@@ -603,206 +656,272 @@ document.getElementById('uid').textContent = uid;
 document.getElementById('refLink').textContent = `https://t.me/TonGiftapp_bot?start=ref${uid}`;
 
 const CASES = {
-  free: {
-    name: 'Free Case', price: 0,
-    items: [
-      {e:'🐸', n:'Pepe', p:1.2}, {e:'🎁', n:'Box', p:0.6},
-      {e:'⭐', n:'Star', p:0.3}, {e:'🍬', n:'Candy', p:0.1}
-    ]
-  },
-  marriage: {
-    name: 'Marriage Union', price: 8.98,
-    items: [
-      {e:'💍', n:'Ring', p:25}, {e:'💎💍', n:'Diamond Ring', p:80},
-      {e:'🐸', n:'Pepe', p:3}, {e:'🧪', n:'Potion', p:5},
-      {e:'💔', n:'Empty', p:0}, {e:'❤️', n:'Heart', p:8}
-    ]
-  },
-  egg: {
-    name: 'Mysterious Egg', price: 7.5,
-    items: [
-      {e:'🥚', n:'Egg', p:4}, {e:'🐸', n:'Pepe', p:6},
-      {e:'🐣', n:'Chick', p:12}, {e:'🧪', n:'Potion', p:3}
-    ]
-  },
-  spider: {
-    name: "Spider's Lair", price: 12,
-    items: [
-      {e:'🕷️', n:'Spider', p:9}, {e:'🐸✨', n:'Rare Pepe', p:22},
-      {e:'💍', n:'Ring', p:15}, {e:'🕸️', n:'Web', p:2}
-    ]
-  },
-  pepe: {
-    name: 'Pepe Box', price: 5,
-    items: [
-      {e:'🐸', n:'Pepe', p:4}, {e:'🐸✨', n:'Rare Pepe', p:18},
-      {e:'🕶️', n:'Cool Pepe', p:9}, {e:'🧪', n:'Potion', p:2.5}
-    ]
-  }
+  free: { name:'Free Case', price:0, items:[
+    {e:'🐸',n:'Pepe',p:1.2},{e:'🎁',n:'Box',p:0.6},{e:'⭐',n:'Star',p:0.3},{e:'🍬',n:'Candy',p:0.1}
+  ]},
+  marriage: { name:'Marriage Union', price:8.98, items:[
+    {e:'💍',n:'Ring',p:25},{e:'💎💍',n:'Dia Ring',p:80},{e:'🐸',n:'Pepe',p:3},{e:'🧪',n:'Potion',p:5},{e:'❤️',n:'Heart',p:8},{e:'💔',n:'Empty',p:0}
+  ]},
+  egg: { name:'Mysterious Egg', price:7.5, items:[
+    {e:'🥚',n:'Egg',p:4},{e:'🐸',n:'Pepe',p:6},{e:'🐣',n:'Chick',p:12},{e:'🧪',n:'Potion',p:3}
+  ]},
+  spider: { name:"Spider's Lair", price:12, items:[
+    {e:'🕷️',n:'Spider',p:9},{e:'🐸✨',n:'Rare Pepe',p:22},{e:'💍',n:'Ring',p:15},{e:'🕸️',n:'Web',p:2}
+  ]},
+  pepe: { name:'Pepe Box', price:5, items:[
+    {e:'🐸',n:'Pepe',p:4},{e:'🐸✨',n:'Rare Pepe',p:18},{e:'🕶️',n:'Cool Pepe',p:9},{e:'🧪',n:'Potion',p:2.5}
+  ]}
 };
 
-let cur = 'marriage', spinning = false;
-let stake = null, target = null, uMult = 4;
+let cur='marriage', spinning=false;
+let stake=null, target=null, uMult=4;
 
 function ui() {
+  const label = S.currency;
   document.querySelectorAll('.bal').forEach(e => e.textContent = S.bal.toFixed(2));
+  document.querySelectorAll('.curIcon').forEach(e => e.textContent = label);
+  document.getElementById('curLabel').textContent = label;
+  document.getElementById('curToggle').classList.toggle('on', S.currency === 'STARS');
   document.getElementById('opn').textContent = S.opens;
   document.getElementById('itm').textContent = Object.values(S.inv).reduce((a,b)=>a+b,0);
   save();
 }
-
+function toggleCur() {
+  S.currency = S.currency === 'GRAM' ? 'STARS' : 'GRAM';
+  ui();
+}
 function show(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  document.querySelectorAll('.nav-i').forEach(n => n.classList.toggle('active', n.dataset.s === id));
+  document.querySelectorAll('.ni').forEach(n => n.classList.toggle('on', n.dataset.s === id));
 }
-document.querySelectorAll('.nav-i').forEach(n => n.onclick = () => show(n.dataset.s));
+document.querySelectorAll('.ni').forEach(n => n.onclick = () => show(n.dataset.s));
 
 function openCase(id) {
-  cur = id;
-  const c = CASES[id];
+  cur = id; const c = CASES[id];
   document.getElementById('cName').textContent = c.name;
   const price = c.price * S.mult;
-  document.getElementById('openBtn').textContent = price === 0 ? 'Открыть бесплатно' : `Открыть · ${price.toFixed(2)} 💎`;
-
-  const track = document.getElementById('roulette');
+  document.getElementById('openBtn').textContent = price===0 ? 'Открыть бесплатно' : `Открыть · ${price.toFixed(2)} ${S.currency}`;
+  const track = document.getElementById('roule');
   let html = '';
-  for (let i = 0; i < 48; i++) {
+  for (let i=0;i<48;i++) {
     const it = c.items[i % c.items.length];
-    html += `<div class="roulette-item"><div>${it.e}</div><span>${it.n}</span></div>`;
+    html += `<div class="roule-item"><div>${it.e}</div><span>${it.n}</span></div>`;
   }
   track.innerHTML = html;
-  track.style.transition = 'none';
-  track.style.transform = 'translateX(0)';
-
-  document.getElementById('drops').innerHTML = c.items.map(it => `
-    <div class="drop-card">
-      <div class="e">${it.e}</div>
-      <div class="n">${it.n}</div>
-      <div class="p">${it.p} 💎</div>
-    </div>`).join('');
-
+  track.style.transition = 'none'; track.style.transform = 'translateX(0)';
+  document.getElementById('drops').innerHTML = c.items.map(it =>
+    `<div class="drop"><div class="e">${it.e}</div><div class="n">${it.n}</div><div class="p">${it.p} ${S.currency}</div></div>`
+  ).join('');
   show('caseopen');
 }
-
-document.querySelectorAll('.mult-btn[data-m]').forEach(b => {
+document.querySelectorAll('.m-btn[data-m]').forEach(b => {
   b.onclick = () => {
-    document.querySelectorAll('.mult-btn[data-m]').forEach(x => x.classList.remove('active'));
-    b.classList.add('active');
-    S.mult = +b.dataset.m || 1;
-    const c = CASES[cur];
-    const price = c.price * S.mult;
-    document.getElementById('openBtn').textContent = price === 0 ? 'Открыть бесплатно' : `Открыть · ${price.toFixed(2)} 💎`;
+    document.querySelectorAll('.m-btn[data-m]').forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); S.mult = +b.dataset.m || 1;
+    const c = CASES[cur]; const price = c.price * S.mult;
+    document.getElementById('openBtn').textContent = price===0 ? 'Открыть бесплатно' : `Открыть · ${price.toFixed(2)} ${S.currency}`;
   };
 });
-
 function spin() {
   if (spinning) return;
-  const c = CASES[cur];
-  const price = c.price * S.mult;
+  const c = CASES[cur]; const price = c.price * S.mult;
   if (S.bal < price) { alertMsg('Недостаточно средств'); return; }
-  S.bal -= price;
-  S.opens++;
-  spinning = true;
-
-  const track = document.getElementById('roulette');
+  S.bal -= price; S.opens++; spinning = true;
+  const track = document.getElementById('roule');
   const winIdx = 24 + Math.floor(Math.random() * c.items.length);
-  const itemW = 110;
-  const offset = winIdx * itemW - (Math.min(window.innerWidth, 430) / 2) + 55;
-
-  track.style.transition = 'transform 4s cubic-bezier(0.12, 0.8, 0.25, 1)';
+  const offset = winIdx * 103 - (Math.min(window.innerWidth,430)/2) + 50;
+  track.style.transition = 'transform 4s cubic-bezier(0.12,0.8,0.25,1)';
   track.style.transform = `translateX(-${offset}px)`;
-
   setTimeout(() => {
     spinning = false;
     const won = c.items[winIdx % c.items.length];
-    S.inv[won.n] = (S.inv[won.n] || 0) + 1;
-    ui();
-    modal(won.e, won.n, `Стоимость ${won.p} 💎`);
+    S.inv[won.n] = (S.inv[won.n]||0)+1; ui();
+    modal(won.e, won.n, `${won.p} ${S.currency}`);
   }, 4200);
 }
 
-function modal(e, t, s) {
-  document.getElementById('mE').textContent = e;
-  document.getElementById('mT').textContent = t;
-  document.getElementById('mS').textContent = s;
-  document.getElementById('modal').classList.add('on');
-}
-function closeM() { document.getElementById('modal').classList.remove('on'); }
-function alertMsg(m) { if (tg) tg.showAlert(m); else alert(m); }
-
 /* Upgrade */
-document.querySelectorAll('.mult-btn[data-u]').forEach(b => {
+document.querySelectorAll('.m-btn[data-u]').forEach(b => {
   b.onclick = () => {
-    document.querySelectorAll('.mult-btn[data-u]').forEach(x => x.classList.remove('active'));
-    b.classList.add('active');
-    uMult = +b.dataset.u;
-    updChance();
+    document.querySelectorAll('.m-btn[data-u]').forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); uMult = +b.dataset.u; updChance();
   };
 });
 function pickStake() {
-  const opts = [{e:'🐸',n:'Pepe · 3💎'},{e:'🎁',n:'Box · 1💎'},{e:'💍',n:'Ring · 8💎'},{e:'💎',n:'5 💎'}];
-  stake = opts[Math.floor(Math.random()*opts.length)];
-  document.getElementById('stakeE').textContent = stake.e;
-  document.getElementById('stakeH').textContent = stake.n;
-  updChance();
+  const o=[{e:'🐸',n:'Pepe · 3'},{e:'🎁',n:'Box · 1'},{e:'💍',n:'Ring · 8'},{e:'💎',n:'5 GRAM'}];
+  stake=o[Math.floor(Math.random()*o.length)];
+  document.getElementById('stakeE').textContent=stake.e;
+  document.getElementById('stakeH').textContent=stake.n; updChance();
 }
 function pickTarget() {
-  const opts = [{e:'👑',n:'Crown · 40💎'},{e:'💎💍',n:'Dia Ring · 80💎'},{e:'🐸✨',n:'Rare Pepe · 22💎'},{e:'🏆',n:'Trophy · 30💎'}];
-  target = opts[Math.floor(Math.random()*opts.length)];
-  document.getElementById('targetE').textContent = target.e;
-  document.getElementById('targetH').textContent = target.n;
-  updChance();
+  const o=[{e:'👑',n:'Crown · 40'},{e:'💎💍',n:'Dia · 80'},{e:'🐸✨',n:'Rare · 22'},{e:'🏆',n:'Trophy · 30'}];
+  target=o[Math.floor(Math.random()*o.length)];
+  document.getElementById('targetE').textContent=target.e;
+  document.getElementById('targetH').textContent=target.n; updChance();
 }
 function updChance() {
-  if (!stake || !target) { document.getElementById('chance').textContent = '0'; return; }
-  const ch = Math.min(82, Math.round(95 / uMult + Math.random() * 12));
+  if (!stake||!target) { document.getElementById('chance').textContent='0'; return; }
+  const ch = Math.min(82, Math.round(95/uMult + Math.random()*12));
   document.getElementById('chance').textContent = ch;
   document.getElementById('dial').style.background = `conic-gradient(var(--accent) ${ch*3.6}deg, var(--card2) ${ch*3.6}deg)`;
 }
 function doUp() {
-  if (!stake || !target) { alertMsg('Выберите предмет и цель'); return; }
+  if (!stake||!target) { alertMsg('Выберите предмет и цель'); return; }
   const ch = +document.getElementById('chance').textContent;
-  const win = Math.random()*100 < ch;
-  if (win) modal(target.e, 'Успех!', 'Получено: ' + target.n);
+  if (Math.random()*100 < ch) modal(target.e, 'Успех!', target.n);
   else modal('💔', 'Неудача', 'Предмет потерян');
-  stake = target = null;
-  document.getElementById('stakeE').textContent = '+';
-  document.getElementById('targetE').textContent = '+';
-  document.getElementById('stakeH').textContent = 'Выбрать';
-  document.getElementById('targetH').textContent = 'Выбрать';
-  document.getElementById('chance').textContent = '0';
-  document.getElementById('dial').style.background = 'conic-gradient(var(--accent) 0deg, var(--card2) 0deg)';
+  stake=target=null;
+  document.getElementById('stakeE').textContent='+'; document.getElementById('targetE').textContent='+';
+  document.getElementById('stakeH').textContent='Выбрать'; document.getElementById('targetH').textContent='Выбрать';
+  document.getElementById('chance').textContent='0';
+  document.getElementById('dial').style.background='conic-gradient(var(--accent) 0deg, var(--card2) 0deg)';
+}
+
+/* ===== COW GAME ===== */
+let cow = {
+  playing: false, score: 0, bet: 1, diff: 'easy',
+  lane: 0, maxLane: 6, cars: [], timer: null, playerY: 120
+};
+const DIFF = {
+  easy:    { speed: 1.2, spawn: 1400, mult: 1.3 },
+  med:     { speed: 1.8, spawn: 1000, mult: 2.0 },
+  hard:    { speed: 2.5, spawn: 750,  mult: 3.2 },
+  extreme: { speed: 3.5, spawn: 500,  mult: 5.0 }
+};
+const CARS = ['🚗','🚕','🚙','🚓','🏎️','🚚','🚛'];
+
+function setBet(v) {
+  if (v === 'max') cow.bet = Math.floor(S.bal);
+  else if (v === 0.5) cow.bet = Math.max(1, Math.floor(cow.bet / 2));
+  else cow.bet = Math.min(S.bal, cow.bet * 2);
+  cow.bet = Math.max(1, cow.bet);
+  document.getElementById('betVal').textContent = cow.bet;
+}
+function setDiff(el) {
+  document.querySelectorAll('.cow-diff button').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  cow.diff = el.dataset.d;
+}
+
+function cowStart() {
+  if (S.bal < cow.bet) { alertMsg('Недостаточно средств'); return; }
+  S.bal -= cow.bet; ui();
+  cow.playing = true; cow.score = 0; cow.lane = 0; cow.cars = [];
+  document.getElementById('cowScore').textContent = '0';
+  document.getElementById('cowStatus').textContent = 'Игра!';
+  document.getElementById('cowStartBtn').style.display = 'none';
+  document.getElementById('cowJumpBtn').style.display = 'block';
+  document.getElementById('cowPlayer').style.bottom = '120px';
+  // clear old cars
+  document.querySelectorAll('.cow-car').forEach(c => c.remove());
+  const d = DIFF[cow.diff];
+  cow.timer = setInterval(() => {
+    if (!cow.playing) return;
+    spawnCar(d.speed);
+  }, d.spawn);
+  requestAnimationFrame(cowLoop);
+}
+
+function spawnCar(speed) {
+  const field = document.getElementById('cowField');
+  const car = document.createElement('div');
+  car.className = 'cow-car';
+  car.textContent = CARS[Math.floor(Math.random()*CARS.length)];
+  const fromLeft = Math.random() > 0.5;
+  car.style.top = (80 + Math.random() * (field.clientHeight - 220)) + 'px';
+  car.style.left = fromLeft ? '-50px' : (field.clientWidth + 10) + 'px';
+  car.dataset.dir = fromLeft ? 1 : -1;
+  car.dataset.speed = speed * (0.8 + Math.random()*0.5);
+  field.appendChild(car);
+  cow.cars.push(car);
+}
+
+function cowLoop() {
+  if (!cow.playing) return;
+  const field = document.getElementById('cowField');
+  const pw = field.clientWidth;
+  cow.cars.forEach((car, i) => {
+    let x = parseFloat(car.style.left);
+    x += car.dataset.dir * car.dataset.speed * 2.2;
+    car.style.left = x + 'px';
+    // collision
+    const player = document.getElementById('cowPlayer');
+    const pr = player.getBoundingClientRect();
+    const cr = car.getBoundingClientRect();
+    if (pr.left < cr.right-10 && pr.right > cr.left+10 && pr.top < cr.bottom-10 && pr.bottom > cr.top+10) {
+      cowDie();
+      return;
+    }
+    if (x < -80 || x > pw + 80) { car.remove(); cow.cars.splice(i,1); }
+  });
+  requestAnimationFrame(cowLoop);
+}
+
+function cowJump() {
+  if (!cow.playing) return;
+  cow.lane++;
+  cow.score++;
+  document.getElementById('cowScore').textContent = cow.score;
+  const player = document.getElementById('cowPlayer');
+  const field = document.getElementById('cowField');
+  const step = (field.clientHeight - 180) / 8;
+  player.style.bottom = (120 + cow.lane * step * 0.7) + 'px';
+  // win condition
+  if (cow.lane >= 7) {
+    cowWin();
+  }
+}
+
+function cowWin() {
+  cow.playing = false;
+  clearInterval(cow.timer);
+  const mult = DIFF[cow.diff].mult;
+  const win = Math.round(cow.bet * mult * 100) / 100;
+  S.bal += win; ui();
+  document.getElementById('cowStatus').textContent = 'Победа!';
+  document.getElementById('cowStartBtn').style.display = 'block';
+  document.getElementById('cowJumpBtn').style.display = 'none';
+  modal('🎉', 'Победа!', `+${win} ${S.currency} (x${mult})`);
+}
+
+function cowDie() {
+  cow.playing = false;
+  clearInterval(cow.timer);
+  document.getElementById('cowStatus').textContent = 'Сбит!';
+  document.getElementById('cowStartBtn').style.display = 'block';
+  document.getElementById('cowJumpBtn').style.display = 'none';
+  document.querySelectorAll('.cow-car').forEach(c => c.remove());
+  modal('💥', 'Сбит машиной!', 'Ставка потеряна');
+}
+
+function cowExit() {
+  cow.playing = false;
+  clearInterval(cow.timer);
+  document.querySelectorAll('.cow-car').forEach(c => c.remove());
+  document.getElementById('cowStartBtn').style.display = 'block';
+  document.getElementById('cowJumpBtn').style.display = 'none';
+  show('games');
 }
 
 function daily() {
   const t = new Date().toDateString();
-  if (S.daily === t) { alertMsg('Уже получено сегодня'); return; }
+  if (S.daily === t) { alertMsg('Уже получено'); return; }
   S.daily = t; S.bal += 1.5; ui();
-  modal('🎁', '+1.50 💎', 'Ежедневный бонус');
+  modal('🎁', '+1.50 GRAM', 'Ежедневный бонус');
 }
 function copyRef() {
   navigator.clipboard.writeText(document.getElementById('refLink').textContent);
-  alertMsg('Ссылка скопирована');
+  alertMsg('Скопировано');
 }
-
-/* Live feed */
-const names = ['Артём','Маша','Кирилл','Саша','Даня','Лиза','Макс','Ника','Тима','Катя'];
-const ems = ['🐸','💍','🎁','🧪','🕷️','🥚','⭐','👑'];
-function addLive() {
-  const el = document.getElementById('live');
-  if (!el) return;
-  const n = names[Math.floor(Math.random()*names.length)];
-  const e = ems[Math.floor(Math.random()*ems.length)];
-  const p = (Math.random()*20+0.5).toFixed(1);
-  const d = document.createElement('div');
-  d.className = 'live-item';
-  d.innerHTML = `<span class="live-dot"></span>${e} ${n} <span class="price">${p} 💎</span>`;
-  el.prepend(d);
-  if (el.children.length > 7) el.lastChild.remove();
+function modal(e,t,s) {
+  document.getElementById('mE').textContent=e;
+  document.getElementById('mT').textContent=t;
+  document.getElementById('mS').textContent=s;
+  document.getElementById('modal').classList.add('on');
 }
-for (let i=0;i<4;i++) addLive();
-setInterval(addLive, 3500);
+function closeM() { document.getElementById('modal').classList.remove('on'); }
+function alertMsg(m) { if (tg) tg.showAlert(m); else alert(m); }
 
 ui();
 </script>
