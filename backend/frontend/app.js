@@ -434,7 +434,7 @@ async function playRoulette(wonItemsInput) {
   const laneColumns = rounds <= 2 ? rounds : (rounds === 4 ? 2 : 3);
   container.innerHTML = '<div class="roulette-lanes" style="--roulette-columns:' + laneColumns + '">' + wonItems.slice(0, rounds).map((_, laneIndex) =>
     '<div class="roulette-lane" aria-label="Прокрутка ' + (laneIndex + 1) + '">' +
-    '<div class="roulette-window"><div class="roulette-track" data-lane="' + laneIndex + '"></div><div class="roulette-pointer" aria-label="Стрелка указывает на приз, который выпадет"><span>ВЫПАДЕТ</span></div></div></div>'
+    '<div class="roulette-window"><div class="roulette-track" data-lane="' + laneIndex + '"></div><div class="roulette-pointer" aria-label="Указатель выигрышного приза"></div></div></div>'
   ).join('') + (rounds === 5 ? '<div class="roulette-empty-slot" aria-label="TonGift"><span class="roulette-empty-logo">TON</span><span class="roulette-empty-name">GIFT</span><span class="roulette-empty-spark">✦</span></div>' : '') + '</div>';
   container.style.display = 'block';
   if (previewStrip) previewStrip.style.display = 'none';
