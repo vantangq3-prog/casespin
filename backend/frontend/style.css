@@ -5201,3 +5201,77 @@ body {
 @media(prefers-reduced-motion:reduce) {
   #caseModal .case-opening-stage.is-spinning .roulette-window { animation:none !important; }
 }
+
+
+/* v38 — arrow-only roulette marker and refined compact Done action */
+#caseModal .case-opening-stage .roulette-lane .roulette-pointer {
+  width:0 !important;
+  min-width:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  filter:none !important;
+  overflow:visible !important;
+  pointer-events:none !important;
+}
+#caseModal .case-opening-stage .roulette-lane .roulette-pointer::before,
+#caseModal .case-opening-stage .roulette-lane .roulette-pointer::after {
+  content:"" !important;
+  position:absolute !important;
+  left:50% !important;
+  width:0 !important;
+  height:0 !important;
+  background:transparent !important;
+  border:0 !important;
+  border-left:7px solid transparent !important;
+  border-right:7px solid transparent !important;
+  border-radius:0 !important;
+  transform:translateX(-50%) !important;
+  box-shadow:0 0 10px rgba(255,195,82,.75) !important;
+}
+#caseModal .case-opening-stage .roulette-lane .roulette-pointer::before {
+  top:2px !important;
+  bottom:auto !important;
+  border-top:10px solid #ffe4a0 !important;
+  border-bottom:0 !important;
+}
+#caseModal .case-opening-stage .roulette-lane .roulette-pointer::after {
+  bottom:2px !important;
+  top:auto !important;
+  border-bottom:10px solid #ffe4a0 !important;
+  border-top:0 !important;
+}
+#caseModal .case-done-near-roulette {
+  display:flex !important;
+  width:min(100%,168px) !important;
+  min-width:148px !important;
+  height:44px !important;
+  min-height:44px !important;
+  margin:7px auto 10px !important;
+  padding:0 22px !important;
+  align-items:center !important;
+  justify-content:center !important;
+  border-radius:14px !important;
+  font-size:15px !important;
+  line-height:1 !important;
+  font-weight:900 !important;
+  letter-spacing:.25px !important;
+  color:#241708 !important;
+  background:linear-gradient(110deg,#fff0c4 0%,#ffd477 42%,#e9a43e 100%) !important;
+  border:1px solid rgba(255,241,199,.9) !important;
+  box-shadow:0 5px 18px rgba(231,166,63,.22),inset 0 1px 0 rgba(255,255,255,.82),inset 0 -2px 0 rgba(151,91,24,.13) !important;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease !important;
+}
+#caseModal .case-done-near-roulette:active {
+  transform:translateY(1px) scale(.97) !important;
+  filter:brightness(1.05) !important;
+  box-shadow:0 2px 10px rgba(231,166,63,.2),inset 0 1px 0 rgba(255,255,255,.7) !important;
+}
+@media(max-width:380px) {
+  #caseModal .case-done-near-roulette {
+    width:156px !important;
+    min-width:140px !important;
+    height:42px !important;
+    min-height:42px !important;
+    font-size:14px !important;
+  }
+}
