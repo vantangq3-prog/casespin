@@ -31,7 +31,7 @@ app = FastAPI(title="TonGift API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://casespin.onrender.com"],
+    allow_origins=["https://casespin.onrender.com", "https://*.onrender.com", "*"],
     allow_credentials=False,
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],

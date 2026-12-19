@@ -1,391 +1,685 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>TonGift</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
-  <link rel="stylesheet" href="style.css?v=20261219-premium-app-v43" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Duck Mini App</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg: #0d0d12;
+    --card: #1c1c28;
+    --border: #2a2a3a;
+    --accent: #3b82f6;
+    --green: #22c55e;
+    --red: #ef4444;
+    --pink: #ec4899;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  body {
+    background: var(--bg);
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .app { max-width: 430px; margin: 0 auto; min-height: 100vh; position: relative; }
+  .header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px; background: #12121a; position: sticky; top: 0; z-index: 50;
+  }
+  .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; }
+  .logo-icon {
+    width: 30px; height: 30px; background: linear-gradient(135deg, #ff9a3c, #ff6b00);
+    border-radius: 9px; display: grid; place-items: center; font-size: 16px;
+  }
+  .balance {
+    background: var(--card); padding: 6px 12px; border-radius: 20px;
+    font-size: 14px; display: flex; align-items: center; gap: 5px;
+  }
+  .user {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--card); padding: 4px 10px 4px 4px;
+    border-radius: 20px; font-size: 13px; cursor: pointer;
+  }
+  .avatar {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: linear-gradient(45deg, #6b5cff, #a78bfa);
+  }
+  .screen { display: none; padding-bottom: 90px; min-height: 100vh; }
+  .screen.active { display: block; }
+  .chars { display: flex; gap: 10px; padding: 12px 16px; overflow-x: auto; }
+  .char {
+    width: 58px; height: 58px; background: var(--card); border-radius: 16px;
+    flex-shrink: 0; display: grid; place-items: center; font-size: 28px;
+    border: 1px solid var(--border);
+  }
+  .banners { padding: 0 16px; display: flex; flex-direction: column; gap: 10px; }
+  .banner {
+    border-radius: 16px; padding: 14px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-weight: 600; cursor: pointer;
+  }
+  .banner.green { background: linear-gradient(90deg, #15803d, #22c55e); }
+  .banner.blue  { background: linear-gradient(90deg, #1e40af, #3b82f6); }
+  .banner small { display: block; font-size: 12px; opacity: 0.85; font-weight: 500; }
+  .tabs { display: flex; gap: 8px; padding: 16px 16px 8px; overflow-x: auto; }
+  .tab {
+    padding: 7px 16px; border-radius: 20px; font-size: 13px;
+    background: var(--card); color: #aaa; white-space: nowrap; cursor: pointer;
+  }
+  .tab.active { background: var(--accent); color: #fff; }
+  .cases {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; padding: 12px 16px;
+  }
+  .case-card {
+    background: var(--card); border-radius: 20px; padding: 16px 12px;
+    text-align: center; border: 1px solid var(--border); cursor: pointer;
+  }
+  .case-card.free { background: linear-gradient(180deg, #7f1d1d 0%, #1c1c28 70%); }
+  .case-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .case-img { font-size: 48px; margin: 10px 0; }
+  .case-price { font-size: 13px; color: #aaa; margin-bottom: 10px; }
+  .btn {
+    width: 100%; border: none; border-radius: 12px; padding: 11px;
+    font-weight: 600; font-size: 14px; color: #fff; cursor: pointer;
+  }
+  .btn-blue { background: var(--accent); }
+  .btn-red  { background: linear-gradient(90deg, #ef4444, #dc2626); }
+  .btn-green{ background: var(--green); }
+  .marriage-header { text-align: center; padding: 16px; position: relative; }
+  .marriage-header h1 { font-size: 22px; font-weight: 800; }
+  .back-btn {
+    position: absolute; left: 16px; top: 16px;
+    background: var(--card); border: none; color: #fff;
+    width: 36px; height: 36px; border-radius: 50%; font-size: 18px;
+  }
+  .ring-box {
+    width: 220px; height: 220px; margin: 20px auto;
+    background: radial-gradient(circle at 50% 40%, #3a1a3a, #12121a);
+    border-radius: 28px; display: grid; place-items: center; font-size: 100px;
+    box-shadow: 0 0 50px rgba(236, 72, 153, 0.35);
+  }
+  .ring-box.spinning { animation: shake 0.5s ease-in-out infinite; }
+  @keyframes shake {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(-8deg) scale(1.05); }
+    75% { transform: rotate(8deg) scale(1.05); }
+  }
+  .spin-area { max-width: 300px; margin: 0 auto; padding: 0 16px 30px; }
+  .spin-btn {
+    width: 100%; background: linear-gradient(90deg, #3b82f6, #2563eb);
+    border: none; color: white; padding: 16px; border-radius: 16px;
+    font-size: 17px; font-weight: 700; margin-bottom: 10px;
+  }
+  .demo-btn {
+    width: 100%; background: #2a2a3a; border: none; color: #aaa;
+    padding: 13px; border-radius: 14px; font-size: 15px;
+  }
+  .multipliers { display: flex; justify-content: center; gap: 8px; margin: 16px 0; }
+  .mult {
+    width: 44px; height: 44px; background: var(--card); border-radius: 12px;
+    display: grid; place-items: center; font-weight: 600;
+    border: 1px solid var(--border); cursor: pointer;
+  }
+  .mult.active { background: var(--accent); border-color: var(--accent); }
+  .modal {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+    display: none; align-items: center; justify-content: center; z-index: 200;
+  }
+  .modal.active { display: flex; }
+  .modal-content {
+    background: var(--card); border-radius: 24px; padding: 30px 24px;
+    text-align: center; width: 300px; animation: pop 0.35s ease;
+  }
+  @keyframes pop {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .modal-emoji { font-size: 70px; margin-bottom: 12px; }
+  .modal-title { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+  .modal-sub { color: #aaa; font-size: 14px; margin-bottom: 20px; }
+  .wheel-container { text-align: center; padding: 30px 16px; }
+  .wheel {
+    width: 260px; height: 260px; margin: 0 auto 30px;
+    border-radius: 50%; background: conic-gradient(
+      #ef4444 0deg 45deg, #3b82f6 45deg 90deg, #22c55e 90deg 135deg,
+      #f97316 135deg 180deg, #a855f7 180deg 225deg, #eab308 225deg 270deg,
+      #ec4899 270deg 315deg, #06b6d4 315deg 360deg
+    );
+    display: grid; place-items: center; position: relative;
+    transition: transform 4s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  .wheel-center {
+    width: 70px; height: 70px; background: #12121a; border-radius: 50%;
+    display: grid; place-items: center; font-size: 28px; z-index: 2;
+  }
+  .wheel-pointer {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    font-size: 24px; z-index: 3;
+  }
+  .upgrade-list { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .upgrade-item {
+    background: var(--card); border-radius: 16px; padding: 16px;
+    display: flex; align-items: center; gap: 14px; border: 1px solid var(--border);
+  }
+  .upgrade-icon { font-size: 36px; }
+  .upgrade-info { flex: 1; }
+  .upgrade-info h3 { font-size: 15px; margin-bottom: 4px; }
+  .upgrade-info p { font-size: 12px; color: #888; }
+  .inv-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 10px; padding: 16px;
+  }
+  .inv-item {
+    background: var(--card); border-radius: 16px; padding: 14px 8px;
+    text-align: center; border: 1px solid var(--border); position: relative;
+  }
+  .inv-item .emoji { font-size: 32px; margin-bottom: 6px; }
+  .inv-item .name { font-size: 12px; color: #ccc; }
+  .inv-item .qty {
+    position: absolute; top: 6px; right: 8px;
+    background: var(--accent); font-size: 11px; padding: 2px 6px; border-radius: 8px;
+  }
+  .inv-empty { text-align: center; padding: 40px 16px; color: #666; grid-column: 1/-1; }
+  .ref-card {
+    margin: 16px; background: var(--card); border-radius: 20px;
+    padding: 24px 16px; text-align: center; border: 1px solid var(--border);
+  }
+  .ref-link {
+    background: #12121a; border-radius: 12px; padding: 12px;
+    font-size: 13px; word-break: break-all; margin: 16px 0;
+    border: 1px dashed var(--border);
+  }
+  .ref-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px;
+  }
+  .stat { background: #12121a; border-radius: 14px; padding: 14px; }
+  .stat b { display: block; font-size: 20px; margin-bottom: 4px; }
+  .stat span { font-size: 12px; color: #888; }
+  .profile-header { text-align: center; padding: 30px 16px 20px; }
+  .profile-avatar {
+    width: 90px; height: 90px; border-radius: 50%;
+    background: linear-gradient(45deg, #6b5cff, #a78bfa);
+    margin: 0 auto 12px; display: grid; place-items: center; font-size: 40px;
+  }
+  .profile-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    padding: 0 16px 20px;
+  }
+  .p-stat {
+    background: var(--card); border-radius: 14px; padding: 14px 8px; text-align: center;
+  }
+  .p-stat b { display: block; font-size: 18px; }
+  .p-stat span { font-size: 11px; color: #888; }
+  .menu-list { padding: 0 16px; display: flex; flex-direction: column; gap: 8px; }
+  .menu-item {
+    background: var(--card); border-radius: 14px; padding: 16px;
+    display: flex; align-items: center; gap: 12px; cursor: pointer;
+  }
+  .menu-item span:last-child { margin-left: auto; color: #666; }
+  .bonus-list { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .bonus-card {
+    background: var(--card); border-radius: 16px; padding: 16px;
+    border: 1px solid var(--border);
+  }
+  .bonus-card h3 { font-size: 15px; margin-bottom: 6px; }
+  .bonus-card p { font-size: 13px; color: #aaa; margin-bottom: 12px; }
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    max-width: 430px; margin: 0 auto;
+    display: flex; justify-content: space-around;
+    padding: 10px 0 22px; background: #0f0f16;
+    border-top: 1px solid #1f1f2a; z-index: 100;
+  }
+  .nav-item {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 11px; color: #777; cursor: pointer;
+  }
+  .nav-item.active { color: var(--accent); }
+  .nav-icon { font-size: 22px; }
+  .section-title { padding: 20px 16px 10px; font-size: 20px; font-weight: 700; }
+</style>
 </head>
 <body>
-  <div id="app">
-    <!-- Header -->
-    <header class="header">
-      <button class="header-back" id="headerBack" type="button" aria-label="Назад">←</button>
-      <div class="brand-wrap"><div class="logo">Ton<span>Gift</span></div><div class="online-indicator"><i></i><span id="onlineCount">онлайн</span></div></div>
-      <div class="balance-box" id="balanceBox">
-        <span class="balance-label">GRAM</span>
-        <span class="balance-value" id="balanceValue">—</span><span class="balance-chevron">⌄</span>
+<div class="app">
+  <div class="screen active" id="boxes">
+    <div class="header">
+      <div class="logo"><div class="logo-icon">🦆</div> Duck</div>
+      <div class="balance">💎 <span class="bal">0.00</span></div>
+      <div class="user" onclick="showScreen('profile')">
+        <div class="avatar"></div>
+        <span class="uname">User</span>
       </div>
-      <button class="topup-btn" id="topupBtn" type="button">Пополнить</button>
-      <button class="avatar-btn" id="profileAvatarBtn" type="button" aria-label="Профиль">👤</button>
-    </header>
-
-    <!-- Нижняя навигация -->
-    <!-- Tabs -->
-    <main class="main">
-      <!-- Cases Tab -->
-      <section id="tab-cases" class="tab active">
-        <div class="live-feed"><div class="live-label"><i></i><span>L<br>I<br>V<br>E</span></div><div class="live-track" id="liveTrack"><span class="live-empty">Последние открытия</span></div></div>
-        <div class="cases-grid" id="casesGrid">
-          <!-- filled by JS -->
-        </div>
-      </section>
-
-      <!-- Daily banner inside cases is handled by JS -->
-
-      <!-- Upgrade Tab — RubUP / MoonUp style -->
-      <section id="tab-upgrade" class="tab">
-        <div class="games-lobby" id="gamesLobby">
-          <div class="games-lobby-title">ИГРЫ</div>
-          <button type="button" class="game-feature-card" id="openUpgradeGame" aria-label="Открыть апгрейд">
-            <div class="game-feature-art">
-              <div class="ice-shine"></div>
-              <div class="ice-bubbles"><i></i><i></i><i></i><i></i></div>
-              <div class="feature-orbit"></div>
-              <div class="feature-progress"><span>32<small>%</small></span></div>
-              <div class="feature-pointer"></div>
-            </div>
-            <div class="game-feature-copy">
-              <strong>Апгрейд</strong>
-              <span>Подарок дороже</span>
-            </div>
-            <span class="game-feature-arrow">↗</span>
-          </button>
-        </div>
-        <div class="upgrade-screen upgrade-play-screen" id="upgradePlayScreen" hidden>
-          <button type="button" class="upgrade-back-btn" id="upgradeBackBtn">← Все игры</button>
-          <div class="upgrade-top-icons">
-            <span>⚡</span>
-            <span>⚔</span>
-            <span style="margin-left:auto">ⓘ</span>
-            <span>🛡</span>
-          </div>
-          <div class="upgrade-game-heading">
-            <span class="upgrade-game-kicker">TON GAMES</span>
-            <strong>АПГРЕЙД</strong>
-            <span>Прокачай подарок и забери больше</span>
-          </div>
-          <!-- Circular TON medallion -->
-          <div class="dial-wrap">
-            <div class="dial">
-              <div class="dial-ticks" id="dialTicks"></div>
-              <div class="dial-inner">
-                <div class="dial-center">
-                  <div class="dial-ton-logo" role="img" aria-label="TON">
-                    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                      <circle cx="24" cy="24" r="24" fill="#0098EA"/>
-                      <path d="M11 14.5 24 8l13 6.5-13 25-13-25Z" fill="#fff"/>
-                      <path d="M11 14.5h26L24 22 11 14.5Z" fill="#0098EA"/>
-                      <path d="M24 22v17.5" stroke="#0098EA" stroke-width="2.2" stroke-linecap="round"/>
-                    </svg>
-                  </div>
-                  <div class="dial-label" id="dialLabel">Выберите цель</div>
-                </div>
-              </div>
-              <div class="dial-pointer" id="dialPointer"></div>
-            </div>
-            <div class="chance-text">Шанс улучшения <span id="chanceValue">0</span> %</div>
-          </div>
-
-          <!-- Stake / Target selectors -->
-          <div class="upgrade-selectors">
-            <div class="sel-card" id="stakeCard">
-              <div class="sel-title">Ваш подарок</div>
-              <div class="sel-body" id="stakeBody">
-                <div class="sel-plus">+</div>
-                <div class="sel-hint">Выбрать подарок<br>из инвентаря</div>
-              </div>
-            </div>
-            <div class="sel-arrow">→</div>
-            <div class="sel-card" id="targetCard">
-              <div class="sel-title">Хочу получить</div>
-              <div class="sel-body" id="targetBody">
-                <div class="sel-plus">+</div>
-                <div class="sel-hint">Подарок дороже<br>вашей ставки</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Multipliers -->
-          <div class="multi-row">
-            <button class="multi-btn" data-multi="1.5">×1.5</button>
-            <button class="multi-btn" data-multi="2">×2</button>
-            <button class="multi-btn active" data-multi="3">×3</button>
-            <button class="multi-btn" data-multi="4">×4</button>
-            <button class="multi-btn" data-multi="8">×8</button>
-            <button class="multi-btn gift" data-multi="gift">🎁</button>
-            <button class="multi-btn all" id="allSkinsBtn">Все →</button>
-          </div>
-
-          <div class="multi-active-row">
-            <button class="multi-toggle active" id="multiToggle">× Множитель</button>
-            <div class="balance-chip">GRAM <span id="stakeAmountDisplay">0</span></div>
-          </div>
-
-          <!-- Amount slider / input -->
-          <div class="amount-box">
-            <input type="range" id="stakeSlider" min="10" max="5000" value="100" step="10">
-            <div class="amount-hint">Добавьте скин или сумму с баланса</div>
-          </div>
-
-          <!-- Main action -->
-          <button class="upgrade-btn" id="doUpgradeBtn" disabled>
-            <span class="up-icon">↑</span>
-            <span id="upgradeBtnText">Улучшить<br><small>выберите скин</small></span>
-          </button>
-        </div>
-
-        <!-- Hidden lists for selection modals -->
-        <div id="upgradeList" class="inventory-grid" style="display:none"></div>
-        <div id="upgradeEmpty" class="empty-state" style="display:none"></div>
-        <div id="upgradeSelected" style="display:none"></div>
-      </section>
-
-      <!-- Tasks Tab -->
-      <section id="tab-tasks" class="tab">
-        <div class="section-pad">
-          <h2 class="section-title">Задания</h2>
-          <div id="tasksList" class="tasks-list"></div>
-        </div>
-      </section>
-
-      <!-- Inventory Tab -->
-      <section id="tab-inventory" class="tab">
-        <div class="inventory-hero">
-          <div><span class="inventory-kicker">МОИ ПРЕДМЕТЫ</span><h2>Инвентарь</h2><p>Управляй своими подарками</p></div>
-          <div class="inventory-total"><strong id="invCount">0</strong><span>предметов</span></div>
-        </div>
-        <div class="inventory-action-hint"><span>↗</span> Продавай подарки за GRAM или используй их в апгрейде. <b>Вывод пока недоступен.</b></div>
-        <div class="inventory-filters" id="inventoryFilters"><button class="active" data-filter="all">Все</button><button data-filter="regular">Обычные</button><button data-filter="unique">Уникальные</button><button data-filter="daily">Ежедневные</button></div>
-        <div class="inventory-grid" id="inventoryGrid">
-          <div class="empty-state">Пока пусто. Открой кейс!</div>
-        </div>
-      </section>
-
-      <!-- Profile Tab -->
-      <section id="tab-profile" class="tab">
-        <div class="profile-card"><div class="profile-avatar" id="profileAvatar">👤</div><h2 id="profileName">Профиль</h2><div class="profile-handle" id="profileHandle"></div><div class="profile-balance">Баланс <strong id="profileBalance">— GRAM</strong></div></div>
-        <div class="profile-stats"><div><strong id="profileOpens">0</strong><span>Открыто</span></div><div><strong id="profileWins">—</strong><span>Выигрыши</span></div><div><strong id="profileItems">0</strong><span>Предметы</span></div></div>
-        <h3 class="profile-section-title">История операций</h3><div id="profileHistory" class="profile-history"><div class="empty-state">История пока пуста</div></div>
-        <section class="profile-bonus-card" id="profileBonusCard">
-          <div class="profile-bonus-top"><span class="profile-bonus-kicker">БОНУС НОВИЧКА</span><span class="profile-bonus-amount">+10 GRAM</span></div>
-          <div class="profile-bonus-art" aria-hidden="true"><div class="bonus-orbit"></div><div class="bonus-gift">🎁</div><div class="bonus-coin">G</div></div>
-          <h3>Забери приветственный бонус</h3>
-          <p>Подтверди вход через Telegram и привяжи TON-кошелёк. После успешной привязки начислим 10 GRAM один раз.</p>
-          <div class="bonus-check-row"><span>Telegram</span><strong id="bonusTelegramStatus">Проверяем…</strong></div>
-          <div class="bonus-check-row"><span>TON-кошелёк</span><strong id="bonusWalletStatus">Не привязан</strong></div>
-          <button class="btn primary full profile-bonus-btn" id="profileBonusBtn">Привязать кошелёк и получить бонус</button>
-        </section>
-      </section>
-
-      <!-- Settings Tab -->
-      <section id="tab-settings" class="tab">
-        <div class="settings-section">
-          <h2 class="section-title">Настройки</h2>
-
-          <!-- Gift Button - specially highlighted -->
-          <button class="gift-card" id="giftBtn">
-            <div class="gift-glow"></div>
-            <div class="gift-content">
-              <div class="gift-icon">🎁</div>
-              <div class="gift-text">
-                <div class="gift-title">Подарок</div>
-                <div class="gift-subtitle">+10 GRAM · один раз</div>
-              </div>
-              <div class="gift-arrow">→</div>
-            </div>
-          </button>
-
-          <div class="settings-list">
-            <div class="settings-item">
-              <span>Тема</span>
-              <span class="settings-value">Чёрно-белая</span>
-            </div>
-            <div class="settings-item">
-              <span>Версия</span>
-              <span class="settings-value">1.0.0</span>
-            </div>
-            <div class="settings-item" id="userIdRow">
-              <span>Ваш ID</span>
-              <span class="settings-value mono" id="settingsUserId">—</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Admin Tab -->
-      <section id="tab-admin" class="tab">
-        <div class="admin-panel">
-          <h2>Админ-панель</h2>
-          <div class="stats-grid" id="adminStats">
-            <div class="stat-card">
-              <div class="stat-value" id="statUsers">—</div>
-              <div class="stat-label">Пользователи</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value" id="statOpens">—</div>
-              <div class="stat-label">Открытий</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value" id="statBalance">—</div>
-              <div class="stat-label">Всего GRAM</div>
-            </div>
-          </div>
-
-          <div class="admin-users"><h3>Создать кейс</h3>
-            <div class="admin-create-case">
-              <input id="newCaseId" placeholder="ID: custom_mycase" maxlength="40">
-              <input id="newCaseName" placeholder="Название кейса" maxlength="40">
-              <input id="newCaseDescription" placeholder="Описание" maxlength="100">
-              <div class="admin-case-fields"><input id="newCasePrice" type="number" min="0.01" step="0.01" placeholder="Цена GRAM"><input id="newCaseImage" placeholder="Эмодзи" value="🎁" maxlength="8"></div>
-              <div class="admin-case-gift-title">Выбери реальные подарки из каталога Telegram</div>
-              <div id="adminCaseGiftList" class="admin-case-gift-list">Загрузка каталога…</div>
-              <button class="btn primary" id="createCaseBtn">Создать кейс</button>
-            </div>
-          </div>
-          <div class="admin-users"><h3>Цены кейсов</h3><div id="adminCasePrices" class="admin-case-prices"></div></div>
-          <div class="admin-users">
-            <h3>Последние пользователи</h3>
-            <div id="adminUsersList" class="users-list"></div>
-          </div>
-
-          <div class="admin-set-balance">
-            <h3>Выдать баланс</h3>
-            <div class="form-row">
-              <input type="number" id="adminUserId" placeholder="User ID" />
-              <input type="number" id="adminBalance" placeholder="Баланс" step="0.01" />
-              <button class="btn primary" id="setBalanceBtn">Установить</button>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-    <nav class="nav bottom-nav" aria-label="Основная навигация">
-      <button class="nav-btn active" data-tab="cases" aria-label="Кейсы"><span class="bottom-nav-icon">▦</span><span>Кейсы</span></button>
-      <button class="nav-btn" data-tab="upgrade" aria-label="Игры"><span class="bottom-nav-icon">✦</span><span>Игры</span></button>
-      <button class="nav-btn" data-tab="inventory" aria-label="Инвентарь"><span class="bottom-nav-icon">▣</span><span>Инвентарь</span></button>
-      <button class="nav-btn" data-tab="profile" aria-label="Профиль"><span class="bottom-nav-icon">◉</span><span>Профиль</span></button>
-      <button class="nav-btn admin-nav-btn" data-tab="admin" id="adminTab" style="display:none" aria-label="Админ"><span class="bottom-nav-icon">⌘</span><span>Админ</span></button>
-    </nav>
-  </div>
-
-  <!-- Gift Modal -->
-  <div id="giftModal" class="modal">
-    <div class="modal-content gift-modal-content">
-      <button class="modal-close" id="closeGiftModal">×</button>
-      
-      <div class="gift-modal-header">
-        <div class="gift-modal-icon">🎁</div>
-        <h2>Эксклюзивный подарок</h2>
+    </div>
+    <div class="chars">
+      <div class="char">🐸</div><div class="char">🧪</div><div class="char">🐸</div>
+      <div class="char">🫙</div><div class="char">🐸</div>
+    </div>
+    <div class="banners">
+      <div class="banner green" onclick="showScreen('referral')">
+        <div><small>REFERRALS</small>Get 10% cashback!</div>
+        <div style="font-size:28px">🐸</div>
       </div>
-
-      <p class="gift-modal-desc">
-        Привяжи свой <strong>Telegram-аккаунт</strong> и <strong>TON-кошелёк</strong><br>
-        и получи <span class="highlight-gram">+10 GRAM</span>
-      </p>
-
-      <div class="gift-steps">
-        <div class="gift-step">
-          <div class="step-num">1</div>
-          <div class="step-text">Авторизация через Telegram (уже есть)</div>
-        </div>
-        <div class="gift-step">
-          <div class="step-num">2</div>
-          <div class="step-text">Подключи TON-кошелёк</div>
-        </div>
-        <div class="gift-step">
-          <div class="step-num">3</div>
-          <div class="step-text">Забери бонус</div>
-        </div>
+      <div class="banner blue" onclick="openChannel()">
+        <div><small>SUBSCRIBE</small>Subscribe to our channel!</div>
+        <div style="font-size:28px">🐸</div>
       </div>
-
-      <div class="wallet-status" style="margin: 16px 0 8px;">
-        <div class="status-row"><span>Telegram</span><span id="giftTelegramStatus">Проверяется…</span></div>
+    </div>
+    <div class="tabs">
+      <div class="tab active">All</div>
+      <div class="tab">Free</div>
+      <div class="tab">New</div>
+      <div class="tab">Popular</div>
+    </div>
+    <div class="cases">
+      <div class="case-card free" onclick="openFree()">
+        <div class="case-title">FREE CASE</div>
+        <div class="case-img">🎁</div>
+        <button class="btn btn-red">Open Free</button>
       </div>
-      <div id="giftWalletStatus" class="wallet-status" style="margin: 16px 0;">
-        <div class="status-row">
-          <span>Кошелёк</span>
-          <span id="giftLinkStatus">не привязан</span>
-        </div>
-        <div class="status-row" id="giftAddressRow" style="display:none">
-          <span>Адрес</span>
-          <span id="giftWalletAddress" class="mono"></span>
-        </div>
+      <div class="case-card" onclick="showScreen('marriage')">
+        <div class="case-title">Marriage Union</div>
+        <div class="case-img">💍</div>
+        <div class="case-price">8.98 💎</div>
+        <button class="btn btn-blue">Open</button>
       </div>
-
-      <div id="giftTonConnectButton"></div>
-      
-      <button id="giftClaimBtn" class="btn primary full" style="display:none; margin-top:16px">
-        ✨ Забрать +10 GRAM
-      </button>
+      <div class="case-card" onclick="openCase('egg')">
+        <div class="case-title">Mysterious Egg</div>
+        <div class="case-img">🥚</div>
+        <div class="case-price">7.50 💎</div>
+        <button class="btn btn-blue">Open</button>
+      </div>
+      <div class="case-card" onclick="openCase('spider')">
+        <div class="case-title">Spider's Lair</div>
+        <div class="case-img">🕷️</div>
+        <div class="case-price">12.00 💎</div>
+        <button class="btn btn-blue">Open</button>
+      </div>
     </div>
   </div>
 
-  <!-- Case Open Modal -->
-  <div id="caseModal" class="modal">
-    <div class="modal-content case-modal-content">
-      <button class="modal-close case-back-btn" id="closeModal">← Назад</button>
-      <div class="case-info case-info-top">
-        <div class="case-emoji" id="modalCaseEmoji" style="display:none">📦</div>
-        <div class="case-title-block">
-          <h2 id="modalCaseName">Case</h2>
-          <p id="modalCaseDesc"></p>
-        </div>
+  <div class="screen" id="marriage">
+    <div class="header">
+      <button class="back-btn" onclick="showScreen('boxes')">←</button>
+      <div class="logo" style="margin:0 auto"><div class="logo-icon">🦆</div> Duck</div>
+      <div class="balance">💎 <span class="bal">0.00</span></div>
+    </div>
+    <div class="marriage-header"><h1>Marriage Union</h1></div>
+    <div class="ring-box" id="ringBox">💍</div>
+    <div class="spin-area">
+      <button class="spin-btn" id="spinBtn" onclick="doSpin()">Spin 💎 8.98</button>
+      <button class="demo-btn" onclick="doSpin(true)">Demo Spin</button>
+      <div class="multipliers">
+        <div class="mult" data-m="1">x1</div>
+        <div class="mult active" data-m="2">x2</div>
+        <div class="mult" data-m="3">x3</div>
+        <div class="mult" data-m="4">x4</div>
+        <div class="mult" data-m="5">x5</div>
       </div>
-      <div class="case-showcase">
-        <div class="case-showcase-strip case-opening-stage">
-          <div class="case-strip-items" id="caseStripItems"></div>
-          <div class="roulette-container" id="rouletteContainer" style="display:none">
-            <div class="roulette-window">
-              <div class="roulette-track" id="rouletteTrack"></div>
-              <div class="roulette-pointer" aria-label="Стрелка указывает на приз, который выпадет"><span>ВЫПАДЕТ</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <button class="btn primary full case-done-near-roulette" id="doneCaseBtn" style="display:none">Готово</button>
-
-      <div class="case-actions">
-        <button class="btn primary case-open-main" id="openCaseBtn">Открыть за 0 GRAM</button>
-      </div>
-      <div class="case-controls">
-        <div class="case-multipliers" id="caseMultipliers" aria-label="Количество прокруток">
-          <button class="case-multiplier active" data-rounds="1">×1</button>
-          <button class="case-multiplier" data-rounds="2">×2</button>
-          <button class="case-multiplier" data-rounds="3">×3</button>
-          <button class="case-multiplier" data-rounds="4">×4</button>
-          <button class="case-multiplier" data-rounds="5">×5</button>
-        </div>
-        <div class="case-speed-row" aria-label="Скорость прокрутки">
-          <span class="case-speed-caption">ПРОКРУТКИ</span>
-          <div class="case-speed-options" id="caseSpeedOptions" hidden></div>
-          <button type="button" class="case-turbo" id="caseTurboBtn" aria-pressed="false">⚡ TURBO</button>
-        </div>
-      </div>
-      <div class="case-prizes-wrap">
-        <div class="case-prizes-heading"><span>ЧТО МОЖЕТ ВЫПАСТЬ</span></div>
-        <div id="casePrizes" class="case-prizes"></div>
-      </div>
-
-      <!-- Result -->
-      <div class="result-card case-result" id="resultCard" style="display:none">
-        <div class="result-rarity" id="resultRarity"></div>
-        <div class="result-name" id="resultName"></div>
-        <div class="result-label">Добавлено в инвентарь</div>
-        <div class="result-gift-art" id="resultGiftArt" aria-label="Выпавший подарок"></div>
-      </div>
-
-      <button class="btn secondary full" id="openAgainBtn" style="display:none">Открыть ещё</button>
     </div>
   </div>
 
-  <!-- Toast -->
-  <div id="toast" class="toast"></div>
+  <div class="screen" id="inventory">
+    <div class="header">
+      <button class="back-btn" onclick="showScreen('profile')">←</button>
+      <div class="logo" style="margin:0 auto"><div class="logo-icon">🦆</div> Duck</div>
+      <div style="width:40px"></div>
+    </div>
+    <div class="section-title">Инвентарь</div>
+    <div class="inv-grid" id="invGrid"></div>
+  </div>
 
-  <script src="app.js?v=20261219-luxury-rubup-v44"></script>
+  <div class="screen" id="wheel">
+    <div class="header">
+      <div class="logo"><div class="logo-icon">🦆</div> Duck</div>
+      <div class="balance">💎 <span class="bal">0.00</span></div>
+      <div class="user" onclick="showScreen('profile')"><div class="avatar"></div><span class="uname">User</span></div>
+    </div>
+    <div class="section-title">Lucky Wheel</div>
+    <div class="wheel-container">
+      <div class="wheel" id="wheelEl">
+        <div class="wheel-pointer">▼</div>
+        <div class="wheel-center">🦆</div>
+      </div>
+      <button class="btn btn-blue" style="max-width:260px;margin:0 auto" onclick="spinWheel()">Крутить • 5 💎</button>
+    </div>
+  </div>
+
+  <div class="screen" id="upgrade">
+    <div class="header">
+      <div class="logo"><div class="logo-icon">🦆</div> Duck</div>
+      <div class="balance">💎 <span class="bal">0.00</span></div>
+      <div class="user" onclick="showScreen('profile')"><div class="avatar"></div><span class="uname">User</span></div>
+    </div>
+    <div class="section-title">Upgrade</div>
+    <div class="upgrade-list">
+      <div class="upgrade-item">
+        <div class="upgrade-icon">🐸</div>
+        <div class="upgrade-info">
+          <h3>Pepe Common → Rare</h3>
+          <p>Шанс 45% • нужно 1 шт</p>
+        </div>
+        <button class="btn btn-blue" style="width:auto;padding:8px 14px" onclick="doUpgrade('pepe')">Upgrade</button>
+      </div>
+      <div class="upgrade-item">
+        <div class="upgrade-icon">💍</div>
+        <div class="upgrade-info">
+          <h3>Ring → Diamond Ring</h3>
+          <p>Шанс 28% • нужно 1 шт</p>
+        </div>
+        <button class="btn btn-blue" style="width:auto;padding:8px 14px" onclick="doUpgrade('ring')">Upgrade</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" id="referral">
+    <div class="header">
+      <button class="back-btn" onclick="showScreen('boxes')">←</button>
+      <div class="logo" style="margin:0 auto"><div class="logo-icon">🦆</div> Duck</div>
+      <div class="balance">💎 <span class="bal">0.00</span></div>
+    </div>
+    <div class="section-title" style="text-align:center">Реферальная система</div>
+    <div class="ref-card">
+      <div style="font-size:40px;margin-bottom:8px">🐸</div>
+      <h3>Приглашай друзей</h3>
+      <p style="color:#aaa;font-size:13px;margin-top:6px">Получай 10% с их депозитов</p>
+      <div class="ref-link" id="refLink">https://t.me/TonGiftapp_bot?start=ref123</div>
+      <button class="btn btn-green" onclick="copyRef()">Скопировать ссылку</button>
+      <div class="ref-stats">
+        <div class="stat"><b id="refCount">0</b><span>Друзей</span></div>
+        <div class="stat"><b id="refEarned">0.00</b><span>Заработано 💎</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" id="bonuses">
+    <div class="header">
+      <div class="logo"><div class="logo-icon">🦆</div> Duck</div>
+      <div class="balance">💎 <span class="bal">0.00</span></div>
+      <div class="user" onclick="showScreen('profile')"><div class="avatar"></div><span class="uname">User</span></div>
+    </div>
+    <div class="section-title">Бонусы</div>
+    <div class="bonus-list">
+      <div class="bonus-card">
+        <h3>🎁 Ежедневный бонус</h3>
+        <p>Заходи каждый день и получай награду</p>
+        <button class="btn btn-green" onclick="claimDaily()">Забрать</button>
+      </div>
+      <div class="bonus-card">
+        <h3>📅 Weekly Case</h3>
+        <p>Открывается раз в неделю</p>
+        <button class="btn btn-blue" onclick="openFree()">Открыть</button>
+      </div>
+      <div class="bonus-card">
+        <h3>🐦 Подписка на канал</h3>
+        <p>+1 бесплатный спин</p>
+        <button class="btn btn-blue" onclick="openChannel()">Подписаться</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" id="profile">
+    <div class="header">
+      <button class="back-btn" onclick="showScreen('boxes')">←</button>
+      <div class="logo" style="margin:0 auto"><div class="logo-icon">🦆</div> Duck</div>
+      <div style="width:40px"></div>
+    </div>
+    <div class="profile-header">
+      <div class="profile-avatar">🐸</div>
+      <h2 class="uname">User</h2>
+      <p style="color:#888;font-size:13px;margin-top:4px">ID: <span id="uid">—</span></p>
+    </div>
+    <div class="profile-stats">
+      <div class="p-stat"><b class="bal">0.00</b><span>Баланс</span></div>
+      <div class="p-stat"><b id="casesOpened">0</b><span>Кейсов</span></div>
+      <div class="p-stat"><b id="refCount2">0</b><span>Рефералов</span></div>
+    </div>
+    <div class="menu-list">
+      <div class="menu-item" onclick="showScreen('inventory')"><span>🎒</span> Инвентарь <span>›</span></div>
+      <div class="menu-item" onclick="showScreen('referral')"><span>👥</span> Рефералы <span>›</span></div>
+      <div class="menu-item" onclick="showScreen('bonuses')"><span>🎁</span> Бонусы <span>›</span></div>
+      <div class="menu-item"><span>📜</span> История <span>›</span></div>
+      <div class="menu-item" onclick="openSupport()"><span>💬</span> Поддержка <span>›</span></div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item active" data-screen="boxes"><div class="nav-icon">📦</div> Boxes</div>
+    <div class="nav-item" data-screen="bonuses"><div class="nav-icon">📅</div> Weekly</div>
+    <div class="nav-item" data-screen="wheel"><div class="nav-icon">🎡</div> Wheel</div>
+    <div class="nav-item" data-screen="upgrade"><div class="nav-icon">⬆️</div> Upgrade</div>
+  </div>
+</div>
+
+<div class="modal" id="resultModal">
+  <div class="modal-content">
+    <div class="modal-emoji" id="modalEmoji">💍</div>
+    <div class="modal-title" id="modalTitle">Поздравляем!</div>
+    <div class="modal-sub" id="modalSub">Вы выиграли предмет</div>
+    <button class="btn btn-blue" onclick="closeModal()">Забрать</button>
+  </div>
+</div>
+
+<script>
+  const tg = window.Telegram?.WebApp;
+  if (tg) {
+    tg.ready();
+    tg.expand();
+    try { tg.setHeaderColor('#12121a'); tg.setBackgroundColor('#0d0d12'); } catch(e){}
+  }
+
+  const defaultState = {
+    balance: 25.00,
+    inventory: {},
+    casesOpened: 0,
+    refCount: 0,
+    refEarned: 0,
+    lastDaily: null,
+    mult: 2
+  };
+
+  let state = JSON.parse(localStorage.getItem('duck_state_v2')) || defaultState;
+  function save() { localStorage.setItem('duck_state_v2', JSON.stringify(state)); }
+
+  let userName = 'User';
+  let userId = '—';
+  if (tg?.initDataUnsafe?.user) {
+    const u = tg.initDataUnsafe.user;
+    userName = u.username || u.first_name || 'User';
+    userId = u.id;
+  }
+  document.querySelectorAll('.uname').forEach(el => el.textContent = userName);
+  document.getElementById('uid').textContent = userId;
+  document.getElementById('refLink').textContent = `https://t.me/TonGiftapp_bot?start=ref${userId}`;
+
+  const ITEMS = {
+    pepe: { name: 'Pepe Common', emoji: '🐸' },
+    pepe_rare: { name: 'Pepe Rare', emoji: '🐸✨' },
+    ring: { name: 'Ring', emoji: '💍' },
+    diamond_ring: { name: 'Diamond Ring', emoji: '💎💍' },
+    potion: { name: 'Potion', emoji: '🧪' },
+    egg: { name: 'Mysterious Egg', emoji: '🥚' },
+    spider: { name: 'Spider', emoji: '🕷️' },
+  };
+
+  const CASE_DROPS = {
+    free: [{ id: 'pepe', chance: 60 }, { id: 'potion', chance: 30 }, { id: 'ring', chance: 10 }],
+    marriage: [{ id: 'ring', chance: 40 }, { id: 'pepe', chance: 30 }, { id: 'potion', chance: 20 }, { id: 'diamond_ring', chance: 10 }],
+    egg: [{ id: 'egg', chance: 50 }, { id: 'pepe', chance: 35 }, { id: 'potion', chance: 15 }],
+    spider: [{ id: 'spider', chance: 55 }, { id: 'pepe_rare', chance: 25 }, { id: 'ring', chance: 20 }]
+  };
+
+  function updateUI() {
+    document.querySelectorAll('.bal').forEach(el => el.textContent = state.balance.toFixed(2));
+    document.getElementById('casesOpened').textContent = state.casesOpened;
+    document.getElementById('refCount').textContent = state.refCount;
+    document.getElementById('refCount2').textContent = state.refCount;
+    document.getElementById('refEarned').textContent = state.refEarned.toFixed(2);
+    renderInventory();
+    save();
+  }
+
+  function renderInventory() {
+    const grid = document.getElementById('invGrid');
+    const entries = Object.entries(state.inventory).filter(([_, qty]) => qty > 0);
+    if (entries.length === 0) {
+      grid.innerHTML = `<div class="inv-empty">Инвентарь пуст</div>`;
+      return;
+    }
+    grid.innerHTML = entries.map(([id, qty]) => {
+      const item = ITEMS[id] || { name: id, emoji: '❓' };
+      return `<div class="inv-item"><div class="qty">${qty}</div><div class="emoji">${item.emoji}</div><div class="name">${item.name}</div></div>`;
+    }).join('');
+  }
+
+  function addItem(id, amount = 1) { state.inventory[id] = (state.inventory[id] || 0) + amount; }
+
+  function getRandomDrop(caseType) {
+    const drops = CASE_DROPS[caseType];
+    const roll = Math.random() * 100;
+    let sum = 0;
+    for (const d of drops) {
+      sum += d.chance;
+      if (roll <= sum) return d.id;
+    }
+    return drops[0].id;
+  }
+
+  function showReward(itemId) {
+    const item = ITEMS[itemId] || { name: 'Приз', emoji: '🎁' };
+    document.getElementById('modalEmoji').textContent = item.emoji;
+    document.getElementById('modalTitle').textContent = item.name;
+    document.getElementById('modalSub').textContent = 'Добавлено в инвентарь';
+    document.getElementById('resultModal').classList.add('active');
+  }
+
+  function closeModal() { document.getElementById('resultModal').classList.remove('active'); }
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.screen === id));
+  }
+
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => showScreen(item.dataset.screen));
+  });
+
+  document.querySelectorAll('.mult').forEach(m => {
+    m.addEventListener('click', () => {
+      document.querySelectorAll('.mult').forEach(x => x.classList.remove('active'));
+      m.classList.add('active');
+      state.mult = +m.dataset.m;
+      document.getElementById('spinBtn').textContent = `Spin 💎 ${(8.98 * state.mult).toFixed(2)}`;
+      save();
+    });
+  });
+
+  function openFree() {
+    const drop = getRandomDrop('free');
+    addItem(drop);
+    state.casesOpened++;
+    updateUI();
+    showReward(drop);
+  }
+
+  function openCase(type) {
+    const prices = { egg: 7.5, spider: 12 };
+    const price = prices[type];
+    if (state.balance < price) {
+      if (tg) tg.showAlert('Недостаточно средств'); else alert('Недостаточно средств');
+      return;
+    }
+    state.balance -= price;
+    const drop = getRandomDrop(type);
+    addItem(drop);
+    state.casesOpened++;
+    updateUI();
+    showReward(drop);
+  }
+
+  function doSpin(demo = false) {
+    const cost = 8.98 * state.mult;
+    if (!demo && state.balance < cost) {
+      if (tg) tg.showAlert('Недостаточно средств'); else alert('Недостаточно средств');
+      return;
+    }
+    const box = document.getElementById('ringBox');
+    box.classList.add('spinning');
+    setTimeout(() => {
+      box.classList.remove('spinning');
+      if (!demo) { state.balance -= cost; state.casesOpened++; }
+      const drop = getRandomDrop('marriage');
+      if (!demo) addItem(drop);
+      updateUI();
+      showReward(drop);
+    }, 1200);
+  }
+
+  function spinWheel() {
+    if (state.balance < 5) {
+      if (tg) tg.showAlert('Недостаточно средств'); else alert('Недостаточно средств');
+      return;
+    }
+    state.balance -= 5;
+    const wheel = document.getElementById('wheelEl');
+    const extra = 1800 + Math.random() * 720;
+    wheel.style.transform = `rotate(${extra}deg)`;
+    setTimeout(() => {
+      const prizes = ['pepe', 'potion', 'ring', 'pepe_rare'];
+      const drop = prizes[Math.floor(Math.random() * prizes.length)];
+      addItem(drop);
+      updateUI();
+      showReward(drop);
+    }, 4200);
+  }
+
+  function doUpgrade(type) {
+    if (type === 'pepe') {
+      if ((state.inventory.pepe || 0) < 1) { if (tg) tg.showAlert('Нужен Pepe Common'); else alert('Нужен Pepe Common'); return; }
+      state.inventory.pepe--;
+      if (Math.random() < 0.45) { addItem('pepe_rare'); if (tg) tg.showAlert('Успех! Получен Pepe Rare'); else alert('Успех!'); }
+      else { if (tg) tg.showAlert('Неудача...'); else alert('Неудача...'); }
+    }
+    if (type === 'ring') {
+      if ((state.inventory.ring || 0) < 1) { if (tg) tg.showAlert('Нужен Ring'); else alert('Нужен Ring'); return; }
+      state.inventory.ring--;
+      if (Math.random() < 0.28) { addItem('diamond_ring'); if (tg) tg.showAlert('Успех! Diamond Ring'); else alert('Успех!'); }
+      else { if (tg) tg.showAlert('Неудача...'); else alert('Неудача...'); }
+    }
+    updateUI();
+  }
+
+  function claimDaily() {
+    const today = new Date().toDateString();
+    if (state.lastDaily === today) { if (tg) tg.showAlert('Уже получено сегодня'); else alert('Уже получено'); return; }
+    state.lastDaily = today;
+    state.balance += 1.5;
+    addItem('pepe');
+    updateUI();
+    if (tg) tg.showAlert('Ежедневный бонус: +1.50 💎 и Pepe!'); else alert('+1.50 💎 и Pepe!');
+  }
+
+  function copyRef() {
+    navigator.clipboard.writeText(document.getElementById('refLink').textContent).then(() => {
+      if (tg) tg.showAlert('Ссылка скопирована!'); else alert('Скопировано');
+    });
+  }
+
+  function openChannel() {
+    if (tg) tg.openTelegramLink('https://t.me/your_channel');
+    else window.open('https://t.me/your_channel', '_blank');
+  }
+
+  function openSupport() {
+    if (tg) tg.openTelegramLink('https://t.me/your_support');
+    else window.open('https://t.me/your_support', '_blank');
+  }
+
+  updateUI();
+  document.getElementById('spinBtn').textContent = `Spin 💎 ${(8.98 * state.mult).toFixed(2)}`;
+</script>
 </body>
 </html>

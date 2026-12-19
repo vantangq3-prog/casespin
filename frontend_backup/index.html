@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TonGift</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">Ton<span>Gift</span></div>
+      <div class="balance-box" id="balanceBox">
+        <span class="balance-label">GRAM</span>
+        <span class="balance-value" id="balanceValue">—</span>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+      <button class="nav-btn active" data-tab="cases">Кейсы</button>
+      <button class="nav-btn" data-tab="upgrade">Апгрейд</button>
+      <button class="nav-btn" data-tab="tasks">Задания</button>
+      <button class="nav-btn" data-tab="inventory">Инвентарь</button>
+      <button class="nav-btn" data-tab="settings">Ещё</button>
+      <button class="nav-btn" data-tab="admin" id="adminTab" style="display:none">Admin</button>
+    </nav>
+
+    <!-- Tabs -->
+    <main class="main">
+      <!-- Cases Tab -->
+      <section id="tab-cases" class="tab active">
+        <div class="cases-grid" id="casesGrid">
+          <!-- filled by JS -->
+        </div>
+      </section>
+
+
+      <!-- Daily banner inside cases is handled by JS -->
+
+      <!-- Upgrade Tab — RubUP / MoonUp style -->
+      <section id="tab-upgrade" class="tab">
+        <div class="upgrade-screen">
+          <div class="upgrade-top-icons">
+            <span>⚡</span>
+            <span>⚔</span>
+            <span style="margin-left:auto">ⓘ</span>
+            <span>🛡</span>
+          </div>
+          <!-- Circular dial -->
+          <div class="dial-wrap">
+            <div class="dial">
+              <div class="dial-ticks" id="dialTicks"></div>
+              <div class="dial-inner">
+                <div class="dial-center">
+                  <div class="dial-plus">+</div>
+                  <div class="dial-label" id="dialLabel">Выберите цель</div>
+                </div>
+              </div>
+              <div class="dial-pointer" id="dialPointer"></div>
+            </div>
+            <div class="chance-text">Шанс улучшения <span id="chanceValue">0</span> %</div>
+          </div>
+
+          <!-- Stake / Target selectors -->
+          <div class="upgrade-selectors">
+            <div class="sel-card" id="stakeCard">
+              <div class="sel-title">Ваш скин</div>
+              <div class="sel-body" id="stakeBody">
+                <div class="sel-plus">+</div>
+                <div class="sel-hint">Выбрать<br>скины или ₽</div>
+              </div>
+            </div>
+            <div class="sel-arrow">→</div>
+            <div class="sel-card" id="targetCard">
+              <div class="sel-title">Хочу получить</div>
+              <div class="sel-body" id="targetBody">
+                <div class="sel-plus">+</div>
+                <div class="sel-hint">Выбрать<br>из всех скинов</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Multipliers -->
+          <div class="multi-row">
+            <button class="multi-btn" data-multi="1.5">×1.5</button>
+            <button class="multi-btn" data-multi="2">×2</button>
+            <button class="multi-btn active" data-multi="4">×4</button>
+            <button class="multi-btn" data-multi="8">×8</button>
+            <button class="multi-btn gift" data-multi="gift">🎁</button>
+            <button class="multi-btn all" id="allSkinsBtn">Все →</button>
+          </div>
+
+          <div class="multi-active-row">
+            <button class="multi-toggle active" id="multiToggle">× Множитель</button>
+            <div class="balance-chip">₽ <span id="stakeAmountDisplay">0</span></div>
+          </div>
+
+          <!-- Amount slider / input -->
+          <div class="amount-box">
+            <input type="range" id="stakeSlider" min="10" max="5000" value="100" step="10">
+            <div class="amount-hint">Добавьте скин или сумму с баланса</div>
+          </div>
+
+          <!-- Main action -->
+          <button class="upgrade-btn" id="doUpgradeBtn" disabled>
+            <span class="up-icon">↑</span>
+            <span id="upgradeBtnText">Улучшить<br><small>выберите скин</small></span>
+          </button>
+        </div>
+
+        <!-- Hidden lists for selection modals -->
+        <div id="upgradeList" class="inventory-grid" style="display:none"></div>
+        <div id="upgradeEmpty" class="empty-state" style="display:none"></div>
+        <div id="upgradeSelected" style="display:none"></div>
+      </section>
+
+      <!-- Tasks Tab -->
+      <section id="tab-tasks" class="tab">
+        <div class="section-pad">
+          <h2 class="section-title">Задания</h2>
+          <div id="tasksList" class="tasks-list"></div>
+        </div>
+      </section>
+
+      <!-- Inventory Tab -->
+      <section id="tab-inventory" class="tab">
+        <div class="inventory-header">
+          <h2>Инвентарь</h2>
+          <span id="invCount">0 предметов</span>
+        </div>
+        <div class="inventory-grid" id="inventoryGrid">
+          <div class="empty-state">Пока пусто. Открой кейс!</div>
+        </div>
+      </section>
+
+      <!-- Settings Tab -->
+      <section id="tab-settings" class="tab">
+        <div class="settings-section">
+          <h2 class="section-title">Настройки</h2>
+
+          <!-- Gift Button - specially highlighted -->
+          <button class="gift-card" id="giftBtn">
+            <div class="gift-glow"></div>
+            <div class="gift-content">
+              <div class="gift-icon">🎁</div>
+              <div class="gift-text">
+                <div class="gift-title">Подарок</div>
+                <div class="gift-subtitle">+10 GRAM · один раз</div>
+              </div>
+              <div class="gift-arrow">→</div>
+            </div>
+          </button>
+
+          <div class="settings-list">
+            <div class="settings-item">
+              <span>Тема</span>
+              <span class="settings-value">Чёрно-белая</span>
+            </div>
+            <div class="settings-item">
+              <span>Версия</span>
+              <span class="settings-value">1.0.0</span>
+            </div>
+            <div class="settings-item" id="userIdRow">
+              <span>Ваш ID</span>
+              <span class="settings-value mono" id="settingsUserId">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin Tab -->
+      <section id="tab-admin" class="tab">
+        <div class="admin-panel">
+          <h2>Админ-панель</h2>
+          <div class="stats-grid" id="adminStats">
+            <div class="stat-card">
+              <div class="stat-value" id="statUsers">—</div>
+              <div class="stat-label">Пользователи</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statOpens">—</div>
+              <div class="stat-label">Открытий</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statBalance">—</div>
+              <div class="stat-label">Всего GRAM</div>
+            </div>
+          </div>
+
+          <div class="admin-users">
+            <h3>Последние пользователи</h3>
+            <div id="adminUsersList" class="users-list"></div>
+          </div>
+
+          <div class="admin-set-balance">
+            <h3>Выдать баланс</h3>
+            <div class="form-row">
+              <input type="number" id="adminUserId" placeholder="User ID" />
+              <input type="number" id="adminBalance" placeholder="Баланс" step="0.01" />
+              <button class="btn primary" id="setBalanceBtn">Установить</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Gift Modal -->
+  <div id="giftModal" class="modal">
+    <div class="modal-content gift-modal-content">
+      <button class="modal-close" id="closeGiftModal">×</button>
+      
+      <div class="gift-modal-header">
+        <div class="gift-modal-icon">🎁</div>
+        <h2>Эксклюзивный подарок</h2>
+      </div>
+
+      <p class="gift-modal-desc">
+        Привяжи свой <strong>Telegram-аккаунт</strong> и <strong>TON-кошелёк</strong><br>
+        и получи <span class="highlight-gram">+10 GRAM</span>
+      </p>
+
+      <div class="gift-steps">
+        <div class="gift-step">
+          <div class="step-num">1</div>
+          <div class="step-text">Авторизация через Telegram (уже есть)</div>
+        </div>
+        <div class="gift-step">
+          <div class="step-num">2</div>
+          <div class="step-text">Подключи TON-кошелёк</div>
+        </div>
+        <div class="gift-step">
+          <div class="step-num">3</div>
+          <div class="step-text">Забери бонус</div>
+        </div>
+      </div>
+
+      <div id="giftWalletStatus" class="wallet-status" style="margin: 16px 0;">
+        <div class="status-row">
+          <span>Кошелёк</span>
+          <span id="giftLinkStatus">не привязан</span>
+        </div>
+        <div class="status-row" id="giftAddressRow" style="display:none">
+          <span>Адрес</span>
+          <span id="giftWalletAddress" class="mono"></span>
+        </div>
+      </div>
+
+      <div id="giftTonConnectButton"></div>
+      
+      <button id="giftClaimBtn" class="btn primary full" style="display:none; margin-top:16px">
+        ✨ Забрать +10 GRAM
+      </button>
+    </div>
+  </div>
+
+  <!-- Case Open Modal -->
+  <div id="caseModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal">×</button>
+      <div class="case-info">
+        <div class="case-emoji" id="modalCaseEmoji">📦</div>
+        <h2 id="modalCaseName">Case</h2>
+        <p id="modalCaseDesc"></p>
+        <div class="case-price">
+          <span id="modalCasePrice">0</span> GRAM
+        </div>
+      </div>
+
+      <!-- Roulette -->
+      <div class="roulette-container" id="rouletteContainer" style="display:none">
+        <div class="roulette-window">
+          <div class="roulette-track" id="rouletteTrack"></div>
+          <div class="roulette-pointer"></div>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="result-card" id="resultCard" style="display:none">
+        <div class="result-rarity" id="resultRarity"></div>
+        <div class="result-name" id="resultName"></div>
+        <div class="result-label">Выпало</div>
+      </div>
+
+      <button class="btn primary full" id="openCaseBtn">Открыть кейс</button>
+      <button class="btn secondary full" id="openAgainBtn" style="display:none">Открыть ещё</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
