@@ -94,14 +94,16 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 }
 .cow-sidewalk .deco{font-size:28px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.2));z-index:1}
 .cow-sidewalk .bigcow-img{
-  width:72px;height:auto;margin:auto 0;z-index:1;
-  filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));
+  width:100%;height:78px;margin:auto 0;z-index:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0;font-size:39px;line-height:1;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.22));
   animation:bob 2.5s ease-in-out infinite;
-  object-fit:contain;
-  /* crop to cow roughly - image is tall path, show middle cow area */
-  object-position:center 42%;
-  height:70px;width:90px;
-  border-radius:12px;
+}
+.cow-sidewalk .bigcow-img span{
+  margin-top:-1px;padding:2px 4px;border-radius:5px;background:#fff;
+  color:#2478e8;font-size:8px;font-weight:900;letter-spacing:-.25px;
+  white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.12);
 }
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .cow-road{position:absolute;left:21%;right:0;top:0;bottom:0}
