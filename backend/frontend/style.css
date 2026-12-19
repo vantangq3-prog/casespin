@@ -4929,3 +4929,105 @@ body {
     height:46px !important;
   }
 }
+
+
+/* Premium roulette polish: clear lanes, rarity accents, motion light and a crisp stop */
+#caseModal .case-opening-stage .roulette-lanes {
+  gap:10px !important;
+  perspective:900px;
+}
+#caseModal .case-opening-stage .roulette-lane {
+  position:relative;
+  overflow:visible !important;
+}
+#caseModal .case-opening-stage .roulette-lane .roulette-window {
+  position:relative !important;
+  isolation:isolate;
+  overflow:hidden !important;
+  border:1px solid rgba(184,151,255,.32) !important;
+  border-radius:15px !important;
+  background:linear-gradient(180deg,rgba(24,18,42,.78),rgba(12,10,23,.68)) !important;
+  box-shadow:inset 0 0 22px rgba(145,99,255,.12),0 8px 26px rgba(0,0,0,.24),0 0 16px rgba(135,91,255,.10) !important;
+}
+#caseModal .case-opening-stage .roulette-lane .roulette-window::before {
+  content:"";
+  position:absolute;
+  z-index:4;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,rgba(8,7,17,.62),transparent 13%,transparent 87%,rgba(8,7,17,.62));
+}
+#caseModal .case-opening-stage .roulette-lane .roulette-pointer {
+  z-index:6 !important;
+  top:0 !important;
+  bottom:0 !important;
+  width:3px !important;
+  background:linear-gradient(180deg,transparent 0%,#fff0bd 16%,#ffc85c 50%,#fff0bd 84%,transparent 100%) !important;
+  box-shadow:0 0 8px rgba(255,198,83,.95),0 0 22px rgba(255,174,55,.55) !important;
+}
+#caseModal .case-opening-stage .roulette-lane .roulette-pointer::before,
+#caseModal .case-opening-stage .roulette-lane .roulette-pointer::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  width:11px;
+  height:11px;
+  background:#ffdb88;
+  border:2px solid #fff0c8;
+  transform:translateX(-50%) rotate(45deg);
+  box-shadow:0 0 12px rgba(255,193,74,.85);
+}
+#caseModal .case-opening-stage .roulette-lane .roulette-pointer::before { top:3px; }
+#caseModal .case-opening-stage .roulette-lane .roulette-pointer::after { bottom:3px; }
+#caseModal .case-opening-stage .roulette-lane .roulette-item {
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--roulette-rarity,#9a68ff) 24%,transparent),transparent 62%),
+    linear-gradient(155deg,rgba(43,35,65,.98),rgba(15,13,27,.99)) !important;
+  border:1px solid color-mix(in srgb,var(--roulette-rarity,#9a68ff) 40%,rgba(255,255,255,.12)) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.08),0 5px 13px rgba(0,0,0,.18) !important;
+  transform:translateZ(0);
+}
+#caseModal .case-opening-stage .roulette-lane .roulette-item-shine {
+  position:absolute;
+  inset:-40% auto -40% -65%;
+  width:42%;
+  pointer-events:none;
+  opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.17),transparent);
+  transform:skewX(-18deg);
+}
+#caseModal .case-opening-stage .roulette-lane .roulette-item.selected,
+#caseModal .case-opening-stage .roulette-lane .roulette-item.roulette-winner.selected {
+  z-index:2;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(255,222,145,.32),transparent 65%),
+    linear-gradient(155deg,#705326 0%,#3b2b18 60%,#21190f 100%) !important;
+  border:2px solid #ffe4a0 !important;
+  box-shadow:0 0 0 1px rgba(255,222,150,.52),0 0 18px rgba(255,191,73,.58),inset 0 0 18px rgba(255,216,139,.14) !important;
+  animation:rouletteWinnerGlow 1.8s ease-in-out infinite alternate;
+}
+#caseModal .case-opening-stage .roulette-lane .roulette-item.selected .roulette-item-shine {
+  opacity:1;
+  animation:rouletteWinnerShine 1.2s ease-out .15s 1 both;
+}
+#caseModal .case-opening-stage .roulette-lane .roulette-item-rarity {
+  color:color-mix(in srgb,var(--roulette-rarity,#c9b5ff) 75%,white) !important;
+  font-weight:800 !important;
+  letter-spacing:.35px;
+}
+#caseModal .case-opening-stage.is-spinning .roulette-window {
+  box-shadow:inset 0 0 28px rgba(145,99,255,.16),0 8px 26px rgba(0,0,0,.24),0 0 22px rgba(135,91,255,.16) !important;
+}
+@keyframes rouletteWinnerGlow {
+  from { filter:brightness(1); }
+  to { filter:brightness(1.16); }
+}
+@keyframes rouletteWinnerShine {
+  from { left:-65%; }
+  to { left:135%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #caseModal .case-opening-stage .roulette-lane .roulette-item.selected { animation:none !important; }
+}
