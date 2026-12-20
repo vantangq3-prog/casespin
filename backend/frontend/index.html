@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Duck</title>
+<title>TonGift</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{--bg:#0c0e17;--card:#161b2e;--card2:#1e2540;--border:#2a3355;--accent:#5b7cfa;--accent2:#8ba3ff;--green:#2ee59d;--pink:#ff6b9d;--orange:#ffb84d;--text:#e8ecf4;--muted:#6b7a99}
@@ -256,13 +256,85 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 .cow-player.cow-3d canvas{display:block;width:100%;height:100%;overflow:visible}
 .cow-player.cow-3d.jumping{animation:cowRightHop .34s cubic-bezier(.2,.8,.2,1)}
 @media(max-width:380px){.cow-player.cow-3d{width:122px;height:94px}}
+
+/* TON GIFT — modern dimensional interface */
+:root{--bg:#090b10;--card:#141923;--card2:#1b2430;--border:rgba(207,174,112,.2);--accent:#d9b66f;--accent2:#f0d79d;--green:#55e2ad;--pink:#ed7898;--orange:#f3c477;--text:#f5f2eb;--muted:#9299a6}
+html{background:#090b10}
+body{background:radial-gradient(ellipse at 50% -18%,#263044 0%,#111722 35%,#090b10 72%);color:var(--text);font-family:Inter,Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.012em}
+.app{isolation:isolate;max-width:480px;padding-bottom:94px;perspective:1400px}
+.header{background:rgba(10,13,19,.78);backdrop-filter:blur(24px) saturate(1.35);border-bottom:1px solid rgba(226,194,130,.13);padding:14px 17px;box-shadow:0 12px 35px rgba(0,0,0,.18)}
+.logo{font-size:19px;letter-spacing:-.7px;color:#f5e9d0;background:none;-webkit-text-fill-color:initial;display:flex;align-items:center;gap:8px}
+.logo-i{width:32px;height:32px;border-radius:11px;background:linear-gradient(145deg,#f4d99e,#a77b3b 62%,#61431f);color:#17130d;font-size:13px;font-weight:950;box-shadow:inset 0 1px 0 #fff8,0 6px 20px #c79a4b33;transform:rotate(-7deg)}
+.bal-pill{background:linear-gradient(145deg,#202733,#111720);border:1px solid rgba(227,190,117,.26);box-shadow:inset 0 1px #ffffff0b,0 5px 16px #0004;color:#f1d99f;padding:7px 12px}
+.topup,.banner-btn,.c-row .bt,.open-main,.up-go,.cow-start,.cow-jump,.mb{background:linear-gradient(135deg,#f3d99e 0%,#c89b51 48%,#8d632d 100%);color:#19140d;border:1px solid #ffedc18a;box-shadow:0 7px 20px #c89b5130,inset 0 1px #fff8;font-weight:850}
+.av{background:linear-gradient(145deg,#34485c,#19232e);border:1px solid #e0bd7a66;box-shadow:0 5px 18px #0006}
+.banner{margin:16px 14px 19px;min-height:174px;padding:22px 20px;border:1px solid #e2bc7650;border-radius:24px;background:radial-gradient(ellipse at 82% 22%,#d4a65b38,transparent 42%),linear-gradient(130deg,#263345 0%,#171e29 52%,#11151d 100%);box-shadow:0 20px 50px #0005,inset 0 1px #ffffff14;overflow:hidden;transform:translateZ(0)}
+.banner:after{content:"";position:absolute;inset:1px;border-radius:23px;background:linear-gradient(120deg,#ffffff0b,transparent 35%,transparent 70%,#eac77a0b);pointer-events:none}
+.banner h2{font-size:28px;letter-spacing:-1.2px;background:linear-gradient(100deg,#fff8e9,#e7c783 72%);-webkit-background-clip:text}
+.banner p{font-size:12px;color:#c1b9a9;max-width:58%;line-height:1.5}
+.banner-e{right:12px;bottom:2px;font-size:88px;filter:drop-shadow(0 15px 20px #0008);transform:rotate(-9deg) translateZ(30px)}
+.banner-btn{padding:10px 17px;border-radius:12px}
+.sec{padding:10px 16px 12px;font-size:17px;letter-spacing:-.45px;color:#f2e8d5}
+.games-grid{gap:13px;padding:0 14px 22px}
+.g-card,.c-row,.up-card,.st,.mi,.ref-box,.settings-row,.drop,.roule-item,.mbox{position:relative;background:linear-gradient(150deg,#202936 0%,#141a23 62%,#10151d 100%);border:1px solid rgba(221,185,112,.18);box-shadow:0 12px 28px #0004,inset 0 1px #ffffff0b;transform-style:preserve-3d}
+.g-card{border-radius:20px;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s;border-color:#d6b36d38}
+.g-card:active{transform:translateY(2px) scale(.98)}
+.g-card .art{height:124px;font-size:60px;background:radial-gradient(ellipse at 50% 70%,#d6ae5b25,transparent 68%),linear-gradient(145deg,#263443,#141b25);text-shadow:0 12px 20px #0009;transform:translateZ(18px)}
+.g-card .meta{padding:12px 13px 15px}
+.g-card .name{font-size:15px;letter-spacing:-.3px}
+.cases-list{gap:11px;padding-left:14px;padding-right:14px}
+.c-row{border-radius:17px;padding:14px 13px;transition:transform .2s,border-color .2s}
+.c-row:active{transform:scale(.985)}
+.c-row .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#fff2,#fff0 65%),linear-gradient(145deg,#354151,#1a222d);font-size:29px;box-shadow:inset 0 1px #fff2,0 6px 14px #0004}
+.c-row .nm{font-size:14px;color:#f5efe2}
+.c-row .pr{color:#e4c27e;font-weight:700}
+.c-row .bt{border-radius:11px;padding:9px 13px}
+.back{background:linear-gradient(145deg,#26313e,#151c25);border:1px solid #e0bd7a44;box-shadow:0 5px 14px #0005}
+.c-title{font-size:21px;color:#f4e5c7}
+.roule-wrap{height:128px}
+.roule-item{border-radius:16px;border-color:#d8b66d40;background:linear-gradient(145deg,#283341,#141a23);box-shadow:0 9px 20px #0005,inset 0 1px #fff1}
+.sel{border-color:#e8c77d;box-shadow:0 0 22px #d5aa5c55}
+.m-btn{background:linear-gradient(145deg,#202a36,#131923);border:1px solid #d7b36a33;border-radius:11px;color:#d9d4ca;min-width:44px}
+.m-btn.on{background:linear-gradient(145deg,#f1d89c,#b98943);border-color:#f5dda0;color:#1b160d;box-shadow:0 5px 15px #c99a4b44}
+.drops{gap:9px}
+.drop{border-radius:14px;padding:12px 5px}
+.drop .p{color:#e4c27e}
+.dial{background:conic-gradient(#e9c77f 0deg,#293443 0deg);box-shadow:0 0 0 8px #ffffff06,0 18px 45px #0008,0 0 38px #d2a85a20}
+.dial-in{background:radial-gradient(circle at 35% 20%,#263343,#0c1118 75%);border:1px solid #e3c17b55;box-shadow:inset 0 8px 25px #0008}
+.up-card{border-radius:16px}
+.up-go{border-radius:14px}
+.cow-wrap{border-radius:20px 20px 0 0;border:1px solid #d9b76d2b;background:#18232e;box-shadow:0 18px 40px #0005}
+.cow-controls{background:linear-gradient(160deg,#1b2430,#10151d);border-top:1px solid #d9b76d2b}
+.cow-chip{background:#0b1119cc;border:1px solid #e0bd7a38;color:#f1dfb8}
+.cow-tabs button,.cow-bet-val,.cow-bet-btns button,.cow-diff button{background:linear-gradient(145deg,#202a36,#141b24);border:1px solid #d8b66d30;color:#d7d0c3}
+.cow-tabs button.on,.cow-diff button.on{background:linear-gradient(145deg,#e9ca86,#a97b3d);color:#1b160d;border-color:#f5dda0}
+.cow-start,.cow-jump{border-radius:14px}
+.prof-top{padding-top:27px}
+.prof-av{background:radial-gradient(circle at 32% 22%,#f2d89e,#a77b3b 60%,#45321e);border:1px solid #ffe2a0;box-shadow:0 12px 30px #c89b5133}
+.st{border-radius:15px}
+.menu .mi{border-radius:14px}
+.ref-box{border-radius:20px}
+.bot{background:rgba(12,16,23,.9);backdrop-filter:blur(24px) saturate(1.4);border-top:1px solid #d9b76d2b;box-shadow:0 -12px 35px #0005;border-radius:20px 20px 0 0;padding:9px 5px max(12px,env(safe-area-inset-bottom))}
+.ni{min-width:64px;border-radius:13px;color:#9299a6;padding:7px 12px;transition:all .2s}
+.ni.on{background:linear-gradient(145deg,#e8ca88,#a77b3b);color:#1b160d;box-shadow:0 5px 18px #c89b5140}
+.modal{backdrop-filter:blur(16px);background:#03060bd9}
+.mbox{background:linear-gradient(145deg,#26313e,#111720);border:1px solid #d9b76d55;border-radius:23px;box-shadow:0 25px 70px #000b}
+button{font-family:inherit;cursor:pointer;transition:filter .2s,transform .2s}
+button:active{filter:brightness(1.1)}
+/* subtle 3D tilt and layered light */
+.g-card:before,.c-row:before,.up-card:before,.drop:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(125deg,#ffffff0c,transparent 35%,transparent 70%,#e7c57a08);pointer-events:none}
+.g-card:hover{transform:perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-3px);box-shadow:0 20px 40px #0007,0 0 0 1px #d7b36a33}
+@media(max-width:380px){.banner{min-height:158px;padding:19px 16px}.banner-e{font-size:74px}.g-card .art{height:112px}.logo{font-size:17px}.bot{padding-left:2px;padding-right:2px}.ni{min-width:58px;padding-left:8px;padding-right:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
+<canvas id="app3dScene" aria-hidden="true"></canvas>
 <div class="app">
   <div class="screen active" id="games">
     <div class="header">
-      <div class="logo"><div class="logo-i">🦆</div> Duck</div>
+      <div class="logo"><div class="logo-i">✦</div> TonGift</div>
       <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
       <button class="topup" onclick="alertMsg('Скоро')">Пополнить</button>
       <div class="av" onclick="show('profile')">🐸</div>
@@ -282,7 +354,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 
   <div class="screen" id="cases">
     <div class="header">
-      <div class="logo"><div class="logo-i">🦆</div> Duck</div>
+      <div class="logo"><div class="logo-i">✦</div> TonGift</div>
       <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
       <button class="topup">Пополнить</button>
     </div>
@@ -299,7 +371,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
   <div class="screen" id="caseopen">
     <div class="header">
       <button class="back" onclick="show('cases')">←</button>
-      <div class="logo" style="margin:0 auto"><div class="logo-i">🦆</div> Duck</div>
+      <div class="logo" style="margin:0 auto"><div class="logo-i">✦</div> TonGift</div>
       <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
     </div>
     <div class="c-title" id="cName">Case</div>
@@ -318,7 +390,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
   <div class="screen" id="upgrade">
     <div class="header">
       <button class="back" onclick="show('games')">←</button>
-      <div class="logo" style="margin:0 auto"><div class="logo-i">🦆</div> Duck</div>
+      <div class="logo" style="margin:0 auto"><div class="logo-i">✦</div> TonGift</div>
       <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
     </div>
     <div class="up-body">
@@ -342,7 +414,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
   <div class="screen" id="cow">
     <div class="header">
       <button class="back" onclick="cowExit()">←</button>
-      <div class="logo" style="margin:0 auto"><div class="logo-i">🦆</div> Duck</div>
+      <div class="logo" style="margin:0 auto"><div class="logo-i">✦</div> TonGift</div>
       <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
     </div>
     <div class="cow-wrap" id="cowField">
@@ -390,7 +462,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 
   <div class="screen" id="tasks">
     <div class="header">
-      <div class="logo"><div class="logo-i">🦆</div> Duck</div>
+      <div class="logo"><div class="logo-i">✦</div> TonGift</div>
       <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
     </div>
     <div class="sec">Задания</div>
@@ -402,7 +474,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 
   <div class="screen" id="bonuses">
     <div class="header">
-      <div class="logo"><div class="logo-i">🦆</div> Duck</div>
+      <div class="logo"><div class="logo-i">✦</div> TonGift</div>
       <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
     </div>
     <div class="sec">Бонусы</div>
@@ -418,7 +490,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
   <div class="screen" id="profile">
     <div class="header">
       <button class="back" onclick="show('games')">←</button>
-      <div class="logo" style="margin:0 auto"><div class="logo-i">🦆</div> Duck</div>
+      <div class="logo" style="margin:0 auto"><div class="logo-i">✦</div> TonGift</div>
       <div style="width:34px"></div>
     </div>
     <div class="prof-top">
@@ -777,5 +849,41 @@ ui();
  }
 })();
 </script>
+
+<script type="module">
+(async()=>{
+ const canvas=document.getElementById('app3dScene');if(!canvas)return;
+ try{
+  const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js');
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(42,1,.1,80);camera.position.z=12;
+  scene.add(new THREE.AmbientLight(0xc9d9f0,1.35));
+  const gold=new THREE.PointLight(0xd8ae61,24,24);gold.position.set(-5,5,7);scene.add(gold);
+  const blue=new THREE.PointLight(0x7197c8,18,22);blue.position.set(5,-3,6);scene.add(blue);
+  const objects=[];
+  const materials=[
+   new THREE.MeshPhysicalMaterial({color:0xd9b66f,metalness:.78,roughness:.2,clearcoat:1,clearcoatRoughness:.12}),
+   new THREE.MeshPhysicalMaterial({color:0x8298b4,metalness:.68,roughness:.23,clearcoat:1}),
+   new THREE.MeshPhysicalMaterial({color:0x293849,metalness:.55,roughness:.24,clearcoat:1})
+  ];
+  for(let i=0;i<15;i++){
+   let geo;
+   if(i%3===0)geo=new THREE.IcosahedronGeometry(.22+(i%4)*.045,1);
+   else if(i%3===1)geo=new THREE.TorusGeometry(.2+(i%4)*.035,.045,12,32);
+   else geo=new THREE.OctahedronGeometry(.23+(i%3)*.06,0);
+   const mesh=new THREE.Mesh(geo,materials[i%3]);
+   mesh.position.set(Math.sin(i*2.37)*5.7,Math.cos(i*1.71)*8.5,-2-(i%4)*.7);
+   mesh.rotation.set(i*.7,i*.43,i*.31);scene.add(mesh);
+   objects.push({mesh,seed:i});
+  }
+  const resize=()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
+  resize();addEventListener('resize',resize,{passive:true});
+  let raf=0;const tick=()=>{raf=requestAnimationFrame(tick);const t=performance.now()*.00025;objects.forEach(({mesh,seed})=>{mesh.rotation.x+=.0015;mesh.rotation.y+=.002;mesh.position.y+=Math.sin(t*2+seed)*.0008});renderer.render(scene,camera)};tick();
+ }catch(e){canvas.style.display='none';console.warn('TonGift 3D ambience unavailable',e)}
+})();
+</script>
+
 </body>
 </html>
