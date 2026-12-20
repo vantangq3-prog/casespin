@@ -849,7 +849,7 @@ function spinUpgradeRoll(won,item){
  if(!track||!wrap)return Promise.resolve();
  const pool=[...upgradeRegular,...upgradeUnique].filter(x=>x&&upgradeName(x));
  const safe=x=>String(upgradeName(x)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
- const visual=x=>x&&x.image_url?'<img src="'+String(x.image_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="" onerror="this.replaceWith(document.createTextNode(\\'🎁\\'))">':'<span class="roll-emoji">'+upgradeEmoji(x||{})+'</span>';
+ const visual=x=>x&&x.image_url?'<img src="'+String(x.image_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="" onerror="this.replaceWith(document.createTextNode(\'🎁\'))">':'<span class="roll-emoji">'+upgradeEmoji(x||{})+'</span>';
  const winner=won?(item||target):null,center=24;
  const entries=Array.from({length:33},(_,i)=>{
   if(i===center)return winner?'<div class="up-roll-item center-win">'+visual(winner)+'<small>'+safe(winner)+'</small></div>':'<div class="up-roll-item center-lose"><span class="roll-emoji">💔</span><small>Неудача</small></div>';
