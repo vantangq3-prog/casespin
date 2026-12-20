@@ -745,6 +745,21 @@ function updChance(){
  const span=ch*3.6,start=180-span/2;
  dial.style.background='conic-gradient(from '+start+'deg,#e9c77f 0deg '+span+'deg,#293443 '+span+'deg 360deg)';
 }
+function spinUpgradeDial(won,chance){
+ const dial=document.getElementById('dial');
+ const span=Math.max(1,Math.min(342,Number(chance)||0)*3.6);
+ const end=won?-span/2:180-span/2;
+ const from=end+360*7+Math.random()*360;
+ const started=performance.now(),duration=3200;
+ return new Promise(resolve=>{
+  const tick=now=>{
+   const p=Math.min(1,(now-started)/duration),ease=1-Math.pow(1-p,4),angle=from+(end-from)*ease;
+   dial.style.background='conic-gradient(from '+angle+'deg,#e9c77f 0deg '+span+'deg,#293443 '+span+'deg 360deg)';
+   if(p<1)requestAnimationFrame(tick);else resolve();
+  };
+  requestAnimationFrame(tick);
+ });
+}
 async function doUp(){
  if(!stake||!target){alertMsg('Выбери свой предмет и цель');return}
  const btn=document.querySelector('#upgrade .up-go');if(btn.disabled)return;
@@ -752,6 +767,7 @@ async function doUp(){
  try{
   const result=await tgApi('/upgrade_gift',{inv_id:Number(stake.id),multi:uMult,target_id:String(target.id)});
   const won=!!result.win,wonTarget=result.target||target;
+  await spinUpgradeDial(won,Number(result.chance||0));
   await loadUpgradeInventory();
   const user=await tgApi('/user');S.gramBal=Number(user.balance||0);S.starsBal=Number(user.stars_balance||0);S.currency=user.preferred_currency||S.currency;ui();
   modal(won?upgradeEmoji(wonTarget):'💔',won?'Успех!':'Неудача',won?'Получен подарок: '+upgradeName(wonTarget):'Подарок потерян · шанс '+Number(result.chance||0).toFixed(1)+'%');
@@ -765,7 +781,7 @@ async function doUp(){
  finally{btn.disabled=false;btn.textContent='Улучшить'}
 }
 document.querySelectorAll('.m-btn[data-u]').forEach(b=>{
- b.onclick=()=>{document.querySelectorAll('.m-btn[data-u]').forEach(x=>x.classList.remove('on'));b.classList.add('on');uMult=+b.dataset.u;target=null;document.getElementById('targetE').textContent='+';document.getElementById('targetH').textContent='Выбрать цель';updChance()};
+ b.onclick=async()=>{document.querySelectorAll('.m-btn[data-u]').forEach(x=>x.classList.remove('on'));b.classList.add('on');uMult=+b.dataset.u;target=null;document.getElementById('targetE').textContent='+';document.getElementById('targetH').textContent='Выбрать цель';updChance();if(stake)await pickTarget();else alertMsg('Сначала выбери свой предмет')};
 });
 
 /* TON GIFT ROAD */
