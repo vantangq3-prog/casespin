@@ -640,6 +640,48 @@ button:active{filter:brightness(1.1)}
  #upPickModal .up-pick-plus{width:25px;height:25px;font-size:17px}
 }
 
+
+/* EXTRA COMPACT — both upgrade gift selection menus */
+#upPickModal{padding:5px 7px calc(5px + env(safe-area-inset-bottom))}
+#upPickModal .up-picker-box{width:min(100%,360px);max-height:min(65dvh,510px);padding:9px 9px 5px;border-radius:17px;gap:0}
+#upPickModal .up-picker-head{padding:0 1px 7px;min-height:31px}
+#upPickModal .up-picker-head b{font-size:14px;line-height:1.15}
+#upPickModal .up-picker-head small{font-size:9px;margin-top:1px}
+#upPickModal .up-picker-head button{width:27px;height:27px;border-radius:9px;font-size:14px}
+#upPickModal .up-pick-tools{gap:5px;padding-bottom:5px}
+#upPickModal .up-pick-search-row{gap:5px}
+#upPickModal #upPickSearch{height:33px;padding:0 9px;border-radius:9px;font-size:11px}
+#upPickModal #upPickReset{height:33px;padding:0 8px;border-radius:9px;font-size:9px}
+#upPickModal .up-pick-filters{gap:4px}
+#upPickModal .up-pick-filters button{padding:5px 7px;border-radius:7px;font-size:9px}
+#upPickModal .up-pick-filters .up-pick-sort{padding-left:6px;padding-right:6px}
+#upPickModal .up-pick-price-range{gap:5px}
+#upPickModal .up-pick-price-range label{padding:0 7px;border-radius:8px;font-size:9px}
+#upPickModal .up-pick-price-range input{height:30px;font-size:10px}
+#upPickModal .up-pick-count{font-size:9px;padding:0 1px 2px}
+#upPickModal .up-picker-list{gap:5px;padding:1px 0 6px}
+#upPickModal .up-picker-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#upPickModal .up-pick-grid-card{height:112px;min-height:112px;padding:5px 5px 4px;gap:1px;border-radius:11px}
+#upPickModal .up-pick-grid-card .up-pick-icon{height:57px;flex-basis:57px;font-size:29px}
+#upPickModal .up-pick-grid-card .up-pick-icon img{padding:2px}
+#upPickModal .up-pick-grid-card .up-pick-info b{font-size:10px;line-height:1.05}
+#upPickModal .up-pick-grid-card .up-pick-info small{font-size:8px;margin-top:1px}
+#upPickModal .up-pick-grid-card .up-pick-price{font-size:10px;margin-top:1px}
+#upPickModal .up-pick-plus{right:4px;top:4px;width:21px;height:21px;font-size:14px;border-width:1px}
+#upPickModal .up-pick-item:not(.up-pick-grid-card){min-height:49px;padding:6px;border-radius:9px;gap:6px}
+#upPickModal .up-pick-item:not(.up-pick-grid-card) .up-pick-icon{width:34px;height:34px;flex-basis:34px;border-radius:8px}
+#upPickModal .up-pick-item:not(.up-pick-grid-card) .up-pick-info b{font-size:10px}
+#upPickModal .up-pick-item:not(.up-pick-grid-card) .up-pick-info small{font-size:8px}
+#upPickModal .up-pick-item:not(.up-pick-grid-card) .up-pick-price{font-size:9px}
+#upPickModal .up-pick-footer{padding:6px 0 calc(env(safe-area-inset-bottom) + 1px);font-size:9px;gap:6px}
+#upPickModal .up-pick-footer button{min-width:76px;height:34px;border-radius:9px;font-size:12px}
+#upPickModal .up-pick-empty{margin:13px auto 16px;font-size:11px;line-height:1.4}
+@media(max-width:390px){
+ #upPickModal .up-picker-box{width:100%;max-height:62dvh;padding:8px 8px 4px}
+ #upPickModal .up-pick-grid-card{height:105px;min-height:105px}
+ #upPickModal .up-pick-grid-card .up-pick-icon{height:52px;flex-basis:52px}
+}
+
 </style>
 </head>
 <body>
