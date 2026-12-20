@@ -722,6 +722,19 @@ async function pickTarget(){
  const all=[...regular,...unique].map(g=>({...g,kind:g.kind||(String(g.id||'').startsWith('market:')?'unique':'regular')})).sort((a,b)=>Number(a.price_stars||a.value_stars||0)-Number(b.price_stars||b.value_stars||0));
  openUpPicker('Хочу получить','Цены Telegram и Fragment · фактический × рассчитывается по цене',all,'target');
 }
+async function autoPickUpgradeTarget(){
+ if(!stake){alertMsg('Сначала выбери свой предмет');return}
+ if(!upgradeRegular.length&&!upgradeUnique.length){
+  try{
+   const r=await fetch('/api/gift-catalog');if(!r.ok){let detail='Не удалось загрузить каталог подарков';try{const e=await r.json();detail=e.detail||detail}catch(_){}throw new Error(detail)}
+   const data=await r.json();upgradeRegular=Array.isArray(data.regular_gifts)?data.regular_gifts:[];upgradeUnique=Array.isArray(data.unique_gifts)?data.unique_gifts:[];
+  }catch(e){alertMsg(e.message);return}
+ }
+ const base=upgradePrice(stake),min=base*uMult;
+ const choices=[...upgradeRegular.filter(g=>Number(g.price_stars||g.value_stars||0)>=min&&Number(g.price_stars||g.value_stars||0)>base),...upgradeUnique.filter(g=>Number(g.price_stars||g.value_stars||0)>=min)].map(g=>({...g,kind:g.kind||(String(g.id||'').startsWith('market:')?'unique':'regular')})).sort((a,b)=>upgradePrice(a)-upgradePrice(b));
+ if(!choices.length){target=null;document.getElementById('targetE').textContent='+';document.getElementById('targetH').textContent='Нет цели ×'+uMult;updChance();alertMsg('Нет подарка с множителем ×'+uMult+' или выше');return}
+ target=choices[0];document.getElementById('targetE').textContent=upgradeEmoji(target);document.getElementById('targetH').textContent=upgradeName(target)+' · '+upgradeMoney(upgradePrice(target))+' · ×'+(upgradePrice(target)/base).toFixed(2);updChance();
+}
 function selectUpgradeItem(i){
  const it=upgradePickerItems[i];if(!it)return;
  if(upgradePickerKind==='stake'){
@@ -781,7 +794,7 @@ async function doUp(){
  finally{btn.disabled=false;btn.textContent='Улучшить'}
 }
 document.querySelectorAll('.m-btn[data-u]').forEach(b=>{
- b.onclick=async()=>{document.querySelectorAll('.m-btn[data-u]').forEach(x=>x.classList.remove('on'));b.classList.add('on');uMult=+b.dataset.u;target=null;document.getElementById('targetE').textContent='+';document.getElementById('targetH').textContent='Выбрать цель';updChance();if(stake)await pickTarget();else alertMsg('Сначала выбери свой предмет')};
+ b.onclick=async()=>{document.querySelectorAll('.m-btn[data-u]').forEach(x=>x.classList.remove('on'));b.classList.add('on');uMult=+b.dataset.u;target=null;document.getElementById('targetE').textContent='+';document.getElementById('targetH').textContent='Выбрать цель';updChance();if(stake)await autoPickUpgradeTarget();else alertMsg('Сначала выбери свой предмет')};
 });
 
 /* TON GIFT ROAD */
