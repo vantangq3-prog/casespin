@@ -591,6 +591,55 @@ button:active{filter:brightness(1.1)}
 #upPickModal .up-pick-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 calc(env(safe-area-inset-bottom) + 2px);border-top:1px solid #3a4563;color:#b2bdd8;font-size:12px;line-height:1.4}
 #upPickModal .up-pick-footer button{flex:0 0 auto;min-width:130px;height:58px;border:0;border-radius:17px;background:linear-gradient(110deg,#ffe47b,#f4c332);color:#171717;font-size:19px;font-weight:900;box-shadow:0 8px 22px #edbd3c35}
 @media(max-width:390px){#upPickModal .up-picker-box{padding-left:14px;padding-right:14px}#upPickModal .up-pick-grid-card{height:190px;min-height:190px}#upPickModal .up-pick-grid-card .up-pick-icon{height:108px;flex-basis:108px}#upPickModal .up-pick-filters button{padding:10px 11px;font-size:11px}}
+
+/* TON MINI APP — compact native-feeling upgrade picker */
+.up-picker{padding:8px 10px calc(8px + env(safe-area-inset-bottom));align-items:flex-end;background:#080d18b8;backdrop-filter:blur(8px)}
+.up-picker-box{width:100%;max-width:430px;max-height:min(76dvh,620px);padding:13px 13px 8px;border:1px solid #ffffff16;border-radius:22px 22px 18px 18px;background:var(--panel,linear-gradient(160deg,#202a40,#171f32));box-shadow:0 12px 40px #0008;gap:0}
+.up-picker-head{padding:1px 2px 10px}
+.up-picker-head b{font-size:16px;color:var(--text,#f5f7ff)}
+.up-picker-head small{font-size:10px;color:var(--muted,#9ba8c5);margin-top:2px}
+.up-picker-head button{width:31px;height:31px;border:0;border-radius:11px;background:#ffffff0d;color:#c5cee3;font-size:17px}
+.up-pick-tools{gap:7px;padding-bottom:7px}
+#upPickSearch{height:39px;border:1px solid #ffffff12;border-radius:12px;background:#ffffff09;padding:0 12px;font-size:13px;color:var(--text,#f5f7ff)}
+.up-pick-search-row{gap:7px}
+#upPickReset{height:39px;padding:0 12px;border:0;border-radius:12px;background:#ffffff0b;color:var(--muted,#aab6d0);font-size:11px;font-weight:700}
+.up-pick-filters{gap:5px}
+.up-pick-filters button{padding:7px 9px;border-radius:9px;background:#ffffff08;border:1px solid #ffffff0d;color:#aab6d0;font-size:10px}
+.up-pick-filters button.active{background:var(--accent,#3988f5);border-color:transparent;color:#fff}
+.up-pick-filters .up-pick-sort{margin-left:auto;color:#d9e5ff;border-color:#ffffff12}
+.up-pick-price-range{gap:7px}
+.up-pick-price-range label{padding:0 9px;border-radius:10px;background:#ffffff09;color:#9eabc7;font-size:10px}
+.up-pick-price-range input{height:37px;font-size:12px}
+.up-pick-count{padding:1px 2px 3px;font-size:10px;color:#8593b1}
+.up-picker-list{gap:7px;padding:2px 1px 9px;overscroll-behavior:contain}
+#upPickModal .up-picker-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#upPickModal .up-pick-grid-card{height:150px;min-height:150px;padding:8px 7px 7px;gap:3px;border:1px solid #ffffff20;border-radius:14px;background:linear-gradient(145deg,#303b56,#222c43);box-shadow:inset 0 1px #ffffff0c}
+#upPickModal .up-pick-grid-card .up-pick-icon{height:82px;flex-basis:82px;font-size:37px}
+#upPickModal .up-pick-grid-card .up-pick-icon img{padding:4px;filter:drop-shadow(0 3px 6px #0005)}
+#upPickModal .up-pick-grid-card .up-pick-info b{font-size:12px;line-height:1.15}
+#upPickModal .up-pick-grid-card .up-pick-info small{margin-top:2px;font-size:10px}
+#upPickModal .up-pick-grid-card .up-pick-price{margin-top:2px;font-size:12px}
+#upPickModal .up-pick-plus{right:6px;top:6px;width:27px;height:27px;border:1px solid #e0bd67;border-radius:50%;font-size:19px;background:#1e2940}
+#upPickModal .up-pick-item:not(.up-pick-grid-card){min-height:61px;padding:8px;border-radius:12px;gap:8px;background:#ffffff08;border:1px solid #ffffff12}
+#upPickModal .up-pick-item:not(.up-pick-grid-card) .up-pick-icon{width:42px;height:42px;flex-basis:42px;border-radius:10px}
+#upPickModal .up-pick-item:not(.up-pick-grid-card) .up-pick-info b{font-size:11px}
+#upPickModal .up-pick-item:not(.up-pick-grid-card) .up-pick-info small{font-size:9px;margin-top:2px}
+#upPickModal .up-pick-meta{gap:4px;margin-top:3px}
+#upPickModal .up-pick-tag{padding:2px 5px;font-size:8px}
+#upPickModal .up-pick-chance{font-size:9px}
+#upPickModal .up-pick-price{font-size:10px}
+#upPickModal .up-pick-empty{margin:22px auto 28px;font-size:13px}
+#upPickModal .up-pick-footer{gap:8px;padding:8px 0 calc(env(safe-area-inset-bottom) + 2px);font-size:10px}
+#upPickModal .up-pick-footer button{min-width:94px;height:42px;border-radius:12px;font-size:14px;box-shadow:none}
+@media(max-width:390px){
+ .up-picker{padding:6px 7px calc(6px + env(safe-area-inset-bottom))}
+ .up-picker-box{max-height:73dvh;padding:11px 10px 6px;border-radius:19px}
+ #upPickModal .up-pick-grid-card{height:137px;min-height:137px}
+ #upPickModal .up-pick-grid-card .up-pick-icon{height:72px;flex-basis:72px}
+ #upPickModal .up-pick-grid-card .up-pick-info b{font-size:11px}
+ #upPickModal .up-pick-plus{width:25px;height:25px;font-size:17px}
+}
+
 </style>
 </head>
 <body>
