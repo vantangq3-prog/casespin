@@ -491,7 +491,7 @@ button:active{filter:brightness(1.1)}
     </div>
     <div class="up-body">
       <div class="dial-w"><div class="dial" id="dial"><div class="dial-in"><div class="dial-c"><div class="big">+</div><div class="lbl">Выберите цель</div></div></div><div class="dial-ar">▲</div></div></div>
-      <div class="chance">Шанс улучшения <b id="chance">0</b> %</div>
+      <div class="chance">Шанс улучшения <b id="chance">0</b> % <span id="upgradeX"></span></div>
       <div class="up-sels">
         <div class="up-card" onclick="pickStake()"><div class="t">Ваш предмет</div><div class="b" id="stakeE">+</div><div class="h" id="stakeH">Выбрать</div></div>
         <div style="color:var(--muted)">→</div>
@@ -710,10 +710,15 @@ async function pickTarget(){
  if(!stake){alertMsg('Сначала выбери свой предмет');return}
  if(!upgradeRegular.length&&!upgradeUnique.length){
   try{
-   const r=await fetch('/api/cases');if(!r.ok)throw new Error('Не удалось обновить каталог подарков');
-   const data=await r.json();
-   upgradeRegular=Array.isArray(data.regular_gifts)?data.regular_gifts:[];
-   upgradeUnique=Array.isArray(data.unique_gifts)?data.unique_gifts:[];
+   let data=null;
+   for(let attempt=0;attempt<3;attempt++){
+    const r=await fetch('/api/cases');if(!r.ok)throw new Error('Не удалось обновить каталог подарков');
+    data=await r.json();
+    upgradeRegular=Array.isArray(data.regular_gifts)?data.regular_gifts:[];
+    upgradeUnique=Array.isArray(data.unique_gifts)?data.unique_gifts:[];
+    if(upgradeRegular.length||upgradeUnique.length)break;
+    if(attempt<2)await new Promise(resolve=>setTimeout(resolve,900));
+   }
   }catch(e){alertMsg(e.message);return}
  }
  const min=upgradePrice(stake)*uMult;
@@ -737,9 +742,11 @@ function selectUpgradeItem(i){
 }
 function updChance(){
  const out=document.getElementById('chance'),dial=document.getElementById('dial');
- if(!stake||!target){out.textContent='0';dial.style.background='conic-gradient(from 180deg,#263443 0deg 360deg)';return}
- const ch=Math.min(95,92*upgradePrice(stake)/upgradePrice(target));
- out.textContent=ch.toFixed(1);
+ const xLabel=document.getElementById('upgradeX');
+ if(!stake||!target){out.textContent='0';if(xLabel)xLabel.textContent='';dial.style.background='conic-gradient(from 180deg,#263443 0deg 360deg)';return}
+ const actualX=upgradePrice(target)/upgradePrice(stake);
+ const ch=Math.min(95,92/actualX);
+ out.textContent=ch.toFixed(1);if(xLabel)xLabel.textContent=' · ×'+actualX.toFixed(2);
  const span=ch*3.6,start=180-span/2;
  dial.style.background='conic-gradient(from '+start+'deg,#e9c77f 0deg '+span+'deg,#293443 '+span+'deg 360deg)';
 }
