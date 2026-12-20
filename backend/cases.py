@@ -6,6 +6,7 @@ by the API for the upgrade selector and admin case builder.
 """
 from typing import List, Dict, Any
 import random
+from currency import gram_to_stars, stars_to_gram
 
 RARITIES = {
     "common": {"name": "Обычный", "weight": 48, "color": "#8b9bb8", "value": 5},
@@ -69,10 +70,20 @@ def get_all_cases() -> List[Dict]:
     result = []
     for case in CASES.values():
         copied = {**case}
-        copied["items"] = [
-            {**item, "price_stars": GIFT_PRICES_STARS.get(item["id"])}
-            for item in case["items"]
-        ]
+        copied["price_gram"] = float(case["price"])
+        copied["price_stars"] = gram_to_stars(case["price"])
+        copied["items"] = []
+        for item in case["items"]:
+            enriched = {**item}
+            explicit_stars = GIFT_PRICES_STARS.get(item["id"])
+            if item.get("kind") == "balance":
+                enriched["value_gram"] = float(item.get("gram_amount") or 0)
+                enriched["value_stars"] = gram_to_stars(enriched["value_gram"])
+            elif explicit_stars is not None:
+                enriched["value_stars"] = int(explicit_stars)
+                enriched["value_gram"] = float(stars_to_gram(explicit_stars))
+            enriched["price_stars"] = explicit_stars
+            copied["items"].append(enriched)
         result.append(copied)
     return result
 
@@ -99,6 +110,10 @@ def open_case(case_id: str) -> Dict | None:
         "case_id": case_id,
         "case_name": case["name"],
         "price_stars": GIFT_PRICES_STARS.get(chosen["id"]),
+        "value_gram": float(chosen.get("gram_amount") or 0) if chosen.get("kind") == "balance" else (
+            float(stars_to_gram(GIFT_PRICES_STARS[chosen["id"]])) if chosen["id"] in GIFT_PRICES_STARS else None
+        ),
+        "value_stars": gram_to_stars(chosen.get("gram_amount") or 0) if chosen.get("kind") == "balance" else GIFT_PRICES_STARS.get(chosen["id"]),
         "kind": chosen.get("kind"),
         "gram_amount": chosen.get("gram_amount"),
     }
