@@ -151,6 +151,12 @@ MARKET_GIFT_NAMES = {
 
 
 _telegram_gifts_cache = {"at": 0.0, "items": []}
+_catalog_refresh_tasks = {}
+
+def schedule_catalog_refresh(name, loader):
+    task = _catalog_refresh_tasks.get(name)
+    if task is None or task.done():
+        _catalog_refresh_tasks[name] = asyncio.create_task(loader())
 
 async def get_telegram_regular_gifts():
     now = asyncio.get_running_loop().time()
@@ -413,7 +419,11 @@ async def api_cases():
         except (ValueError, TypeError, KeyError):
             continue
     await db.close()
-    regular_gifts = await get_telegram_regular_gifts()
+    # Never block the main Mini App startup on external gift catalog APIs.
+    schedule_catalog_refresh("telegram", get_telegram_regular_gifts)
+    schedule_catalog_refresh("market", get_market_unique_gifts)
+    regular_gifts = [dict(x) for x in _telegram_gifts_cache["items"]]
+    unique_gifts = [dict(x) for x in _market_gifts_cache["items"]]
     def normalize_gift_emoji(value):
         value = str(value or "").strip()
         return re.sub(r"[\ufe0e\ufe0f]", "", value.split()[0] if value else "")
@@ -439,7 +449,7 @@ async def api_cases():
         "cases": cases,
         "rarities": get_rarity_info(),
         "regular_gifts": regular_gifts,
-        "unique_gifts": await get_market_unique_gifts()
+        "unique_gifts": unique_gifts
     }
 
 @app.post("/api/open")
@@ -927,12 +937,19 @@ async def api_upgrade_gift(data: GiftUpgradeRequest):
         stake_value = float(item["price_stars"] or 0)
         if stake_value <= 0:
             raise HTTPException(400, "У этого подарка не задана цена в звёздах")
+        # Use the warmed cache here; external catalog calls must not hold an upgrade request.
+        regular_catalog = [dict(x) for x in _telegram_gifts_cache["items"]]
+        unique_catalog = [dict(x) for x in _market_gifts_cache["items"]]
+        if not regular_catalog and not unique_catalog:
+            schedule_catalog_refresh("telegram", get_telegram_regular_gifts)
+            schedule_catalog_refresh("market", get_market_unique_gifts)
+            raise HTTPException(503, "Каталог подарков загружается. Подожди несколько секунд и попробуй снова")
         candidates = []
-        for gift in await get_telegram_regular_gifts():
+        for gift in regular_catalog:
             value = float(gift["price_stars"])
             if value >= stake_value * multi and value > stake_value:
                 candidates.append({"id": gift["id"], "name": gift["name"], "rarity": "common", "rarity_name": "Подарок", "color": RARITIES["common"]["color"], "value": value, "price_stars": value, "case_id": "telegram", "kind": "regular"})
-        for gift in await get_market_unique_gifts():
+        for gift in unique_catalog:
             comparable_value = float(gift.get("price_stars") or gift.get("value_stars") or 0)
             if comparable_value < stake_value * multi:
                 continue
