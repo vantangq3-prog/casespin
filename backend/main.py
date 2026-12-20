@@ -605,23 +605,8 @@ async def api_link_wallet(data: LinkWalletRequest):
 async def api_inventory(data: InitData):
     tg_user = get_user_from_init(data.initData)
     items = await get_inventory(tg_user["id"])
-    # Resolve current Telegram sticker thumbnails for persisted case prizes.
-    try:
-        regular_gifts = await get_telegram_regular_gifts()
-        def normalize_inventory_emoji(value):
-            value = str(value or "").strip()
-            return re.sub(r"[\ufe0e\ufe0f]", "", value.split()[0] if value else "")
-        by_id = {str(g.get("id") or ""): g.get("image_file_id") for g in regular_gifts if g.get("image_file_id")}
-        by_emoji = {normalize_inventory_emoji(g.get("name")): g.get("image_file_id") for g in regular_gifts if g.get("image_file_id")}
-        for item in items:
-            item_id = str(item.get("item_id") or "")
-            file_id = by_id.get(item_id)
-            if not file_id:
-                file_id = by_emoji.get(normalize_inventory_emoji(item.get("item_name")))
-            if file_id:
-                item["image_url"] = "/api/telegram-gift-image?file_id=" + urllib.parse.quote(file_id, safe="")
-    except Exception as exc:
-        print(f"[inventory images] resolve failed: {exc}")
+    # Keep this endpoint fast: Telegram thumbnail lookup caused remote waits
+    # whenever the upgrade picker opened. The picker can use gift emoji instead.
     return {"items": items}
 
 @app.post("/api/inventory/sell")
