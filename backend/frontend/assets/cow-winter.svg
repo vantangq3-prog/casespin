@@ -46,7 +46,7 @@
 <!-- head and neck, side silhouette turned slightly toward viewer -->
 <path d="M158 77 Q164 48 188 42 Q215 35 238 55 Q253 70 250 98 Q247 124 225 137 Q205 146 184 131 Q168 118 160 104Z" fill="url(#head)" stroke="#171c26" stroke-width="4.2" stroke-linejoin="round"/>
 <!-- dark ear shapes -->
-<g stroke="#0b1018" stroke-width="3">
+<g class="ears" stroke="#0b1018" stroke-width="3">
  <path d="M174 61 Q153 40 158 24 Q178 24 190 49 Q188 61 174 61Z" fill="#171b23"/>
  <path d="M228 53 Q237 30 255 33 Q260 52 244 67 Q233 67 228 53Z" fill="#171b23"/>
  <path d="M166 42 Q170 38 181 51" fill="none" stroke="#59616d" stroke-width="2"/>
@@ -57,10 +57,10 @@
 <path d="M222 45 Q224 25 235 25 Q242 31 232 51Z" fill="url(#horn)" stroke="#57442b" stroke-width="2.4"/>
 <!-- eyes -->
 <g>
- <ellipse cx="199" cy="76" rx="8.5" ry="12" fill="#05080d" stroke="#111720" stroke-width="2"/>
- <ellipse cx="226" cy="73" rx="9" ry="12.5" fill="#05080d" stroke="#111720" stroke-width="2"/>
- <ellipse cx="202" cy="71" rx="3.1" ry="4.2" fill="#fff"/>
- <ellipse cx="229" cy="68" rx="3.4" ry="4.5" fill="#fff"/>
+ <ellipse class="eye" cx="199" cy="76" rx="8.5" ry="12" fill="#05080d" stroke="#111720" stroke-width="2"/>
+ <ellipse class="eye" cx="226" cy="73" rx="9" ry="12.5" fill="#05080d" stroke="#111720" stroke-width="2"/>
+ <ellipse class="eye-glint" cx="202" cy="71" rx="3.1" ry="4.2" fill="#fff"/>
+ <ellipse class="eye-glint" cx="229" cy="68" rx="3.4" ry="4.5" fill="#fff"/>
  <circle cx="195" cy="82" r="1.5" fill="#fff" opacity=".85"/>
  <circle cx="222" cy="80" r="1.6" fill="#fff" opacity=".85"/>
 </g>
@@ -85,8 +85,12 @@
 <!-- subtle breathing highlight -->
 <path d="M64 101 Q93 91 120 101" fill="none" stroke="#fff" stroke-width="2.4" opacity=".42" stroke-linecap="round"/>
 <style>
+ .ears{transform-box:fill-box;transform-origin:center;animation:ear-flick 4.8s ease-in-out infinite}
+ .eye,.eye-glint{transform-box:fill-box;transform-origin:center;animation:blink 5.4s ease-in-out infinite}
  .tail{transform-box:fill-box;transform-origin:100% 0;animation:tail-sway 1.8s ease-in-out infinite}
  .hat{transform-box:fill-box;transform-origin:20% 90%;animation:hat-sway 2.4s ease-in-out infinite}
+ @keyframes ear-flick{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-3deg)}96%{transform:rotate(2deg)}}
+ @keyframes blink{0%,45%,48%,100%{transform:scaleY(1)}46.5%{transform:scaleY(.08)}}
  @keyframes tail-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(7deg)}}
  @keyframes hat-sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(2deg)}}
 </style>
