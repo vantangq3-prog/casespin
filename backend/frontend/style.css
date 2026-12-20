@@ -5912,3 +5912,28 @@ button,.btn{font-family:var(--font)!important}.btn{border-radius:13px!important;
 @media(min-width:700px){#app{max-width:520px}.main{padding-left:18px!important;padding-right:18px!important}}
 @media(max-width:390px){.header{padding-left:12px!important;padding-right:12px!important}.main{padding-left:12px!important;padding-right:12px!important}.case-card{min-height:164px}.case-name{font-size:13px!important}}
 @media(prefers-reduced-motion:no-preference){.case-card,.game-feature-card,.inv-item,.upgrade-item{will-change:transform}.case-card:active,.game-feature-card:active{transform:scale(.982)}}
+
+
+/* COW GAME — vertical ice lane based on the supplied TonGift reference */
+#cow .cow-wrap{height:min(62vh,620px);min-height:440px;max-height:620px;overflow:hidden;background:#05080e;border:0;border-radius:18px;box-shadow:0 18px 48px #0008;isolation:isolate}
+#cow .cow-bg{inset:0;background:radial-gradient(ellipse at 50% 48%,#101b2c 0,#07101c 58%,#03060b 100%)}
+#cow .cow-road{position:absolute;left:13%;right:13%;top:-3%;bottom:-3%;overflow:hidden;border-left:3px solid #27c9ff;border-right:3px solid #27c9ff;background:linear-gradient(90deg,#91b9f4 0%,#dceaff 8%,#b8d0fa 22%,#d7e5ff 50%,#b8d0fa 78%,#dceaff 92%,#91b9f4 100%);box-shadow:0 0 22px #00bfff55,inset 0 0 28px #638acb55;z-index:1}
+#cow .cow-road:before,#cow .cow-road:after{content:"";position:absolute;top:0;bottom:0;width:17%;background:radial-gradient(ellipse at 48% 35%,#fff 0 30%,#d8e8ff 58%,#82a9e8 100%);background-size:100% 92px;filter:drop-shadow(0 2px 3px #416aa0);z-index:2}
+#cow .cow-road:before{left:0;border-right:2px solid #77a8ed}
+#cow .cow-road:after{right:0;border-left:2px solid #77a8ed}
+#cow .cow-road-seams{position:absolute;z-index:3;left:17%;right:17%;top:0;bottom:0;background:repeating-linear-gradient(180deg,transparent 0,transparent 155px,rgba(255,255,255,.96) 156px,rgba(255,255,255,.96) 164px,rgba(107,145,207,.38) 166px,transparent 174px);filter:drop-shadow(0 3px 3px #6689bd)}
+#cow .cow-grid{z-index:6;left:17%;right:17%;top:0;bottom:0;padding:0;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(6,1fr);gap:0;align-items:center;justify-items:center}
+#cow .cow-grid .hatch{grid-row:auto;width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:7px;flex-direction:column}
+#cow .cow-grid .hatch .lid{width:clamp(66px,19vw,88px);height:clamp(66px,19vw,88px);border:5px solid #101b2a;background:radial-gradient(circle at 38% 30%,#647b99,#354b66 58%,#1d2b3c);box-shadow:inset 0 3px 7px #ffffff45,inset 0 -7px 12px #07111f,0 6px 12px #49638c88,0 0 0 3px #a9c8f5}
+#cow .cow-grid .hatch .lid:before{width:76%;height:76%;border:4px dashed #101b2a;box-shadow:none;background:transparent}
+#cow .cow-grid .hatch .lid:after{display:none}
+#cow .cow-grid .hatch .mult-tag{font-size:11px;padding:3px 9px;background:#f4f8ff;color:#15243a;border:1px solid #fff;box-shadow:0 2px 6px #29466b55}
+#cow .cow-grid .hatch.on .lid{border-color:#35bfff;box-shadow:0 0 0 5px #35bfff66,0 0 22px #35bfffaa,inset 0 3px 7px #ffffff55}
+#cow .cow-grid .hatch.done .lid{border-color:#43d5a0;background:radial-gradient(circle at 35% 30%,#648f9a,#284b5b 65%,#142b3c)}
+#cow .cow-grid .hatch.dead .lid{border-color:#ff5969;background:radial-gradient(circle,#9d4051,#301d31)}
+#cow .cow-player.cow-mascot{width:clamp(150px,43vw,190px);height:auto;aspect-ratio:300/210;z-index:15;filter:drop-shadow(0 8px 7px #162d4d77);transition:left .34s cubic-bezier(.2,.8,.2,1),top .34s linear;overflow:visible}
+#cow .cow-player.cow-mascot svg{width:100%;height:100%;display:block;overflow:visible}
+#cow .cow-player.jumping{animation:cowRightHop .34s cubic-bezier(.2,.8,.2,1)}
+#cow .cow-hud{z-index:22;top:10px;left:10px;right:10px}
+#cow .cow-chip{background:#101d31dd;border:1px solid #7bbcff66;color:#f5f9ff}
+@media(max-width:390px){#cow .cow-wrap{min-height:410px;height:58vh}#cow .cow-road{left:10%;right:10%}#cow .cow-grid{left:13%;right:13%}}
