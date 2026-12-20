@@ -118,6 +118,42 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 .up-pick-empty{padding:24px 12px;text-align:center;color:#aab1bc;font-size:13px;line-height:1.5}
 @media(max-width:380px){#upgrade .dial{width:216px;height:216px}#upgrade .dial-in{width:158px;height:158px}#upgrade .up-card{min-height:104px;padding:13px 8px}}
 
+
+/* UPGRADE PRO ROULETTE */
+#upgrade .up-body{padding:8px 12px 22px}
+#upgrade .up-roll-wrap{height:184px;position:relative;overflow:hidden;margin:6px -12px 12px;background:linear-gradient(180deg,#101827,#0b111c 50%,#101827);border-top:1px solid #ffffff0d;border-bottom:1px solid #ffffff0d;isolation:isolate}
+#upgrade .up-roll-wrap:before,#upgrade .up-roll-wrap:after{content:"";position:absolute;z-index:3;top:0;bottom:0;width:38px;pointer-events:none}
+#upgrade .up-roll-wrap:before{left:0;background:linear-gradient(90deg,#0b111c,transparent)}
+#upgrade .up-roll-wrap:after{right:0;background:linear-gradient(270deg,#0b111c,transparent)}
+#upgrade .up-roll-track{height:100%;display:flex;align-items:center;gap:9px;padding:24px 0 20px;will-change:transform;transform:translateX(0)}
+#upgrade .up-roll-item{width:88px;height:112px;flex:0 0 88px;border-radius:14px;border:1px solid #ffffff18;background:linear-gradient(155deg,#202c3c,#111a27);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:8px 5px;color:#eaf1fb;box-shadow:0 7px 18px #0005;overflow:hidden}
+#upgrade .up-roll-item img{width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 4px 7px #0009)}
+#upgrade .up-roll-item .roll-emoji{font-size:42px;line-height:58px;height:58px}
+#upgrade .up-roll-item small{display:block;width:100%;font-size:9px;line-height:1.15;text-align:center;color:#aab8ca;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#upgrade .up-roll-item.center-win{border:1.5px solid #f4cd78;background:linear-gradient(150deg,#594a2a,#252638);box-shadow:0 0 0 2px #f4cd7830,0 0 28px #e9bd5c55}
+#upgrade .up-roll-item.center-lose{border:1.5px solid #ff7185;background:linear-gradient(150deg,#4a2632,#241923)}
+#upgrade .up-roll-marker{position:absolute;z-index:5;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,#ffe09a 16%,#ffe09a 84%,transparent);box-shadow:0 0 12px #ffd36d}
+#upgrade .up-roll-marker i{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:13px solid #ffe09a;filter:drop-shadow(0 2px 3px #000)}
+#upgrade .up-roll-caption{position:absolute;z-index:4;bottom:5px;left:0;right:0;text-align:center;font-size:8px;font-weight:900;letter-spacing:1.8px;color:#8da5c2}
+#upgrade .chance{margin:0 2px 14px;padding:10px 12px;border:1px solid #ffffff10;border-radius:13px;background:#ffffff06}
+#upgrade .chance-line{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#9eacc1}
+#upgrade .chance-line b{font-size:14px;color:#f5d58d}
+#upgrade .chance-line strong{font-size:19px;color:#fff;font-style:normal}
+#upgrade .chance-line i{font-style:normal;font-size:11px;color:#a9bad1}
+#upgrade .chance-track{height:5px;border-radius:9px;background:#293548;overflow:hidden;margin-top:8px}
+#upgrade .chance-track span{display:block;width:0;height:100%;border-radius:9px;background:linear-gradient(90deg,#d9aa55,#ffe5a0);box-shadow:0 0 10px #f2ca6c88;transition:width .25s}
+#upgrade .up-sels{gap:7px;margin-bottom:10px}
+#upgrade .up-card{min-height:82px;height:82px;padding:8px 7px;border-radius:14px;display:grid;grid-template-columns:58px minmax(0,1fr);grid-template-rows:17px 1fr;column-gap:7px;align-items:center;text-align:left}
+#upgrade .up-card .t{grid-column:1/3;grid-row:1;margin:0;font-size:9px;letter-spacing:.5px;text-transform:uppercase}
+#upgrade .up-card .b{grid-column:1;grid-row:2;width:56px;height:49px;min-height:0;font-size:30px;display:grid;place-items:center}
+#upgrade .up-card .b img{width:48px;height:48px;object-fit:contain}
+#upgrade .up-card .h{grid-column:2;grid-row:2;margin:0;min-width:0;font-size:10px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+#upgrade .up-sels>div[style]{font-size:14px}
+#upgrade .mults{gap:6px;padding:0 0 8px}
+#upgrade .m-btn{min-width:0;flex:1;height:36px;font-size:12px}
+#upgrade .up-go{padding:14px;margin-top:6px;border-radius:13px;box-shadow:0 7px 20px #426ee344}
+@media(max-width:380px){#upgrade .up-roll-wrap{height:166px}#upgrade .up-roll-item{width:78px;flex-basis:78px;height:104px}#upgrade .up-roll-item img{width:52px;height:52px}#upgrade .up-card{grid-template-columns:49px minmax(0,1fr);padding:7px 5px}#upgrade .up-card .b{width:48px}#upgrade .up-card .b img{width:44px;height:44px}}
+
 /* COW */
 .cow-wrap{
   position:relative;height:min(50vh,380px);min-height:300px;overflow:hidden;
@@ -509,8 +545,8 @@ button:active{filter:brightness(1.1)}
       <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
     </div>
     <div class="up-body">
-      <div class="dial-w"><div class="dial" id="dial"><div class="dial-in"><div class="dial-c"><div class="big">+</div><div class="lbl">Выберите цель</div></div></div><div class="dial-ar">▲</div></div></div>
-      <div class="chance">Шанс улучшения <b id="chance">0</b> % <span id="upgradeX"></span></div>
+      <div class="up-roll-wrap" id="upRollWrap"><div class="up-roll-track" id="upRollTrack"></div><div class="up-roll-marker"><i></i></div><div class="up-roll-caption" id="upRollCaption">ВЫБЕРИ ПОДАРКИ ДЛЯ СТАРТА</div></div>
+      <div class="chance"><div class="chance-line"><span>Шанс улучшения</span><b><strong id="chance">0</strong>% <i id="upgradeX"></i></b></div><div class="chance-track"><span id="chanceFill"></span></div></div>
       <div class="up-sels">
         <div class="up-card" onclick="pickStake()"><div class="t">Ваш предмет</div><div class="b" id="stakeE">+</div><div class="h" id="stakeH">Выбрать</div></div>
         <div style="color:var(--muted)">→</div>
@@ -803,32 +839,32 @@ function selectUpgradeItem(i){
  closeUpPicker();updChance();
 }
 function updChance(){
- const out=document.getElementById('chance'),dial=document.getElementById('dial');
- const xLabel=document.getElementById('upgradeX');
- if(!stake||!target){out.textContent='0';if(xLabel)xLabel.textContent='';dial.style.background='conic-gradient(from 180deg,#263443 0deg 360deg)';return}
- const actualX=upgradePrice(target)/upgradePrice(stake);
- const ch=Math.min(95,92/actualX);
- out.textContent=ch.toFixed(1);if(xLabel)xLabel.textContent=' · ×'+actualX.toFixed(2);
- const span=ch*3.6,start=180-span/2;
- dial.style.background='conic-gradient(from '+start+'deg,#e9c77f 0deg '+span+'deg,#293443 '+span+'deg 360deg)';
+ const out=document.getElementById('chance'),fill=document.getElementById('chanceFill'),xLabel=document.getElementById('upgradeX');
+ if(!stake||!target){out.textContent='0';if(fill)fill.style.width='0%';if(xLabel)xLabel.textContent='';return}
+ const actualX=upgradePrice(target)/upgradePrice(stake),ch=Math.min(95,92/actualX);
+ out.textContent=ch.toFixed(1);if(fill)fill.style.width=ch+'%';if(xLabel)xLabel.textContent='×'+actualX.toFixed(2);
 }
-function spinUpgradeDial(won,chance){
- const dial=document.getElementById('dial'),arrow=dial.querySelector('.dial-ar');
- const span=Math.max(1,Math.min(342,Number(chance)||0)*3.6);
- const start=180-span/2;
- dial.style.background='conic-gradient(from '+start+'deg,#e9c77f 0deg '+span+'deg,#293443 '+span+'deg 360deg)';
- const end=won?180:0;
- const from=end-(360*5+Math.random()*360);
- arrow.style.filter='drop-shadow(0 2px 0 #111827) drop-shadow(0 0 8px #8bdcff)';
- const started=performance.now(),duration=5600;
- return new Promise(resolve=>{
-  const tick=now=>{
-   const p=Math.min(1,(now-started)/duration),ease=1-Math.pow(1-p,4),angle=from+(end-from)*ease;
-   arrow.style.transform='translateX(-50%) rotate('+angle+'deg)';
-   if(p<1)requestAnimationFrame(tick);else{arrow.style.filter='drop-shadow(0 2px 0 #111827) drop-shadow(0 0 5px #8bdcff)';resolve()}
-  };
-  requestAnimationFrame(tick);
+function spinUpgradeRoll(won,item){
+ const track=document.getElementById('upRollTrack'),wrap=document.getElementById('upRollWrap'),caption=document.getElementById('upRollCaption');
+ if(!track||!wrap)return Promise.resolve();
+ const pool=[...upgradeRegular,...upgradeUnique].filter(x=>x&&upgradeName(x));
+ const safe=x=>String(upgradeName(x)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const visual=x=>x&&x.image_url?'<img src="'+String(x.image_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="" onerror="this.replaceWith(document.createTextNode(\\'🎁\\'))">':'<span class="roll-emoji">'+upgradeEmoji(x||{})+'</span>';
+ const winner=won?(item||target):null,center=24;
+ const entries=Array.from({length:33},(_,i)=>{
+  if(i===center)return winner?'<div class="up-roll-item center-win">'+visual(winner)+'<small>'+safe(winner)+'</small></div>':'<div class="up-roll-item center-lose"><span class="roll-emoji">💔</span><small>Неудача</small></div>';
+  const x=pool.length?pool[Math.floor(Math.random()*pool.length)]:(i%2?stake:target);
+  return '<div class="up-roll-item">'+visual(x)+'<small>'+safe(x||{name:'Подарок'})+'</small></div>';
  });
+ track.innerHTML=entries.join('');track.style.transition='none';track.style.transform='translateX(0)';
+ caption.textContent='ПРОКРУТКА · УДАЧА РЕШАЕТ';
+ const targetEl=track.children[center],distance=targetEl.offsetLeft+targetEl.offsetWidth/2-wrap.clientWidth/2;
+ void track.offsetWidth;
+ return new Promise(resolve=>requestAnimationFrame(()=>{
+  track.style.transition='transform 5.2s cubic-bezier(.08,.72,.12,1)';
+  track.style.transform='translateX(-'+Math.max(0,distance)+'px)';
+  setTimeout(()=>{caption.textContent=won?'ПОДАРОК ПОЛУЧЕН':'НЕ ПОВЕЗЛО В ЭТОТ РАЗ';resolve()},5350);
+ }));
 }
 async function doUp(){
  if(!stake||!target){alertMsg('Выбери свой предмет и цель');return}
@@ -837,7 +873,7 @@ async function doUp(){
  try{
   const result=await tgApi('/upgrade_gift',{inv_id:Number(stake.id),multi:uMult,target_id:String(target.id)});
   const won=!!result.win,wonTarget=result.target||target;
-  await spinUpgradeDial(won,Number(result.chance||0));
+  await spinUpgradeRoll(won,wonTarget);
   await loadUpgradeInventory();
   const user=await tgApi('/user');S.gramBal=Number(user.balance||0);S.starsBal=Number(user.stars_balance||0);S.currency=user.preferred_currency||S.currency;ui();
   modal(won?upgradeEmoji(wonTarget):'💔',won?'Успех!':'Неудача',won?'Получен подарок: '+upgradeName(wonTarget):'Подарок потерян · шанс '+Number(result.chance||0).toFixed(1)+'%');
