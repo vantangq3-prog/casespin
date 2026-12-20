@@ -481,7 +481,7 @@ button:active{filter:brightness(1.1)}
 #upgrade .dial-in{width:148px;height:148px;box-shadow:inset 0 8px 26px #000a,0 0 0 5px #ffffff05}
 #upgrade .dial-c .big{font-size:30px;font-weight:900;color:#f1d28f;text-shadow:0 3px 14px #d9aa5544}
 #upgrade .dial-c .lbl{font-size:10px;letter-spacing:.8px;text-transform:uppercase}
-#upgrade .dial-ar{bottom:-7px;width:auto;height:auto;border:0;font-size:12px;line-height:1;color:#fff;filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 4px #fff8)}
+#upgrade .dial-ar{bottom:-7px;width:auto;height:auto;border:0;font-size:16px;font-weight:900;line-height:1;color:#fff;filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 4px #fff8)}
 #upgrade .chance{display:flex;align-items:center;justify-content:center;gap:5px;margin:0 auto 12px;padding:7px 12px;width:max-content;max-width:100%;border-radius:30px;background:linear-gradient(100deg,#202a35,#151c25);border:1px solid #d9b66f35;box-shadow:inset 0 1px #fff1,0 5px 16px #0004;color:#b9c1cb;font-size:9px;font-weight:800;letter-spacing:.8px}
 #upgrade .chance b{font-size:20px;line-height:1;color:#f1d28f;letter-spacing:-.7px}
 #upgrade .chance i{font-style:normal;color:#e3c17b;font-weight:900}
@@ -708,7 +708,7 @@ let CASES={
  spider:{name:"Spider's Lair",price:12,items:[{e:'🕷️',n:'Spider',p:9},{e:'🐸✨',n:'Rare Pepe',p:22},{e:'💍',n:'Ring',p:15},{e:'🕸️',n:'Web',p:2}]},
  pepe:{name:'Pepe Box',price:5,items:[{e:'🐸',n:'Pepe',p:4},{e:'🐸✨',n:'Rare Pepe',p:18},{e:'🕶️',n:'Cool Pepe',p:9},{e:'🧪',n:'Potion',p:2.5}]}
 };
-let cur='marriage',spinning=false,stake=null,target=null,uMult=4;
+let cur='marriage',spinning=false,upgradeSpinning=false,stake=null,target=null,uMult=4;
 
 function ui(){
  const label=S.currency;
@@ -885,8 +885,9 @@ function spinUpgradeDial(won,chance){
  });
 }
 async function doUp(){
- if(!stake||!target){alertMsg('Выбери свой предмет и цель');return}
+ if(upgradeSpinning||!stake||!target){if(!stake||!target)alertMsg('Выбери свой предмет и цель');return}
  const btn=document.querySelector('#upgrade .up-go');if(btn.disabled)return;
+ upgradeSpinning=true;document.querySelectorAll('#upgrade .m-btn[data-u]').forEach(b=>b.disabled=true);
  btn.disabled=true;btn.textContent='Прокрутка…';
  try{
   const result=await tgApi('/upgrade_gift',{inv_id:Number(stake.id),multi:uMult,target_id:String(target.id)});
@@ -899,10 +900,10 @@ async function doUp(){
   setUpgradeCard('stake',null,'Выбрать');setUpgradeCard('target',null,'Выбрать цель');
   updChance();
  }catch(e){alertMsg(e.message);try{await loadUpgradeInventory()}catch(_){}}
- finally{btn.disabled=false;btn.textContent='Улучшить'}
+ finally{upgradeSpinning=false;document.querySelectorAll('#upgrade .m-btn[data-u]').forEach(b=>b.disabled=false);btn.disabled=false;btn.textContent='Улучшить'}
 }
 document.querySelectorAll('.m-btn[data-u]').forEach(b=>{
- b.onclick=async()=>{document.querySelectorAll('.m-btn[data-u]').forEach(x=>x.classList.remove('on'));b.classList.add('on');uMult=+b.dataset.u;target=null;setUpgradeCard('target',null,'Выбрать цель');updChance();if(stake)await autoPickUpgradeTarget();else alertMsg('Сначала выбери свой предмет')};
+ b.onclick=async()=>{if(upgradeSpinning)return;document.querySelectorAll('.m-btn[data-u]').forEach(x=>x.classList.remove('on'));b.classList.add('on');uMult=+b.dataset.u;target=null;setUpgradeCard('target',null,'Выбрать цель');updChance();if(stake)await autoPickUpgradeTarget();else alertMsg('Сначала выбери свой предмет')};
 });
 
 /* TON GIFT ROAD */
