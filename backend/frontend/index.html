@@ -638,7 +638,7 @@ const cv=document.getElementById('roadCanvas'),c=cv.getContext('2d');let w=1,h=1
 const flakes=Array.from({length:85},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,v:Math.random()*.25+.08}));
 const cars=Array.from({length:10},(_,i)=>({y:Math.random()*1.8-.5,speed:.22+Math.random()*.26,color:['#68b884','#ecaa4e','#dc6278','#6089cf'][i%4]}));
 function resizeRoad(){const r=document.getElementById('roadWorld').getBoundingClientRect();w=r.width;h=r.height;d=Math.min(devicePixelRatio||1,2);cv.width=w*d;cv.height=h*d;c.setTransform(d,0,0,d,0,0)}new ResizeObserver(resizeRoad).observe(document.getElementById('roadWorld'));
-function rect(x,y,a,b,r,col,stroke,lw=1){c.beginPath();c.roundRect(x,y,a,b,r);c.fillStyle=col;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}}
+function rect(x,y,a,b,r,col,stroke,lw=1){c.beginPath();r=Math.max(0,Math.min(r,a/2,b/2));if(typeof c.roundRect==='function'){c.roundRect(x,y,a,b,r)}else{c.moveTo(x+r,y);c.lineTo(x+a-r,y);c.quadraticCurveTo(x+a,y,x+a,y+r);c.lineTo(x+a,y+b-r);c.quadraticCurveTo(x+a,y+b,x+a-r,y+b);c.lineTo(x+r,y+b);c.quadraticCurveTo(x,y+b,x,y+b-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath()}c.fillStyle=col;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}}
 function el(x,y,a,b,col,stroke,lw=1){c.beginPath();c.ellipse(x,y,a,b,0,0,Math.PI*2);c.fillStyle=col;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}}
 function gr(y,hh,a,b){let g=c.createLinearGradient(0,y,0,y+hh);g.addColorStop(0,a);g.addColorStop(1,b);return g}
 function txt(t,x,y,size,color){c.font='900 '+size+'px Arial';c.textAlign='center';c.textBaseline='middle';c.fillStyle=color;c.fillText(t,x,y)}
