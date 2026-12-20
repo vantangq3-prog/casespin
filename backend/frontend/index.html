@@ -733,6 +733,24 @@ button:active{filter:brightness(1.1)}
  #upgrade .up-sels .up-card .b img{width:64px!important;height:64px!important}
  #upgrade .up-sels .up-card .t{font-size:9px!important}
 }
+
+/* FIX: compact upgrade cards and picker; keep the pointer distinct from the chance sector */
+#upgrade .dial{background-color:#35465e}
+#upgrade .dial-ar{
+  border:0!important;
+  color:#fff!important;
+  text-shadow:0 2px 3px #000,0 0 5px #fff8;
+}
+#upgrade .up-card{height:96px!important;min-height:96px!important;padding:6px 7px 5px!important;grid-template-rows:16px 1fr!important}
+#upgrade .up-card .up-card-edit{display:none!important}
+#upgrade .up-card .b{height:66px!important}
+#upgrade .up-card .b img{width:62px!important;height:62px!important}
+#upgrade .up-card .h{grid-column:2!important;grid-row:2!important}
+#upPickModal .up-pick-footer{display:none!important}
+#upPickModal .up-picker-box{max-height:min(66dvh,520px)!important;padding-bottom:7px!important}
+#upPickModal .up-picker-list{padding-bottom:7px!important}
+#upgrade .dial[style*="conic-gradient"]{background-color:#35465e}
+
 </style>
 </head>
 <body>
