@@ -680,7 +680,7 @@ async function loadUpgradeInventory(){
  return upgradeInventory;
 }
 function upgradeName(it){return String(it.item_name||it.name||'Подарок')}
-function upgradeEmoji(it){const n=upgradeName(it);return (n.match(/^\\S+/)||['🎁'])[0]}
+function upgradeEmoji(it){const n=upgradeName(it);return /\\p{Extended_Pictographic}/u.test(n)?(n.match(/^\\S+/)||['🎁'])[0]:'🎁'}
 function upgradePrice(it){return Number(it.price_stars||it.value_stars||it.value||0)}
 function upgradeMoney(v){return S.currency==='STARS'?Math.round(v)+' ⭐':(Number(v)/33).toFixed(2)+' GRAM'}
 function openUpPicker(title,sub,items,kind){
