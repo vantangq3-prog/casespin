@@ -711,7 +711,7 @@ async function tgApi(path, body) {
 function currentCasePrice(c){return S.currency==='STARS'?Number(c.price_stars||0):Number(c.price_gram||c.price||0)}
 function currentMoney(n){return S.currency==='STARS'?Math.round(n)+' ⭐':Number(n).toFixed(2)+' GRAM'}
 function ui(){
- S.bal=S.currency==='STARS'?S.starsBal:S.gramBal;
+ S.bal=S.currency==='STARS'?Number(S.gramBal||0)*33:Number(S.gramBal||0);
  document.querySelectorAll('.bal').forEach(e=>e.textContent=S.currency==='STARS'?String(Math.round(S.bal)):Number(S.bal).toFixed(2));
  document.querySelectorAll('.road-balance span').forEach(e=>e.textContent=S.currency==='STARS'?'⭐':'G');
  if(typeof refresh==='function')refresh();
