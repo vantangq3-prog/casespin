@@ -710,15 +710,10 @@ async function pickTarget(){
  if(!stake){alertMsg('Сначала выбери свой предмет');return}
  if(!upgradeRegular.length&&!upgradeUnique.length){
   try{
-   let data=null;
-   for(let attempt=0;attempt<3;attempt++){
-    const r=await fetch('/api/cases');if(!r.ok)throw new Error('Не удалось обновить каталог подарков');
-    data=await r.json();
-    upgradeRegular=Array.isArray(data.regular_gifts)?data.regular_gifts:[];
-    upgradeUnique=Array.isArray(data.unique_gifts)?data.unique_gifts:[];
-    if(upgradeRegular.length||upgradeUnique.length)break;
-    if(attempt<2)await new Promise(resolve=>setTimeout(resolve,900));
-   }
+   const r=await fetch('/api/gift-catalog');if(!r.ok){let detail='Не удалось загрузить каталог подарков';try{const e=await r.json();detail=e.detail||detail}catch(_){}throw new Error(detail)}
+   const data=await r.json();
+   upgradeRegular=Array.isArray(data.regular_gifts)?data.regular_gifts:[];
+   upgradeUnique=Array.isArray(data.unique_gifts)?data.unique_gifts:[];
   }catch(e){alertMsg(e.message);return}
  }
  const min=upgradePrice(stake)*uMult;
