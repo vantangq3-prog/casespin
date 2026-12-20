@@ -762,8 +762,8 @@ function spinUpgradeDial(won,chance){
  const start=180-span/2;
  dial.style.background='conic-gradient(from '+start+'deg,#e9c77f 0deg '+span+'deg,#293443 '+span+'deg 360deg)';
  const end=won?180:0;
- const from=360*7+Math.random()*360;
- const started=performance.now(),duration=3200;
+ const from=360*4+Math.random()*360;
+ const started=performance.now(),duration=5200;
  return new Promise(resolve=>{
   const tick=now=>{
    const p=Math.min(1,(now-started)/duration),ease=1-Math.pow(1-p,4),angle=from+(end-from)*ease;
