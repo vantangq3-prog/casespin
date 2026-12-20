@@ -5937,3 +5937,5 @@ button,.btn{font-family:var(--font)!important}.btn{border-radius:13px!important;
 #cow .cow-hud{z-index:22;top:10px;left:10px;right:10px}
 #cow .cow-chip{background:#101d31dd;border:1px solid #7bbcff66;color:#f5f9ff}
 @media(max-width:390px){#cow .cow-wrap{min-height:410px;height:58vh}#cow .cow-road{left:10%;right:10%}#cow .cow-grid{left:13%;right:13%}}
+
+#cow .cow-player.cow-mascot{width:clamp(124px,35vw,150px)}
