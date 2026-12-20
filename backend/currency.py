@@ -6,7 +6,7 @@ a different rate. This rate is for display/value conversion; it does not
 create a Stars wallet top-up or authorize a Stars-denominated purchase.
 """
 import os
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
 try:
     _rate = Decimal(os.getenv("STARS_PER_GRAM", "33.0"))
@@ -25,3 +25,22 @@ CURRENCY_RULES = {
     "STARS": {"code": "STARS", "decimals": 0, "minimum_bet": 1},
 }
 SUPPORTED_CURRENCIES = frozenset(CURRENCY_RULES)
+
+def gram_to_stars(value):
+    """Convert a GRAM catalogue value to a whole-Star display price.
+
+    This is catalogue/display conversion only, not a Telegram invoice amount
+    and not permission to debit the Stars wallet.
+    """
+    amount = Decimal(str(value))
+    if amount < 0:
+        raise ValueError("Currency amount cannot be negative")
+    return int((amount * STARS_PER_GRAM_DECIMAL).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+
+
+def stars_to_gram(value):
+    """Convert an explicit Stars catalogue value to a GRAM display value."""
+    amount = Decimal(str(value))
+    if amount < 0:
+        raise ValueError("Currency amount cannot be negative")
+    return (amount / STARS_PER_GRAM_DECIMAL).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
