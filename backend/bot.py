@@ -87,6 +87,7 @@ async def cb_balance(callback: types.CallbackQuery):
     text = (
         f"<b>Твой баланс</b>\n\n"
         f"GRAM: <b>{user['balance']:.2f}</b>\n"
+        f"Telegram Stars: <b>{int(user.get('stars_balance') or 0)}</b>\n"
         f"Кошелёк: {'✅ привязан' if user['wallet_linked'] else '❌ не привязан'}\n"
     )
     await callback.message.answer(text, parse_mode=ParseMode.HTML)
