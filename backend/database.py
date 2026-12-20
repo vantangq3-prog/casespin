@@ -81,18 +81,6 @@ async def init_db():
             created_at TEXT DEFAULT CURRENT_TIMESTAMP
         );
 
-        CREATE TABLE IF NOT EXISTS stars_payments (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            user_id INTEGER NOT NULL,
-            invoice_payload TEXT NOT NULL UNIQUE,
-            amount INTEGER NOT NULL CHECK (amount > 0),
-            currency TEXT NOT NULL DEFAULT 'XTR' CHECK (currency = 'XTR'),
-            status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','paid','failed')),
-            telegram_payment_charge_id TEXT UNIQUE,
-            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
-            paid_at TEXT,
-            FOREIGN KEY (user_id) REFERENCES users(user_id)
-        );
     """)
     # Additive currency migration: existing balances and transaction rows remain GRAM.
     async with db.execute("PRAGMA table_info(users)") as cursor:
