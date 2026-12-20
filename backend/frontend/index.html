@@ -63,6 +63,42 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 .up-card .t{font-size:10px;color:var(--muted);margin-bottom:4px}.up-card .b{font-size:24px}.up-card .h{font-size:10px;color:var(--muted);margin-top:3px}
 .up-go{width:100%;background:linear-gradient(135deg,#5b7cfa,#8ba3ff);border:none;color:#fff;padding:14px;border-radius:14px;font-weight:800;font-size:14px;margin-top:8px}
 
+/* UPGRADE — larger controls, top pointer and lower gold chance arc */
+.up-body{padding:12px 14px 26px}
+#upgrade .dial-w{margin:12px 0 16px}
+#upgrade .dial{width:232px;height:232px;transition:background .65s ease;box-shadow:0 0 0 9px #ffffff08,0 20px 48px #0009,0 0 42px #d2a85a30}
+#upgrade .dial-in{width:170px;height:170px}
+#upgrade .dial-c .big{font-size:32px}
+#upgrade .dial-c .lbl{font-size:12px}
+#upgrade .dial-ar{top:-3px;bottom:auto;font-size:23px;color:#f4d58e;text-shadow:0 2px 10px #e4b85c99}
+#upgrade .chance{font-size:14px;margin-bottom:18px}
+#upgrade .chance b{font-size:19px}
+#upgrade .up-sels{gap:10px;margin-bottom:16px}
+#upgrade .up-card{min-height:112px;padding:16px 10px;border-radius:18px}
+#upgrade .up-card .t{font-size:11px}
+#upgrade .up-card .b{font-size:31px;min-height:38px}
+#upgrade .up-card .h{font-size:11px;line-height:1.35}
+#upgrade .mults{gap:8px;padding-bottom:12px}
+#upgrade .m-btn{min-width:52px;height:42px;font-size:14px}
+#upgrade .up-go{padding:17px;font-size:16px;margin-top:12px}
+.up-picker{position:fixed;inset:0;z-index:250;background:#03060bdc;backdrop-filter:blur(14px);display:none;align-items:flex-end;justify-content:center;padding:14px}
+.up-picker.on{display:flex}
+.up-picker-box{width:100%;max-width:460px;max-height:min(76vh,680px);display:flex;flex-direction:column;background:linear-gradient(150deg,#26313e,#101720);border:1px solid #d9b76d66;border-radius:24px;padding:16px;box-shadow:0 24px 70px #000b}
+.up-picker-head{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 14px}
+.up-picker-head b{display:block;font-size:18px;color:#f6e8c9}
+.up-picker-head small{display:block;color:#aab1bc;font-size:12px;margin-top:4px}
+.up-picker-head button{width:34px;height:34px;border-radius:50%;border:1px solid #d9b76d44;background:#202a36;color:#f5e5c4;font-size:16px}
+.up-picker-list{overflow:auto;display:flex;flex-direction:column;gap:8px;padding:2px 2px 8px}
+.up-pick-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px;border:1px solid #d9b76d2c;border-radius:15px;background:linear-gradient(145deg,#202a36,#131a23);color:#f4eee2}
+.up-pick-item:active{transform:scale(.985)}
+.up-pick-icon{width:48px;height:48px;flex:0 0 48px;border-radius:13px;display:grid;place-items:center;background:#ffffff0b;font-size:27px;overflow:hidden}
+.up-pick-icon img{width:100%;height:100%;object-fit:cover}
+.up-pick-info{min-width:0;flex:1}
+.up-pick-info b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up-pick-info small{display:block;color:#b9a77f;font-size:11px;margin-top:4px}
+.up-pick-empty{padding:24px 12px;text-align:center;color:#aab1bc;font-size:13px;line-height:1.5}
+@media(max-width:380px){#upgrade .dial{width:216px;height:216px}#upgrade .dial-in{width:158px;height:158px}#upgrade .up-card{min-height:104px;padding:13px 8px}}
+
 /* COW */
 .cow-wrap{
   position:relative;height:min(50vh,380px);min-height:300px;overflow:hidden;
@@ -471,6 +507,13 @@ button:active{filter:brightness(1.1)}
     </div>
   </div>
 
+  <div class="up-picker" id="upPickModal" onclick="if(event.target===this)closeUpPicker()">
+    <div class="up-picker-box">
+      <div class="up-picker-head"><div><b id="upPickTitle">Выбери предмет</b><small id="upPickSub">Твои подарки</small></div><button type="button" onclick="closeUpPicker()">✕</button></div>
+      <div class="up-picker-list" id="upPickList"></div>
+    </div>
+  </div>
+
   <div class="screen" id="cow">
     <div class="road-head"><button class="back" onclick="cowExit()">←</button><div class="road-logo">TON<span>GIFT</span> ROAD</div><div class="road-balance"><span>G</span><b class="bal">0.00</b></div></div>
     <div class="road-world" id="roadWorld"><canvas id="roadCanvas"></canvas><canvas id="cowCanvas" aria-hidden="true"></canvas>
@@ -630,13 +673,88 @@ function spin(){
  setTimeout(()=>{spinning=false;const won=c.items[winIdx%c.items.length];S.inv[won.n]=(S.inv[won.n]||0)+1;ui();modal(won.e,won.n,`${won.p} ${S.currency}`)},4200);
 }
 
+let upgradeInventory=[],upgradeRegular=[],upgradeUnique=[],upgradePickerItems=[],upgradePickerKind='stake';
+async function loadUpgradeInventory(){
+ const d=await tgApi('/inventory');
+ upgradeInventory=Array.isArray(d.items)?d.items:[];
+ return upgradeInventory;
+}
+function upgradeName(it){return String(it.item_name||it.name||'Подарок')}
+function upgradeEmoji(it){const n=upgradeName(it);return (n.match(/^\\S+/)||['🎁'])[0]}
+function upgradePrice(it){return Number(it.price_stars||it.value_stars||it.value||0)}
+function upgradeMoney(v){return S.currency==='STARS'?Math.round(v)+' ⭐':(Number(v)/33).toFixed(2)+' GRAM'}
+function openUpPicker(title,sub,items,kind){
+ upgradePickerItems=items;upgradePickerKind=kind;
+ document.getElementById('upPickTitle').textContent=title;
+ document.getElementById('upPickSub').textContent=sub;
+ const host=document.getElementById('upPickList');
+ if(!items.length){host.innerHTML='<div class="up-pick-empty">'+(kind==='stake'?'В инвентаре пока нет подарков. Открой кейс, чтобы получить предмет.':'Для выбранного подарка и множителя нет доступных целей.')+'</div>'}
+ else host.innerHTML=items.map((it,i)=>{
+  const nm=upgradeName(it).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const img=it.image_url?'<img src="'+String(it.image_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="">':upgradeEmoji(it);
+  const price=upgradePrice(it);
+  const subline=kind==='stake'?'В инвентаре · '+(price?upgradeMoney(price):'цена не указана'):(price?upgradeMoney(price):'');
+  return '<button type="button" class="up-pick-item" onclick="selectUpgradeItem('+i+')"><span class="up-pick-icon">'+img+'</span><span class="up-pick-info"><b>'+nm+'</b><small>'+subline+'</small></span><span>›</span></button>';
+ }).join('');
+ document.getElementById('upPickModal').classList.add('on');
+}
+function closeUpPicker(){document.getElementById('upPickModal').classList.remove('on')}
+async function pickStake(){
+ try{await loadUpgradeInventory()}catch(e){alertMsg(e.message);return}
+ const usable=upgradeInventory.filter(it=>upgradePrice(it)>0);
+ openUpPicker('Ваш предмет','Выбери подарок из инвентаря',usable,'stake');
+}
+function pickTarget(){
+ if(!stake){alertMsg('Сначала выбери свой предмет');return}
+ const min=upgradePrice(stake)*uMult;
+ const regular=upgradeRegular.filter(g=>Number(g.price_stars||g.value_stars||0)>=min&&Number(g.price_stars||g.value_stars||0)>upgradePrice(stake));
+ const unique=upgradeUnique.filter(g=>Number(g.price_stars||g.value_stars||0)>=min);
+ const all=[...regular,...unique].sort((a,b)=>Number(a.price_stars||a.value_stars||0)-Number(b.price_stars||b.value_stars||0));
+ openUpPicker('Хочу получить','Подарки, подходящие под ×'+uMult,all,'target');
+}
+function selectUpgradeItem(i){
+ const it=upgradePickerItems[i];if(!it)return;
+ if(upgradePickerKind==='stake'){
+  stake=it;document.getElementById('stakeE').textContent=upgradeEmoji(it);
+  document.getElementById('stakeH').textContent=upgradeName(it)+' · '+upgradeMoney(upgradePrice(it));
+  target=null;document.getElementById('targetE').textContent='+';
+  document.getElementById('targetH').textContent='Выбрать цель';
+ }else{
+  target=it;document.getElementById('targetE').textContent=upgradeEmoji(it);
+  document.getElementById('targetH').textContent=upgradeName(it)+' · '+upgradeMoney(upgradePrice(it));
+ }
+ closeUpPicker();updChance();
+}
+function updChance(){
+ const out=document.getElementById('chance'),dial=document.getElementById('dial');
+ if(!stake||!target){out.textContent='0';dial.style.background='conic-gradient(from 180deg,#263443 0deg 360deg)';return}
+ const ch=Math.min(95,92*upgradePrice(stake)/upgradePrice(target));
+ out.textContent=ch.toFixed(1);
+ const span=ch*3.6,start=180-span/2;
+ dial.style.background='conic-gradient(from '+start+'deg,#e9c77f 0deg '+span+'deg,#293443 '+span+'deg 360deg)';
+}
+async function doUp(){
+ if(!stake||!target){alertMsg('Выбери свой предмет и цель');return}
+ const btn=document.querySelector('#upgrade .up-go');if(btn.disabled)return;
+ btn.disabled=true;btn.textContent='Прокрутка…';
+ try{
+  const result=await tgApi('/upgrade_gift',{inv_id:Number(stake.id),multi:uMult,target_id:String(target.id)});
+  const won=!!result.win,wonTarget=result.target||target;
+  await loadUpgradeInventory();
+  const user=await tgApi('/user');S.gramBal=Number(user.balance||0);S.starsBal=Number(user.stars_balance||0);S.currency=user.preferred_currency||S.currency;ui();
+  modal(won?upgradeEmoji(wonTarget):'💔',won?'Успех!':'Неудача',won?'Получен подарок: '+upgradeName(wonTarget):'Подарок потерян · шанс '+Number(result.chance||0).toFixed(1)+'%');
+  stake=target=null;
+  document.getElementById('stakeE').textContent='+';
+  document.getElementById('targetE').textContent='+';
+  document.getElementById('stakeH').textContent='Выбрать';
+  document.getElementById('targetH').textContent='Выбрать цель';
+  updChance();
+ }catch(e){alertMsg(e.message);try{await loadUpgradeInventory()}catch(_){}}
+ finally{btn.disabled=false;btn.textContent='Улучшить'}
+}
 document.querySelectorAll('.m-btn[data-u]').forEach(b=>{
- b.onclick=()=>{document.querySelectorAll('.m-btn[data-u]').forEach(x=>x.classList.remove('on'));b.classList.add('on');uMult=+b.dataset.u;updChance()};
+ b.onclick=()=>{document.querySelectorAll('.m-btn[data-u]').forEach(x=>x.classList.remove('on'));b.classList.add('on');uMult=+b.dataset.u;target=null;document.getElementById('targetE').textContent='+';document.getElementById('targetH').textContent='Выбрать цель';updChance()};
 });
-function pickStake(){const o=[{e:'🐸',n:'Pepe · 3'},{e:'🎁',n:'Box · 1'},{e:'💍',n:'Ring · 8'},{e:'💎',n:'5 GRAM'}];stake=o[Math.floor(Math.random()*o.length)];document.getElementById('stakeE').textContent=stake.e;document.getElementById('stakeH').textContent=stake.n;updChance()}
-function pickTarget(){const o=[{e:'👑',n:'Crown · 40'},{e:'💎💍',n:'Dia · 80'},{e:'🐸✨',n:'Rare · 22'},{e:'🏆',n:'Trophy · 30'}];target=o[Math.floor(Math.random()*o.length)];document.getElementById('targetE').textContent=target.e;document.getElementById('targetH').textContent=target.n;updChance()}
-function updChance(){if(!stake||!target){document.getElementById('chance').textContent='0';return}const ch=Math.min(82,Math.round(95/uMult+Math.random()*12));document.getElementById('chance').textContent=ch;document.getElementById('dial').style.background=`conic-gradient(var(--accent) ${ch*3.6}deg, var(--card2) ${ch*3.6}deg)`}
-function doUp(){if(!stake||!target){alertMsg('Выберите предмет и цель');return}const ch=+document.getElementById('chance').textContent;if(Math.random()*100<ch)modal(target.e,'Успех!',target.n);else modal('💔','Неудача','Предмет потерян');stake=target=null;document.getElementById('stakeE').textContent='+';document.getElementById('targetE').textContent='+';document.getElementById('stakeH').textContent='Выбрать';document.getElementById('targetH').textContent='Выбрать';document.getElementById('chance').textContent='0';document.getElementById('dial').style.background='conic-gradient(var(--accent) 0deg, var(--card2) 0deg)'}
 
 /* TON GIFT ROAD */
 const rates=[[1.05,1.11,1.18,1.26,1.35,1.45,1.56,1.69,1.84,2.01],[1.12,1.27,1.45,1.66,1.91,2.21,2.58,3.02,3.55,4.22],[1.24,1.57,2.01,2.59,3.37,4.41,5.82,7.74,10.4,14.2],[1.45,2.22,3.47,5.52,8.97,14.9,25.3,44.2,79.4,147]],diff=[.34,.48,.64,.82];
@@ -767,7 +885,7 @@ async function initTonGift(){
   const user=await tgApi('/user');
   S.gramBal=Number(user.balance||0);S.starsBal=Number(user.stars_balance||0);S.currency=user.preferred_currency||'GRAM';
   const r=await fetch('/api/cases');if(!r.ok)throw new Error('Не удалось загрузить кейсы');
-  const data=await r.json();CASES=Object.fromEntries((data.cases||[]).map(c=>[c.id,c]));
+  const data=await r.json();CASES=Object.fromEntries((data.cases||[]).map(c=>[c.id,c]));upgradeRegular=Array.isArray(data.regular_gifts)?data.regular_gifts:[];upgradeUnique=Array.isArray(data.unique_gifts)?data.unique_gifts:[];
   try{const profile=await tgApi('/profile');S.opens=Number(profile.opens||0)}catch(_e){}
   ui();
  }catch(e){console.warn(e);alertMsg(e.message)}
