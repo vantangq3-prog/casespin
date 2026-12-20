@@ -24,6 +24,7 @@ from database import (
     remove_inventory_item, get_db, get_referral_count
 )
 from cases import get_all_cases, get_case, open_case, get_rarity_info, RARITIES
+from currency import STARS_PER_GRAM, CURRENCY_RULES, SUPPORTED_CURRENCIES
 from bot import start_bot, ADMIN_IDS, BOT_TOKEN
 import random
 
@@ -40,6 +41,10 @@ app.add_middleware(
 # === Models ===
 
 class InitData(BaseModel):
+    initData: str
+
+class CurrencyPreferenceRequest(BaseModel):
+    currency: str
     initData: str
 
 class OpenCaseRequest(BaseModel):
@@ -104,8 +109,7 @@ TASKS = [
 RARITY_ORDER = ["common", "uncommon", "rare", "epic", "legendary"]
 
 MARKET_GIFTS_URL = "https://atlannn.github.io/telegram-gifts-floor-price/api/v1/latest.json"
-# Fixed project conversion: 1 GRAM = 33 Telegram Stars.
-STARS_PER_GRAM = 33.0
+# Conversion and minimum-stake rules live in currency.py.
 _market_gifts_cache = {"at": 0.0, "items": []}
 MARKET_GIFT_NAMES = {
 "algorithmcup":"Algorithm Cup","artisanbrick":"Artisan Brick","astralshard":"Astral Shard","bdaycandle":"Birthday Candle",
@@ -323,11 +327,41 @@ async def api_get_user(data: InitData):
         "username": user["username"],
         "first_name": user["first_name"],
         "balance": user["balance"],
+        "stars_balance": int(user.get("stars_balance") or 0),
+        "preferred_currency": user.get("preferred_currency") or "GRAM",
         "wallet_address": user["wallet_address"],
         "wallet_linked": bool(user["wallet_linked"]),
         "bonus_claimed": bool(user["bonus_claimed"]),
         "is_admin": bool(user["is_admin"]) or is_admin,
     }
+
+@app.get("/api/currency-config")
+async def api_currency_config():
+    """Read-only currency metadata; no balance conversion occurs here."""
+    return {
+        "currencies": CURRENCY_RULES,
+        "stars_per_gram": STARS_PER_GRAM,
+        "rate_is_display_only": True,
+    }
+
+@app.post("/api/currency-preference")
+async def api_currency_preference(data: CurrencyPreferenceRequest):
+    tg_user = get_user_from_init(data.initData)
+    currency = str(data.currency or "").strip().upper()
+    if currency not in SUPPORTED_CURRENCIES:
+        raise HTTPException(400, "Неизвестная валюта")
+    db = await get_db()
+    try:
+        cur = await db.execute(
+            "UPDATE users SET preferred_currency=?, updated_at=CURRENT_TIMESTAMP WHERE user_id=?",
+            (currency, tg_user["id"]),
+        )
+        if cur.rowcount != 1:
+            raise HTTPException(404, "Пользователь не найден")
+        await db.commit()
+        return {"success": True, "preferred_currency": currency}
+    finally:
+        await db.close()
 
 @app.get("/api/cases")
 async def api_cases():
@@ -974,7 +1008,7 @@ async def api_profile(data: InitData):
     photo_url = tg_user.get("photo_url")
     if not isinstance(photo_url, str) or not photo_url.startswith("https://"):
         photo_url = None
-    return {"user": {"username": user.get("username"), "first_name": user.get("first_name"), "balance": user.get("balance", 0), "photo_url": photo_url}, "opens": opens_count, "items": items_count, "wins": wins_count, "history": history}
+    return {"user": {"username": user.get("username"), "first_name": user.get("first_name"), "balance": user.get("balance", 0), "stars_balance": int(user.get("stars_balance") or 0), "preferred_currency": user.get("preferred_currency") or "GRAM", "photo_url": photo_url}, "opens": opens_count, "items": items_count, "wins": wins_count, "history": history}
 
 @app.post("/api/live")
 async def api_live(data: InitData):
