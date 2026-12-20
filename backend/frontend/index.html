@@ -478,7 +478,7 @@ button:active{filter:brightness(1.1)}
     <div class="road-panel">
       <div class="road-tabs"><button class="on" id="roadGifts">♟ Подарки</button><button id="roadSkins">✦ Скины</button><button class="road-auto" id="roadAuto">Авто <i class="road-switch" id="roadAutoSwitch"></i></button></div>
       <div class="road-bet"><span class="road-coin">G</span><input type="text" id="roadAmount" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Сумма ставки" value="0.1"><button onclick="roadBet(.5)">½</button><button onclick="roadBet(2)">2×</button><button onclick="roadBet('max')">МАКС</button></div>
-      <div class="road-levels"><button data-roadlevel="0">Лёгкая</button><button data-roadlevel="1">Средняя</button><button data-roadlevel="2">Тяжёлая</button><button class="active" data-roadlevel="3">Хардкор</button></div>
+      <div class="road-levels"><button data-roadlevel="0" title="Машины едут медленно">Лёгкая · медленно</button><button data-roadlevel="1" title="Машины едут умеренно">Средняя · умеренно</button><button data-roadlevel="2" title="Машины едут быстро">Тяжёлая · быстро</button><button class="active" data-roadlevel="3" title="Машины едут очень быстро">Хардкор · очень быстро</button></div>
       <div class="road-actions"><button class="road-take" id="roadTake" type="button" disabled>Забрать 0.00 G</button><button class="road-start" id="roadStart" type="button">Начать игру</button></div>
     </div>
   </div>
@@ -714,6 +714,7 @@ function ui(){
  S.bal=S.currency==='STARS'?S.starsBal:S.gramBal;
  document.querySelectorAll('.bal').forEach(e=>e.textContent=S.currency==='STARS'?String(Math.round(S.bal)):Number(S.bal).toFixed(2));
  document.querySelectorAll('.road-balance span').forEach(e=>e.textContent=S.currency==='STARS'?'⭐':'G');
+ if(typeof refresh==='function')refresh();
  document.querySelectorAll('.curIcon').forEach(e=>e.textContent=S.currency==='STARS'?'⭐':'GRAM');
  document.getElementById('curLabel').textContent=S.currency==='STARS'?'Stars':'GRAM';
  document.getElementById('curToggle').classList.toggle('on',S.currency==='STARS');
@@ -725,7 +726,7 @@ function ui(){
 }
 async function toggleCur(){
  const next=S.currency==='GRAM'?'STARS':'GRAM';
- try{await tgApi('/currency-preference',{currency:next});S.currency=next;ui();if(cur&&CASES[cur])openCase(cur)}
+ try{await tgApi('/currency-preference',{currency:next});S.currency=next;ui()}
  catch(e){alertMsg(e.message)}
 }
 function prizeView(it){
