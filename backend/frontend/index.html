@@ -707,7 +707,8 @@ function currentCasePrice(c){return S.currency==='STARS'?Number(c.price_stars||0
 function currentMoney(n){return S.currency==='STARS'?Math.round(n)+' ⭐':Number(n).toFixed(2)+' GRAM'}
 function ui(){
  S.bal=S.currency==='STARS'?S.starsBal:S.gramBal;
- document.querySelectorAll('.bal').forEach(e=>e.textContent=currentMoney(S.bal));
+ document.querySelectorAll('.bal').forEach(e=>e.textContent=S.currency==='STARS'?String(Math.round(S.bal)):Number(S.bal).toFixed(2));
+ document.querySelectorAll('.road-balance span').forEach(e=>e.textContent=S.currency==='STARS'?'⭐':'G');
  document.querySelectorAll('.curIcon').forEach(e=>e.textContent=S.currency==='STARS'?'⭐':'GRAM');
  document.getElementById('curLabel').textContent=S.currency==='STARS'?'Stars':'GRAM';
  document.getElementById('curToggle').classList.toggle('on',S.currency==='STARS');
@@ -756,6 +757,7 @@ async function initTonGift(){
   S.gramBal=Number(user.balance||0);S.starsBal=Number(user.stars_balance||0);S.currency=user.preferred_currency||'GRAM';
   const r=await fetch('/api/cases');if(!r.ok)throw new Error('Не удалось загрузить кейсы');
   const data=await r.json();CASES=Object.fromEntries((data.cases||[]).map(c=>[c.id,c]));
+  try{const profile=await tgApi('/profile');S.opens=Number(profile.opens||0)}catch(_e){}
   ui();
  }catch(e){console.warn(e);alertMsg(e.message)}
 }
