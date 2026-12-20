@@ -70,7 +70,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 #upgrade .dial-in{width:170px;height:170px}
 #upgrade .dial-c .big{font-size:32px}
 #upgrade .dial-c .lbl{font-size:12px}
-#upgrade .dial-ar{top:-3px;bottom:auto;font-size:23px;color:#f4d58e;text-shadow:0 2px 10px #e4b85c99;transform-origin:50% 119px;will-change:transform}
+#upgrade .dial-ar{position:absolute;top:-12px;left:50%;bottom:auto;width:0;height:0;font-size:0;line-height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:27px solid #f8fbff;filter:drop-shadow(0 2px 0 #111827) drop-shadow(0 0 5px #8bdcff);transform:translateX(-50%);transform-origin:50% 128px;will-change:transform;z-index:5}#upgrade .dial-ar::after{content:'';position:absolute;left:-7px;top:-26px;border-left:7px solid transparent;border-right:7px solid transparent;border-top:16px solid #55c8ff;filter:drop-shadow(0 1px 1px #172033)}#upgrade .dial{position:relative;isolation:isolate}#upgrade .dial::after{content:'';position:absolute;inset:5px;border-radius:50%;border:1px solid #ffffff24;pointer-events:none}#upgrade .dial-ar{transition:filter .2s ease}
 #upgrade .chance{font-size:14px;margin-bottom:18px}
 #upgrade .chance b{font-size:19px}
 #upgrade .up-sels{gap:10px;margin-bottom:16px}
@@ -681,7 +681,7 @@ async function loadUpgradeInventory(){
 }
 function upgradeName(it){return String(it.item_name||it.name||'Подарок')}
 function upgradeEmoji(it){const n=upgradeName(it);return /\p{Extended_Pictographic}/u.test(n)?(n.match(/^\S+/)||['🎁'])[0]:'🎁'}
- function upgradeVisual(it){if(it&&it.image_url){const src=String(it.image_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');return '<img src="'+src+'" alt="">'}return upgradeEmoji(it)}
+ function upgradeVisual(it){if(it&&it.image_url){const src=String(it.image_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');return '<img src="'+src+'" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode(\'💎\'))">'}return upgradeEmoji(it)}
  function setUpgradeCard(which,it,empty){const e=document.getElementById(which+'E'),h=document.getElementById(which+'H');e.innerHTML=it?upgradeVisual(it):'+';h.textContent=it?upgradeName(it)+' · '+upgradeMoney(upgradePrice(it)):(empty||'Выбрать')}
 function upgradePrice(it){return Number(it.price_stars||it.value_stars||it.value||0)}
 function upgradeMoney(v){return S.currency==='STARS'?Math.round(v)+' ⭐':(Number(v)/33).toFixed(2)+' GRAM'}
@@ -693,7 +693,7 @@ function openUpPicker(title,sub,items,kind){
  if(!items.length){host.innerHTML='<div class="up-pick-empty">'+(kind==='stake'?'В инвентаре пока нет подарков. Открой кейс, чтобы получить предмет.':'Для выбранного подарка и множителя нет доступных целей.')+'</div>'}
  else host.innerHTML=items.map((it,i)=>{
   const nm=upgradeName(it).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  const img=it.image_url?'<img src="'+String(it.image_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="">':upgradeEmoji(it);
+  const img=it.image_url?'<img src="'+String(it.image_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode(\'💎\'))">':upgradeEmoji(it);
   const price=upgradePrice(it);
   const actualX=kind==='target'&&stake&&upgradePrice(stake)>0?price/upgradePrice(stake):0;
   const source=it.kind==='unique'?'Fragment · floor':'Telegram · звёзды';
@@ -762,13 +762,14 @@ function spinUpgradeDial(won,chance){
  const start=180-span/2;
  dial.style.background='conic-gradient(from '+start+'deg,#e9c77f 0deg '+span+'deg,#293443 '+span+'deg 360deg)';
  const end=won?180:0;
- const from=360*4+Math.random()*360;
- const started=performance.now(),duration=5200;
+ const from=360*5+Math.random()*360;
+ arrow.style.filter='drop-shadow(0 2px 0 #111827) drop-shadow(0 0 8px #8bdcff)';
+ const started=performance.now(),duration=5600;
  return new Promise(resolve=>{
   const tick=now=>{
    const p=Math.min(1,(now-started)/duration),ease=1-Math.pow(1-p,4),angle=from+(end-from)*ease;
    arrow.style.transform='translateX(-50%) rotate('+angle+'deg)';
-   if(p<1)requestAnimationFrame(tick);else resolve();
+   if(p<1)requestAnimationFrame(tick);else{arrow.style.filter='drop-shadow(0 2px 0 #111827) drop-shadow(0 0 5px #8bdcff)';resolve()}
   };
   requestAnimationFrame(tick);
  });
