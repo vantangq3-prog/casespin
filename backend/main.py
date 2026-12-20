@@ -965,7 +965,11 @@ async def api_upgrade_gift(data: GiftUpgradeRequest):
         target_value = float(target.get("price_stars") or 0)
         if target_value <= 0:
             raise HTTPException(400, "Не удалось определить стоимость выбранного подарка")
-        chance = min(95.0, 92.0 * stake_value / target_value)
+        actual_multiplier = target_value / stake_value
+        if actual_multiplier + 1e-9 < multi:
+            raise HTTPException(400, "Цена цели ниже выбранного множителя")
+        chance = min(95.0, 92.0 / actual_multiplier)
+        target["actual_multiplier"] = round(actual_multiplier, 2)
         win = random.random() < chance / 100.0
         cur = await db.execute("DELETE FROM inventory WHERE id=? AND user_id=?", (data.inv_id, tg_user["id"]))
         if cur.rowcount != 1:
@@ -988,6 +992,7 @@ async def api_upgrade_gift(data: GiftUpgradeRequest):
         "success": True,
         "win": win,
         "chance": round(chance, 2),
+        "multiplier": round(actual_multiplier, 2),
         "stake": {
             "id": item["id"],
             "name": item["item_name"],
