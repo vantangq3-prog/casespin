@@ -372,11 +372,11 @@ async def api_cases():
     for case in cases:
         async with db.execute("SELECT value FROM settings WHERE key = ?", ("case_price:" + str(case["id"]),)) as cur:
             row = await cur.fetchone()
-        if row and case["id"] != "start":
+        if row and case["id"] != "free":
             try: case["price"] = float(row["value"])
             except (TypeError, ValueError): pass
-        if case["id"] == "start":
-            case["price"] = 0.3
+        if case["id"] == "free":
+            case["price"] = 0
         case["price_gram"] = float(case.get("price") or 0)
         case["price_stars"] = gram_to_stars(case["price_gram"])
         for item in case.get("items", []):
@@ -473,7 +473,7 @@ async def api_open_case(data: OpenCaseRequest):
             raise HTTPException(404, "User not found")
         async with db.execute("SELECT value FROM settings WHERE key = ?", ("case_price:" + str(case["id"]),)) as cur:
             price_row = await cur.fetchone()
-        price_gram = 0.3 if str(case["id"]) == "start" else (float(price_row["value"]) if price_row else float(case.get("price_gram", case["price"])))
+        price_gram = 0.0 if str(case["id"]) == "free" else (float(price_row["value"]) if price_row else float(case.get("price_gram", case["price"])))
         price_stars = gram_to_stars(price_gram)
         price = price_gram if currency == "GRAM" else price_stars
         total = round(price * quantity, 2)
