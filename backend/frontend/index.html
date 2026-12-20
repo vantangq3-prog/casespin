@@ -662,9 +662,9 @@ function cow(x,y,z,t){
  const spriteW=w*.29*.84,spriteH=spriteW/1.477,groundY=y+34*z;
  const lift=jump?Math.sin(jt*Math.PI)*Math.min(46,h*.085):0;
  const breathe=1+Math.sin(t*2.1)*.006;
+ /* soft contact shadow remains on the sidewalk while the cow is airborne */
+ cc.save();cc.translate(x,groundY);cc.globalAlpha=jump?.22:.34;cc.fillStyle='#304d6c';cc.filter='blur(5px)';cc.beginPath();cc.ellipse(0,2,spriteW*.43,spriteH*.075,0,0,Math.PI*2);cc.fill();cc.restore();
  cc.save();cc.translate(x,groundY-lift);
- /* soft contact shadow stays on the pavement, never travels into the air */
- cc.save();cc.globalAlpha=jump?.28:.34;cc.fillStyle='#304d6c';cc.filter='blur(5px)';cc.beginPath();cc.ellipse(0,2,spriteW*.43,spriteH*.075,0,0,Math.PI*2);cc.fill();cc.restore();
  if(cowSpriteReady){cc.translate(0,-spriteH);cc.scale(1,breathe*(jump?.94:1));cc.drawImage(cowSprite,-spriteW/2,0,spriteW,spriteH)}
  cc.restore();
 }
