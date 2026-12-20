@@ -682,6 +682,23 @@ button:active{filter:brightness(1.1)}
  #upPickModal .up-pick-grid-card .up-pick-icon{height:52px;flex-basis:52px}
 }
 
+
+/* Clear, separated gift cards for both picker modes */
+#upPickModal .up-picker-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start}
+#upPickModal .up-pick-grid-card{min-width:0;height:150px;min-height:150px;padding:8px 7px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:3px;position:relative;border:1px solid #ffffff18;border-radius:14px;background:linear-gradient(155deg,#29354d,#1b263a);overflow:hidden}
+#upPickModal .up-pick-grid-card .up-pick-icon{width:100%;height:72px;min-height:72px;flex:0 0 72px;display:grid;place-items:center;border:0;background:transparent;font-size:38px}
+#upPickModal .up-pick-grid-card .up-pick-icon img{width:100%;height:100%;object-fit:contain;padding:3px}
+#upPickModal .up-pick-grid-card .up-pick-info{width:100%;min-width:0;flex:0 0 auto;text-align:center}
+#upPickModal .up-pick-grid-card .up-pick-info b{font-size:11px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#upPickModal .up-pick-grid-card .up-pick-info small{margin-top:2px;font-size:9px;color:#91a2c2}
+#upPickModal .up-pick-grid-card .up-pick-price{display:block;text-align:center;margin:2px 0 0;font-size:11px;color:#f2d38a;line-height:1.2}
+#upPickModal .up-pick-target-grid-card .up-pick-meta{display:flex;justify-content:center;gap:3px;flex-wrap:wrap;margin:3px 0 0}
+#upPickModal .up-pick-target-grid-card .up-pick-tag{font-size:7px;padding:2px 4px;border-radius:5px}
+#upPickModal .up-pick-target-grid-card .up-pick-chance{font-size:8px}
+#upPickModal .up-pick-grid-card .up-pick-plus{width:24px;height:24px;right:5px;top:5px;font-size:16px}
+#upPickModal .up-pick-empty{grid-column:1/-1}
+@media(max-width:360px){#upPickModal .up-pick-grid-card{height:142px;min-height:142px}#upPickModal .up-pick-grid-card .up-pick-icon{height:65px;min-height:65px;flex-basis:65px}}
+
 </style>
 </head>
 <body>
@@ -1007,7 +1024,7 @@ function renderUpPicker(){
   const subline=upgradePickerKind==='stake'?'В инвентаре':(price?source+' · '+upgradeMoney(price):'Цена не указана');
   const meta=upgradePickerKind==='target'?'<span class="up-pick-tag '+(kind==='unique'?'unique':'')+'">'+source+'</span><span class="up-pick-tag">×'+actualX.toFixed(2)+'</span><span class="up-pick-chance">'+chance.toFixed(1)+'% шанс</span>':'<span class="up-pick-tag">В инвентаре</span>';
   if(upgradePickerKind==='stake')return '<button type="button" class="up-pick-item up-pick-grid-card" onclick="selectUpgradeItem('+index+')"><span class="up-pick-icon">'+img+'</span><span class="up-pick-plus">＋</span><span class="up-pick-info"><b>'+nm+'</b><small>'+subline+'</small><span class="up-pick-price">'+(price?upgradeMoney(price):'—')+'</span></span></button>';
-  return '<button type="button" class="up-pick-item" onclick="selectUpgradeItem('+index+')"><span class="up-pick-icon">'+img+'</span><span class="up-pick-info"><b>'+nm+'</b><small>'+subline+'</small><span class="up-pick-meta">'+meta+'</span></span><span class="up-pick-price">'+(price?upgradeMoney(price):'—')+'</span></button>';
+  return '<button type="button" class="up-pick-item up-pick-grid-card up-pick-target-grid-card" onclick="selectUpgradeItem('+index+')"><span class="up-pick-icon">'+img+'</span><span class="up-pick-info"><b>'+nm+'</b><small>'+source+'</small></span><span class="up-pick-price">'+(price?upgradeMoney(price):'Цена не указана')+'</span><span class="up-pick-meta">'+meta+'</span></button>';
  }).join('');
 }
 function closeUpPicker(){document.getElementById('upPickModal').classList.remove('on')}
