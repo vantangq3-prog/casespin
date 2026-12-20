@@ -550,6 +550,47 @@ button:active{filter:brightness(1.1)}
 #upPickModal .up-pick-chance{font-size:10px;color:#8ce0b8}
 #upPickModal .up-pick-price{font-size:12px;color:#f3d99f;white-space:nowrap}
 @media(max-width:380px){#upgrade .up-body{padding-left:9px;padding-right:9px}#upgrade .dial{width:210px;height:210px}#upgrade .dial-in{width:148px;height:148px}#upgrade .up-card{grid-template-columns:58px minmax(0,1fr);min-height:108px;padding:8px 6px}#upgrade .up-card .b{width:56px;height:58px}#upgrade .up-card .b img{width:55px;height:55px}#upgrade .up-flow{width:23px;height:23px;flex-basis:23px;font-size:12px}}
+
+/* FULLSCREEN INVENTORY + TARGET PICKER, inspired by supplied references */
+#upPickModal{inset:0;padding:0;align-items:stretch;justify-content:center;background:#20283eeF;backdrop-filter:blur(16px)}
+#upPickModal .up-picker-box{width:100%;max-width:560px;height:100dvh;max-height:100dvh;padding:calc(env(safe-area-inset-top) + 22px) 18px calc(env(safe-area-inset-bottom) + 14px);border:0;border-radius:0;background:#222a42;box-shadow:none;gap:0}
+#upPickModal .up-picker-head{flex:0 0 auto;padding:10px 0 24px;align-items:center}
+#upPickModal .up-picker-head b{font-size:clamp(23px,6vw,34px);font-weight:950;letter-spacing:-1px;color:#f7f8ff}
+#upPickModal .up-picker-head small{font-size:12px;color:#aab5d2;margin-top:3px}
+#upPickModal .up-picker-head button{width:54px;height:54px;border:0;border-radius:20px;background:#2c354f;color:#cbd4ed;font-size:25px}
+#upPickModal .up-pick-tools{gap:12px;padding-bottom:12px}
+#upPickModal .up-pick-search-row{display:flex;gap:10px;align-items:stretch}
+#upPickModal #upPickSearch{height:60px;border:0;border-radius:19px;background:#2d354f;padding:0 20px;font-size:18px;color:#f5f6ff;flex:1;min-width:0}
+#upPickModal #upPickSearch::placeholder{color:#aab5d1}
+#upPickModal #upPickReset{border:0;border-radius:18px;padding:0 17px;background:#2b344e;color:#aab4cf;font-size:14px;font-weight:800}
+#upPickModal .up-pick-filters{gap:8px;align-items:center}
+#upPickModal .up-pick-filters button{border:0;border-radius:15px;background:#2d354f;color:#b6c1dc;padding:12px 15px;font-size:12px}
+#upPickModal .up-pick-filters button.active{background:#46516e;color:#fff;box-shadow:inset 0 0 0 1px #7784a6}
+#upPickModal .up-pick-filters .up-pick-sort{margin-left:auto;white-space:nowrap;background:#303a56;color:#f1f3fc}
+#upPickModal .up-pick-price-range{display:flex;gap:10px}
+#upPickModal .up-pick-price-range label{flex:1;display:flex;align-items:center;gap:8px;padding:0 13px;border-radius:15px;background:#2d354f;color:#aab5d1;font-size:12px}
+#upPickModal .up-pick-price-range input{width:100%;min-width:0;height:48px;border:0;outline:0;background:transparent;color:#fff;font-size:14px}
+#upPickModal .up-pick-count{padding:3px 2px 7px;color:#aab5d1;font-size:12px}
+#upPickModal .up-picker-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;align-items:start;gap:12px;overflow:auto;padding:5px 0 18px}
+#upPickModal .up-pick-item{border:1px solid #3c4768;border-radius:19px;background:#252e49;color:#f7f8ff;box-shadow:none}
+#upPickModal .up-pick-grid-card{position:relative;min-height:210px;height:210px;padding:13px 10px 12px;display:flex;flex-direction:column;justify-content:flex-start;gap:7px;overflow:hidden;background:linear-gradient(155deg,#4a5578,#303b5c 65%,#4a5578);border:2px solid #6c789e}
+#upPickModal .up-pick-grid-card .up-pick-icon{width:100%;height:125px;flex:0 0 125px;border:0;border-radius:10px;background:transparent;font-size:54px}
+#upPickModal .up-pick-grid-card .up-pick-icon img{object-fit:contain;padding:7px;filter:drop-shadow(0 8px 12px #0007)}
+#upPickModal .up-pick-grid-card .up-pick-info{width:100%;text-align:center;flex:1}
+#upPickModal .up-pick-grid-card .up-pick-info b{font-size:15px;white-space:normal;line-height:1.2}
+#upPickModal .up-pick-grid-card .up-pick-info small{margin-top:4px;color:#c1cbe4;font-size:12px}
+#upPickModal .up-pick-grid-card .up-pick-price{display:block;margin-top:6px;color:#fff;font-size:15px}
+#upPickModal .up-pick-plus{position:absolute;right:9px;top:9px;width:43px;height:43px;display:grid;place-items:center;border:2px solid #b7954d;border-radius:50%;background:#222a42;color:#ffdc88;font-size:28px;font-weight:500;box-shadow:0 4px 12px #0005}
+#upPickModal .up-pick-item:not(.up-pick-grid-card){min-height:82px;padding:12px;border-radius:16px;gap:12px}
+#upPickModal .up-pick-item:not(.up-pick-grid-card) .up-pick-icon{width:55px;height:55px;flex-basis:55px}
+#upPickModal .up-pick-item:not(.up-pick-grid-card) .up-pick-info b{font-size:13px}
+#upPickModal .up-pick-item:not(.up-pick-grid-card) .up-pick-info small{color:#aeb9d4}
+#upPickModal .up-pick-item:not(.up-pick-grid-card) .up-pick-price{color:#f4d57d}
+#upPickModal .up-pick-empty{grid-column:1/-1;margin:55px auto 0;max-width:340px;color:#aab5d1;font-size:17px;line-height:1.55;text-align:center}
+#upPickModal .up-pick-empty::first-line{color:#f7f8ff;font-weight:900}
+#upPickModal .up-pick-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 calc(env(safe-area-inset-bottom) + 2px);border-top:1px solid #3a4563;color:#b2bdd8;font-size:12px;line-height:1.4}
+#upPickModal .up-pick-footer button{flex:0 0 auto;min-width:130px;height:58px;border:0;border-radius:17px;background:linear-gradient(110deg,#ffe47b,#f4c332);color:#171717;font-size:19px;font-weight:900;box-shadow:0 8px 22px #edbd3c35}
+@media(max-width:390px){#upPickModal .up-picker-box{padding-left:14px;padding-right:14px}#upPickModal .up-pick-grid-card{height:190px;min-height:190px}#upPickModal .up-pick-grid-card .up-pick-icon{height:108px;flex-basis:108px}#upPickModal .up-pick-filters button{padding:10px 11px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -632,18 +673,20 @@ button:active{filter:brightness(1.1)}
 
   <div class="up-picker" id="upPickModal" onclick="if(event.target===this)closeUpPicker()">
     <div class="up-picker-box">
-      <div class="up-picker-head"><div><b id="upPickTitle">Выбери предмет</b><small id="upPickSub">Твои подарки</small></div><button type="button" onclick="closeUpPicker()">✕</button></div>
+      <div class="up-picker-head"><div><b id="upPickTitle">Мои предметы</b><small id="upPickSub">Выбери предмет для ставки</small></div><button type="button" onclick="closeUpPicker()">✕</button></div>
       <div class="up-pick-tools">
-        <input id="upPickSearch" type="search" placeholder="Поиск подарка..." oninput="renderUpPicker()">
+        <div class="up-pick-search-row"><input id="upPickSearch" type="search" placeholder="Поиск" oninput="renderUpPicker()"><button type="button" id="upPickReset" onclick="resetUpPicker()">Сбросить</button></div>
         <div class="up-pick-filters" id="upPickFilters">
-          <button type="button" class="active" data-filter="all" onclick="setUpPickFilter('all')">Все</button>
+          <button type="button" class="active" data-filter="all" onclick="setUpPickFilter('all')">Все подарки</button>
           <button type="button" data-filter="regular" onclick="setUpPickFilter('regular')">Telegram</button>
           <button type="button" data-filter="unique" onclick="setUpPickFilter('unique')">Уникальные</button>
-          <button type="button" class="up-pick-sort" id="upPickSort" onclick="toggleUpPickSort()">Цена ↑</button>
+          <button type="button" class="up-pick-sort" id="upPickSort" onclick="toggleUpPickSort()">Дешёвые ↑</button>
         </div>
+        <div class="up-pick-price-range" id="upPickPriceRange"><label>От<input id="upPickMin" inputmode="decimal" placeholder="Цена от" oninput="renderUpPicker()"></label><label>До<input id="upPickMax" inputmode="decimal" placeholder="Цена до" oninput="renderUpPicker()"></label></div>
         <div class="up-pick-count" id="upPickCount"></div>
       </div>
       <div class="up-picker-list" id="upPickList"></div>
+      <div class="up-pick-footer" id="upPickFooter"><span>Выбери предмет, чтобы продолжить</span><button type="button" onclick="closeUpPicker()">Готово</button></div>
     </div>
   </div>
 
@@ -823,10 +866,21 @@ function openUpPicker(title,sub,items,kind){
  document.getElementById('upPickTitle').textContent=title;
  document.getElementById('upPickSub').textContent=sub;
  const search=document.getElementById('upPickSearch');if(search)search.value='';
- const filters=document.getElementById('upPickFilters');if(filters){filters.style.display=kind==='stake'?'none':'flex';filters.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));}
- const sort=document.getElementById('upPickSort');if(sort)sort.textContent='Цена ↑';
+ ['upPickMin','upPickMax'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=''});
+ const filters=document.getElementById('upPickFilters');if(filters){filters.style.display='flex';filters.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));}
+ const range=document.getElementById('upPickPriceRange');if(range)range.style.display=kind==='stake'?'none':'flex';
+ const footer=document.getElementById('upPickFooter');if(footer)footer.style.display=kind==='stake'?'flex':'none';
+ const sort=document.getElementById('upPickSort');if(sort)sort.textContent='Дешёвые ↑';
  renderUpPicker();
  document.getElementById('upPickModal').classList.add('on');
+}
+function resetUpPicker(){
+ const q=document.getElementById('upPickSearch');if(q)q.value='';
+ ['upPickMin','upPickMax'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=''});
+ upgradePickerFilter='all';upgradePickerSort='asc';
+ document.querySelectorAll('#upPickFilters [data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));
+ const sort=document.getElementById('upPickSort');if(sort)sort.textContent='Дешёвые ↑';
+ renderUpPicker();
 }
 function setUpPickFilter(filter){
  upgradePickerFilter=filter;
@@ -840,15 +894,15 @@ function toggleUpPickSort(){
 }
 function renderUpPicker(){
  const host=document.getElementById('upPickList');if(!host)return;
- const query=String(document.getElementById('upPickSearch')?.value||'').trim().toLocaleLowerCase();
+ const query=String(document.getElementById('upPickSearch')?.value||'').trim().toLocaleLowerCase();\n const minPrice=Number(document.getElementById('upPickMin')?.value||0),maxRaw=String(document.getElementById('upPickMax')?.value||'').trim(),maxPrice=maxRaw?Number(maxRaw):Infinity;
  let rows=upgradePickerItems.map((it,index)=>({it,index})).filter(({it})=>{
   const kind=it.kind||(String(it.id||'').startsWith('market:')?'unique':'regular');
   const matchesFilter=upgradePickerKind==='stake'||upgradePickerFilter==='all'||kind===upgradePickerFilter;
   const matchesSearch=!query||upgradeName(it).toLocaleLowerCase().includes(query)||String(it.slug||'').toLocaleLowerCase().includes(query);
-  return matchesFilter&&matchesSearch;
+  const price=upgradePrice(it);\n  return matchesFilter&&matchesSearch&&price>=minPrice&&price<=maxPrice;
  });
  rows.sort((a,b)=>(upgradePrice(a.it)-upgradePrice(b.it))*(upgradePickerSort==='asc'?1:-1));
- const count=document.getElementById('upPickCount');if(count)count.textContent='Найдено: '+rows.length+' из '+upgradePickerItems.length;
+ const count=document.getElementById('upPickCount');if(count)count.textContent=upgradePickerKind==='stake'?'Мои предметы · '+rows.length:'Найдено '+rows.length+' из '+upgradePickerItems.length;
  if(!rows.length){host.innerHTML='<div class="up-pick-empty">'+(upgradePickerItems.length?'Ничего не найдено. Измени поиск или фильтр.':(upgradePickerKind==='stake'?'В инвентаре пока нет подарков. Открой кейс, чтобы получить предмет.':'Для выбранного подарка и множителя нет доступных целей.'))+'</div>';return}
  host.innerHTML=rows.map(({it,index})=>{
   const nm=upgradeName(it).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -859,6 +913,7 @@ function renderUpPicker(){
   const source=kind==='unique'?'Fragment':'Telegram';
   const subline=upgradePickerKind==='stake'?'В инвентаре':(price?source+' · '+upgradeMoney(price):'Цена не указана');
   const meta=upgradePickerKind==='target'?'<span class="up-pick-tag '+(kind==='unique'?'unique':'')+'">'+source+'</span><span class="up-pick-tag">×'+actualX.toFixed(2)+'</span><span class="up-pick-chance">'+chance.toFixed(1)+'% шанс</span>':'<span class="up-pick-tag">В инвентаре</span>';
+  if(upgradePickerKind==='stake')return '<button type="button" class="up-pick-item up-pick-grid-card" onclick="selectUpgradeItem('+index+')"><span class="up-pick-icon">'+img+'</span><span class="up-pick-plus">＋</span><span class="up-pick-info"><b>'+nm+'</b><small>'+subline+'</small><span class="up-pick-price">'+(price?upgradeMoney(price):'—')+'</span></span></button>';
   return '<button type="button" class="up-pick-item" onclick="selectUpgradeItem('+index+')"><span class="up-pick-icon">'+img+'</span><span class="up-pick-info"><b>'+nm+'</b><small>'+subline+'</small><span class="up-pick-meta">'+meta+'</span></span><span class="up-pick-price">'+(price?upgradeMoney(price):'—')+'</span></button>';
  }).join('');
 }
