@@ -27,6 +27,7 @@ from cases import get_all_cases, get_case, open_case, get_rarity_info, RARITIES
 from currency import STARS_PER_GRAM, CURRENCY_RULES, SUPPORTED_CURRENCIES, gram_to_stars, stars_to_gram
 from bot import start_bot, ADMIN_IDS, BOT_TOKEN
 import random
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
 app = FastAPI(title="TonGift API")
 
@@ -85,7 +86,7 @@ class UpgradeRequest(BaseModel):
     initData: str
 
 class UpgradeBalanceRequest(BaseModel):
-    amount: float
+    amount: Decimal
     multi: float
     inv_id: int = 0
     initData: str
@@ -982,15 +983,21 @@ async def api_upgrade_gift(data: GiftUpgradeRequest):
 @app.post("/api/upgrade_balance")
 async def api_upgrade_balance(data: UpgradeBalanceRequest):
     tg_user = get_user_from_init(data.initData)
-    amount = float(data.amount)
+    try:
+        amount_decimal = Decimal(data.amount)
+    except (InvalidOperation, TypeError, ValueError):
+        raise HTTPException(400, "Некорректная ставка")
     multi = float(data.multi)
-    if not (10 <= amount <= 1000000):
-        raise HTTPException(400, "Ставка от 10 до 1000000 GRAM")
+    if not amount_decimal.is_finite() or amount_decimal < Decimal("0.1") or amount_decimal > Decimal("1000000"):
+        raise HTTPException(400, "Минимальная ставка — 0.1 GRAM")
+    if amount_decimal != amount_decimal.quantize(Decimal("0.01")):
+        raise HTTPException(400, "Допускается не более двух знаков после запятой")
+    amount = float(amount_decimal)
     if not (1.1 <= multi <= 50):
         raise HTTPException(400, "Множитель от 1.1 до 50")
     chance = (1.0 / multi) * 0.92
     win = random.random() < chance
-    payout = round(amount * multi, 2) if win else 0
+    payout = float((amount_decimal * Decimal(str(multi))).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)) if win else 0
     db = await get_db()
     try:
         await db.execute("BEGIN IMMEDIATE")
