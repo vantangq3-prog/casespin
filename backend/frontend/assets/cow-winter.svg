@@ -1,95 +1,111 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="260" height="176" viewBox="-3 -3 266 180">
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 420 290"
+     width="420" height="290">
 <defs>
- <linearGradient id="body" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#fff"/><stop offset=".58" stop-color="#f8fbff"/><stop offset="1" stop-color="#cbd9e8"/></linearGradient>
- <linearGradient id="head" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c9d8e8"/></linearGradient>
- <linearGradient id="muzzle" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#ffb24c"/><stop offset=".55" stop-color="#f18a28"/><stop offset="1" stop-color="#c85a18"/></linearGradient>
- <linearGradient id="hoof" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#303744"/><stop offset="1" stop-color="#080d16"/></linearGradient>
- <linearGradient id="hat" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#ff5264"/><stop offset="1" stop-color="#b70e31"/></linearGradient>
- <linearGradient id="horn" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff0b5"/><stop offset="1" stop-color="#b88943"/></linearGradient>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="3.2"/></filter>
- <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.1"/></filter>
+  <radialGradient id="fur" cx="35%" cy="25%" r="85%"><stop offset="0%" stop-color="#ffffff"/><stop offset="48%" stop-color="#fafcff"/><stop offset="78%" stop-color="#e4ecf5"/><stop offset="100%" stop-color="#a6b5ca"/></radialGradient>
+  <radialGradient id="face" cx="38%" cy="25%" r="85%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#f7faff"/><stop offset="100%" stop-color="#b8c6d9"/></radialGradient>
+  <radialGradient id="black" cx="30%" cy="20%" r="90%"><stop offset="0%" stop-color="#414d59"/><stop offset="50%" stop-color="#26313d"/><stop offset="100%" stop-color="#101722"/></radialGradient>
+  <linearGradient id="hoof" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#35414d"/><stop offset="100%" stop-color="#131b28"/></linearGradient>
+  <radialGradient id="nose" cx="35%" cy="20%" r="95%"><stop offset="0%" stop-color="#ffe3ad"/><stop offset="35%" stop-color="#ffbb72"/><stop offset="75%" stop-color="#f89445"/><stop offset="100%" stop-color="#da6727"/></radialGradient>
+  <linearGradient id="horn" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff0bd"/><stop offset="50%" stop-color="#ffc66f"/><stop offset="100%" stop-color="#d77d33"/></linearGradient>
+  <linearGradient id="hat" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0%" stop-color="#ff5360"/><stop offset="45%" stop-color="#f32136"/><stop offset="100%" stop-color="#a90e24"/></linearGradient>
+  <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#f7fbff"/><stop offset="100%" stop-color="#c5d5e7"/></linearGradient>
+  <radialGradient id="eye" cx="28%" cy="18%" r="85%"><stop offset="0%" stop-color="#42505c"/><stop offset="50%" stop-color="#141c27"/><stop offset="100%" stop-color="#050812"/></radialGradient>
+  <filter id="shadow" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+  <clipPath id="bodyClip"><path d="M52 146 C48 100 82 68 139 63 C186 58 244 64 285 88 C323 111 331 155 307 187 C283 217 220 220 151 213 C97 219 55 199 52 146Z"/></clipPath>
+  <style>
+    .outline{stroke:#101722;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+    .thin{stroke:#17202b;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+    #cow-body{transform-origin:190px 214px;animation:breathe 3s ease-in-out infinite}
+    #tail{transform-origin:65px 126px;animation:wag 3.4s ease-in-out infinite}
+    #eyes{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+    #head{transform-origin:277px 160px;animation:headMove 4s ease-in-out infinite}
+    #pompon{transform-origin:180px 83px;animation:pomponMove 3s ease-in-out infinite}
+    @keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.006,1.018)}}
+    @keyframes wag{0%,65%,100%{transform:rotate(0)}73%{transform:rotate(13deg)}82%{transform:rotate(-8deg)}91%{transform:rotate(5deg)}}
+    @keyframes blink{0%,43%,47%,92%,96%,100%{transform:scaleY(1)}45%,94%{transform:scaleY(.08)}}
+    @keyframes headMove{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.4deg)}}
+    @keyframes pomponMove{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
 </defs>
-<!-- tail: behind body -->
-<g class="tail" stroke="#171c26" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
- <path d="M47 84 Q25 75 20 99 Q17 112 9 113"/>
- <path d="M12 108 Q4 112 7 122 M13 111 Q22 115 18 126 M10 113 Q1 119 4 128" stroke-width="4"/>
- <path d="M8 116 Q13 118 16 124" stroke="#05080e" stroke-width="7"/>
+<ellipse cx="195" cy="251" rx="145" ry="19" fill="#17243b" opacity=".29" filter="url(#shadow)"/>
+<ellipse cx="196" cy="248" rx="122" ry="9" fill="#23314b" opacity=".14"/>
+<g id="back-legs">
+  <path d="M132 177 Q151 174 165 183 L168 224 Q166 236 147 236 Q131 236 128 227Z" fill="url(#black)" class="outline"/>
+  <path d="M131 218 Q148 222 167 216 L168 226 Q165 237 146 236 Q130 235 130 227Z" fill="url(#hoof)" class="thin"/>
+  <path d="M254 169 Q277 163 296 177 L307 224 Q307 237 284 238 Q263 239 259 229Z" fill="url(#black)" class="outline"/>
+  <path d="M261 219 Q283 224 304 215 L307 228 Q302 239 282 238 Q265 238 262 230Z" fill="url(#hoof)" class="thin"/>
 </g>
-<!-- far legs -->
-<g stroke="#1b2029" stroke-width="3.2" stroke-linejoin="round">
- <path d="M77 119 Q72 135 75 153 L91 154 Q96 137 98 119Z" fill="#e6edf5"/>
- <path d="M151 119 Q148 137 151 153 L168 154 Q173 136 171 116Z" fill="#e4ecf5"/>
- <path d="M70 149 Q68 160 73 164 Q82 168 94 163 L94 153Z" fill="url(#hoof)"/>
- <path d="M147 150 Q145 161 151 164 Q160 168 171 163 L170 153Z" fill="url(#hoof)"/>
+<g id="tail">
+  <path d="M77 100 Q39 112 40 152 Q40 166 34 174" fill="none" stroke="#111924" stroke-width="10" stroke-linecap="round"/>
+  <path d="M76 100 Q42 115 43 151" fill="none" stroke="#f3f6fa" stroke-width="4" stroke-linecap="round"/>
+  <path d="M34 157 C18 154 13 167 16 179 Q12 185 19 190 Q27 195 34 187 Q44 192 49 181 Q51 166 41 160Z" fill="url(#black)" class="outline"/>
+  <path d="M21 174 Q23 164 33 164" fill="none" stroke="#53606d" stroke-width="3" stroke-linecap="round"/>
 </g>
-<!-- body -->
-<path d="M38 78 Q42 54 72 49 Q104 39 143 49 Q174 52 190 77 Q199 96 186 125 Q176 143 145 145 L67 143 Q37 137 31 113 Q26 93 38 78Z" fill="url(#body)" stroke="#171c26" stroke-width="4.4" stroke-linejoin="round"/>
-<!-- black irregular patches -->
-<path d="M52 68 Q63 54 79 61 Q91 69 84 85 Q76 99 58 94 Q44 87 52 68Z" fill="#151a22" stroke="#0a0e14" stroke-width="1.8"/>
-<path d="M113 53 Q129 48 137 61 Q143 73 131 82 Q116 88 107 77 Q101 65 113 53Z" fill="#171c25"/>
-<path d="M151 100 Q166 86 180 97 Q187 108 175 121 Q159 130 149 119 Q143 110 151 100Z" fill="#171c25"/>
-<path d="M87 116 Q98 107 108 116 Q112 129 101 136 Q88 139 82 130Z" fill="#202630"/>
-<!-- body highlights -->
-<path d="M48 77 Q64 54 93 57" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
-<path d="M49 120 Q83 145 135 137" fill="none" stroke="#b6c8dc" stroke-width="3" opacity=".65"/>
-<!-- near legs -->
-<g stroke="#151a23" stroke-width="3.5" stroke-linejoin="round">
- <path d="M103 119 Q99 137 102 155 L120 156 Q125 137 124 117Z" fill="url(#body)"/>
- <path d="M176 116 Q172 137 176 155 L194 155 Q199 136 195 111Z" fill="url(#body)"/>
- <path d="M98 150 Q95 161 102 165 Q111 169 123 164 L122 153Z" fill="url(#hoof)"/>
- <path d="M172 150 Q169 161 176 165 Q185 169 197 163 L195 152Z" fill="url(#hoof)"/>
- <path d="M103 159 L117 159" stroke="#8995a5" stroke-width="1.3"/>
- <path d="M177 159 L192 159" stroke="#8995a5" stroke-width="1.3"/>
+<g id="cow-body">
+  <path d="M52 146 C48 100 82 68 139 63 C186 58 244 64 285 88 C323 111 331 155 307 187 C283 217 220 220 151 213 C97 219 55 199 52 146Z" fill="url(#fur)" class="outline"/>
+  <g clip-path="url(#bodyClip)">
+    <path d="M113 60 Q102 76 92 86 C73 110 88 128 110 119 Q128 115 132 99 C142 79 164 83 165 62Z" fill="url(#black)"/>
+    <path d="M138 117 C135 105 149 100 159 106 Q171 106 173 117 Q171 129 155 130 Q139 131 138 117Z" fill="url(#black)"/>
+    <path d="M219 60 C195 78 191 101 213 111 Q235 121 247 102 L268 70Z" fill="url(#black)"/>
+    <path d="M260 173 C244 171 228 184 235 199 Q240 218 266 220 L309 213 L321 163Z" fill="url(#black)"/>
+    <path d="M49 152 C68 149 75 166 72 181 Q67 197 55 194Z" fill="url(#black)"/>
+    <path d="M69 116 Q96 63 182 71" fill="none" stroke="#fff" stroke-width="11" opacity=".55" stroke-linecap="round" filter="url(#soft)"/>
+    <path d="M58 180 Q150 218 295 177 Q261 235 133 221 Q70 215 58 180Z" fill="#61758c" opacity=".13"/>
+  </g>
+  <g id="logo" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="38" letter-spacing="-2">
+    <text x="71" y="167" fill="#1c2734">Ton<tspan fill="#2585f8">Gift</tspan></text>
+  </g>
 </g>
-<!-- head and neck, side silhouette turned slightly toward viewer -->
-<path d="M147 77 Q153 48 180 42 Q215 35 242 55 Q258 70 255 98 Q247 124 225 137 Q205 146 184 131 Q168 118 160 104Z" fill="url(#head)" stroke="#171c26" stroke-width="4.2" stroke-linejoin="round"/>
-<!-- winter hat falling backward -->
-<g class="hat">
- <path d="M168 53 Q166 30 180 14 Q193 1 211 15 Q221 24 216 50 Q197 42 168 53Z" fill="url(#hat)" stroke="#60182c" stroke-width="3.5" stroke-linejoin="round"/>
- <path d="M166 49 Q185 38 218 48 L220 60 Q190 54 164 63Z" fill="#f8fbff" stroke="#b8c7d8" stroke-width="3"/>
- <path d="M174 47 Q191 39 211 47" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
- <circle cx="181" cy="14" r="8" fill="#fff" stroke="#b8c7d8" stroke-width="2"/>
+<g id="front-legs">
+  <path d="M68 178 Q82 185 111 188 L114 228 Q113 241 93 242 Q70 242 68 232Z" fill="url(#fur)" class="outline"/>
+  <path d="M69 220 Q87 227 113 220 L114 233 Q110 243 91 242 Q70 242 69 233Z" fill="url(#hoof)" class="thin"/>
+  <path d="M78 226 Q88 230 102 227" fill="none" stroke="#64717b" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+  <path d="M192 185 Q210 179 238 186 L245 235 Q244 249 224 250 Q197 252 194 239Z" fill="url(#fur)" class="outline"/>
+  <path d="M193 183 Q203 181 210 192 Q221 208 211 228 L195 236Z" fill="url(#black)"/>
+  <path d="M195 229 Q219 238 244 229 L245 240 Q242 251 222 250 Q199 251 195 240Z" fill="url(#hoof)" class="thin"/>
+  <path d="M205 236 Q217 240 231 236" stroke="#65727f" stroke-width="3" opacity=".55" fill="none" stroke-linecap="round"/>
 </g>
-<!-- dark ear shapes -->
-<g class="ears" stroke="#0b1018" stroke-width="3">
- <path d="M174 61 Q153 40 158 24 Q178 24 190 49 Q188 61 174 61Z" fill="#171b23"/>
- <path d="M228 53 Q237 30 255 33 Q260 52 244 67 Q233 67 228 53Z" fill="#171b23"/>
- <path d="M166 42 Q170 38 181 51" fill="none" stroke="#59616d" stroke-width="2"/>
- <path d="M240 48 Q246 41 252 42" fill="none" stroke="#59616d" stroke-width="2"/>
+<g id="head">
+  <ellipse cx="272" cy="155" rx="55" ry="53" fill="#17243b" opacity=".17" filter="url(#shadow)"/>
+  <path d="M337 77 C355 47 390 53 390 73 C392 94 369 104 348 99Z" fill="url(#black)" class="outline"/>
+  <path d="M353 80 Q375 64 381 74 Q378 88 356 90Z" fill="#475360" opacity=".65"/>
+  <path d="M329 67 Q346 45 336 29 Q355 33 359 54 Q361 68 348 77Z" fill="url(#horn)" class="outline"/>
+  <path d="M237 111 C240 74 274 54 312 61 C352 60 374 84 379 120 C387 153 365 178 333 187 C296 199 252 181 241 155 Q233 138 237 111Z" fill="url(#face)" class="outline"/>
+  <path d="M259 89 C276 69 306 77 315 94 C324 111 315 137 297 143 C274 151 251 132 251 111 Q251 99 259 89Z" fill="url(#black)"/>
+  <path d="M337 82 C351 83 365 98 365 110 Q364 124 348 124 Q330 118 330 103 Q329 91 337 82Z" fill="url(#black)"/>
+  <path d="M263 87 C250 75 229 79 210 91 C192 102 191 119 208 125 C226 131 246 117 260 103Z" fill="url(#black)" class="outline"/>
+  <path d="M213 107 Q231 88 250 95 Q229 118 213 115Z" fill="#42505d" opacity=".75"/>
+  <path d="M209 105 Q220 94 231 94" fill="none" stroke="#687985" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <g id="eyes">
+    <ellipse cx="292" cy="111" rx="13" ry="17" fill="url(#eye)"/><ellipse cx="348" cy="102" rx="11" ry="15" fill="url(#eye)"/>
+    <ellipse cx="296" cy="105" rx="5.1" ry="6.2" fill="#fff"/><circle cx="289" cy="116" r="2.2" fill="#d7ebff"/>
+    <ellipse cx="351" cy="96" rx="4.6" ry="5.5" fill="#fff"/><circle cx="345" cy="106" r="1.9" fill="#d7ebff"/>
+  </g>
+  <ellipse cx="275" cy="150" rx="14" ry="8" fill="#ffbca9" opacity=".35"/>
+  <g id="muzzle">
+    <path d="M291 142 C301 126 327 120 350 116 C376 110 393 121 399 141 C407 163 389 181 364 188 C333 197 303 195 290 180 Q277 161 291 142Z" fill="url(#nose)" class="outline"/>
+    <path d="M293 178 Q329 195 369 176 Q391 167 398 148 C400 177 370 190 340 192 Q306 195 293 178Z" fill="#ce6129" opacity=".28"/>
+    <path d="M305 139 Q332 123 365 124" stroke="#fff0c8" stroke-width="6" stroke-linecap="round" fill="none" opacity=".64"/>
+    <ellipse cx="307" cy="152" rx="7" ry="11" fill="#ffcf92" opacity=".6"/>
+    <ellipse cx="324" cy="151" rx="5.5" ry="8.5" transform="rotate(-19 324 151)" fill="#a94f25"/>
+    <ellipse cx="374" cy="138" rx="5" ry="8" transform="rotate(-15 374 138)" fill="#a84b22"/>
+    <ellipse cx="322" cy="148" rx="1.7" ry="3" fill="#74351d"/><ellipse cx="372" cy="135" rx="1.5" ry="2.6" fill="#74351d"/>
+  </g>
+  <g id="winter-hat">
+    <path d="M193 87 Q185 81 194 69 C220 44 247 30 274 25 C308 16 336 27 348 48 Q356 59 346 72 Q311 58 268 76 Q226 95 193 87Z" fill="url(#hat)" class="outline"/>
+    <path d="M199 80 Q237 57 275 46 Q259 63 260 77 Q224 92 199 80Z" fill="#ac1027" opacity=".5"/>
+    <path d="M217 59 Q273 17 315 34" fill="none" stroke="#ff7c7d" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+    <path d="M245 74 C236 62 244 43 261 40 Q255 54 268 64 Q264 75 252 80Z" fill="url(#horn)" class="thin"/>
+    <path d="M248 61 Q247 51 255 47" fill="none" stroke="#fff0bd" stroke-width="3" stroke-linecap="round"/>
+    <path d="M258 77 Q258 66 270 65 Q274 55 286 57 Q298 49 310 55 Q322 48 332 57 Q344 53 352 62 Q363 62 365 72 Q371 82 359 87 Q350 90 343 84 Q333 89 325 83 Q315 88 305 82 Q293 88 285 86 Q273 94 266 87 Q255 87 258 77Z" fill="url(#snow)" class="thin"/>
+    <path d="M268 72 Q311 52 352 70" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+    <g id="pompon">
+      <path d="M187 73 Q180 69 175 74 Q164 73 162 83 Q155 92 163 100 Q166 110 177 108 Q187 113 195 103 Q205 100 201 90 Q203 81 193 79Z" fill="url(#snow)" class="thin"/>
+      <ellipse cx="176" cy="85" rx="8" ry="6" fill="#fff"/>
+    </g>
+  </g>
 </g>
-<!-- horns -->
-<path d="M190 48 Q184 27 195 24 Q205 25 202 49Z" fill="url(#horn)" stroke="#57442b" stroke-width="2.4"/>
-<path d="M222 45 Q224 25 235 25 Q242 31 232 51Z" fill="url(#horn)" stroke="#57442b" stroke-width="2.4"/>
-<!-- eyes -->
-<g>
- <ellipse class="eye" cx="199" cy="76" rx="8.5" ry="12" fill="#05080d" stroke="#111720" stroke-width="2"/>
- <ellipse class="eye" cx="226" cy="73" rx="9" ry="12.5" fill="#05080d" stroke="#111720" stroke-width="2"/>
- <ellipse class="eye-glint" cx="202" cy="71" rx="3.1" ry="4.2" fill="#fff"/>
- <ellipse class="eye-glint" cx="229" cy="68" rx="3.4" ry="4.5" fill="#fff"/>
- <circle cx="195" cy="82" r="1.5" fill="#fff" opacity=".85"/>
- <circle cx="222" cy="80" r="1.6" fill="#fff" opacity=".85"/>
-</g>
-<!-- orange muzzle -->
-<path d="M202 91 Q215 82 237 91 Q254 99 251 114 Q248 132 226 135 Q205 134 196 119 Q190 105 202 91Z" fill="url(#muzzle)" stroke="#171c26" stroke-width="4" stroke-linejoin="round"/>
-<ellipse cx="218" cy="99" rx="3.8" ry="2.8" fill="#9d431c"/>
-<ellipse cx="239" cy="101" rx="3.8" ry="2.8" fill="#9d431c"/>
-<path d="M227 111 Q225 119 217 119 M227 111 Q232 119 240 116" fill="none" stroke="#8e3b1b" stroke-width="2.3" stroke-linecap="round"/>
-<ellipse cx="208" cy="96" rx="5" ry="2.5" fill="#fff" opacity=".28"/>
-<!-- side branding painted directly on coat -->
-<g transform="rotate(-2 112 103)">
- <text x="112" y="106" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="900" letter-spacing="-.8"><tspan fill="#454b55">Ton</tspan><tspan fill="#168bff">Gift</tspan></text>
- <path d="M80 111 Q111 117 144 110" fill="none" stroke="#b9c9d9" stroke-width="1.2" opacity=".55"/>
-</g>
-<!-- subtle breathing highlight -->
-<path d="M64 101 Q93 91 120 101" fill="none" stroke="#fff" stroke-width="2.4" opacity=".42" stroke-linecap="round"/>
-<style>
- .ears{transform-box:fill-box;transform-origin:center;animation:ear-flick 4.8s ease-in-out infinite}
- .eye,.eye-glint{transform-box:fill-box;transform-origin:center;animation:blink 5.4s ease-in-out infinite}
- .tail{transform-box:fill-box;transform-origin:100% 0;animation:tail-sway 1.8s ease-in-out infinite}
- .hat{transform-box:fill-box;transform-origin:20% 90%;animation:hat-sway 2.4s ease-in-out infinite}
- @keyframes ear-flick{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-3deg)}96%{transform:rotate(2deg)}}
- @keyframes blink{0%,45%,48%,100%{transform:scaleY(1)}46.5%{transform:scaleY(.08)}}
- @keyframes tail-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(7deg)}}
- @keyframes hat-sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(2deg)}}
-</style>
 </svg>
