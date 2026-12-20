@@ -894,12 +894,14 @@ function toggleUpPickSort(){
 }
 function renderUpPicker(){
  const host=document.getElementById('upPickList');if(!host)return;
- const query=String(document.getElementById('upPickSearch')?.value||'').trim().toLocaleLowerCase();\n const minPrice=Number(document.getElementById('upPickMin')?.value||0),maxRaw=String(document.getElementById('upPickMax')?.value||'').trim(),maxPrice=maxRaw?Number(maxRaw):Infinity;
+ const query=String(document.getElementById('upPickSearch')?.value||'').trim().toLocaleLowerCase();
+ const minPrice=Number(document.getElementById('upPickMin')?.value||0),maxRaw=String(document.getElementById('upPickMax')?.value||'').trim(),maxPrice=maxRaw?Number(maxRaw):Infinity;
  let rows=upgradePickerItems.map((it,index)=>({it,index})).filter(({it})=>{
   const kind=it.kind||(String(it.id||'').startsWith('market:')?'unique':'regular');
   const matchesFilter=upgradePickerKind==='stake'||upgradePickerFilter==='all'||kind===upgradePickerFilter;
   const matchesSearch=!query||upgradeName(it).toLocaleLowerCase().includes(query)||String(it.slug||'').toLocaleLowerCase().includes(query);
-  const price=upgradePrice(it);\n  return matchesFilter&&matchesSearch&&price>=minPrice&&price<=maxPrice;
+  const price=upgradePrice(it);
+  return matchesFilter&&matchesSearch&&price>=minPrice&&price<=maxPrice;
  });
  rows.sort((a,b)=>(upgradePrice(a.it)-upgradePrice(b.it))*(upgradePickerSort==='asc'?1:-1));
  const count=document.getElementById('upPickCount');if(count)count.textContent=upgradePickerKind==='stake'?'Мои предметы · '+rows.length:'Найдено '+rows.length+' из '+upgradePickerItems.length;
