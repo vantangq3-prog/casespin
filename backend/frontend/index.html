@@ -251,6 +251,11 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 @keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
 .me{font-size:52px;margin-bottom:6px}.mt{font-size:17px;font-weight:800;margin-bottom:3px}.ms{color:var(--muted);font-size:12px;margin-bottom:14px}
 .mb{width:100%;background:linear-gradient(135deg,#5b7cfa,#8ba3ff);border:none;color:#fff;padding:12px;border-radius:12px;font-weight:700}
+
+.cow-player.cow-3d{width:136px;height:104px;overflow:visible;filter:none;pointer-events:none}
+.cow-player.cow-3d canvas{display:block;width:100%;height:100%;overflow:visible}
+.cow-player.cow-3d.jumping{animation:cowRightHop .34s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:380px){.cow-player.cow-3d{width:122px;height:94px}}
 </style>
 </head>
 <body>
@@ -356,7 +361,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
         <div class="hatch" data-i="4"><div class="lid"></div><div class="mult-tag">×4.50</div></div>
         <div class="hatch" data-i="5"><div class="lid"></div><div class="mult-tag">×7.00</div></div>
       </div>
-      <div class="cow-player" id="cowPlayer" aria-label="TonGift Gift cow"><svg viewBox="0 0 220 160" role="img" aria-label="TonGift Gift"><defs><linearGradient id="tgCowBody" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e8edf2"/></linearGradient><linearGradient id="tgCowNose" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc2c9"/><stop offset="1" stop-color="#ed8797"/></linearGradient></defs><ellipse cx="106" cy="145" rx="83" ry="9" fill="#05080d" opacity=".22"/><path d="M37 78Q17 72 17 51Q17 39 25 36Q25 55 43 57" fill="none" stroke="#343b46" stroke-width="7" stroke-linecap="round"/><path d="M45 55Q40 34 61 29Q89 17 140 30Q164 36 169 62L163 119Q158 132 143 132L53 129Q39 119 39 96Z" fill="url(#tgCowBody)" stroke="#343b46" stroke-width="4"/><path d="M58 34Q45 43 51 61Q59 73 75 65Q86 54 76 37Z M119 31Q103 42 113 58Q127 70 143 57Q151 43 137 32Z M44 96Q58 83 77 91Q88 100 79 119L52 121Z" fill="#303744"/><path d="M55 120L53 143Q53 150 62 150L76 150Q82 148 80 140L81 119M130 120L131 142Q131 150 140 150L154 150Q160 147 156 139L157 117" fill="#f8fafc" stroke="#343b46" stroke-width="4" stroke-linejoin="round"/><path d="M53 143Q65 139 80 143L80 150L61 152Q53 151 53 143M131 143Q143 139 157 142L159 148Q157 153 145 152L132 151Z" fill="#303744"/><path d="M154 64Q166 48 183 52Q199 56 201 75L195 97Q187 108 171 101L157 89Z" fill="url(#tgCowBody)" stroke="#343b46" stroke-width="4"/><path d="M164 56Q153 40 158 27Q171 32 177 52M185 55Q192 36 207 34Q209 49 198 64" fill="#f2d6bd" stroke="#343b46" stroke-width="3" stroke-linejoin="round"/><ellipse cx="188" cy="88" rx="20" ry="14" fill="url(#tgCowNose)" stroke="#343b46" stroke-width="3"/><ellipse cx="181" cy="87" rx="2.5" ry="3" fill="#8f4c5a"/><ellipse cx="195" cy="87" rx="2.5" ry="3" fill="#8f4c5a"/><circle cx="174" cy="68" r="4" fill="#202630"/><circle cx="175.5" cy="66.5" r="1.3" fill="#fff"/><path d="M173 102Q183 110 194 101" fill="none" stroke="#8f4c5a" stroke-width="2" stroke-linecap="round"/><rect x="69" y="75" width="82" height="23" rx="7" fill="#fff" stroke="#d7e1ed" stroke-width="1.5"/><text x="110" y="90.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="900" letter-spacing="-.45" fill="#2478e8">TonGift Gift</text><path d="M44 68Q35 57 39 45" fill="none" stroke="#343b46" stroke-width="4" stroke-linecap="round"/></svg></div>
+      <div class="cow-player cow-3d" id="cowPlayer" aria-label="Объёмная 3D-коровка TonGift Gift"><canvas id="cow3dCanvas"></canvas></div>
       <div class="cow-hud">
         <div class="cow-chip">Люк: <span id="cowScore">0</span>/6</div>
         <div class="cow-chip" id="cowStatus">Готов</div>
@@ -674,6 +679,103 @@ function modal(e,t,s){document.getElementById('mE').textContent=e;document.getEl
 function closeM(){document.getElementById('modal').classList.remove('on')}
 function alertMsg(m){if(tg)tg.showAlert(m);else alert(m)}
 ui();
+</script>
+
+<script type="module">
+(async()=>{
+ const canvas=document.getElementById('cow3dCanvas');
+ if(!canvas)return;
+ try{
+  const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js');
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.setSize(272,208,false);
+  renderer.setClearColor(0x000000,0);
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.35;
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(29,272/208,.1,30);
+  camera.position.set(2.35,2.05,5.8);
+  camera.lookAt(.12,.05,0);
+  scene.add(new THREE.HemisphereLight(0xeaf4ff,0x39404b,2.05));
+  const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(-2.8,5,4);scene.add(key);
+  const rim=new THREE.DirectionalLight(0x8dbbff,1.8);rim.position.set(3,2,-4);scene.add(rim);
+  const cow=new THREE.Group();scene.add(cow);
+  const white=new THREE.MeshStandardMaterial({color:0xf7f8fb,roughness:.48});
+  const black=new THREE.MeshStandardMaterial({color:0x252a34,roughness:.62});
+  const pink=new THREE.MeshStandardMaterial({color:0xe98e9e,roughness:.48});
+  const hoofMat=new THREE.MeshStandardMaterial({color:0x303743,roughness:.42});
+  const hornMat=new THREE.MeshStandardMaterial({color:0xf0d8b8,roughness:.65});
+  function ball(parent,x,y,z,sx,sy,sz,mat){
+   const m=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),mat);
+   m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;
+  }
+  // Body: rounded, glossy 3D dairy cow.
+  ball(cow,-.12,.05,0,1.02,.58,.52,white);
+  ball(cow,-.62,.25,.40,.34,.29,.12,black).rotation.z=-.25;
+  ball(cow,.22,.29,.42,.29,.25,.12,black).rotation.z=.35;
+  ball(cow,-.28,-.22,.43,.28,.22,.11,black);
+  // Neck and large friendly head, looking to the right.
+  ball(cow,.72,.26,0,.43,.47,.43,white);
+  ball(cow,1.03,.02,.23,.36,.25,.29,pink);
+  ball(cow,1.04,.04,.235,.37,.25,.30,white);
+  ball(cow,1.13,-.04,.47,.25,.16,.12,pink);
+  ball(cow,1.04,-.015,.575,.035,.045,.018,hoofMat);
+  ball(cow,1.22,-.015,.575,.035,.045,.018,hoofMat);
+  // Eyes and eyebrows.
+  ball(cow,.94,.36,.385,.055,.075,.035,hoofMat);
+  ball(cow,.955,.39,.414,.018,.022,.012,new THREE.MeshBasicMaterial({color:0xffffff}));
+  ball(cow,1.02,.48,.35,.13,.025,.025,black);
+  // Ears, inner ears and horns.
+  const earL=ball(cow,.55,.49,.42,.24,.105,.15,white);earL.rotation.z=.3;
+  const earIn=ball(cow,.55,.50,.54,.15,.045,.035,pink);earIn.rotation.z=.3;
+  const earR=ball(cow,.98,.55,-.25,.23,.10,.14,white);earR.rotation.z=-.3;
+  function cone(x,y,z,rot,mat){
+   const m=new THREE.Mesh(new THREE.ConeGeometry(.095,.28,20),mat);m.position.set(x,y,z);m.rotation.z=rot;m.castShadow=true;cow.add(m);
+  }
+  cone(.61,.72,.16,-.25,hornMat);cone(.91,.72,-.18,.25,hornMat);
+  // Four articulated legs and dark hooves.
+  const legs=[];
+  for(const x of [-.68,.48])for(const z of [-.30,.32]){
+   const g=new THREE.Group();g.position.set(x,-.38,z);cow.add(g);
+   ball(g,0,-.12,0,.115,.25,.12,white);
+   ball(g,0,-.31,.025,.14,.10,.145,hoofMat);
+   legs.push(g);
+  }
+  // Tail with a dark tuft.
+  const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-1,.22,-.05),new THREE.Vector3(-1.22,.1,-.04),new THREE.Vector3(-1.34,.32,-.02),new THREE.Vector3(-1.43,.39,-.02)]);
+  const tail=new THREE.Mesh(new THREE.TubeGeometry(curve,24,.027,8,false),hoofMat);cow.add(tail);
+  ball(cow,-1.43,.40,-.02,.07,.13,.07,black);
+  // Blue TonGift Gift branding printed on a small side plaque.
+  const label=document.createElement('canvas');label.width=512;label.height=128;
+  const ctx=label.getContext('2d');
+  ctx.fillStyle='rgba(255,255,255,.96)';ctx.beginPath();ctx.roundRect(8,8,496,112,25);ctx.fill();
+  ctx.strokeStyle='#d5e0ed';ctx.lineWidth=5;ctx.stroke();
+  ctx.font='900 62px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#2478e8';ctx.fillText('TonGift Gift',256,66);
+  const tex=new THREE.CanvasTexture(label);tex.colorSpace=THREE.SRGBColorSpace;
+  const badge=new THREE.Mesh(new THREE.PlaneGeometry(.94,.235),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide}));
+  badge.position.set(-.12,.06,.515);cow.add(badge);
+  cow.rotation.y=-.12;
+  const clock=new THREE.Clock();
+  function frame(){
+   requestAnimationFrame(frame);
+   const t=clock.getElapsedTime();
+   cow.position.y=Math.sin(t*3.1)*.025;
+   legs.forEach((leg,i)=>{leg.rotation.z=Math.sin(t*7+(i%2)*Math.PI)*.11});
+   renderer.render(scene,camera);
+  }
+  frame();
+  window.addEventListener('resize',()=>renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2)));
+ }catch(err){
+  canvas.style.display='none';
+  const fallback=document.createElement('div');
+  fallback.textContent='🐮';
+  fallback.style.cssText='font-size:76px;text-align:center;line-height:1.2;filter:drop-shadow(0 7px 5px #0008)';
+  canvas.parentElement.appendChild(fallback);
+  console.error('3D cow failed to load',err);
+ }
+})();
 </script>
 </body>
 </html>
