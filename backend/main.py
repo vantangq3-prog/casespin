@@ -1002,7 +1002,7 @@ async def api_profile(data: InitData):
         items_count = (await c.fetchone())["n"]
     async with db.execute("SELECT COUNT(*) AS n FROM upgrade_history WHERE user_id=? AND won=1", (tg_user["id"],)) as c:
         wins_count = (await c.fetchone())["n"]
-    async with db.execute("SELECT amount, description, created_at FROM transactions WHERE user_id = ? ORDER BY created_at DESC, id DESC LIMIT 30", (tg_user["id"],)) as c:
+    async with db.execute("SELECT amount, description, currency, created_at FROM transactions WHERE user_id = ? ORDER BY created_at DESC, id DESC LIMIT 30", (tg_user["id"],)) as c:
         history = [dict(row) for row in await c.fetchall()]
     await db.close()
     photo_url = tg_user.get("photo_url")
