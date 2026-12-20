@@ -24,7 +24,7 @@ from database import (
     remove_inventory_item, get_db, get_referral_count
 )
 from cases import get_all_cases, get_case, open_case, get_rarity_info, RARITIES
-from currency import STARS_PER_GRAM, CURRENCY_RULES, SUPPORTED_CURRENCIES
+from currency import STARS_PER_GRAM, CURRENCY_RULES, SUPPORTED_CURRENCIES, gram_to_stars, stars_to_gram
 from bot import start_bot, ADMIN_IDS, BOT_TOKEN
 import random
 
@@ -50,6 +50,7 @@ class CurrencyPreferenceRequest(BaseModel):
 class OpenCaseRequest(BaseModel):
     case_id: str
     quantity: int = 1
+    currency: str = "GRAM"
     initData: str
 
 class LinkWalletRequest(BaseModel):
@@ -375,6 +376,17 @@ async def api_cases():
             except (TypeError, ValueError): pass
         if case["id"] == "start":
             case["price"] = 0.3
+        case["price_gram"] = float(case.get("price") or 0)
+        case["price_stars"] = gram_to_stars(case["price_gram"])
+        for item in case.get("items", []):
+            stars_value = item.get("price_stars") or item.get("value_stars")
+            gram_value = item.get("market_price_gram") or item.get("value_gram")
+            if stars_value is not None:
+                item["value_stars"] = int(round(float(stars_value)))
+                item["value_gram"] = float(stars_to_gram(item["value_stars"]))
+            elif gram_value is not None:
+                item["value_gram"] = float(gram_value)
+                item["value_stars"] = gram_to_stars(gram_value)
     async with db.execute("SELECT value FROM settings WHERE key LIKE 'custom_case:%' ORDER BY key") as cur:
         custom_rows = await cur.fetchall()
     for row in custom_rows:
@@ -384,6 +396,18 @@ async def api_cases():
                 override = await cur.fetchone()
             if override:
                 custom_case["price"] = float(override["value"])
+            custom_case["price_gram"] = float(custom_case.get("price_gram", custom_case.get("price", 0)) or 0)
+            custom_case["price"] = custom_case["price_gram"]
+            custom_case["price_stars"] = gram_to_stars(custom_case["price_gram"])
+            for item in custom_case.get("items", []):
+                stars_value = item.get("price_stars") or item.get("value_stars")
+                gram_value = item.get("market_price_gram") or item.get("value_gram")
+                if stars_value is not None:
+                    item["value_stars"] = int(round(float(stars_value)))
+                    item["value_gram"] = float(stars_to_gram(item["value_stars"]))
+                elif gram_value is not None:
+                    item["value_gram"] = float(gram_value)
+                    item["value_stars"] = gram_to_stars(gram_value)
             cases.append(custom_case)
         except (ValueError, TypeError, KeyError):
             continue
@@ -419,6 +443,11 @@ async def api_cases():
 
 @app.post("/api/open")
 async def api_open_case(data: OpenCaseRequest):
+    currency = str(data.currency or "GRAM").strip().upper()
+    if currency not in SUPPORTED_CURRENCIES:
+        raise HTTPException(400, "Неизвестная валюта")
+    if currency == "STARS":
+        raise HTTPException(409, "Оплата кейсов Stars пока не подключена. Средства GRAM не списаны.")
     tg_user = get_user_from_init(data.initData)
     quantity = int(data.quantity)
     if quantity < 1 or quantity > 5:
