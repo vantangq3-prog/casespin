@@ -1,9 +1,4 @@
-"""Real Telegram gift case pools.
-
-Only gifts explicitly priced for this project are included in built-in cases.
-Dynamic official Telegram gifts and Fragment unique gifts are loaded separately
-by the API for the upgrade selector and admin case builder.
-"""
+"""Server-authoritative case catalogue and prize selection."""
 from typing import List, Dict, Any
 import random
 from currency import gram_to_stars, stars_to_gram
@@ -16,15 +11,12 @@ RARITIES = {
     "legendary": {"name": "Легендарный", "weight": 3, "color": "#fbbf24", "value": 200},
 }
 
-# Prices supplied for the real Telegram gifts in this project (Telegram Stars).
 GIFT_PRICES_STARS = {
-    "c4": 15, "p1": 15,   # Teddy
-    "c2": 25, "c5": 25,             # Rose, Gift
-    "c3": 50, "c6": 50,             # Cake, Flowers
-    "p4": 100, "p3": 100, "p5": 100,  # Diamond, Ring, Cup
+    "c4": 15, "p1": 15,
+    "c2": 25, "c5": 25,
+    "c3": 50, "c6": 50,
+    "p4": 100, "p3": 100, "p5": 100,
 }
-
-# No invented gift names: every item below is from the project's confirmed list.
 GIFT_ITEMS = {
     "teddy": {"id": "c4", "name": "🧸 Мишка", "rarity": "common"},
     "rose": {"id": "c2", "name": "🌹 Роза", "rarity": "uncommon"},
@@ -40,29 +32,36 @@ GIFT_ITEMS = {
     "gram_020": {"id": "gram_020", "name": "0.2 GRAM", "rarity": "epic", "kind": "balance", "gram_amount": 0.2},
 }
 
-def _items(*keys: str) -> List[Dict[str, str]]:
+def _items(*keys: str) -> List[Dict[str, Any]]:
     return [dict(GIFT_ITEMS[key]) for key in keys]
 
+# Prices are the original TonGift case prices in GRAM. Stars are derived
+# centrally at 33 Stars per GRAM: 8.98 -> 296, 7.50 -> 248, etc.
 CASES: Dict[str, Dict[str, Any]] = {
-    "start": {
-        "id": "start", "name": "Начало", "description": "Подарки Telegram и призы в GRAM",
-        "price": 0.3, "image": "🎁",
-        "items": _items("teddy", "gram_001", "gram_002", "gram_010", "gram_020", "rose", "cake"),
+    "free": {
+        "id": "free", "name": "Free Case", "description": "Бесплатный кейс",
+        "price": 0, "image": "🎁",
+        "items": _items("gram_001", "gram_002", "teddy", "rose"),
     },
-    "premium": {
-        "id": "premium", "name": "Премиум", "description": "Подарки от 15 до 100 звёзд",
-        "price": 35, "image": "✨",
-        "items": _items("teddy", "rose", "gift", "cake", "flowers", "diamond", "ring", "cup"),
+    "marriage": {
+        "id": "marriage", "name": "Marriage Union", "description": "Подарки и сюрпризы",
+        "price": 8.98, "image": "💍",
+        "items": _items("ring", "diamond", "teddy", "rose", "gift", "cake"),
     },
-    "unique": {
-        "id": "unique", "name": "Коллекция", "description": "Ценные подарки Telegram",
-        "price": 70, "image": "💜",
-        "items": _items("rose", "gift", "cake", "flowers", "diamond", "ring", "cup"),
+    "egg": {
+        "id": "egg", "name": "Mysterious Egg", "description": "Таинственные подарки",
+        "price": 7.5, "image": "🥚",
+        "items": _items("teddy", "rose", "cake", "flowers"),
     },
-    "legend": {
-        "id": "legend", "name": "Топ подарки", "description": "Три подарка по 100 звёзд",
-        "price": 120, "image": "👑",
-        "items": _items("diamond", "ring", "cup"),
+    "spider": {
+        "id": "spider", "name": "Spider's Lair", "description": "Редкие находки",
+        "price": 12, "image": "🕷️",
+        "items": _items("rose", "gift", "ring", "diamond"),
+    },
+    "pepe": {
+        "id": "pepe", "name": "Pepe Box", "description": "Подарки Pepe",
+        "price": 5, "image": "🐸",
+        "items": _items("teddy", "gift", "cake", "cup"),
     },
 }
 
@@ -100,22 +99,18 @@ def open_case(case_id: str) -> Dict | None:
         pool.extend([item] * weight)
     chosen = random.choice(pool)
     rarity_info = RARITIES[chosen["rarity"]]
+    explicit_stars = GIFT_PRICES_STARS.get(chosen["id"])
+    gram_value = float(chosen.get("gram_amount") or 0) if chosen.get("kind") == "balance" else (
+        float(stars_to_gram(explicit_stars)) if explicit_stars is not None else None
+    )
     return {
-        "id": chosen["id"],
-        "name": chosen["name"],
-        "rarity": chosen["rarity"],
-        "rarity_name": rarity_info["name"],
-        "color": rarity_info["color"],
-        "value": rarity_info.get("value", 0),
-        "case_id": case_id,
-        "case_name": case["name"],
-        "price_stars": GIFT_PRICES_STARS.get(chosen["id"]),
-        "value_gram": float(chosen.get("gram_amount") or 0) if chosen.get("kind") == "balance" else (
-            float(stars_to_gram(GIFT_PRICES_STARS[chosen["id"]])) if chosen["id"] in GIFT_PRICES_STARS else None
-        ),
-        "value_stars": gram_to_stars(chosen.get("gram_amount") or 0) if chosen.get("kind") == "balance" else GIFT_PRICES_STARS.get(chosen["id"]),
-        "kind": chosen.get("kind"),
-        "gram_amount": chosen.get("gram_amount"),
+        "id": chosen["id"], "name": chosen["name"], "rarity": chosen["rarity"],
+        "rarity_name": rarity_info["name"], "color": rarity_info["color"],
+        "value": rarity_info.get("value", 0), "case_id": case_id,
+        "case_name": case["name"], "price_stars": explicit_stars,
+        "value_gram": gram_value,
+        "value_stars": gram_to_stars(gram_value) if gram_value is not None else explicit_stars,
+        "kind": chosen.get("kind"), "gram_amount": chosen.get("gram_amount"),
     }
 
 def get_rarity_info():
