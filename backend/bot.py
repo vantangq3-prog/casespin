@@ -99,13 +99,14 @@ async def stars_pre_checkout(query: types.PreCheckoutQuery):
     db = await get_db()
     try:
         async with db.execute(
-            "SELECT amount, currency, status FROM stars_payments WHERE invoice_payload=?",
+            "SELECT user_id, amount, currency, status FROM stars_payments WHERE invoice_payload=?",
             (query.invoice_payload,),
         ) as cur:
             order = await cur.fetchone()
         valid = bool(
             order
             and order["status"] == "pending"
+            and int(order["user_id"]) == int(query.from_user.id)
             and order["currency"] == "XTR"
             and query.currency == "XTR"
             and int(query.total_amount) == int(order["amount"])
@@ -133,16 +134,25 @@ async def stars_successful_payment(message: types.Message):
             (payment.invoice_payload,),
         ) as cur:
             order = await cur.fetchone()
-        if not order or order["status"] == "paid" or int(order["amount"]) != int(payment.total_amount):
+        if (
+            not order
+            or order["status"] != "pending"
+            or int(order["user_id"]) != int(message.from_user.id)
+            or int(order["amount"]) != int(payment.total_amount)
+            or not payment.telegram_payment_charge_id
+        ):
+            await db.rollback()
+            return
+        cur = await db.execute(
+            "UPDATE stars_payments SET status='paid', telegram_payment_charge_id=?, paid_at=CURRENT_TIMESTAMP WHERE id=? AND status='pending'",
+            (payment.telegram_payment_charge_id, int(order["id"])),
+        )
+        if cur.rowcount != 1:
             await db.rollback()
             return
         await db.execute(
             "UPDATE users SET stars_balance=stars_balance+?, updated_at=CURRENT_TIMESTAMP WHERE user_id=?",
             (int(payment.total_amount), int(order["user_id"])),
-        )
-        await db.execute(
-            "UPDATE stars_payments SET status='paid', telegram_payment_charge_id=?, paid_at=CURRENT_TIMESTAMP WHERE id=? AND status='pending'",
-            (payment.telegram_payment_charge_id, int(order["id"])),
         )
         await db.execute(
             "INSERT INTO transactions(user_id,amount,description,currency) VALUES(?,?,?,?)",
