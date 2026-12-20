@@ -14,7 +14,6 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 .logo{display:flex;align-items:center;gap:6px;font-weight:800;font-size:18px}
 .logo-i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#ff9a3c,#ff5e3a);display:grid;place-items:center;font-size:14px}
 .bal-pill{margin-left:auto;display:flex;align-items:center;gap:5px;background:var(--card);border-radius:18px;padding:5px 11px;font-size:13px;font-weight:700;border:1px solid var(--border)}
-.topup{background:linear-gradient(135deg,#5b7cfa,#8ba3ff);border:none;color:#fff;padding:7px 13px;border-radius:16px;font-weight:700;font-size:12px}
 .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#5b7cfa);display:grid;place-items:center;font-size:14px;cursor:pointer}
 .screen{display:none}.screen.active{display:block}
 .banner{margin:12px 14px;border-radius:20px;background:linear-gradient(135deg,#1a1040,#2d1b6e 50%,#1e3a8a);padding:18px;position:relative;min-height:120px}
@@ -401,7 +400,6 @@ button:active{filter:brightness(1.1)}
     <div class="header">
       <div class="logo"><div class="logo-i">✦</div> TonGift</div>
       <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
-      <button class="topup" onclick="alertMsg('Скоро')">Пополнить</button>
       <div class="av" onclick="show('profile')">🐸</div>
     </div>
     <div class="banner">
@@ -421,7 +419,6 @@ button:active{filter:brightness(1.1)}
     <div class="header">
       <div class="logo"><div class="logo-i">✦</div> TonGift</div>
       <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
-      <button class="topup">Пополнить</button>
     </div>
     <div class="sec">Кейсы</div>
     <div class="cases-list">
@@ -510,7 +507,7 @@ button:active{filter:brightness(1.1)}
     <div class="ref-box">
       <div style="font-size:40px;margin-bottom:4px">🐸</div>
       <h3 style="font-size:16px">Приглашай друзей</h3>
-      <p style="color:var(--muted);font-size:12px;margin-top:4px">10% с пополнений</p>
+      <p style="color:var(--muted);font-size:12px;margin-top:4px">Поделись TonGift с друзьями</p>
       <div class="ref-link" id="refLink">https://t.me/TonGiftapp_bot?start=ref</div>
       <button class="open-main" style="margin-top:6px" onclick="copyRef()">Скопировать</button>
     </div>
