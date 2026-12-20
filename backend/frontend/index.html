@@ -356,7 +356,7 @@ button:active{filter:brightness(1.1)}
 #cow .cow-grid .hatch{background:transparent}
 #cow .cow-grid .hatch .lid{opacity:0!important}
 #cow .cow-grid .hatch .mult-tag{background:#eaf4ffed;color:#17283d;border:1px solid #fff;box-shadow:0 3px 8px #08182b66}
-#cow .cow-player.cow-3d{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;filter:none;transition:none}
+#cow .cow-player.cow-3d{position:absolute;inset:0!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:100%;height:100%;z-index:5;pointer-events:none;filter:none;transition:none}
 #cow .cow-player.cow-3d canvas{display:block;width:100%;height:100%}
 #cow .cow-hud{z-index:20}
 #cow .cow-car{z-index:12}
@@ -646,7 +646,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  new ResizeObserver(resize).observe(host);resize();
  let t=0;
  function animate(){requestAnimationFrame(animate);t+=.016;cow.position.y=.035+Math.sin(t*2.1)*.045;cow.rotation.z=Math.sin(t*1.4)*.025;
-  const idx=window.cow&&window.cow.pos>=0?window.cow.pos:-1;
+  const idx=parseInt(host.dataset.cowPos||'-1',10);
   const targetZ=idx>=0?hatchZ[idx]+.92:6.6;
   cow.position.z+=(targetZ-cow.position.z)*.16;
   cow.rotation.y+=(idx>=0?-.12:0-cow.rotation.y)*.08;
@@ -770,7 +770,7 @@ function cowStart(){
  if(cow.bet<1)cow.bet=1;
  if(S.bal<cow.bet){alertMsg('Недостаточно средств');return}
  S.bal-=cow.bet;ui();
- cow.playing=true;cow.score=0;cow.pos=-1;cow.cars=[];
+ cow.playing=true;cow.score=0;cow.pos=-1;cow.cars=[];document.getElementById('cowField').dataset.cowPos='-1';
  resetHatches();
  document.getElementById('cowScore').textContent='0';
  document.getElementById('cowStatus').textContent='Прыгай по люкам!';
