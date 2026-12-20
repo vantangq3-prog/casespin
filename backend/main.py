@@ -703,10 +703,19 @@ async def api_admin_create_case(data: AdminCreateCaseRequest):
     for gift_id in selected:
         gift = catalog[gift_id]
         item = {"id": gift["id"], "name": gift["name"], "rarity": "epic" if gift.get("kind") == "unique" else "common", "price_stars": gift.get("price_stars")}
+        stars_value = gift.get("price_stars") or gift.get("value_stars")
+        gram_value = gift.get("market_price_gram") or gift.get("value_gram")
+        if stars_value is not None:
+            item["value_stars"] = int(round(float(stars_value)))
+            item["value_gram"] = float(stars_to_gram(item["value_stars"]))
+        elif gram_value is not None:
+            item["value_gram"] = float(gram_value)
+            item["value_stars"] = gram_to_stars(gram_value)
         if gift.get("market_price_gram") is not None:
             item["market_price_gram"] = gift["market_price_gram"]
         items.append(item)
-    custom_case = {"id": case_id, "name": data.name.strip(), "description": data.description[:100], "price": round(data.price, 2), "image": data.image[:8] or "🎁", "items": items}
+    gram_price = round(data.price, 2)
+    custom_case = {"id": case_id, "name": data.name.strip(), "description": data.description[:100], "price": gram_price, "price_gram": gram_price, "price_stars": gram_to_stars(gram_price), "image": data.image[:8] or "🎁", "items": items}
     db = await get_db()
     await db.execute("INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", ("custom_case:" + case_id, json.dumps(custom_case, ensure_ascii=False)))
     await db.commit()
