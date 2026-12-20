@@ -70,7 +70,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 #upgrade .dial-in{width:170px;height:170px}
 #upgrade .dial-c .big{font-size:32px}
 #upgrade .dial-c .lbl{font-size:12px}
-#upgrade .dial-ar{top:-3px;bottom:auto;font-size:23px;color:#f4d58e;text-shadow:0 2px 10px #e4b85c99}
+#upgrade .dial-ar{top:-3px;bottom:auto;font-size:23px;color:#f4d58e;text-shadow:0 2px 10px #e4b85c99;transform-origin:50% 106px;will-change:transform}
 #upgrade .chance{font-size:14px;margin-bottom:18px}
 #upgrade .chance b{font-size:19px}
 #upgrade .up-sels{gap:10px;margin-bottom:16px}
@@ -755,19 +755,21 @@ function updChance(){
  const actualX=upgradePrice(target)/upgradePrice(stake);
  const ch=Math.min(95,92/actualX);
  out.textContent=ch.toFixed(1);if(xLabel)xLabel.textContent=' · ×'+actualX.toFixed(2);
- const span=ch*3.6,start=180-span/2;
+ const span=ch*3.6,start=360-span/2;
  dial.style.background='conic-gradient(from '+start+'deg,#e9c77f 0deg '+span+'deg,#293443 '+span+'deg 360deg)';
 }
 function spinUpgradeDial(won,chance){
- const dial=document.getElementById('dial');
+ const dial=document.getElementById('dial'),arrow=dial.querySelector('.dial-ar');
  const span=Math.max(1,Math.min(342,Number(chance)||0)*3.6);
- const end=won?-span/2:180-span/2;
- const from=end+360*7+Math.random()*360;
+ const start=360-span/2;
+ dial.style.background='conic-gradient(from '+start+'deg,#e9c77f 0deg '+span+'deg,#293443 '+span+'deg 360deg)';
+ const end=won?0:span/2+90;
+ const from=360*7+Math.random()*360;
  const started=performance.now(),duration=3200;
  return new Promise(resolve=>{
   const tick=now=>{
    const p=Math.min(1,(now-started)/duration),ease=1-Math.pow(1-p,4),angle=from+(end-from)*ease;
-   dial.style.background='conic-gradient(from '+angle+'deg,#e9c77f 0deg '+span+'deg,#293443 '+span+'deg 360deg)';
+   arrow.style.transform='translateX(-50%) rotate('+angle+'deg)';
    if(p<1)requestAnimationFrame(tick);else resolve();
   };
   requestAnimationFrame(tick);
