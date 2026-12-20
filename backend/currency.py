@@ -21,8 +21,8 @@ STARS_PER_GRAM = float(_rate)
 STARS_PER_GRAM_DECIMAL = _rate
 
 CURRENCY_RULES = {
-    "GRAM": {"code": "GRAM", "decimals": 2, "minimum_bet": "0.1"},
-    "STARS": {"code": "STARS", "decimals": 0, "minimum_bet": 1},
+    "GRAM": {"code": "GRAM", "decimals": 2, "minimum_bet": "0.1", "telegram_payment_decimals": None},
+    "STARS": {"code": "STARS", "decimals": 2, "minimum_bet": "0.1", "telegram_payment_decimals": 0},
 }
 SUPPORTED_CURRENCIES = frozenset(CURRENCY_RULES)
 
