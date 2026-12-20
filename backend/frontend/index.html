@@ -659,7 +659,7 @@ function car(x,y,z,color){c.save();c.translate(x,y);c.scale(z,z);el(0,8,30,49,'#
 const cowSprite=new Image();cowSprite.decoding='async';cowSprite.src='/assets/cow-winter.svg';let cowSpriteReady=false;cowSprite.onload=()=>{cowSpriteReady=true};
 function cow(x,y,z,t){
  cc.clearRect(0,0,w,h);
- const spriteW=w*.29*.84,spriteH=spriteW/1.477,groundY=y+34*z;
+ const spriteW=w*.29*.84,spriteH=spriteW*290/420,groundY=y+34*z;
  const lift=jump?Math.sin(jt*Math.PI)*Math.min(46,h*.085):0;
  const breathe=1+Math.sin(t*2.1)*.006;
  /* soft contact shadow remains on the sidewalk while the cow is airborne */
