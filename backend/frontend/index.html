@@ -348,6 +348,18 @@ button:active{filter:brightness(1.1)}
 #cow .cow-player.cow-mascot svg{width:100%;height:100%;display:block;overflow:visible}#cow .cow-player.jumping{animation:cowRightHop .34s cubic-bezier(.2,.8,.2,1)}
 #cow .cow-hud{z-index:22;top:10px;left:10px;right:10px}#cow .cow-chip{background:#101d31dd;border:1px solid #7bbcff66;color:#f5f9ff}
 @media(max-width:390px){#cow .cow-wrap{min-height:410px;height:58vh}#cow .cow-road{left:10%;right:10%}#cow .cow-grid{left:13%;right:13%}}
+
+/* Actual WebGL scene: ice bridge, raised snow rails, steel hatches and 3D mascot */
+#cow .cow-wrap{position:relative;background:#030711;overflow:hidden}
+#cow .cow-bg,#cow .cow-road,#cow .cow-road-seams{display:none!important}
+#cow .cow-grid{z-index:7;left:17%;right:17%;top:0;bottom:0;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(6,1fr);padding:0;pointer-events:none}
+#cow .cow-grid .hatch{background:transparent}
+#cow .cow-grid .hatch .lid{opacity:0!important}
+#cow .cow-grid .hatch .mult-tag{background:#eaf4ffed;color:#17283d;border:1px solid #fff;box-shadow:0 3px 8px #08182b66}
+#cow .cow-player.cow-3d{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;filter:none;transition:none}
+#cow .cow-player.cow-3d canvas{display:block;width:100%;height:100%}
+#cow .cow-hud{z-index:20}
+#cow .cow-car{z-index:12}
 </style>
 </head>
 <body>
@@ -449,7 +461,7 @@ button:active{filter:brightness(1.1)}
         <div class="hatch" data-i="4"><div class="lid"></div><div class="mult-tag">×4.50</div></div>
         <div class="hatch" data-i="5"><div class="lid"></div><div class="mult-tag">×7.00</div></div>
       </div>
-      <div class="cow-player cow-mascot" id="cowPlayer" aria-label="Коровка TonGift"><svg viewBox="0 0 300 210" role="img"><defs><linearGradient id="cw" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce8f8"/></linearGradient><linearGradient id="cm" x2="0" y2="1"><stop stop-color="#ffc17e"/><stop offset="1" stop-color="#ed7938"/></linearGradient></defs><ellipse cx="145" cy="183" rx="104" ry="13" fill="#42618d" opacity=".22"/><path d="M56 91Q26 57 39 38Q60 26 79 65M206 65Q224 25 248 38Q265 55 232 83" fill="#202936" stroke="#101722" stroke-width="8"/><path d="M73 80Q106 56 177 69Q224 77 231 115L221 157Q202 174 163 166L89 166Q58 155 61 119Z" fill="url(#cw)" stroke="#17202b" stroke-width="9"/><path d="M90 84Q110 68 130 82Q139 100 116 111Q91 113 84 99ZM163 78Q188 69 201 91Q199 111 176 111Q154 103 163 78ZM142 128Q163 117 177 136Q171 155 148 154Q130 147 142 128Z" fill="#222b36"/><path d="M85 148L87 178Q91 190 111 188L121 180L118 155M184 153L184 179Q188 191 207 187L218 176L213 147" fill="#f7f9fc" stroke="#17202b" stroke-width="9" stroke-linejoin="round"/><path d="M89 178Q102 184 119 179L119 191Q101 199 85 189ZM187 179Q202 185 217 176L220 190Q201 200 185 191Z" fill="#252e3a" stroke="#111923" stroke-width="6"/><path d="M188 72Q201 35 237 45Q265 54 265 91Q261 122 225 128L190 117Z" fill="url(#cw)" stroke="#17202b" stroke-width="9"/><ellipse cx="235" cy="112" rx="39" ry="27" fill="url(#cm)" stroke="#17202b" stroke-width="7"/><ellipse cx="222" cy="108" rx="4" ry="6" fill="#8c3d20"/><ellipse cx="249" cy="108" rx="4" ry="6" fill="#8c3d20"/><ellipse cx="218" cy="79" rx="10" ry="14" fill="#17202b"/><ellipse cx="218" cy="76" rx="4" ry="5" fill="#fff"/><ellipse cx="246" cy="78" rx="10" ry="14" fill="#17202b"/><ellipse cx="246" cy="75" rx="4" ry="5" fill="#fff"/><path d="M166 64Q169 22 215 17Q251 17 264 51L246 66Q217 49 184 72Z" fill="#f12d35" stroke="#151b25" stroke-width="8"/><path d="M180 64Q219 49 252 63" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path d="M211 20Q232 8 247 22L252 46" fill="none" stroke="#f6f7fa" stroke-width="10" stroke-linecap="round"/><text x="116" y="146" font-family="Arial,sans-serif" font-size="21" font-weight="900" fill="#182331">Ton<tspan fill="#2784f5">Gift</tspan></text></svg></div>
+      <div class="cow-player cow-3d" id="cowPlayer" aria-label="Настоящая 3D-коровка TonGift"><canvas id="cow3dCanvas"></canvas></div>
       <div class="cow-hud">
         <div class="cow-chip">Люк: <span id="cowScore">0</span>/6</div>
         <div class="cow-chip" id="cowStatus">Готов</div>
@@ -547,7 +559,103 @@ button:active{filter:brightness(1.1)}
   </div>
 </div>
 
-<script>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+(()=>{
+ const host=document.getElementById('cowField'),canvas=document.getElementById('cow3dCanvas'),player=document.getElementById('cowPlayer');
+ if(!host||!canvas||!player)return;
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0x050b18);scene.fog=new THREE.Fog(0x071225,18,38);
+ const camera=new THREE.PerspectiveCamera(39,1,.1,100);camera.position.set(0,13,16);camera.lookAt(0,0,-3);
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
+ scene.add(new THREE.HemisphereLight(0xd8eaff,0x263957,2.1));
+ const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(-5,12,8);key.castShadow=true;key.shadow.mapSize.set(2048,2048);scene.add(key);
+ const rim=new THREE.DirectionalLight(0x3daeff,2.4);rim.position.set(5,7,-10);scene.add(rim);
+ const mat=(color,rough=.45,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+ const ice=mat(0xb9d3ff,.25,.08),iceTop=mat(0xe4efff,.2,.04),snow=mat(0xf7fbff,.3),blue=mat(0x76a8ee,.3,.1),dark=mat(0x172638,.35,.72),steel=mat(0x3d536e,.25,.82),steelEdge=mat(0x9cb6d6,.22,.85),black=mat(0x151d29,.4),white=mat(0xf5f8ff,.28),spot=mat(0x202a38,.4),pink=mat(0xf28b66,.32),red=mat(0xe52e3b,.3),gold=mat(0xe9c17b,.24,.55);
+ const box=(w,h,d,m,x,y,z,parent=scene)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o};
+ const sphere=(w,h,d,m,x,y,z,parent=scene)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),m);o.scale.set(w,h,d);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o};
+ // Deep blue night backdrop and thick sculpted ice causeway
+ box(200,.2,200,mat(0x07101f,.9),0,-1.15,0);
+ box(5.35,.72,22,blue,0,-.15,-3);
+ box(4.95,.28,21.7,ice,0,.34,-3);
+ box(4.45,.12,21.45,iceTop,0,.52,-3);
+ // Raised rounded snow side segments, like the reference's pillowy rails
+ for(let side of [-1,1]) for(let i=0;i<13;i++){
+  const z=7.1-i*1.72;
+  const rail=sphere(.48,.46,.91,snow,side*2.36,.72,z);rail.material=snow;
+  sphere(.38,.23,.78,iceTop,side*2.36,.98,z-.04);
+  box(.08,.09,.92,blue,side*1.94,.72,z);
+ }
+ // transverse soft snow joints
+ for(let i=0;i<9;i++){
+  const z=6.25-i*2.35;
+  const seam=sphere(2.12,.13,.15,snow,0,.62,z);seam.scale.set(2.12,.13,.16);
+  sphere(.22,.1,.18,white,-1.88,.67,z);sphere(.22,.1,.18,white,1.88,.67,z);
+ }
+ // Six heavy circular manholes with layered metallic rims and recessed lids
+ const hatchZ=[];
+ for(let i=0;i<6;i++){
+  const z=5.1-i*2.55;hatchZ.push(z);
+  const g=new THREE.Group();g.position.set(0,.62,z);scene.add(g);
+  const outer=new THREE.Mesh(new THREE.CylinderGeometry(.76,.76,.16,64),dark);outer.castShadow=true;outer.receiveShadow=true;g.add(outer);
+  const rimMesh=new THREE.Mesh(new THREE.CylinderGeometry(.68,.68,.13,64),steelEdge);rimMesh.position.y=.095;g.add(rimMesh);
+  const inner=new THREE.Mesh(new THREE.CylinderGeometry(.59,.59,.14,64),dark);inner.position.y=.15;g.add(inner);
+  const lid=new THREE.Mesh(new THREE.CylinderGeometry(.52,.52,.11,64),steel);lid.position.y=.21;lid.castShadow=true;g.add(lid);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.57,.035,10,64),steelEdge);ring.rotation.x=Math.PI/2;ring.position.y=.27;g.add(ring);
+  for(let k=0;k<12;k++){const a=k*Math.PI/6;const bolt=sphere(.045,.025,.045,gold,Math.cos(a)*.64,.25,Math.sin(a)*.64,g);}
+  for(let k=0;k<8;k++){const a=k*Math.PI/4;const dash=box(.22,.025,.055,dark,Math.cos(a)*.42,.275,Math.sin(a)*.42,g);dash.rotation.y=-a;}
+  g.userData.lid=lid;g.userData.ring=ring;g.userData.baseY=.62;g.userData.index=i;
+ }
+ // Detailed stylized 3D cow model
+ const cow=new THREE.Group();scene.add(cow);
+ sphere(1.05,.68,.62,white,0,1.1,0,cow);
+ // black patches on visible sides
+ sphere(.38,.12,.32,spot,-.55,1.48,.08,cow).rotation.z=-.2;
+ sphere(.31,.1,.27,spot,.38,1.55,-.12,cow);
+ sphere(.25,.1,.22,spot,.62,.94,.18,cow);
+ // four short legs and hooves
+ for(const x of [-.65,.65])for(const z of [-.34,.34]){
+  const leg=sphere(.19,.48,.2,white,x,.55,z,cow);
+  const hoof=sphere(.2,.15,.21,black,x,.19,z,cow);
+ }
+ // neck and oversized cute head
+ sphere(.56,.59,.52,white,.78,1.48,.12,cow);
+ sphere(.19,.12,.17,spot,.46,1.85,.3,cow);
+ // ears
+ const earL=sphere(.34,.17,.22,black,.37,1.75,.05,cow);earL.rotation.z=.35;
+ const earR=sphere(.34,.17,.22,black,1.13,1.78,.05,cow);earR.rotation.z=-.35;
+ // horns
+ for(const x of [.48,1.03]){const horn=new THREE.Mesh(new THREE.ConeGeometry(.11,.34,24),mat(0xf1dcae,.45));horn.position.set(x,2.02,.08);horn.rotation.z=x<.7?-.18:.18;cow.add(horn);}
+ // muzzle
+ sphere(.48,.31,.22,pink,.99,1.22,.55,cow);
+ for(const x of [.84,1.14])sphere(.045,.07,.025,mat(0x9b472b),x,1.24,.75,cow);
+ // eyes with glossy pupils
+ for(const x of [.65,1.05]){sphere(.13,.16,.08,white,x,1.69,.55,cow);sphere(.075,.105,.05,black,x+.02,1.68,.62,cow);sphere(.028,.035,.02,white,x+.04,1.73,.66,cow);}
+ // Santa hat: red cap, white brim, pompom
+ const cap=new THREE.Mesh(new THREE.ConeGeometry(.43,.62,32),red);cap.position.set(.78,2.18,.08);cap.rotation.z=-.3;cow.add(cap);
+ sphere(.45,.12,.34,snow,.78,1.96,.08,cow);
+ sphere(.13,.13,.13,snow,.55,2.47,.08,cow);
+ // brand plaque on flank with crisp canvas lettering
+ const brand=document.createElement('canvas');brand.width=512;brand.height=180;const ctx=brand.getContext('2d');ctx.fillStyle='#f8fbff';ctx.beginPath();ctx.roundRect(12,12,488,156,42);ctx.fill();ctx.font='900 100px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#172333';ctx.fillText('Ton',205,93);ctx.fillStyle='#2685f5';ctx.fillText('Gift',335,93);
+ const tex=new THREE.CanvasTexture(brand);tex.colorSpace=THREE.SRGBColorSpace;const plaque=new THREE.Mesh(new THREE.PlaneGeometry(.92,.33),new THREE.MeshBasicMaterial({map:tex,transparent:true}));plaque.position.set(-.05,1.22,.635);cow.add(plaque);
+ cow.position.set(0,0,6.6);
+ // A subtle icy sparkle field
+ for(let i=0;i<45;i++){const p=sphere(.018,.018,.018,mat(0x9bcfff,.2), (Math.random()-.5)*4.2,1.1+Math.random()*1.7,-12+Math.random()*18);p.material=mat(0x9bcfff,.2);}
+ function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+ new ResizeObserver(resize).observe(host);resize();
+ let t=0;
+ function animate(){requestAnimationFrame(animate);t+=.016;cow.position.y=.035+Math.sin(t*2.1)*.045;cow.rotation.z=Math.sin(t*1.4)*.025;
+  const idx=window.cow&&window.cow.pos>=0?window.cow.pos:-1;
+  const targetZ=idx>=0?hatchZ[idx]+.92:6.6;
+  cow.position.z+=(targetZ-cow.position.z)*.16;
+  cow.rotation.y+=(idx>=0?-.12:0-cow.rotation.y)*.08;
+  renderer.render(scene,camera);
+ }
+ animate();
+ window.addEventListener('resize',resize);
+})();
+</script><script>
 const tg=window.Telegram?.WebApp;
 if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#0c0e17');tg.setBackgroundColor('#0c0e17')}catch(e){}}
 
