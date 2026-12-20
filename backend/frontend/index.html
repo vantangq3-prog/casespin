@@ -610,8 +610,8 @@ function openCase(id){
 }
 document.querySelectorAll('.m-btn[data-m]').forEach(b=>{
  b.onclick=()=>{document.querySelectorAll('.m-btn[data-m]').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.mult=+b.dataset.m||1;
-  const c=CASES[cur];const price=c.price*S.mult;
-  document.getElementById('openBtn').textContent=price===0?'Открыть бесплатно':`Открыть · ${price.toFixed(2)} ${S.currency}`};
+  const c=CASES[cur];const price=c?(S.currency==='STARS'?Number(c.price_stars||0):Number(c.price_gram||c.price||0))*S.mult:0;
+  document.getElementById('openBtn').textContent=price===0?'Открыть бесплатно':'Открыть · '+(S.currency==='STARS'?Math.round(price)+' ⭐':price.toFixed(2)+' GRAM')};
 });
 function spin(){
  if(spinning)return;
