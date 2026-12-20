@@ -422,11 +422,7 @@ button:active{filter:brightness(1.1)}
     </div>
     <div class="sec">Кейсы</div>
     <div class="cases-list">
-      <div class="c-row" onclick="openCase('free')"><div class="ic">🎁</div><div class="inf"><div class="nm">Free Case</div><div class="pr">Бесплатно</div></div><button class="bt">Открыть</button></div>
-      <div class="c-row" onclick="openCase('marriage')"><div class="ic">💍</div><div class="inf"><div class="nm">Marriage Union</div><div class="pr">8.98 GRAM</div></div><button class="bt">Открыть</button></div>
-      <div class="c-row" onclick="openCase('egg')"><div class="ic">🥚</div><div class="inf"><div class="nm">Mysterious Egg</div><div class="pr">7.50 GRAM</div></div><button class="bt">Открыть</button></div>
-      <div class="c-row" onclick="openCase('spider')"><div class="ic">🕷️</div><div class="inf"><div class="nm">Spider's Lair</div><div class="pr">12 GRAM</div></div><button class="bt">Открыть</button></div>
-      <div class="c-row" onclick="openCase('pepe')"><div class="ic">🐸</div><div class="inf"><div class="nm">Pepe Box</div><div class="pr">5 GRAM</div></div><button class="bt">Открыть</button></div>
+      <div id="caseCatalog"><div class="c-row"><div class="inf"><div class="nm">Загрузка кейсов…</div></div></div></div>
     </div>
   </div>
 
@@ -562,7 +558,7 @@ button:active{filter:brightness(1.1)}
 const tg=window.Telegram?.WebApp;
 if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#0c0e17');tg.setBackgroundColor('#0c0e17')}catch(e){}}
 
-let S=JSON.parse(localStorage.getItem('duck_v5'))||{bal:50,opens:0,inv:{},daily:null,mult:1,currency:'GRAM'};
+let S={bal:0,gramBal:0,starsBal:0,opens:0,inv:{},daily:null,mult:1,currency:'GRAM'};
 function save(){localStorage.setItem('duck_v5',JSON.stringify(S))}
 
 let uname='User',uid='—';
@@ -571,7 +567,7 @@ document.querySelectorAll('.uname').forEach(e=>e.textContent=uname);
 document.getElementById('uid').textContent=uid;
 document.getElementById('refLink').textContent=`https://t.me/TonGiftapp_bot?start=ref${uid}`;
 
-const CASES={
+let CASES={
  free:{name:'Free Case',price:0,items:[{e:'🐸',n:'Pepe',p:1.2},{e:'🎁',n:'Box',p:0.6},{e:'⭐',n:'Star',p:0.3},{e:'🍬',n:'Candy',p:0.1}]},
  marriage:{name:'Marriage Union',price:8.98,items:[{e:'💍',n:'Ring',p:25},{e:'💎💍',n:'Dia Ring',p:80},{e:'🐸',n:'Pepe',p:3},{e:'🧪',n:'Potion',p:5},{e:'❤️',n:'Heart',p:8},{e:'💔',n:'Empty',p:0}]},
  egg:{name:'Mysterious Egg',price:7.5,items:[{e:'🥚',n:'Egg',p:4},{e:'🐸',n:'Pepe',p:6},{e:'🐣',n:'Chick',p:12},{e:'🧪',n:'Potion',p:3}]},
@@ -701,7 +697,70 @@ function copyRef(){navigator.clipboard.writeText(document.getElementById('refLin
 function modal(e,t,s){document.getElementById('mE').textContent=e;document.getElementById('mT').textContent=t;document.getElementById('mS').textContent=s;document.getElementById('modal').classList.add('on')}
 function closeM(){document.getElementById('modal').classList.remove('on')}
 function alertMsg(m){if(tg)tg.showAlert(m);else alert(m)}
-ui();
+
+async function tgApi(path, body) {
+ if(!tg || !tg.initData) throw new Error('Открой приложение через Telegram');
+ const r=await fetch('/api'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({initData:tg.initData},body||{}))});
+ const d=await r.json(); if(!r.ok) throw new Error(d.detail||'Ошибка сервера'); return d;
+}
+function currentCasePrice(c){return S.currency==='STARS'?Number(c.price_stars||0):Number(c.price_gram||c.price||0)}
+function currentMoney(n){return S.currency==='STARS'?Math.round(n)+' ⭐':Number(n).toFixed(2)+' GRAM'}
+function ui(){
+ S.bal=S.currency==='STARS'?S.starsBal:S.gramBal;
+ document.querySelectorAll('.bal').forEach(e=>e.textContent=currentMoney(S.bal));
+ document.querySelectorAll('.curIcon').forEach(e=>e.textContent=S.currency==='STARS'?'⭐':'GRAM');
+ document.getElementById('curLabel').textContent=S.currency==='STARS'?'Stars':'GRAM';
+ document.getElementById('curToggle').classList.toggle('on',S.currency==='STARS');
+ document.getElementById('opn').textContent=S.opens;
+ document.getElementById('itm').textContent=Object.values(S.inv).reduce((a,b)=>a+b,0);
+ const host=document.getElementById('caseCatalog');
+ if(host) host.innerHTML=Object.values(CASES).map(c=>'<div class="c-row" onclick="openCase(\''+c.id+'\')"><div class="ic">'+(c.image||'🎁')+'</div><div class="inf"><div class="nm">'+c.name+'</div><div class="pr">'+(currentCasePrice(c)===0?'Бесплатно':currentMoney(currentCasePrice(c)))+'</div></div><button class="bt">Открыть</button></div>').join('');
+ save();
+}
+async function toggleCur(){
+ const next=S.currency==='GRAM'?'STARS':'GRAM';
+ try{await tgApi('/currency-preference',{currency:next});S.currency=next;ui();if(cur&&CASES[cur])openCase(cur)}
+ catch(e){alertMsg(e.message)}
+}
+function prizeView(it){
+ const name=String(it.name||'🎁');const emoji=(name.match(/^\S+/)||['🎁'])[0];
+ return {id:it.id,e:emoji,n:name.replace(/^\S+\s*/,''),p:S.currency==='STARS'?Number(it.value_stars||it.price_stars||0):Number(it.value_gram||0)};
+}
+function openCase(id){
+ cur=id;const c=CASES[id];if(!c){alertMsg('Кейс не найден');return}
+ document.getElementById('cName').textContent=c.name;
+ const price=currentCasePrice(c)*S.mult;
+ document.getElementById('openBtn').textContent=price===0?'Открыть бесплатно':'Открыть · '+currentMoney(price);
+ const items=(c.items||[]).map(prizeView),track=document.getElementById('roule');
+ track.innerHTML=Array.from({length:48},(_,i)=>{const x=items[i%items.length];return '<div class="roule-item"><div>'+x.e+'</div><span>'+x.n+'</span></div>'}).join('');
+ track.style.transition='none';track.style.transform='translateX(0)';
+ document.getElementById('drops').innerHTML=items.map(x=>'<div class="drop"><div class="e">'+x.e+'</div><div class="n">'+x.n+'</div><div class="p">'+(x.p?currentMoney(x.p):'')+'</div></div>').join('');
+ show('caseopen');
+}
+async function spin(){
+ if(spinning)return;const c=CASES[cur];if(!c)return;
+ spinning=true;const btn=document.getElementById('openBtn');btn.disabled=true;
+ try{
+  const result=await tgApi('/open',{case_id:cur,quantity:S.mult,currency:S.currency});
+  const won=result.item||result.items[result.items.length-1],winner=prizeView(won),items=(c.items||[]).map(prizeView);
+  const track=document.getElementById('roule'),winIdx=24;
+  track.innerHTML=Array.from({length:48},(_,i)=>{const x=i===winIdx?winner:items[i%items.length];return '<div class="roule-item"><div>'+x.e+'</div><span>'+x.n+'</span></div>'}).join('');
+  track.style.transition='none';track.style.transform='translateX(0)';
+  requestAnimationFrame(()=>{track.style.transition='transform 4s cubic-bezier(0.12,0.8,0.25,1)';track.style.transform='translateX(-'+(winIdx*103-(Math.min(window.innerWidth,430)/2)+50)+'px)'});
+  setTimeout(()=>{S.gramBal=Number(result.balance_gram||0);S.starsBal=Number(result.balance_stars||0);S.opens+=S.mult;ui();modal(winner.e,winner.n,currentMoney(currentCasePrice(c)*S.mult));spinning=false;btn.disabled=false},4200);
+ }catch(e){spinning=false;btn.disabled=false;alertMsg(e.message)}
+}
+async function initTonGift(){
+ try{
+  const user=await tgApi('/user');
+  S.gramBal=Number(user.balance||0);S.starsBal=Number(user.stars_balance||0);S.currency=user.preferred_currency||'GRAM';
+  const r=await fetch('/api/cases');if(!r.ok)throw new Error('Не удалось загрузить кейсы');
+  const data=await r.json();CASES=Object.fromEntries((data.cases||[]).map(c=>[c.id,c]));
+  ui();
+ }catch(e){console.warn(e);alertMsg(e.message)}
+}
+initTonGift();
+
 </script>
 
 
