@@ -124,13 +124,13 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
     );
 }
 .cow-grid{
-  position:absolute;left:21%;right:0;top:0;bottom:0;
+  position:absolute;left:18%;right:-8%;top:0;bottom:0;
   display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:1fr;
-  padding:8% 3% 12%;gap:0;z-index:8;
+  padding:8% 2% 12%;column-gap:12px;row-gap:0;z-index:8;
 }
 .cow-grid .hatch{grid-row:1;min-width:0}
-.cow-grid .hatch .lid{width:42px;height:42px}
-.cow-grid .hatch .lid::before{width:27px;height:27px}
+.cow-grid .hatch .lid{width:44px;height:44px}
+.cow-grid .hatch .lid::before{width:29px;height:29px}
 .cow-grid .hatch .mult-tag{font-size:11px;padding:3px 7px}
 .hatch{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -194,7 +194,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 }
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .cow-player{
-  position:absolute;width:88px;height:68px;z-index:15;
+  position:absolute;width:116px;height:88px;z-index:15;
   transition:left .34s cubic-bezier(.2,.8,.2,1),top .34s linear;
   filter:drop-shadow(0 5px 7px rgba(0,0,0,.28));
   pointer-events:none;overflow:visible;
@@ -356,23 +356,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
         <div class="hatch" data-i="4"><div class="lid"></div><div class="mult-tag">×4.50</div></div>
         <div class="hatch" data-i="5"><div class="lid"></div><div class="mult-tag">×7.00</div></div>
       </div>
-      <div class="cow-player" id="cowPlayer" aria-label="TonGift Gift cow">
-        <svg viewBox="0 0 176 132" role="img" aria-label="TonGift Gift">
-          <path d="M25 47 C13 39 9 29 13 22 C21 29 26 34 31 37" fill="none" stroke="#262b34" stroke-width="5" stroke-linecap="round"/>
-          <path d="M32 43 C34 28 48 20 73 20 L117 23 C132 24 141 35 143 53 L140 94 L37 94 C29 81 27 60 32 43Z" fill="#fff" stroke="#343b46" stroke-width="4"/>
-          <path d="M48 30 C40 38 39 50 48 57 C60 63 69 55 68 42 C66 32 57 27 48 30Z" fill="#303744"/>
-          <path d="M105 26 C95 35 96 48 106 54 C119 60 129 49 125 36 C121 27 113 23 105 26Z" fill="#303744"/>
-          <path d="M43 91 L42 113 Q42 120 50 120 L59 120 L61 92 M111 92 L112 113 Q112 120 120 120 L129 120 L130 91" fill="#fff" stroke="#343b46" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M39 119 L59 119 M111 119 L131 119" stroke="#252b35" stroke-width="6" stroke-linecap="round"/>
-          <path d="M131 42 C139 34 148 31 155 35 L162 44 L157 59 C151 67 143 68 136 62Z" fill="#fff" stroke="#343b46" stroke-width="4"/>
-          <path d="M137 35 L142 20 L149 35 M153 37 L162 25 L164 43" fill="#f3d9bd" stroke="#343b46" stroke-width="3" stroke-linejoin="round"/>
-          <ellipse cx="153" cy="56" rx="14" ry="10" fill="#f3a6ad" stroke="#343b46" stroke-width="3"/>
-          <circle cx="148" cy="54" r="1.8" fill="#673b45"/><circle cx="158" cy="54" r="1.8" fill="#673b45"/>
-          <circle cx="139" cy="43" r="3.3" fill="#202630"/><circle cx="140" cy="42" r="1" fill="#fff"/>
-          <path d="M31 39 Q20 31 22 21" fill="none" stroke="#343b46" stroke-width="3" stroke-linecap="round"/>
-          <text x="86" y="83" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="900" fill="#2478e8" stroke="#fff" stroke-width="1.6" paint-order="stroke">TonGift Gift</text>
-        </svg>
-      </div>
+      <div class="cow-player" id="cowPlayer" aria-label="TonGift Gift cow"><svg viewBox="0 0 220 160" role="img" aria-label="TonGift Gift"><defs><linearGradient id="tgCowBody" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e8edf2"/></linearGradient><linearGradient id="tgCowNose" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc2c9"/><stop offset="1" stop-color="#ed8797"/></linearGradient></defs><ellipse cx="106" cy="145" rx="83" ry="9" fill="#05080d" opacity=".22"/><path d="M37 78Q17 72 17 51Q17 39 25 36Q25 55 43 57" fill="none" stroke="#343b46" stroke-width="7" stroke-linecap="round"/><path d="M45 55Q40 34 61 29Q89 17 140 30Q164 36 169 62L163 119Q158 132 143 132L53 129Q39 119 39 96Z" fill="url(#tgCowBody)" stroke="#343b46" stroke-width="4"/><path d="M58 34Q45 43 51 61Q59 73 75 65Q86 54 76 37Z M119 31Q103 42 113 58Q127 70 143 57Q151 43 137 32Z M44 96Q58 83 77 91Q88 100 79 119L52 121Z" fill="#303744"/><path d="M55 120L53 143Q53 150 62 150L76 150Q82 148 80 140L81 119M130 120L131 142Q131 150 140 150L154 150Q160 147 156 139L157 117" fill="#f8fafc" stroke="#343b46" stroke-width="4" stroke-linejoin="round"/><path d="M53 143Q65 139 80 143L80 150L61 152Q53 151 53 143M131 143Q143 139 157 142L159 148Q157 153 145 152L132 151Z" fill="#303744"/><path d="M154 64Q166 48 183 52Q199 56 201 75L195 97Q187 108 171 101L157 89Z" fill="url(#tgCowBody)" stroke="#343b46" stroke-width="4"/><path d="M164 56Q153 40 158 27Q171 32 177 52M185 55Q192 36 207 34Q209 49 198 64" fill="#f2d6bd" stroke="#343b46" stroke-width="3" stroke-linejoin="round"/><ellipse cx="188" cy="88" rx="20" ry="14" fill="url(#tgCowNose)" stroke="#343b46" stroke-width="3"/><ellipse cx="181" cy="87" rx="2.5" ry="3" fill="#8f4c5a"/><ellipse cx="195" cy="87" rx="2.5" ry="3" fill="#8f4c5a"/><circle cx="174" cy="68" r="4" fill="#202630"/><circle cx="175.5" cy="66.5" r="1.3" fill="#fff"/><path d="M173 102Q183 110 194 101" fill="none" stroke="#8f4c5a" stroke-width="2" stroke-linecap="round"/><rect x="69" y="75" width="82" height="23" rx="7" fill="#fff" stroke="#d7e1ed" stroke-width="1.5"/><text x="110" y="90.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="900" letter-spacing="-.45" fill="#2478e8">TonGift Gift</text><path d="M44 68Q35 57 39 45" fill="none" stroke="#343b46" stroke-width="4" stroke-linecap="round"/></svg></div>
       <div class="cow-hud">
         <div class="cow-chip">Люк: <span id="cowScore">0</span>/6</div>
         <div class="cow-chip" id="cowStatus">Готов</div>
@@ -575,8 +559,8 @@ function placePlayerOnHatch(idx){
  const fr=field.getBoundingClientRect();
  const hr=hatch.getBoundingClientRect();
  const player=document.getElementById('cowPlayer');
- player.style.left=(hr.left-fr.left+hr.width/2-44)+'px';
- player.style.top=(hr.top-fr.top+hr.height/2-34)+'px';
+ player.style.left=(hr.left-fr.left+hr.width/2-58)+'px';
+ player.style.top=(hr.top-fr.top+hr.height/2-44)+'px';
 }
 function resetHatches(){document.querySelectorAll('.hatch').forEach((h,i)=>{h.classList.remove('on','done','dead');h.querySelector('.mult-tag').textContent='×'+MULTS[i].toFixed(2)})}
 
@@ -596,8 +580,8 @@ function cowStart(){
  const firstHatch=document.querySelector('#cowGrid .hatch');
  const fieldRect=document.getElementById('cowField').getBoundingClientRect();
  const firstRect=firstHatch.getBoundingClientRect();
- player.style.left=Math.max(2,firstRect.left-fieldRect.left-76)+'px';
- player.style.top=(firstRect.top-fieldRect.top+firstRect.height/2-34)+'px';
+ player.style.left=Math.max(2,firstRect.left-fieldRect.left-96)+'px';
+ player.style.top=(firstRect.top-fieldRect.top+firstRect.height/2-44)+'px';
  document.querySelectorAll('.cow-car').forEach(c=>c.remove());
  const d=DIFF[cow.diff];
  clearInterval(cow.timer);
