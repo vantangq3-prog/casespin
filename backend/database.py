@@ -20,6 +20,8 @@ async def init_db():
             first_name TEXT,
             last_name TEXT,
             balance REAL DEFAULT 0,
+            stars_balance INTEGER NOT NULL DEFAULT 0,
+            preferred_currency TEXT NOT NULL DEFAULT 'GRAM' CHECK (preferred_currency IN ('GRAM','STARS')),
             wallet_address TEXT,
             wallet_linked INTEGER DEFAULT 0,
             bonus_claimed INTEGER DEFAULT 0,
@@ -68,6 +70,7 @@ async def init_db():
             user_id INTEGER NOT NULL,
             amount REAL NOT NULL,
             description TEXT NOT NULL,
+            currency TEXT NOT NULL DEFAULT 'GRAM' CHECK (currency IN ('GRAM','STARS')),
             created_at TEXT DEFAULT CURRENT_TIMESTAMP
         );
 
@@ -78,6 +81,18 @@ async def init_db():
             created_at TEXT DEFAULT CURRENT_TIMESTAMP
         );
     """)
+    # Additive currency migration: existing balances and transaction rows remain GRAM.
+    async with db.execute("PRAGMA table_info(users)") as cursor:
+        user_columns = {row["name"] for row in await cursor.fetchall()}
+    if "stars_balance" not in user_columns:
+        await db.execute("ALTER TABLE users ADD COLUMN stars_balance INTEGER NOT NULL DEFAULT 0")
+    if "preferred_currency" not in user_columns:
+        await db.execute("ALTER TABLE users ADD COLUMN preferred_currency TEXT NOT NULL DEFAULT 'GRAM'")
+    async with db.execute("PRAGMA table_info(transactions)") as cursor:
+        transaction_columns = {row["name"] for row in await cursor.fetchall()}
+    if "currency" not in transaction_columns:
+        await db.execute("ALTER TABLE transactions ADD COLUMN currency TEXT NOT NULL DEFAULT 'GRAM'")
+
     # Migrate existing databases without losing inventory rows.
     async with db.execute("PRAGMA table_info(inventory)") as cursor:
         inventory_columns = {row["name"] for row in await cursor.fetchall()}
