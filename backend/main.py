@@ -25,7 +25,7 @@ from database import (
 )
 from cases import get_all_cases, get_case, open_case, get_rarity_info, RARITIES
 from currency import STARS_PER_GRAM, CURRENCY_RULES, SUPPORTED_CURRENCIES, gram_to_stars, stars_to_gram
-from bot import start_bot, ADMIN_IDS, BOT_TOKEN, bot as telegram_bot
+from bot import start_bot, ADMIN_IDS, BOT_TOKEN
 import random
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
