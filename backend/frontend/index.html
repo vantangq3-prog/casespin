@@ -693,7 +693,9 @@ function openUpPicker(title,sub,items,kind){
   const nm=upgradeName(it).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const img=it.image_url?'<img src="'+String(it.image_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="">':upgradeEmoji(it);
   const price=upgradePrice(it);
-  const subline=kind==='stake'?'В инвентаре · '+(price?upgradeMoney(price):'цена не указана'):(price?upgradeMoney(price):'');
+  const actualX=kind==='target'&&stake&&upgradePrice(stake)>0?price/upgradePrice(stake):0;
+  const source=it.kind==='unique'?'Fragment · floor':'Telegram · звёзды';
+  const subline=kind==='stake'?'В инвентаре · '+(price?upgradeMoney(price):'цена не указана'):(price?upgradeMoney(price)+' · ×'+actualX.toFixed(2)+' · '+source:'Цена не указана');
   return '<button type="button" class="up-pick-item" onclick="selectUpgradeItem('+i+')"><span class="up-pick-icon">'+img+'</span><span class="up-pick-info"><b>'+nm+'</b><small>'+subline+'</small></span><span>›</span></button>';
  }).join('');
  document.getElementById('upPickModal').classList.add('on');
@@ -704,13 +706,21 @@ async function pickStake(){
  const usable=upgradeInventory.filter(it=>upgradePrice(it)>0);
  openUpPicker('Ваш предмет','Выбери подарок из инвентаря',usable,'stake');
 }
-function pickTarget(){
+async function pickTarget(){
  if(!stake){alertMsg('Сначала выбери свой предмет');return}
+ if(!upgradeRegular.length&&!upgradeUnique.length){
+  try{
+   const r=await fetch('/api/cases');if(!r.ok)throw new Error('Не удалось обновить каталог подарков');
+   const data=await r.json();
+   upgradeRegular=Array.isArray(data.regular_gifts)?data.regular_gifts:[];
+   upgradeUnique=Array.isArray(data.unique_gifts)?data.unique_gifts:[];
+  }catch(e){alertMsg(e.message);return}
+ }
  const min=upgradePrice(stake)*uMult;
  const regular=upgradeRegular.filter(g=>Number(g.price_stars||g.value_stars||0)>=min&&Number(g.price_stars||g.value_stars||0)>upgradePrice(stake));
  const unique=upgradeUnique.filter(g=>Number(g.price_stars||g.value_stars||0)>=min);
- const all=[...regular,...unique].sort((a,b)=>Number(a.price_stars||a.value_stars||0)-Number(b.price_stars||b.value_stars||0));
- openUpPicker('Хочу получить','Подарки, подходящие под ×'+uMult,all,'target');
+ const all=[...regular,...unique].map(g=>({...g,kind:g.kind||(String(g.id||'').startsWith('market:')?'unique':'regular')})).sort((a,b)=>Number(a.price_stars||a.value_stars||0)-Number(b.price_stars||b.value_stars||0));
+ openUpPicker('Хочу получить','Цены Telegram и Fragment · фактический × рассчитывается по цене',all,'target');
 }
 function selectUpgradeItem(i){
  const it=upgradePickerItems[i];if(!it)return;
