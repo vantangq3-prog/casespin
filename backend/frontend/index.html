@@ -1079,18 +1079,35 @@ function updChance(){
  const span=ch*3.6,start=180-span/2;
  dial.style.background='conic-gradient(from '+start+'deg,#e9c77f 0deg '+span+'deg,#293443 '+span+'deg 360deg)';
 }
+let upgradeDialAngle=0;
 function spinUpgradeDial(won,chance){
  const dial=document.getElementById('dial'),arrow=dial.querySelector('.dial-ar');
  const span=Math.max(1,Math.min(342,Number(chance)||0)*3.6),start=180-span/2;
  dial.style.background='conic-gradient(from '+start+'deg,#e9c77f 0deg '+span+'deg,#293443 '+span+'deg 360deg)';
- const end=won?0:180,from=end-(360*5+Math.random()*360);
+ const current=upgradeDialAngle;
+ const currentNorm=((current%360)+360)%360;
+ let targetNorm;
+ if(won){
+  const offset=(Math.random()-.5)*span;
+  targetNorm=((offset%360)+360)%360;
+ }else{
+  const outside=360-span;
+  targetNorm=(span/2+Math.random()*outside)%360;
+ }
+ const delta=(targetNorm-currentNorm+360)%360;
+ const turns=5+Math.floor(Math.random()*3);
+ const end=current+turns*360+delta;
  arrow.style.filter='drop-shadow(0 2px 0 #111827) drop-shadow(0 0 8px #8bdcff)';
  const started=performance.now(),duration=5600;
  return new Promise(resolve=>{
   const tick=now=>{
-   const p=Math.min(1,(now-started)/duration),ease=1-Math.pow(1-p,4),angle=from+(end-from)*ease;
+   const p=Math.min(1,(now-started)/duration),ease=1-Math.pow(1-p,4),angle=current+(end-current)*ease;
    arrow.style.transform='translateX(-50%) rotate('+angle+'deg)';
-   if(p<1)requestAnimationFrame(tick);else{arrow.style.filter='drop-shadow(0 2px 0 #111827) drop-shadow(0 0 5px #8bdcff)';resolve()}
+   if(p<1)requestAnimationFrame(tick);else{
+    upgradeDialAngle=end;
+    arrow.style.filter='drop-shadow(0 2px 0 #111827) drop-shadow(0 0 5px #8bdcff)';
+    resolve();
+   }
   };requestAnimationFrame(tick);
  });
 }
