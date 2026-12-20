@@ -371,10 +371,10 @@ button:active{filter:brightness(1.1)}
 #cow .cow-player.cow-3d canvas{display:block;width:100%;height:100%}
 #cow .cow-car{display:none!important}
 
-#cow{padding-bottom:0!important;min-height:calc(100dvh - 74px);display:none;flex-direction:column;overflow:hidden}#cow.active{display:flex}
+#cow{padding-bottom:0!important;min-height:100dvh;display:none;flex-direction:column;overflow:hidden}#cow.active{display:flex}
 .road-head{height:42px;flex-shrink:0;display:flex;align-items:center;padding:4px 12px;gap:12px;background:#191d30}.road-logo{font-size:19px;font-weight:1000;margin:auto}.road-logo span{color:#ffd34f}
 .road-balance{display:flex;gap:6px;align-items:center;background:#ffffff18;border:1px solid #ffffff25;border-radius:20px;padding:5px 10px;font-size:13px}.road-balance span,.road-coin{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#63beff,#2361ef);font-weight:900;color:#fff}
-.road-world{position:relative;flex:1;min-height:180px;overflow:hidden;background:#8296b5}#roadCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.road-world{position:relative;flex:1 1 auto;min-height:min(68dvh,680px);overflow:hidden;background:#8296b5}#roadCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .road-tools{position:absolute;top:8px;left:9px;right:9px;display:flex;gap:6px;align-items:center;z-index:3}.road-tool{height:34px;min-width:34px;border-radius:20px;background:#f6fdff;color:#285064;font-size:14px;padding:0 9px}.road-grow{flex:1}
 .road-switch{width:28px;height:16px;border-radius:20px;background:#343c57;display:inline-block;position:relative;vertical-align:middle}.road-switch:after{content:'';position:absolute;width:12px;height:12px;top:2px;left:2px;border-radius:50%;background:#fff;transition:.2s}.road-switch.on{background:#119782}.road-switch.on:after{left:14px}
 .road-toast{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%) scale(.85);z-index:5;padding:10px 17px;border-radius:17px;background:#1b2349ed;color:white;font-size:18px;font-weight:900;opacity:0;pointer-events:none;white-space:nowrap;transition:.2s}.road-toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
@@ -478,7 +478,7 @@ button:active{filter:brightness(1.1)}
       <div class="road-toast" id="roadToast"></div><div class="road-progress" id="roadProgress" aria-label="Прогресс маршрута"><span data-roadstep="1"></span><span data-roadstep="2"></span><span data-roadstep="3"></span><span data-roadstep="4"></span><span data-roadstep="5"></span><span data-roadstep="6"></span><span data-roadstep="7"></span><span data-roadstep="8"></span><span data-roadstep="9"></span><span data-roadstep="10"></span></div><div class="road-hud"><span>Шаг: <b id="roadStep">0</b>/10</span><span id="roadStatus">Готов к старту</span></div>
     </div>
     <div class="road-panel">
-      <div class="road-tabs"><button class="on" id="roadGifts">♟ Подарки</button><button id="roadSkins">✦ Скины</button><button class="road-auto" id="roadAuto">Авто <i class="road-switch" id="roadAutoSwitch"></i></button></div>
+      <div class="road-tabs"><button class="road-auto" id="roadAuto">Авто <i class="road-switch" id="roadAutoSwitch"></i></button></div>
       <div class="road-bet"><span class="road-coin">G</span><input type="text" id="roadAmount" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Сумма ставки" value="0.1"><button onclick="roadBet(.5)">½</button><button onclick="roadBet(2)">2×</button><button onclick="roadBet('max')">МАКС</button></div>
       <div class="road-levels"><button data-roadlevel="0" title="Машины едут медленно"><b>Лёгкая</b><small>медленно</small></button><button data-roadlevel="1" title="Машины едут умеренно"><b>Средняя</b><small>умеренно</small></button><button data-roadlevel="2" title="Машины едут быстро"><b>Тяжёлая</b><small>быстро</small></button><button class="active" data-roadlevel="3" title="Машины едут очень быстро"><b>Хардкор</b><small>очень быстро</small></button></div>
       <div class="road-info" aria-live="polite"><div><small>ТВОЙ ВЫИГРЫШ</small><b id="roadPayout">0.00 G</b></div><div><small>СЛЕДУЮЩИЙ ШАГ</small><b id="roadNext">×1.00</b></div><div><small>ШАНС ПРОЙТИ</small><b id="roadChance">—</b></div></div>
@@ -640,7 +640,7 @@ function doUp(){if(!stake||!target){alertMsg('Выберите предмет и
 
 /* TON GIFT ROAD */
 const rates=[[1.05,1.11,1.18,1.26,1.35,1.45,1.56,1.69,1.84,2.01],[1.12,1.27,1.45,1.66,1.91,2.21,2.58,3.02,3.55,4.22],[1.24,1.57,2.01,2.59,3.37,4.41,5.82,7.74,10.4,14.2],[1.45,2.22,3.47,5.52,8.97,14.9,25.3,44.2,79.4,147]],diff=[.22,.3,.4,.52];
-const cv=document.getElementById('roadCanvas'),c=cv.getContext('2d');let w=1,h=1,d=1,lv=3,winter=true,sound=true,auto=false,run=false,jump=false,step=0,bet=0.1,pos=0,cam=0,jt=0,roadTarget=0,win=true,skin=0,autoTimer,toastTimer,last=performance.now(),cowRaf=0,cowRunning=false,roadPattern=null,landPulse=0;const landingBits=[];
+const cv=document.getElementById('roadCanvas'),c=cv.getContext('2d');let w=1,h=1,d=1,lv=3,winter=true,sound=true,auto=false,run=false,jump=false,step=0,bet=0.1,pos=0,cam=0,jt=0,roadTarget=0,win=true,autoTimer,toastTimer,last=performance.now(),cowRaf=0,cowRunning=false,roadPattern=null,landPulse=0;const landingBits=[];
 const flakes=Array.from({length:85},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,v:Math.random()*.25+.08}));
 const cars=Array.from({length:10},(_,i)=>({y:Math.random()*1.8-.5,speed:.22+Math.random()*.26,color:['#68b884','#ecaa4e','#dc6278','#6089cf'][i%4]}));
 function resizeRoad(){const r=document.getElementById('roadWorld').getBoundingClientRect();w=r.width;h=r.height;d=Math.min(devicePixelRatio||1,2);cv.width=w*d;cv.height=h*d;c.setTransform(d,0,0,d,0,0)}if(typeof ResizeObserver!=='undefined'){new ResizeObserver(resizeRoad).observe(document.getElementById('roadWorld'))}else{window.addEventListener('resize',resizeRoad,{passive:true});}resizeRoad();
@@ -696,8 +696,6 @@ document.getElementById('roadWinter').onclick=()=>{winter=!winter;document.getEl
 document.getElementById('roadSound').onclick=()=>{sound=!sound;document.getElementById('roadSound').textContent=sound?'♪':'×';beep()};
 document.getElementById('roadAuto').onclick=()=>{auto=!auto;document.getElementById('roadAutoSwitch').classList.toggle('on',auto);clearTimeout(autoTimer);if(auto&&run&&!jump)autoTimer=setTimeout(moveRoad,900);toast(auto?'Автошаг включён':'Автошаг выключен')};
 document.querySelectorAll('.road-levels button').forEach(b=>b.onclick=()=>{if(run)return;lv=+b.dataset.roadlevel;document.querySelectorAll('.road-levels button').forEach(x=>x.classList.toggle('active',x===b));refresh()});
-document.getElementById('roadGifts').onclick=()=>{skin=0;document.getElementById('roadGifts').classList.add('on');document.getElementById('roadSkins').classList.remove('on')};
-document.getElementById('roadSkins').onclick=()=>{skin=1;document.getElementById('roadSkins').classList.add('on');document.getElementById('roadGifts').classList.remove('on');toast('Золотая коровка')};
 const asphalt=document.createElement('canvas');asphalt.width=128;asphalt.height=128;const ac=asphalt.getContext('2d');ac.fillStyle='#53677e';ac.fillRect(0,0,128,128);for(let i=0;i<520;i++){const xx=(i*47)%128,yy=(i*83)%128;ac.fillStyle=i%3?'#dce9f008':'#101d2c12';ac.fillRect(xx,yy,i%5+1,1)}roadPattern=c.createPattern(asphalt,'repeat');resizeRoad();refresh();
 
 function daily(){const t=new Date().toDateString();if(S.daily===t){alertMsg('Уже получено');return}S.daily=t;S.bal+=1.5;ui();modal('🎁','+1.50 GRAM','Ежедневный бонус')}
