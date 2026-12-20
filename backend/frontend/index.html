@@ -360,6 +360,17 @@ button:active{filter:brightness(1.1)}
 #cow .cow-player.cow-3d canvas{display:block;width:100%;height:100%}
 #cow .cow-hud{z-index:20}
 #cow .cow-car{z-index:12}
+
+/* Horizontal winter road: one continuous rightward route with snow, cow and metal hatches */
+#cow .cow-wrap{height:min(62vh,620px);min-height:440px;max-height:620px;position:relative;overflow:hidden;background:linear-gradient(180deg,#b9d4f1,#7899bd);border:1px solid #d5e8ff;border-radius:18px;isolation:isolate}
+#cow .cow-bg,#cow .cow-road,#cow .cow-road-seams{display:none!important}
+#cow .cow-grid{z-index:7;left:8%;right:8%;top:0;bottom:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:1fr;padding:0;pointer-events:none}
+#cow .cow-grid .hatch{grid-row:1;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:21%;background:transparent}
+#cow .cow-grid .hatch .lid{width:clamp(38px,10vw,58px);height:clamp(38px,10vw,58px);opacity:0!important}
+#cow .cow-grid .hatch .mult-tag{font-size:10px;padding:3px 6px;background:#f4f8ffed;color:#17283d;border:1px solid #fff;box-shadow:0 3px 8px #08182b66}
+#cow .cow-player.cow-3d{position:absolute;inset:0!important;width:100%;height:100%;z-index:5;pointer-events:none;filter:none;transition:none}
+#cow .cow-player.cow-3d canvas{display:block;width:100%;height:100%}
+#cow .cow-car{display:none!important}
 </style>
 </head>
 <body>
@@ -563,97 +574,78 @@ button:active{filter:brightness(1.1)}
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 (()=>{
- const host=document.getElementById('cowField'),canvas=document.getElementById('cow3dCanvas'),player=document.getElementById('cowPlayer');
- if(!host||!canvas||!player)return;
- const scene=new THREE.Scene();scene.background=new THREE.Color(0x050b18);scene.fog=new THREE.Fog(0x071225,18,38);
- const camera=new THREE.PerspectiveCamera(39,1,.1,100);camera.position.set(0,13,16);camera.lookAt(0,0,-3);
- const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
- scene.add(new THREE.HemisphereLight(0xd8eaff,0x263957,2.1));
- const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(-5,12,8);key.castShadow=true;key.shadow.mapSize.set(2048,2048);scene.add(key);
- const rim=new THREE.DirectionalLight(0x3daeff,2.4);rim.position.set(5,7,-10);scene.add(rim);
- const mat=(color,rough=.45,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
- const ice=mat(0xb9d3ff,.25,.08),iceTop=mat(0xe4efff,.2,.04),snow=mat(0xf7fbff,.3),blue=mat(0x76a8ee,.3,.1),dark=mat(0x172638,.35,.72),steel=mat(0x3d536e,.25,.82),steelEdge=mat(0x9cb6d6,.22,.85),black=mat(0x151d29,.4),white=mat(0xf5f8ff,.28),spot=mat(0x202a38,.4),pink=mat(0xf28b66,.32),red=mat(0xe52e3b,.3),gold=mat(0xe9c17b,.24,.55);
+ const host=document.getElementById('cowField'),canvas=document.getElementById('cow3dCanvas');if(!host||!canvas)return;
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0x9dbfe4);scene.fog=new THREE.Fog(0xc8dcf4,22,48);
+ const camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(0,11,17);camera.lookAt(0,0,0);
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+ scene.add(new THREE.HemisphereLight(0xeaf5ff,0x637b9b,2.1));
+ const sun=new THREE.DirectionalLight(0xffffff,3.2);sun.position.set(-5,12,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
+ const rimLight=new THREE.DirectionalLight(0x79bfff,1.8);rimLight.position.set(4,6,-9);scene.add(rimLight);
+ const mat=(c,r=.42,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+ const snow=mat(0xf5faff,.3),ice=mat(0xa9c9f2,.25,.08),iceBright=mat(0xdcecff,.22,.05),steel=mat(0x536d8c,.25,.8),steelLight=mat(0xb4c9e2,.2,.82),dark=mat(0x172638,.4,.55),black=mat(0x17202b,.4),white=mat(0xf8fbff,.3),pink=mat(0xf28b9b,.35),red=mat(0xe52e3b,.3),glass=mat(0x8dd3f5,.18,.18);
  const box=(w,h,d,m,x,y,z,parent=scene)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o};
- const sphere=(w,h,d,m,x,y,z,parent=scene)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),m);o.scale.set(w,h,d);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o};
- // Deep blue night backdrop and thick sculpted ice causeway
- box(200,.2,200,mat(0x07101f,.9),0,-1.15,0);
- box(5.35,.72,22,blue,0,-.15,-3);
- box(4.95,.28,21.7,ice,0,.34,-3);
- box(4.45,.12,21.45,iceTop,0,.52,-3);
- // Raised rounded snow side segments, like the reference's pillowy rails
- for(let side of [-1,1]) for(let i=0;i<13;i++){
-  const z=7.1-i*1.72;
-  const rail=sphere(.48,.46,.91,snow,side*2.36,.72,z);rail.material=snow;
-  sphere(.38,.23,.78,iceTop,side*2.36,.98,z-.04);
-  box(.08,.09,.92,blue,side*1.94,.72,z);
- }
- // transverse soft snow joints
- for(let i=0;i<9;i++){
-  const z=6.25-i*2.35;
-  const seam=sphere(2.12,.13,.15,snow,0,.62,z);seam.scale.set(2.12,.13,.16);
-  sphere(.22,.1,.18,white,-1.88,.67,z);sphere(.22,.1,.18,white,1.88,.67,z);
- }
- // Six heavy circular manholes with layered metallic rims and recessed lids
- const hatchZ=[];
+ const sphere=(w,h,d,m,x,y,z,parent=scene)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(1,28,20),m);o.scale.set(w,h,d);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o};
+ // Horizontal icy road: everything is built on one shared moving-world axis.
+ box(200,.3,200,mat(0x9eb7d3,.9),0,-1.2,0);
+ box(23,.72,6.6,ice,0,-.18,0);box(22.7,.15,6.25,iceBright,0,.25,0);
+ box(23,.18,.42,snow,0,.38,-3.05);box(23,.18,.42,snow,0,.38,3.05);
+ for(let side of [-1,1])for(let i=0;i<14;i++){const x=-10.5+i*1.62;sphere(.78,.28,.46,snow,x,.42,side*3.12);sphere(.68,.13,.36,iceBright,x,.59,side*3.12);}
+ for(let i=0;i<8;i++){const x=-10+i*2.85;box(.1,.025,5.7,snow,x,.34,0);}
+ const hatchX=[];
  for(let i=0;i<6;i++){
-  const z=5.1-i*2.55;hatchZ.push(z);
-  const g=new THREE.Group();g.position.set(0,.62,z);scene.add(g);
-  const outer=new THREE.Mesh(new THREE.CylinderGeometry(.76,.76,.16,64),dark);outer.castShadow=true;outer.receiveShadow=true;g.add(outer);
-  const rimMesh=new THREE.Mesh(new THREE.CylinderGeometry(.68,.68,.13,64),steelEdge);rimMesh.position.y=.095;g.add(rimMesh);
-  const inner=new THREE.Mesh(new THREE.CylinderGeometry(.59,.59,.14,64),dark);inner.position.y=.15;g.add(inner);
-  const lid=new THREE.Mesh(new THREE.CylinderGeometry(.52,.52,.11,64),steel);lid.position.y=.21;lid.castShadow=true;g.add(lid);
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(.57,.035,10,64),steelEdge);ring.rotation.x=Math.PI/2;ring.position.y=.27;g.add(ring);
-  for(let k=0;k<12;k++){const a=k*Math.PI/6;const bolt=sphere(.045,.025,.045,gold,Math.cos(a)*.64,.25,Math.sin(a)*.64,g);}
-  for(let k=0;k<8;k++){const a=k*Math.PI/4;const dash=box(.22,.025,.055,dark,Math.cos(a)*.42,.275,Math.sin(a)*.42,g);dash.rotation.y=-a;}
-  g.userData.lid=lid;g.userData.ring=ring;g.userData.baseY=.62;g.userData.index=i;
+  const x=-8.4+i*3.36;hatchX.push(x);const g=new THREE.Group();g.position.set(x,.39,0);scene.add(g);
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(.76,.76,.16,64),dark);base.castShadow=true;g.add(base);
+  const rim=new THREE.Mesh(new THREE.CylinderGeometry(.69,.69,.13,64),steelLight);rim.position.y=.1;g.add(rim);
+  const inset=new THREE.Mesh(new THREE.CylinderGeometry(.58,.58,.12,64),dark);inset.position.y=.17;g.add(inset);
+  const lid=new THREE.Mesh(new THREE.CylinderGeometry(.52,.52,.11,64),steel);lid.position.y=.24;lid.castShadow=true;g.add(lid);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.56,.035,10,64),steelLight);ring.rotation.x=Math.PI/2;ring.position.y=.3;g.add(ring);
+  for(let k=0;k<12;k++){const a=k*Math.PI/6;sphere(.045,.025,.045,mat(0xe4c17c,.25,.65),Math.cos(a)*.64,.29,Math.sin(a)*.64,g);}
+  for(let k=0;k<8;k++){const a=k*Math.PI/4;const dash=box(.2,.025,.05,dark,Math.cos(a)*.4,.31,Math.sin(a)*.4,g);dash.rotation.y=-a;}
  }
- // Detailed stylized 3D cow model
+ // Cow mascot with rounded 3D body, face, ears, horns and winter cap.
  const cow=new THREE.Group();scene.add(cow);
- sphere(1.05,.68,.62,white,0,1.1,0,cow);
- // black patches on visible sides
- sphere(.38,.12,.32,spot,-.55,1.48,.08,cow).rotation.z=-.2;
- sphere(.31,.1,.27,spot,.38,1.55,-.12,cow);
- sphere(.25,.1,.22,spot,.62,.94,.18,cow);
- // four short legs and hooves
- for(const x of [-.65,.65])for(const z of [-.34,.34]){
-  const leg=sphere(.19,.48,.2,white,x,.55,z,cow);
-  const hoof=sphere(.2,.15,.21,black,x,.19,z,cow);
+ sphere(1.02,.68,.62,white,0,1.02,0,cow);
+ sphere(.38,.13,.33,black,-.52,1.4,.1,cow).rotation.z=-.2;sphere(.31,.1,.27,black,.38,1.46,-.1,cow);sphere(.24,.1,.22,black,.61,.86,.18,cow);
+ for(const x of [-.62,.62])for(const z of [-.34,.34]){sphere(.18,.42,.19,white,x,.49,z,cow);sphere(.19,.14,.2,black,x,.17,z,cow);}
+ sphere(.55,.58,.5,white,.77,1.36,.1,cow);
+ sphere(.34,.17,.22,black,.34,1.63,.02,cow);sphere(.34,.17,.22,black,1.15,1.65,.02,cow);
+ for(const x of [.48,1.04]){const horn=new THREE.Mesh(new THREE.ConeGeometry(.11,.32,24),mat(0xf3dfbd));horn.position.set(x,1.95,.04);cow.add(horn);}
+ sphere(.47,.3,.22,pink,.99,1.12,.52,cow);for(const x of [.84,1.14])sphere(.04,.06,.025,mat(0x9b4758),x,1.14,.72,cow);
+ for(const x of [.65,1.05]){sphere(.13,.15,.08,white,x,1.58,.53,cow);sphere(.07,.1,.05,black,x+.02,1.57,.6,cow);sphere(.025,.03,.02,white,x+.04,1.62,.64,cow);}
+ const cap=new THREE.Mesh(new THREE.ConeGeometry(.42,.6,32),red);cap.position.set(.78,2.05,.05);cap.rotation.z=-.3;cow.add(cap);sphere(.44,.12,.32,snow,.78,1.84,.05,cow);sphere(.12,.12,.12,snow,.55,2.34,.05,cow);
+ const sign=document.createElement('canvas');sign.width=512;sign.height=160;const cx=sign.getContext('2d');cx.fillStyle='#f8fbff';cx.beginPath();cx.roundRect(8,8,496,144,36);cx.fill();cx.font='900 96px Arial';cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#172333';cx.fillText('Ton',195,82);cx.fillStyle='#2685f5';cx.fillText('Gift',330,82);
+ const texture=new THREE.CanvasTexture(sign);texture.colorSpace=THREE.SRGBColorSpace;const plaque=new THREE.Mesh(new THREE.PlaneGeometry(.92,.3),new THREE.MeshBasicMaterial({map:texture,transparent:true}));plaque.position.set(-.05,1.13,.63);cow.add(plaque);
+ cow.position.set(hatchX[0]-.9,0,0);
+ // Snow particles start falling when the game screen is opened; wind gives a slight rightward drift.
+ const snowGeo=new THREE.BufferGeometry(),snowCount=420,positions=new Float32Array(snowCount*3),velocities=[];
+ for(let i=0;i<snowCount;i++){positions[i*3]=(Math.random()-.5)*25;positions[i*3+1]=Math.random()*12;positions[i*3+2]=(Math.random()-.5)*12;velocities.push(.7+Math.random()*1.5);}
+ snowGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const flakes=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xffffff,size:.075,transparent:true,opacity:.88,sizeAttenuation:true}));scene.add(flakes);
+ // Small fully modeled cars, not emoji or flat symbols.
+ const cars=[];const carMats=[mat(0xd9434e,.25,.15),mat(0x287bd6,.24,.18),mat(0xf0bd36,.28,.12),mat(0x32a879,.25,.12),mat(0x8d62c9,.24,.18)];
+ function makeCar(speed){const g=new THREE.Group(),paint=carMats[Math.floor(Math.random()*carMats.length)];
+  box(1.55,.38,.82,paint,0,.48,0,g);box(.88,.4,.68,paint,-.08,.82,0,g);
+  box(.34,.25,.04,glass,-.08,.84,.35,g);box(.34,.25,.04,glass,-.08,.84,-.35,g);
+  box(.14,.14,.05,mat(0xfff0b0),.78,.5,.22,g);box(.14,.14,.05,mat(0xfff0b0),.78,.5,-.22,g);
+  for(const x of [-.48,.5])for(const z of [-.43,.43]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.12,20),black);w.rotation.x=Math.PI/2;w.position.set(x,.25,z);g.add(w);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.125,16),steelLight);hub.rotation.x=Math.PI/2;hub.position.set(x,.25,z);g.add(hub);}
+  g.position.set(Math.random()>.5?-12:12,.18,Math.random()>.5?-1.65:1.65);g.userData.speed=(g.position.x<0?1:-1)*speed*(.85+Math.random()*.4);scene.add(g);cars.push(g);
  }
- // neck and oversized cute head
- sphere(.56,.59,.52,white,.78,1.48,.12,cow);
- sphere(.19,.12,.17,spot,.46,1.85,.3,cow);
- // ears
- const earL=sphere(.34,.17,.22,black,.37,1.75,.05,cow);earL.rotation.z=.35;
- const earR=sphere(.34,.17,.22,black,1.13,1.78,.05,cow);earR.rotation.z=-.35;
- // horns
- for(const x of [.48,1.03]){const horn=new THREE.Mesh(new THREE.ConeGeometry(.11,.34,24),mat(0xf1dcae,.45));horn.position.set(x,2.02,.08);horn.rotation.z=x<.7?-.18:.18;cow.add(horn);}
- // muzzle
- sphere(.48,.31,.22,pink,.99,1.22,.55,cow);
- for(const x of [.84,1.14])sphere(.045,.07,.025,mat(0x9b472b),x,1.24,.75,cow);
- // eyes with glossy pupils
- for(const x of [.65,1.05]){sphere(.13,.16,.08,white,x,1.69,.55,cow);sphere(.075,.105,.05,black,x+.02,1.68,.62,cow);sphere(.028,.035,.02,white,x+.04,1.73,.66,cow);}
- // Santa hat: red cap, white brim, pompom
- const cap=new THREE.Mesh(new THREE.ConeGeometry(.43,.62,32),red);cap.position.set(.78,2.18,.08);cap.rotation.z=-.3;cow.add(cap);
- sphere(.45,.12,.34,snow,.78,1.96,.08,cow);
- sphere(.13,.13,.13,snow,.55,2.47,.08,cow);
- // brand plaque on flank with crisp canvas lettering
- const brand=document.createElement('canvas');brand.width=512;brand.height=180;const ctx=brand.getContext('2d');ctx.fillStyle='#f8fbff';ctx.beginPath();ctx.roundRect(12,12,488,156,42);ctx.fill();ctx.font='900 100px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#172333';ctx.fillText('Ton',205,93);ctx.fillStyle='#2685f5';ctx.fillText('Gift',335,93);
- const tex=new THREE.CanvasTexture(brand);tex.colorSpace=THREE.SRGBColorSpace;const plaque=new THREE.Mesh(new THREE.PlaneGeometry(.92,.33),new THREE.MeshBasicMaterial({map:tex,transparent:true}));plaque.position.set(-.05,1.22,.635);cow.add(plaque);
- cow.position.set(0,0,6.6);
- // A subtle icy sparkle field
- for(let i=0;i<45;i++){const p=sphere(.018,.018,.018,mat(0x9bcfff,.2), (Math.random()-.5)*4.2,1.1+Math.random()*1.7,-12+Math.random()*18);p.material=mat(0x9bcfff,.2);}
+ window.cow3dSpawnCar=makeCar;
+ window.cow3dClearCars=()=>{cars.forEach(c=>scene.remove(c));cars.length=0;};
  function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
  new ResizeObserver(resize).observe(host);resize();
- let t=0;
- function animate(){requestAnimationFrame(animate);t+=.016;cow.position.y=.035+Math.sin(t*2.1)*.045;cow.rotation.z=Math.sin(t*1.4)*.025;
-  const idx=parseInt(host.dataset.cowPos||'-1',10);
-  const targetZ=idx>=0?hatchZ[idx]+.92:6.6;
-  cow.position.z+=(targetZ-cow.position.z)*.16;
-  cow.rotation.y+=(idx>=0?-.12:0-cow.rotation.y)*.08;
+ let t=0,last=0;
+ function animate(now){requestAnimationFrame(animate);const dt=Math.min(.04,(now-last)/1000||.016);last=now;t+=dt;
+  const idx=parseInt(host.dataset.cowPos||'-1',10),playing=host.closest('#cow')?.classList.contains('active');
+  const goal=idx>=0&&idx<6?hatchX[idx]:hatchX[0]-.9;cow.position.x+=(goal-cow.position.x)*Math.min(1,dt*9);cow.position.y=.025+Math.sin(t*2.4)*.035;cow.rotation.z=Math.sin(t*1.5)*.018;
+  const p=snowGeo.attributes.position.array;
+  if(playing){for(let i=0;i<snowCount;i++){p[i*3]+=.35*dt;p[i*3+1]-=velocities[i]*dt;if(p[i*3+1]<-.6){p[i*3+1]=11+Math.random()*2;p[i*3]=(Math.random()-.5)*25;}if(p[i*3]>13)p[i*3]=-13;}snowGeo.attributes.position.needsUpdate=true;}
+  for(let i=cars.length-1;i>=0;i--){const c=cars[i];c.position.x+=c.userData.speed*dt;for(const w of c.children){if(w.geometry?.type==='CylinderGeometry')w.rotation.z-=dt*5;}
+   if(c.position.x>14||c.position.x<-14){scene.remove(c);cars.splice(i,1);continue;}
+   if(idx>=0&&playing&&Math.abs(c.position.x-cow.position.x)<1.05&&Math.abs(c.position.z-cow.position.z)<1.25){if(window.cow3dHit)window.cow3dHit();}
+  }
   renderer.render(scene,camera);
  }
- animate();
- window.addEventListener('resize',resize);
+ requestAnimationFrame(animate);window.addEventListener('resize',resize);
 })();
 </script><script>
 const tg=window.Telegram?.WebApp;
@@ -770,7 +762,7 @@ function cowStart(){
  if(cow.bet<1)cow.bet=1;
  if(S.bal<cow.bet){alertMsg('Недостаточно средств');return}
  S.bal-=cow.bet;ui();
- cow.playing=true;cow.score=0;cow.pos=-1;cow.cars=[];document.getElementById('cowField').dataset.cowPos='-1';
+ cow.playing=true;cow.score=0;cow.pos=-1;cow.cars=[];document.getElementById('cowField').dataset.cowPos='-1';window.cow3dClearCars?.();window.cow3dHit=()=>{if(cow.playing)cowDie()};
  resetHatches();
  document.getElementById('cowScore').textContent='0';
  document.getElementById('cowStatus').textContent='Прыгай по люкам!';
@@ -790,6 +782,7 @@ function cowStart(){
  requestAnimationFrame(cowLoop);
 }
 function spawnCar(speed){
+ if(window.cow3dSpawnCar){window.cow3dSpawnCar(speed);return;}
  const field=document.getElementById('cowField');
  const car=document.createElement('div');
  car.className='cow-car';
@@ -833,6 +826,7 @@ function cowJumpNext(){
  void player.offsetWidth;
  player.classList.add('jumping');
  cow.pos=next;
+ document.getElementById('cowField').dataset.cowPos=String(next);
  placePlayerOnHatch(next);
  setTimeout(()=>{
   player.classList.remove('jumping');
@@ -845,7 +839,7 @@ function cowJumpNext(){
  },300);
 }
 function cowWin(){
- cow.playing=false;clearInterval(cow.timer);
+ cow.playing=false;clearInterval(cow.timer);window.cow3dClearCars?.();
  const mult=MULTS[5];const win=Math.round(cow.bet*mult*100)/100;
  S.bal+=win;ui();
  document.getElementById('cowStatus').textContent='Победа!';
@@ -854,7 +848,7 @@ function cowWin(){
  modal('🎉','Дошёл!',`+${win} ${S.currency} (×${mult})`);
 }
 function cowDie(){
- cow.playing=false;clearInterval(cow.timer);
+ cow.playing=false;clearInterval(cow.timer);window.cow3dClearCars?.();
  document.getElementById('cowStatus').textContent='Сбит!';
  document.getElementById('cowStartBtn').style.display='block';
  document.getElementById('cowJumpBtn').style.display='none';
@@ -862,7 +856,7 @@ function cowDie(){
  modal('💥','Сбит!','Ставка потеряна');
 }
 function cowExit(){
- cow.playing=false;clearInterval(cow.timer);
+ cow.playing=false;clearInterval(cow.timer);window.cow3dClearCars?.();
  document.querySelectorAll('.cow-car').forEach(c=>c.remove());
  document.getElementById('cowStartBtn').style.display='block';
  document.getElementById('cowJumpBtn').style.display='none';
