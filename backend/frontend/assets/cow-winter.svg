@@ -15,8 +15,6 @@
  <path d="M12 108 Q4 112 7 122 M13 111 Q22 115 18 126 M10 113 Q1 119 4 128" stroke-width="4"/>
  <path d="M8 116 Q13 118 16 124" stroke="#05080e" stroke-width="7"/>
 </g>
-<!-- soft contact shadow -->
-<ellipse cx="130" cy="164" rx="105" ry="7" fill="#334c68" opacity=".22" filter="url(#shadow)"/>
 <!-- far legs -->
 <g stroke="#1b2029" stroke-width="3.2" stroke-linejoin="round">
  <path d="M77 119 Q72 135 75 153 L91 154 Q96 137 98 119Z" fill="#e6edf5"/>
@@ -36,15 +34,22 @@
 <path d="M49 120 Q83 145 135 137" fill="none" stroke="#b6c8dc" stroke-width="3" opacity=".65"/>
 <!-- near legs -->
 <g stroke="#151a23" stroke-width="3.5" stroke-linejoin="round">
- <path d="M91 119 Q87 137 90 155 L108 156 Q113 137 112 117Z" fill="url(#body)"/>
- <path d="M164 116 Q160 137 164 155 L182 155 Q187 136 183 111Z" fill="url(#body)"/>
- <path d="M86 150 Q83 161 90 165 Q99 169 111 164 L110 153Z" fill="url(#hoof)"/>
- <path d="M160 150 Q157 161 164 165 Q173 169 185 163 L183 152Z" fill="url(#hoof)"/>
- <path d="M91 159 L105 159" stroke="#8995a5" stroke-width="1.3"/>
- <path d="M165 159 L180 159" stroke="#8995a5" stroke-width="1.3"/>
+ <path d="M103 119 Q99 137 102 155 L120 156 Q125 137 124 117Z" fill="url(#body)"/>
+ <path d="M176 116 Q172 137 176 155 L194 155 Q199 136 195 111Z" fill="url(#body)"/>
+ <path d="M98 150 Q95 161 102 165 Q111 169 123 164 L122 153Z" fill="url(#hoof)"/>
+ <path d="M172 150 Q169 161 176 165 Q185 169 197 163 L195 152Z" fill="url(#hoof)"/>
+ <path d="M103 159 L117 159" stroke="#8995a5" stroke-width="1.3"/>
+ <path d="M177 159 L192 159" stroke="#8995a5" stroke-width="1.3"/>
 </g>
 <!-- head and neck, side silhouette turned slightly toward viewer -->
 <path d="M147 77 Q153 48 180 42 Q215 35 242 55 Q258 70 255 98 Q247 124 225 137 Q205 146 184 131 Q168 118 160 104Z" fill="url(#head)" stroke="#171c26" stroke-width="4.2" stroke-linejoin="round"/>
+<!-- winter hat falling backward -->
+<g class="hat">
+ <path d="M168 53 Q166 30 180 14 Q193 1 211 15 Q221 24 216 50 Q197 42 168 53Z" fill="url(#hat)" stroke="#60182c" stroke-width="3.5" stroke-linejoin="round"/>
+ <path d="M166 49 Q185 38 218 48 L220 60 Q190 54 164 63Z" fill="#f8fbff" stroke="#b8c7d8" stroke-width="3"/>
+ <path d="M174 47 Q191 39 211 47" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="181" cy="14" r="8" fill="#fff" stroke="#b8c7d8" stroke-width="2"/>
+</g>
 <!-- dark ear shapes -->
 <g class="ears" stroke="#0b1018" stroke-width="3">
  <path d="M174 61 Q153 40 158 24 Q178 24 190 49 Q188 61 174 61Z" fill="#171b23"/>
@@ -70,13 +75,6 @@
 <ellipse cx="239" cy="101" rx="3.8" ry="2.8" fill="#9d431c"/>
 <path d="M227 111 Q225 119 217 119 M227 111 Q232 119 240 116" fill="none" stroke="#8e3b1b" stroke-width="2.3" stroke-linecap="round"/>
 <ellipse cx="208" cy="96" rx="5" ry="2.5" fill="#fff" opacity=".28"/>
-<!-- winter hat falling backward -->
-<g class="hat">
- <path d="M168 53 Q166 30 180 14 Q193 1 211 15 Q221 24 216 50 Q197 42 168 53Z" fill="url(#hat)" stroke="#60182c" stroke-width="3.5" stroke-linejoin="round"/>
- <path d="M166 49 Q185 38 218 48 L220 60 Q190 54 164 63Z" fill="#f8fbff" stroke="#b8c7d8" stroke-width="3"/>
- <path d="M174 47 Q191 39 211 47" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
- <circle cx="181" cy="14" r="8" fill="#fff" stroke="#b8c7d8" stroke-width="2"/>
-</g>
 <!-- side branding painted directly on coat -->
 <g transform="rotate(-2 112 103)">
  <text x="112" y="106" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="900" letter-spacing="-.8"><tspan fill="#454b55">Ton</tspan><tspan fill="#168bff">Gift</tspan></text>
