@@ -216,7 +216,7 @@ async def get_market_unique_gifts():
                 "market_price_gram": float(price_data["floor_gram"]),
                 "value_stars": float(price_data["floor_gram"]) * STARS_PER_GRAM,
                 "price_stars": float(price_data["floor_gram"]) * STARS_PER_GRAM,
-                "price_source": "Fragment", "price_date": payload.get("date"), "kind": "unique"
+                "price_source": "Fragment", "price_date": payload.get("date"), "image_url": "https://fragment.com/file/gifts/" + slug + "/thumb.webp", "kind": "unique"
             })
         items.sort(key=lambda x: (x["market_price_gram"], x["name"]))
         if items:
