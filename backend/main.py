@@ -229,6 +229,32 @@ async def get_market_unique_gifts():
         raise HTTPException(503, "Не удалось загрузить рыночные цены подарков. Попробуй позже")
 
 
+@app.get("/api/gift-catalog")
+async def api_gift_catalog():
+    # Load both public gift sources on demand; Mini App startup does not wait for them.
+    try:
+        await asyncio.wait_for(
+            asyncio.gather(
+                get_telegram_regular_gifts(),
+                get_market_unique_gifts(),
+                return_exceptions=True
+            ),
+            timeout=13
+        )
+    except asyncio.TimeoutError:
+        pass
+
+    regular_gifts = [dict(x) for x in _telegram_gifts_cache["items"]]
+    unique_gifts = [dict(x) for x in _market_gifts_cache["items"]]
+    for gift in regular_gifts:
+        file_id = gift.get("image_file_id")
+        if file_id:
+            gift["image_url"] = "/api/telegram-gift-image?file_id=" + urllib.parse.quote(file_id, safe="")
+    if not regular_gifts and not unique_gifts:
+        raise HTTPException(503, "Каталог подарков пока недоступен. Попробуй ещё раз")
+    return {"regular_gifts": regular_gifts, "unique_gifts": unique_gifts}
+
+
 # === Auth helpers ===
 
 def validate_init_data(init_data: str) -> dict:
