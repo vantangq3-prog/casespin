@@ -14,7 +14,6 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 .logo{display:flex;align-items:center;gap:6px;font-weight:800;font-size:18px}
 .logo-i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#ff9a3c,#ff5e3a);display:grid;place-items:center;font-size:14px}
 .bal-pill{margin-left:auto;display:flex;align-items:center;gap:5px;background:var(--card);border-radius:18px;padding:5px 11px;font-size:13px;font-weight:700;border:1px solid var(--border)}
-.topup{background:linear-gradient(135deg,#5b7cfa,#8ba3ff);border:none;color:#fff;padding:7px 13px;border-radius:16px;font-weight:700;font-size:12px}
 .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#5b7cfa);display:grid;place-items:center;font-size:14px;cursor:pointer}
 .screen{display:none}.screen.active{display:block}
 .banner{margin:12px 14px;border-radius:20px;background:linear-gradient(135deg,#1a1040,#2d1b6e 50%,#1e3a8a);padding:18px;position:relative;min-height:120px}
@@ -401,7 +400,6 @@ button:active{filter:brightness(1.1)}
     <div class="header">
       <div class="logo"><div class="logo-i">✦</div> TonGift</div>
       <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
-      <button class="topup" onclick="alertMsg('Скоро')">Пополнить</button>
       <div class="av" onclick="show('profile')">🐸</div>
     </div>
     <div class="banner">
@@ -421,15 +419,10 @@ button:active{filter:brightness(1.1)}
     <div class="header">
       <div class="logo"><div class="logo-i">✦</div> TonGift</div>
       <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
-      <button class="topup">Пополнить</button>
     </div>
     <div class="sec">Кейсы</div>
     <div class="cases-list">
-      <div class="c-row" onclick="openCase('free')"><div class="ic">🎁</div><div class="inf"><div class="nm">Free Case</div><div class="pr">Бесплатно</div></div><button class="bt">Открыть</button></div>
-      <div class="c-row" onclick="openCase('marriage')"><div class="ic">💍</div><div class="inf"><div class="nm">Marriage Union</div><div class="pr">8.98 GRAM</div></div><button class="bt">Открыть</button></div>
-      <div class="c-row" onclick="openCase('egg')"><div class="ic">🥚</div><div class="inf"><div class="nm">Mysterious Egg</div><div class="pr">7.50 GRAM</div></div><button class="bt">Открыть</button></div>
-      <div class="c-row" onclick="openCase('spider')"><div class="ic">🕷️</div><div class="inf"><div class="nm">Spider's Lair</div><div class="pr">12 GRAM</div></div><button class="bt">Открыть</button></div>
-      <div class="c-row" onclick="openCase('pepe')"><div class="ic">🐸</div><div class="inf"><div class="nm">Pepe Box</div><div class="pr">5 GRAM</div></div><button class="bt">Открыть</button></div>
+      <div id="caseCatalog"><div class="c-row"><div class="inf"><div class="nm">Загрузка кейсов…</div></div></div></div>
     </div>
   </div>
 
@@ -484,7 +477,7 @@ button:active{filter:brightness(1.1)}
     </div>
     <div class="road-panel">
       <div class="road-tabs"><button class="on" id="roadGifts">♟ Подарки</button><button id="roadSkins">✦ Скины</button><button class="road-auto" id="roadAuto">Авто <i class="road-switch" id="roadAutoSwitch"></i></button></div>
-      <div class="road-bet"><span class="road-coin">G</span><input type="text" id="roadAmount" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Сумма ставки" value="1"><button onclick="roadBet(.5)">½</button><button onclick="roadBet(2)">2×</button><button onclick="roadBet('max')">МАКС</button></div>
+      <div class="road-bet"><span class="road-coin">G</span><input type="text" id="roadAmount" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Сумма ставки" value="0.1"><button onclick="roadBet(.5)">½</button><button onclick="roadBet(2)">2×</button><button onclick="roadBet('max')">МАКС</button></div>
       <div class="road-levels"><button data-roadlevel="0">Лёгкая</button><button data-roadlevel="1">Средняя</button><button data-roadlevel="2">Тяжёлая</button><button class="active" data-roadlevel="3">Хардкор</button></div>
       <div class="road-actions"><button class="road-take" id="roadTake" type="button" disabled>Забрать 0.00 G</button><button class="road-start" id="roadStart" type="button">Начать игру</button></div>
     </div>
@@ -510,7 +503,7 @@ button:active{filter:brightness(1.1)}
     <div class="ref-box">
       <div style="font-size:40px;margin-bottom:4px">🐸</div>
       <h3 style="font-size:16px">Приглашай друзей</h3>
-      <p style="color:var(--muted);font-size:12px;margin-top:4px">10% с пополнений</p>
+      <p style="color:var(--muted);font-size:12px;margin-top:4px">Поделись TonGift с друзьями</p>
       <div class="ref-link" id="refLink">https://t.me/TonGiftapp_bot?start=ref</div>
       <button class="open-main" style="margin-top:6px" onclick="copyRef()">Скопировать</button>
     </div>
@@ -565,7 +558,7 @@ button:active{filter:brightness(1.1)}
 const tg=window.Telegram?.WebApp;
 if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#0c0e17');tg.setBackgroundColor('#0c0e17')}catch(e){}}
 
-let S=JSON.parse(localStorage.getItem('duck_v5'))||{bal:50,opens:0,inv:{},daily:null,mult:1,currency:'GRAM'};
+let S={bal:0,gramBal:0,starsBal:0,opens:0,inv:{},daily:null,mult:1,currency:'GRAM'};
 function save(){localStorage.setItem('duck_v5',JSON.stringify(S))}
 
 let uname='User',uid='—';
@@ -574,7 +567,7 @@ document.querySelectorAll('.uname').forEach(e=>e.textContent=uname);
 document.getElementById('uid').textContent=uid;
 document.getElementById('refLink').textContent=`https://t.me/TonGiftapp_bot?start=ref${uid}`;
 
-const CASES={
+let CASES={
  free:{name:'Free Case',price:0,items:[{e:'🐸',n:'Pepe',p:1.2},{e:'🎁',n:'Box',p:0.6},{e:'⭐',n:'Star',p:0.3},{e:'🍬',n:'Candy',p:0.1}]},
  marriage:{name:'Marriage Union',price:8.98,items:[{e:'💍',n:'Ring',p:25},{e:'💎💍',n:'Dia Ring',p:80},{e:'🐸',n:'Pepe',p:3},{e:'🧪',n:'Potion',p:5},{e:'❤️',n:'Heart',p:8},{e:'💔',n:'Empty',p:0}]},
  egg:{name:'Mysterious Egg',price:7.5,items:[{e:'🥚',n:'Egg',p:4},{e:'🐸',n:'Pepe',p:6},{e:'🐣',n:'Chick',p:12},{e:'🧪',n:'Potion',p:3}]},
@@ -589,6 +582,7 @@ function ui(){
  document.querySelectorAll('.curIcon').forEach(e=>e.textContent=label);
  document.getElementById('curLabel').textContent=label;
  document.getElementById('curToggle').classList.toggle('on',S.currency==='STARS');
+ if(typeof refresh==='function')refresh();
  document.getElementById('opn').textContent=S.opens;
  document.getElementById('itm').textContent=Object.values(S.inv).reduce((a,b)=>a+b,0);
  save();
@@ -617,8 +611,8 @@ function openCase(id){
 }
 document.querySelectorAll('.m-btn[data-m]').forEach(b=>{
  b.onclick=()=>{document.querySelectorAll('.m-btn[data-m]').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.mult=+b.dataset.m||1;
-  const c=CASES[cur];const price=c.price*S.mult;
-  document.getElementById('openBtn').textContent=price===0?'Открыть бесплатно':`Открыть · ${price.toFixed(2)} ${S.currency}`};
+  const c=CASES[cur];const price=c?(S.currency==='STARS'?Number(c.price_stars||0):Number(c.price_gram||c.price||0))*S.mult:0;
+  document.getElementById('openBtn').textContent=price===0?'Открыть бесплатно':'Открыть · '+(S.currency==='STARS'?Math.round(price)+' ⭐':price.toFixed(2)+' GRAM')};
 });
 function spin(){
  if(spinning)return;
@@ -643,7 +637,7 @@ function doUp(){if(!stake||!target){alertMsg('Выберите предмет и
 
 /* TON GIFT ROAD */
 const rates=[[1.05,1.11,1.18,1.26,1.35,1.45,1.56,1.69,1.84,2.01],[1.12,1.27,1.45,1.66,1.91,2.21,2.58,3.02,3.55,4.22],[1.24,1.57,2.01,2.59,3.37,4.41,5.82,7.74,10.4,14.2],[1.45,2.22,3.47,5.52,8.97,14.9,25.3,44.2,79.4,147]],diff=[.22,.3,.4,.52];
-const cv=document.getElementById('roadCanvas'),c=cv.getContext('2d');let w=1,h=1,d=1,lv=3,winter=true,sound=true,auto=false,run=false,jump=false,step=0,bet=1,pos=0,cam=0,jt=0,roadTarget=0,win=true,skin=0,autoTimer,toastTimer,last=performance.now(),cowRaf=0,cowRunning=false,roadPattern=null,landPulse=0;const landingBits=[];
+const cv=document.getElementById('roadCanvas'),c=cv.getContext('2d');let w=1,h=1,d=1,lv=3,winter=true,sound=true,auto=false,run=false,jump=false,step=0,bet=0.1,pos=0,cam=0,jt=0,roadTarget=0,win=true,skin=0,autoTimer,toastTimer,last=performance.now(),cowRaf=0,cowRunning=false,roadPattern=null,landPulse=0;const landingBits=[];
 const flakes=Array.from({length:85},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,v:Math.random()*.25+.08}));
 const cars=Array.from({length:10},(_,i)=>({y:Math.random()*1.8-.5,speed:.22+Math.random()*.26,color:['#68b884','#ecaa4e','#dc6278','#6089cf'][i%4]}));
 function resizeRoad(){const r=document.getElementById('roadWorld').getBoundingClientRect();w=r.width;h=r.height;d=Math.min(devicePixelRatio||1,2);cv.width=w*d;cv.height=h*d;c.setTransform(d,0,0,d,0,0)}if(typeof ResizeObserver!=='undefined'){new ResizeObserver(resizeRoad).observe(document.getElementById('roadWorld'))}else{window.addEventListener('resize',resizeRoad,{passive:true});}resizeRoad();
@@ -672,17 +666,21 @@ function cow(x,y,z,t){c.save();c.translate(x,y);c.scale(z,z);const lift=jump?Mat
 function snow(t){if(!winter)return;for(let p of flakes){const xx=p.x*w+Math.sin(t+p.y*10)*7,yy=((p.y+t*p.v)%1)*h;el(xx+1,yy+2,p.r+1,p.r+1,'#54759b44');el(xx,yy,p.r,p.r,'#ffffffc9')}}
 function burstSnow(x,y){for(let i=0;i<18;i++)landingBits.push({x,y,vx:(Math.random()-.5)*95,vy:-Math.random()*75-15,life:.45+Math.random()*.35,r:1.5+Math.random()*3})}
 function drawLanding(dt){for(let i=landingBits.length-1;i>=0;i--){const p=landingBits[i];p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=150*dt;if(p.life<=0){landingBits.splice(i,1);continue}c.globalAlpha=Math.min(1,p.life*2);el(p.x,p.y,p.r,p.r,'#fff');c.globalAlpha=1}}
-function drawCoin(x,y,t,z){c.save();c.translate(x,y);const spin=Math.max(.12,Math.abs(Math.cos(t*3+x*.01)));c.scale(spin,1);el(0,2,12*z,12*z,'#68451e88');el(0,0,11*z,11*z,gr(-11*z,22*z,'#fff0a8','#bd7927'),'#7d501e',1.4);el(0,0,7*z,7*z,'#f8d66c','#fff0ad',1);txt('G',0,1,9*z,'#81521d');c.restore()}
+function drawCoin(x,y,t,z){c.save();c.translate(x,y);const spin=Math.max(.12,Math.abs(Math.cos(t*3+x*.01)));c.scale(spin,1);el(0,2,12*z,12*z,'#68451e88');el(0,0,11*z,11*z,gr(-11*z,22*z,'#fff0a8','#bd7927'),'#7d501e',1.4);el(0,0,7*z,7*z,'#f8d66c','#fff0ad',1);txt(S.currency==='STARS'?'★':'G',0,1,9*z,'#81521d');c.restore()}
 function toast(s){let e=document.getElementById('roadToast');e.textContent=s;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),1500)}
 function beep(f=500){if(!sound)return;try{let a=window.roadAudio||(window.roadAudio=new AudioContext()),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(.07,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.14);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.15)}catch(e){}}
-function refresh(){document.querySelectorAll('#cow .bal').forEach(e=>e.textContent=S.bal.toFixed(2));document.getElementById('roadStart').textContent=run?'Прыгнуть':'Начать игру';const take=document.getElementById('roadTake');take.style.display=run?'block':'none';take.textContent='Забрать '+(step? (bet*rates[lv][step-1]).toFixed(2):'0.00')+' G';take.disabled=!run||jump||!step;document.getElementById('roadAmount').disabled=run;document.querySelectorAll('.road-levels button,.road-bet button').forEach(b=>b.disabled=run);document.getElementById('roadStart').disabled=jump;document.getElementById('roadStep').textContent=step;document.getElementById('roadStatus').textContent=run?'В пути':'Готов к старту'}
-function parseRoadStake(){const raw=document.getElementById('roadAmount').value.trim().replace(',','.');if(!raw||!/^(?:\d+)(?:\.\d{0,2})?$/.test(raw))return {error:'Введите ставку с максимум двумя знаками после запятой'};const n=Number(raw);if(!Number.isFinite(n))return {error:'Некорректная ставка'};if(n<1)return {error:'Минимальная ставка — 1 G'};if(n>S.bal)return {error:'Ставка превышает доступный баланс'};return {value:Math.round(n*100)/100}}
+function roadCurrency(){return S.currency==='STARS'?'⭐':'G'}
+function roadBalance(){return S.currency==='STARS'?Number(S.gramBal||0)*33:Number(S.gramBal||0)}
+function roadMinStake(){return S.currency==='STARS'?1:0.1}
+function roadAmountText(n){return (S.currency==='STARS'?Number(n).toFixed(2):Number(n).toFixed(2))+' '+roadCurrency()}
+function refresh(){const available=roadBalance(),stakeField=document.getElementById('roadAmount'),minStake=roadMinStake();document.querySelectorAll('#cow .bal').forEach(e=>e.textContent=available.toFixed(2));if(!run&&stakeField&&Number(stakeField.value.replace(',','.'))<minStake)stakeField.value=minStake.toFixed(2).replace(/\.00$/,'');document.getElementById('roadStart').textContent=run?'Прыгнуть':'Начать игру';const take=document.getElementById('roadTake');take.style.display=run?'block':'none';take.textContent='Забрать '+roadAmountText(step?bet*rates[lv][step-1]:0);take.disabled=!run||jump||!step;document.getElementById('roadAmount').disabled=run;document.querySelectorAll('.road-levels button,.road-bet button').forEach(b=>b.disabled=run);document.getElementById('roadStart').disabled=jump;document.getElementById('roadStep').textContent=step;document.getElementById('roadStatus').textContent=run?'В пути':'Готов к старту';const coin=document.querySelector('.road-coin');if(coin)coin.textContent=roadCurrency();document.querySelectorAll('.road-balance span').forEach(e=>e.textContent=roadCurrency())}
+function parseRoadStake(){const raw=document.getElementById('roadAmount').value.trim().replace(',','.');if(!raw||!/^(?:\d+)(?:\.\d{0,2})?$/.test(raw))return {error:'Введите ставку с максимум двумя знаками после запятой'};const n=Number(raw),min=roadMinStake(),available=roadBalance();if(!Number.isFinite(n)||n<min)return {error:'Минимальная ставка — '+min+(S.currency==='STARS'?' ⭐':' GRAM')};if(n>available)return {error:'Ставка превышает доступный баланс'};return {value:S.currency==='STARS'?Math.round(n):Math.round(n*100)/100}}
 function validateRoadStake(){const r=parseRoadStake();if(r.error){toast(r.error);return false}document.getElementById('roadAmount').value=r.value.toFixed(2).replace(/\.00$/,'');return true}
-function roadBet(v){const field=document.getElementById('roadAmount');const parsed=parseRoadStake();let n=parsed.value??1;if(v==='max')n=S.bal;else if(v===.5)n=n/2;else n=n*2;n=Math.min(S.bal,Math.round(n*100)/100);field.value=n.toFixed(2).replace(/\.00$/,'')}
-function startRoad(){if(jump)return;if(run){moveRoad();return}const parsed=parseRoadStake();if(parsed.error){toast(parsed.error);return}bet=parsed.value;document.getElementById('roadAmount').value=bet.toFixed(2).replace(/\.00$/,'');S.bal=+(S.bal-bet).toFixed(2);run=true;step=0;pos=cam=0;refresh();ui();moveRoad()}
+function roadBet(v){if(run)return;const field=document.getElementById('roadAmount'),min=roadMinStake(),available=roadBalance();const parsed=parseRoadStake();let n=parsed.value??min;if(v==='max')n=available;else if(v===.5)n=Math.max(min,n/2);else n=n*2;n=Math.min(available,S.currency==='STARS'?Math.round(n):Math.round(n*100)/100);field.value=n.toFixed(2).replace(/\.00$/,'')}
+function startRoad(){if(jump)return;if(run){moveRoad();return}const parsed=parseRoadStake();if(parsed.error){toast(parsed.error);return}bet=parsed.value;document.getElementById('roadAmount').value=bet.toFixed(2).replace(/\.00$/,'');const gramDelta=S.currency==='STARS'?bet/33:bet;S.gramBal=Math.max(0,Number(S.gramBal||0)-gramDelta);S.bal=roadBalance();run=true;step=0;pos=cam=0;refresh();ui();moveRoad()}
 function moveRoad(){if(!run||jump)return;clearTimeout(autoTimer);jump=true;jt=0;roadTarget=step+1;win=Math.random()<(step===0?1:rates[lv][step-1])/rates[lv][step];refresh();beep(650)}
 function finishRoad(){jump=false;landPulse=1;if(!win){run=false;step=0;pos=cam=0;toast('Не повезло! Ставка потеряна');refresh();ui();return}step=roadTarget;pos=step;if(step===10){collectRoad();return}toast('×'+rates[lv][step-1].toFixed(2));refresh();if(auto)autoTimer=setTimeout(moveRoad,950)}
-function collectRoad(){if(!run||jump||!step)return;clearTimeout(autoTimer);let amount=+(bet*rates[lv][step-1]).toFixed(2);S.bal=+(S.bal+amount).toFixed(2);run=false;step=0;pos=cam=0;toast('Получено '+amount.toFixed(2)+' GRAM');refresh();ui();beep(1100)}
+function collectRoad(){if(!run||jump||!step)return;clearTimeout(autoTimer);let amount=+(bet*rates[lv][step-1]).toFixed(2);const gramDelta=S.currency==='STARS'?amount/33:amount;S.gramBal=Number(S.gramBal||0)+gramDelta;S.bal=roadBalance();run=false;step=0;pos=cam=0;toast('Получено '+roadAmountText(amount));refresh();ui();beep(1100)}
 function frame(now){if(!cowRunning)return;let dt=Math.min((now-last)/1000,.04);last=now;const t=now/1000;landPulse=Math.max(0,landPulse-dt*3.5);c.clearRect(0,0,w,h);if(jump){jt=Math.min(1,jt+dt*2.6);pos=step+(roadTarget-step)*(1-Math.pow(1-jt,3));if(jt>=1){burstSnow(w*.29+w*.24*(roadTarget-.5)-cam*w*.24,h*.72);finishRoad()}}cam+=(Math.max(0,pos-2)-cam)*Math.min(1,dt*5.5);road();const lane=w*.24,side=w*.29-cam*w*.24,y=h*.70,z=Math.min(w/390,1.2);for(let i=0;i<10;i++){const x=side+lane*(i+.5);if(x<-lane||x>w+lane)continue;const q=cars[i];q.y+=dt*q.speed*(run?diff[lv]/.3:1);if(q.y>1.35)q.y=-.35;const cy=q.y*h;if((i+1!==step||!run)&&(!jump||roadTarget!==i+1)&&(cy<y-68*z||cy>y+68*z))car(x,cy,z,q.color);hatch(x,y,z,i<step);if(i>=step){const coinY=h*.47+Math.sin(t*2+i)*3;drawCoin(x,coinY,t,z)}rect(x-36*z,y+46*z,72*z,28*z,9*z,i<step?'#9bf0d0':'#eff8ff','#819bb9',1.5);txt('×'+rates[lv][i].toFixed(2).replace('.',','),x,y+60*z,14*z,'#294b60')}
 const cowX=pos<1?w*.15+(w*.29+lane*.5-w*.15)*pos-cam*lane:w*.29+lane*(pos-.5)-cam*lane;cow(cowX,y,z,t);drawLanding(dt);snow(t);if(cowRunning)cowRaf=requestAnimationFrame(frame)}
 function startCowLoop(){if(cowRunning)return;cowRunning=true;last=performance.now();cowRaf=requestAnimationFrame(frame)}
@@ -704,7 +702,72 @@ function copyRef(){navigator.clipboard.writeText(document.getElementById('refLin
 function modal(e,t,s){document.getElementById('mE').textContent=e;document.getElementById('mT').textContent=t;document.getElementById('mS').textContent=s;document.getElementById('modal').classList.add('on')}
 function closeM(){document.getElementById('modal').classList.remove('on')}
 function alertMsg(m){if(tg)tg.showAlert(m);else alert(m)}
-ui();
+
+async function tgApi(path, body) {
+ if(!tg || !tg.initData) throw new Error('Открой приложение через Telegram');
+ const r=await fetch('/api'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({initData:tg.initData},body||{}))});
+ const d=await r.json(); if(!r.ok) throw new Error(d.detail||'Ошибка сервера'); return d;
+}
+function currentCasePrice(c){return S.currency==='STARS'?Number(c.price_stars||0):Number(c.price_gram||c.price||0)}
+function currentMoney(n){return S.currency==='STARS'?Math.round(n)+' ⭐':Number(n).toFixed(2)+' GRAM'}
+function ui(){
+ S.bal=S.currency==='STARS'?S.starsBal:S.gramBal;
+ document.querySelectorAll('.bal').forEach(e=>e.textContent=S.currency==='STARS'?String(Math.round(S.bal)):Number(S.bal).toFixed(2));
+ document.querySelectorAll('.road-balance span').forEach(e=>e.textContent=S.currency==='STARS'?'⭐':'G');
+ document.querySelectorAll('.curIcon').forEach(e=>e.textContent=S.currency==='STARS'?'⭐':'GRAM');
+ document.getElementById('curLabel').textContent=S.currency==='STARS'?'Stars':'GRAM';
+ document.getElementById('curToggle').classList.toggle('on',S.currency==='STARS');
+ document.getElementById('opn').textContent=S.opens;
+ document.getElementById('itm').textContent=Object.values(S.inv).reduce((a,b)=>a+b,0);
+ const host=document.getElementById('caseCatalog');
+ if(host) host.innerHTML=Object.values(CASES).map(c=>'<div class="c-row" onclick="openCase(\''+c.id+'\')"><div class="ic">'+(c.image||'🎁')+'</div><div class="inf"><div class="nm">'+c.name+'</div><div class="pr">'+(currentCasePrice(c)===0?'Бесплатно':currentMoney(currentCasePrice(c)))+'</div></div><button class="bt">Открыть</button></div>').join('');
+ save();
+}
+async function toggleCur(){
+ const next=S.currency==='GRAM'?'STARS':'GRAM';
+ try{await tgApi('/currency-preference',{currency:next});S.currency=next;ui();if(cur&&CASES[cur])openCase(cur)}
+ catch(e){alertMsg(e.message)}
+}
+function prizeView(it){
+ const name=String(it.name||'🎁');const emoji=(name.match(/^\S+/)||['🎁'])[0];
+ return {id:it.id,e:emoji,n:name.replace(/^\S+\s*/,''),p:S.currency==='STARS'?Number(it.value_stars||it.price_stars||0):Number(it.value_gram||0)};
+}
+function openCase(id){
+ cur=id;const c=CASES[id];if(!c){alertMsg('Кейс не найден');return}
+ document.getElementById('cName').textContent=c.name;
+ const price=currentCasePrice(c)*S.mult;
+ document.getElementById('openBtn').textContent=price===0?'Открыть бесплатно':'Открыть · '+currentMoney(price);
+ const items=(c.items||[]).map(prizeView),track=document.getElementById('roule');
+ track.innerHTML=Array.from({length:48},(_,i)=>{const x=items[i%items.length];return '<div class="roule-item"><div>'+x.e+'</div><span>'+x.n+'</span></div>'}).join('');
+ track.style.transition='none';track.style.transform='translateX(0)';
+ document.getElementById('drops').innerHTML=items.map(x=>'<div class="drop"><div class="e">'+x.e+'</div><div class="n">'+x.n+'</div><div class="p">'+(x.p?currentMoney(x.p):'')+'</div></div>').join('');
+ show('caseopen');
+}
+async function spin(){
+ if(spinning)return;const c=CASES[cur];if(!c)return;
+ spinning=true;const btn=document.getElementById('openBtn');btn.disabled=true;
+ try{
+  const result=await tgApi('/open',{case_id:cur,quantity:S.mult,currency:S.currency});
+  const won=result.item||result.items[result.items.length-1],winner=prizeView(won),items=(c.items||[]).map(prizeView);
+  const track=document.getElementById('roule'),winIdx=24;
+  track.innerHTML=Array.from({length:48},(_,i)=>{const x=i===winIdx?winner:items[i%items.length];return '<div class="roule-item"><div>'+x.e+'</div><span>'+x.n+'</span></div>'}).join('');
+  track.style.transition='none';track.style.transform='translateX(0)';
+  requestAnimationFrame(()=>{track.style.transition='transform 4s cubic-bezier(0.12,0.8,0.25,1)';track.style.transform='translateX(-'+(winIdx*103-(Math.min(window.innerWidth,430)/2)+50)+'px)'});
+  setTimeout(()=>{S.gramBal=Number(result.balance_gram||0);S.starsBal=Number(result.balance_stars||0);S.opens+=S.mult;ui();modal(winner.e,winner.n,currentMoney(currentCasePrice(c)*S.mult));spinning=false;btn.disabled=false},4200);
+ }catch(e){spinning=false;btn.disabled=false;alertMsg(e.message)}
+}
+async function initTonGift(){
+ try{
+  const user=await tgApi('/user');
+  S.gramBal=Number(user.balance||0);S.starsBal=Number(user.stars_balance||0);S.currency=user.preferred_currency||'GRAM';
+  const r=await fetch('/api/cases');if(!r.ok)throw new Error('Не удалось загрузить кейсы');
+  const data=await r.json();CASES=Object.fromEntries((data.cases||[]).map(c=>[c.id,c]));
+  try{const profile=await tgApi('/profile');S.opens=Number(profile.opens||0)}catch(_e){}
+  ui();
+ }catch(e){console.warn(e);alertMsg(e.message)}
+}
+initTonGift();
+
 </script>
 
 

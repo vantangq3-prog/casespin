@@ -24,8 +24,10 @@ from database import (
     remove_inventory_item, get_db, get_referral_count
 )
 from cases import get_all_cases, get_case, open_case, get_rarity_info, RARITIES
+from currency import STARS_PER_GRAM, CURRENCY_RULES, SUPPORTED_CURRENCIES, gram_to_stars, stars_to_gram
 from bot import start_bot, ADMIN_IDS, BOT_TOKEN
 import random
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
 app = FastAPI(title="TonGift API")
 
@@ -42,9 +44,14 @@ app.add_middleware(
 class InitData(BaseModel):
     initData: str
 
+class CurrencyPreferenceRequest(BaseModel):
+    currency: str
+    initData: str
+
 class OpenCaseRequest(BaseModel):
     case_id: str
     quantity: int = 1
+    currency: str = "GRAM"
     initData: str
 
 class LinkWalletRequest(BaseModel):
@@ -79,7 +86,7 @@ class UpgradeRequest(BaseModel):
     initData: str
 
 class UpgradeBalanceRequest(BaseModel):
-    amount: float
+    amount: Decimal
     multi: float
     inv_id: int = 0
     initData: str
@@ -104,8 +111,7 @@ TASKS = [
 RARITY_ORDER = ["common", "uncommon", "rare", "epic", "legendary"]
 
 MARKET_GIFTS_URL = "https://atlannn.github.io/telegram-gifts-floor-price/api/v1/latest.json"
-# Fixed project conversion: 1 GRAM = 33 Telegram Stars.
-STARS_PER_GRAM = 33.0
+# Conversion and minimum-stake rules live in currency.py.
 _market_gifts_cache = {"at": 0.0, "items": []}
 MARKET_GIFT_NAMES = {
 "algorithmcup":"Algorithm Cup","artisanbrick":"Artisan Brick","astralshard":"Astral Shard","bdaycandle":"Birthday Candle",
@@ -323,11 +329,41 @@ async def api_get_user(data: InitData):
         "username": user["username"],
         "first_name": user["first_name"],
         "balance": user["balance"],
+        "stars_balance": int(user.get("stars_balance") or 0),
+        "preferred_currency": user.get("preferred_currency") or "GRAM",
         "wallet_address": user["wallet_address"],
         "wallet_linked": bool(user["wallet_linked"]),
         "bonus_claimed": bool(user["bonus_claimed"]),
         "is_admin": bool(user["is_admin"]) or is_admin,
     }
+
+@app.get("/api/currency-config")
+async def api_currency_config():
+    """Read-only currency metadata; no balance conversion occurs here."""
+    return {
+        "currencies": CURRENCY_RULES,
+        "stars_per_gram": STARS_PER_GRAM,
+        "rate_is_display_only": True,
+    }
+
+@app.post("/api/currency-preference")
+async def api_currency_preference(data: CurrencyPreferenceRequest):
+    tg_user = get_user_from_init(data.initData)
+    currency = str(data.currency or "").strip().upper()
+    if currency not in SUPPORTED_CURRENCIES:
+        raise HTTPException(400, "Неизвестная валюта")
+    db = await get_db()
+    try:
+        cur = await db.execute(
+            "UPDATE users SET preferred_currency=?, updated_at=CURRENT_TIMESTAMP WHERE user_id=?",
+            (currency, tg_user["id"]),
+        )
+        if cur.rowcount != 1:
+            raise HTTPException(404, "Пользователь не найден")
+        await db.commit()
+        return {"success": True, "preferred_currency": currency}
+    finally:
+        await db.close()
 
 @app.get("/api/cases")
 async def api_cases():
@@ -336,11 +372,22 @@ async def api_cases():
     for case in cases:
         async with db.execute("SELECT value FROM settings WHERE key = ?", ("case_price:" + str(case["id"]),)) as cur:
             row = await cur.fetchone()
-        if row and case["id"] != "start":
+        if row and case["id"] != "free":
             try: case["price"] = float(row["value"])
             except (TypeError, ValueError): pass
-        if case["id"] == "start":
-            case["price"] = 0.3
+        if case["id"] == "free":
+            case["price"] = 0
+        case["price_gram"] = float(case.get("price") or 0)
+        case["price_stars"] = gram_to_stars(case["price_gram"])
+        for item in case.get("items", []):
+            stars_value = item.get("price_stars") or item.get("value_stars")
+            gram_value = item.get("market_price_gram") or item.get("value_gram")
+            if stars_value is not None:
+                item["value_stars"] = int(round(float(stars_value)))
+                item["value_gram"] = float(stars_to_gram(item["value_stars"]))
+            elif gram_value is not None:
+                item["value_gram"] = float(gram_value)
+                item["value_stars"] = gram_to_stars(gram_value)
     async with db.execute("SELECT value FROM settings WHERE key LIKE 'custom_case:%' ORDER BY key") as cur:
         custom_rows = await cur.fetchall()
     for row in custom_rows:
@@ -350,6 +397,18 @@ async def api_cases():
                 override = await cur.fetchone()
             if override:
                 custom_case["price"] = float(override["value"])
+            custom_case["price_gram"] = float(custom_case.get("price_gram", custom_case.get("price", 0)) or 0)
+            custom_case["price"] = custom_case["price_gram"]
+            custom_case["price_stars"] = gram_to_stars(custom_case["price_gram"])
+            for item in custom_case.get("items", []):
+                stars_value = item.get("price_stars") or item.get("value_stars")
+                gram_value = item.get("market_price_gram") or item.get("value_gram")
+                if stars_value is not None:
+                    item["value_stars"] = int(round(float(stars_value)))
+                    item["value_gram"] = float(stars_to_gram(item["value_stars"]))
+                elif gram_value is not None:
+                    item["value_gram"] = float(gram_value)
+                    item["value_stars"] = gram_to_stars(gram_value)
             cases.append(custom_case)
         except (ValueError, TypeError, KeyError):
             continue
@@ -385,6 +444,9 @@ async def api_cases():
 
 @app.post("/api/open")
 async def api_open_case(data: OpenCaseRequest):
+    currency = str(data.currency or "GRAM").strip().upper()
+    if currency not in SUPPORTED_CURRENCIES:
+        raise HTTPException(400, "Неизвестная валюта")
     tg_user = get_user_from_init(data.initData)
     quantity = int(data.quantity)
     if quantity < 1 or quantity > 5:
@@ -405,16 +467,19 @@ async def api_open_case(data: OpenCaseRequest):
                 ]
         if not case:
             raise HTTPException(404, "Case not found")
-        async with db.execute("SELECT balance FROM users WHERE user_id = ?", (tg_user["id"],)) as cur:
+        async with db.execute("SELECT balance, stars_balance FROM users WHERE user_id = ?", (tg_user["id"],)) as cur:
             user = await cur.fetchone()
         if not user:
             raise HTTPException(404, "User not found")
         async with db.execute("SELECT value FROM settings WHERE key = ?", ("case_price:" + str(case["id"]),)) as cur:
             price_row = await cur.fetchone()
-        price = 0.3 if str(case["id"]) == "start" else (float(price_row["value"]) if price_row else float(case["price"]))
+        price_gram = 0.0 if str(case["id"]) == "free" else (float(price_row["value"]) if price_row else float(case.get("price_gram", case["price"])))
+        price_stars = gram_to_stars(price_gram)
+        price = price_gram if currency == "GRAM" else price_stars
         total = round(price * quantity, 2)
-        if float(user["balance"] or 0) < total:
-            raise HTTPException(400, "Недостаточно GRAM для выбранного количества")
+        available = float(user["balance"] or 0) if currency == "GRAM" else int(user["stars_balance"] or 0)
+        if available < total:
+            raise HTTPException(400, "Недостаточно {} для выбранного количества".format(currency))
         results = []
         for _ in range(quantity):
             if str(data.case_id).startswith("custom_"):
@@ -466,21 +531,24 @@ async def api_open_case(data: OpenCaseRequest):
                         regular_gift["image_file_id"], safe=""
                     )
             results.append(result)
-        await db.execute("UPDATE users SET balance = balance - ?, updated_at = CURRENT_TIMESTAMP WHERE user_id = ?", (total, tg_user["id"]))
+        balance_column = "balance" if currency == "GRAM" else "stars_balance"
+        await db.execute("UPDATE users SET {} = {} - ?, updated_at = CURRENT_TIMESTAMP WHERE user_id = ?".format(balance_column, balance_column), (total, tg_user["id"]))
         await db.execute(
-            "INSERT INTO transactions(user_id,amount,description) VALUES(?,?,?)",
-            (tg_user["id"], -total, f"Открытие кейса «{case['name']}» ×{quantity}")
+            "INSERT INTO transactions(user_id,amount,description,currency) VALUES(?,?,?,?)",
+            (tg_user["id"], -total, "Открытие кейса «{}» ×{}".format(case["name"], quantity), currency)
         )
         for result in results:
             gram_reward = float(result.get("gram_amount") or 0) if result.get("kind") == "balance" else 0
             if gram_reward > 0:
+                reward = gram_reward if currency == "GRAM" else gram_to_stars(gram_reward)
+                reward_column = "balance" if currency == "GRAM" else "stars_balance"
                 await db.execute(
-                    "UPDATE users SET balance = balance + ?, updated_at = CURRENT_TIMESTAMP WHERE user_id = ?",
-                    (gram_reward, tg_user["id"])
+                    "UPDATE users SET {} = {} + ?, updated_at = CURRENT_TIMESTAMP WHERE user_id = ?".format(reward_column, reward_column),
+                    (reward, tg_user["id"])
                 )
                 await db.execute(
-                    "INSERT INTO transactions(user_id,amount,description) VALUES(?,?,?)",
-                    (tg_user["id"], gram_reward, f"Выигрыш в кейсе «{case['name']}»: {result['name']}")
+                    "INSERT INTO transactions(user_id,amount,description,currency) VALUES(?,?,?,?)",
+                    (tg_user["id"], reward, "Выигрыш в кейсе «{}»: {}".format(case["name"], result["name"]), currency)
                 )
             else:
                 await db.execute(
@@ -492,10 +560,11 @@ async def api_open_case(data: OpenCaseRequest):
                 (tg_user["id"], data.case_id, result["id"], result["name"], result["rarity"], price)
             )
         await db.commit()
-        async with db.execute("SELECT balance FROM users WHERE user_id = ?", (tg_user["id"],)) as cur:
-            new_balance = (await cur.fetchone())["balance"]
+        async with db.execute("SELECT balance, stars_balance FROM users WHERE user_id = ?", (tg_user["id"],)) as cur:
+            updated_user = await cur.fetchone()
+        new_balance = updated_user["balance"] if currency == "GRAM" else updated_user["stars_balance"]
         inventory_items = await get_inventory(tg_user["id"])
-        return {"success": True, "item": results[-1], "items": results, "inventory": inventory_items, "new_balance": new_balance, "case_price": price, "total_cost": total}
+        return {"success": True, "item": results[-1], "items": results, "inventory": inventory_items, "new_balance": new_balance, "balance_gram": updated_user["balance"], "balance_stars": updated_user["stars_balance"], "currency": currency, "case_price": price, "total_cost": total}
     except HTTPException:
         await db.rollback()
         raise
@@ -639,10 +708,19 @@ async def api_admin_create_case(data: AdminCreateCaseRequest):
     for gift_id in selected:
         gift = catalog[gift_id]
         item = {"id": gift["id"], "name": gift["name"], "rarity": "epic" if gift.get("kind") == "unique" else "common", "price_stars": gift.get("price_stars")}
+        stars_value = gift.get("price_stars") or gift.get("value_stars")
+        gram_value = gift.get("market_price_gram") or gift.get("value_gram")
+        if stars_value is not None:
+            item["value_stars"] = int(round(float(stars_value)))
+            item["value_gram"] = float(stars_to_gram(item["value_stars"]))
+        elif gram_value is not None:
+            item["value_gram"] = float(gram_value)
+            item["value_stars"] = gram_to_stars(gram_value)
         if gift.get("market_price_gram") is not None:
             item["market_price_gram"] = gift["market_price_gram"]
         items.append(item)
-    custom_case = {"id": case_id, "name": data.name.strip(), "description": data.description[:100], "price": round(data.price, 2), "image": data.image[:8] or "🎁", "items": items}
+    gram_price = round(data.price, 2)
+    custom_case = {"id": case_id, "name": data.name.strip(), "description": data.description[:100], "price": gram_price, "price_gram": gram_price, "price_stars": gram_to_stars(gram_price), "image": data.image[:8] or "🎁", "items": items}
     db = await get_db()
     await db.execute("INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", ("custom_case:" + case_id, json.dumps(custom_case, ensure_ascii=False)))
     await db.commit()
@@ -919,15 +997,21 @@ async def api_upgrade_gift(data: GiftUpgradeRequest):
 @app.post("/api/upgrade_balance")
 async def api_upgrade_balance(data: UpgradeBalanceRequest):
     tg_user = get_user_from_init(data.initData)
-    amount = float(data.amount)
+    try:
+        amount_decimal = Decimal(data.amount)
+    except (InvalidOperation, TypeError, ValueError):
+        raise HTTPException(400, "Некорректная ставка")
     multi = float(data.multi)
-    if not (10 <= amount <= 1000000):
-        raise HTTPException(400, "Ставка от 10 до 1000000 GRAM")
+    if not amount_decimal.is_finite() or amount_decimal < Decimal("0.1") or amount_decimal > Decimal("1000000"):
+        raise HTTPException(400, "Минимальная ставка — 0.1 GRAM")
+    if amount_decimal != amount_decimal.quantize(Decimal("0.01")):
+        raise HTTPException(400, "Допускается не более двух знаков после запятой")
+    amount = float(amount_decimal)
     if not (1.1 <= multi <= 50):
         raise HTTPException(400, "Множитель от 1.1 до 50")
     chance = (1.0 / multi) * 0.92
     win = random.random() < chance
-    payout = round(amount * multi, 2) if win else 0
+    payout = float((amount_decimal * Decimal(str(multi))).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)) if win else 0
     db = await get_db()
     try:
         await db.execute("BEGIN IMMEDIATE")
@@ -968,13 +1052,13 @@ async def api_profile(data: InitData):
         items_count = (await c.fetchone())["n"]
     async with db.execute("SELECT COUNT(*) AS n FROM upgrade_history WHERE user_id=? AND won=1", (tg_user["id"],)) as c:
         wins_count = (await c.fetchone())["n"]
-    async with db.execute("SELECT amount, description, created_at FROM transactions WHERE user_id = ? ORDER BY created_at DESC, id DESC LIMIT 30", (tg_user["id"],)) as c:
+    async with db.execute("SELECT amount, description, currency, created_at FROM transactions WHERE user_id = ? ORDER BY created_at DESC, id DESC LIMIT 30", (tg_user["id"],)) as c:
         history = [dict(row) for row in await c.fetchall()]
     await db.close()
     photo_url = tg_user.get("photo_url")
     if not isinstance(photo_url, str) or not photo_url.startswith("https://"):
         photo_url = None
-    return {"user": {"username": user.get("username"), "first_name": user.get("first_name"), "balance": user.get("balance", 0), "photo_url": photo_url}, "opens": opens_count, "items": items_count, "wins": wins_count, "history": history}
+    return {"user": {"username": user.get("username"), "first_name": user.get("first_name"), "balance": user.get("balance", 0), "stars_balance": int(user.get("stars_balance") or 0), "preferred_currency": user.get("preferred_currency") or "GRAM", "photo_url": photo_url}, "opens": opens_count, "items": items_count, "wins": wins_count, "history": history}
 
 @app.post("/api/live")
 async def api_live(data: InitData):
