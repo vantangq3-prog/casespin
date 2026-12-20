@@ -20,6 +20,16 @@ class CurrencyCatalogTests(unittest.TestCase):
             if case["price_gram"] == 0:
                 self.assertEqual(case["price_stars"], 0)
 
+    def test_original_tongift_case_prices_convert_to_expected_stars(self):
+        prices = {case["id"]: (case["price_gram"], case["price_stars"]) for case in get_all_cases()}
+        self.assertEqual(prices, {
+            "free": (0.0, 0),
+            "marriage": (8.98, 296),
+            "egg": (7.5, 248),
+            "spider": (12.0, 396),
+            "pepe": (5.0, 165),
+        })
+
     def test_case_items_expose_currency_values_when_known(self):
         for case in get_all_cases():
             for item in case["items"]:
