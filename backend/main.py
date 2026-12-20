@@ -25,9 +25,11 @@ from database import (
 )
 from cases import get_all_cases, get_case, open_case, get_rarity_info, RARITIES
 from currency import STARS_PER_GRAM, CURRENCY_RULES, SUPPORTED_CURRENCIES, gram_to_stars, stars_to_gram
-from bot import start_bot, ADMIN_IDS, BOT_TOKEN
+from bot import start_bot, ADMIN_IDS, BOT_TOKEN, bot as telegram_bot
+from aiogram.types import LabeledPrice
 import random
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+import secrets
 
 app = FastAPI(title="TonGift API")
 
@@ -46,6 +48,10 @@ class InitData(BaseModel):
 
 class CurrencyPreferenceRequest(BaseModel):
     currency: str
+    initData: str
+
+class StarsInvoiceRequest(BaseModel):
+    amount: int
     initData: str
 
 class OpenCaseRequest(BaseModel):
@@ -336,6 +342,55 @@ async def api_get_user(data: InitData):
         "bonus_claimed": bool(user["bonus_claimed"]),
         "is_admin": bool(user["is_admin"]) or is_admin,
     }
+
+@app.post("/api/stars/invoice")
+async def api_stars_invoice(data: StarsInvoiceRequest):
+    """Create a real Telegram Stars invoice; wallet credit happens only in successful_payment."""
+    if not telegram_bot or not BOT_TOKEN:
+        raise HTTPException(503, "Telegram Payments недоступны: бот не настроен")
+    amount = int(data.amount)
+    if amount < 1 or amount > 10000:
+        raise HTTPException(400, "Сумма пополнения должна быть целым числом от 1 до 10000 Stars")
+    tg_user = get_user_from_init(data.initData)
+    await get_or_create_user(
+        user_id=tg_user["id"],
+        username=tg_user.get("username"),
+        first_name=tg_user.get("first_name"),
+        last_name=tg_user.get("last_name"),
+        is_admin=tg_user["id"] in ADMIN_IDS,
+    )
+    payload = secrets.token_urlsafe(24)
+    db = await get_db()
+    try:
+        await db.execute(
+            "INSERT INTO stars_payments(user_id,invoice_payload,amount,currency,status) VALUES(?,?,?,?,?)",
+            (tg_user["id"], payload, amount, "XTR", "pending"),
+        )
+        await db.commit()
+    finally:
+        await db.close()
+    try:
+        invoice_url = await telegram_bot.create_invoice_link(
+            title="Пополнение TonGift",
+            description=f"Пополнение внутреннего баланса на {amount} Telegram Stars",
+            payload=payload,
+            provider_token="",
+            currency="XTR",
+            prices=[LabeledPrice(label="Telegram Stars", amount=amount)],
+        )
+        return {"success": True, "invoice_url": invoice_url, "amount": amount, "currency": "XTR"}
+    except Exception as exc:
+        db = await get_db()
+        try:
+            await db.execute(
+                "UPDATE stars_payments SET status='failed' WHERE invoice_payload=? AND status='pending'",
+                (payload,),
+            )
+            await db.commit()
+        finally:
+            await db.close()
+        print(f"[stars invoice] create failed: {exc}")
+        raise HTTPException(502, "Не удалось создать счёт Telegram Stars")
 
 @app.get("/api/currency-config")
 async def api_currency_config():
