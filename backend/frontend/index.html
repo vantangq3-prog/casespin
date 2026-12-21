@@ -1011,6 +1011,21 @@ body:has(#upPickModal.on){overflow:hidden!important}
  opacity:1!important;
 }
 
+
+/* Animated Upgrade game tile artwork */
+.games-grid .upgrade-game-art{height:100px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 65%,#527cf744 0,transparent 58%),linear-gradient(145deg,#151b32,#202b4a 58%,#111827)}
+.upgrade-art-card{position:relative;width:58px;height:76px;margin:0 auto;border-radius:13px;border:1px solid #b8d2ff99;background:linear-gradient(145deg,#8db8ff 0%,#456ee8 38%,#253b91 100%);box-shadow:0 8px 20px #0008,inset 0 1px 0 #ffffffaa,0 0 22px #6794ff77;transform:rotate(-7deg);animation:upgradeCardFloat 2.8s ease-in-out infinite;isolation:isolate}
+.upgrade-art-card:before{content:'';position:absolute;inset:5px;border:1px solid #ffffff55;border-radius:9px;background:linear-gradient(145deg,#ffffff1c,transparent 55%)}
+.upgrade-art-card:after{content:'';position:absolute;width:31px;height:31px;left:50%;top:50%;transform:translate(-50%,-50%) rotate(45deg);border-radius:8px;background:linear-gradient(145deg,#fff4c9,#f2c86d 55%,#c88a37);box-shadow:0 0 18px #ffdc8a99,inset 0 1px 2px #fff}
+.upgrade-art-mark{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-53%);font-size:27px;font-weight:900;line-height:1;color:#263b82;text-shadow:0 1px 0 #fff8}
+.upgrade-art-shine{position:absolute;z-index:3;inset:-35% auto -35% -65%;width:35%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#ffffff9c,transparent);animation:upgradeCardShine 3.2s ease-in-out infinite}
+.upgrade-art-spark{position:absolute;z-index:4;font-style:normal;color:#ffe7a4;text-shadow:0 0 9px #ffd36b;animation:upgradeSpark 2s ease-in-out infinite}
+.upgrade-art-spark.spark-a{right:-15px;top:3px;font-size:17px}
+.upgrade-art-spark.spark-b{left:-17px;bottom:7px;font-size:13px;animation-delay:.7s}
+@keyframes upgradeCardFloat{0%,100%{transform:translateY(2px) rotate(-7deg)}50%{transform:translateY(-5px) rotate(-3deg)}}
+@keyframes upgradeCardShine{0%,25%{left:-65%;opacity:0}42%{opacity:1}68%,100%{left:135%;opacity:0}}
+@keyframes upgradeSpark{0%,100%{opacity:.45;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(18deg)}}
+@media(prefers-reduced-motion:reduce){.upgrade-art-card,.upgrade-art-shine,.upgrade-art-spark{animation:none}}
 </style>
 </head>
 <body>
@@ -1030,7 +1045,7 @@ body:has(#upPickModal.on){overflow:hidden!important}
     </div>
     <div class="sec">Режимы</div>
     <div class="games-grid">
-      <div class="g-card" onclick="show('upgrade')"><div class="art">⚔️</div><div class="meta"><div class="name">Апгрейд</div></div></div>
+      <div class="g-card" onclick="show('upgrade')"><div class="art upgrade-game-art"><div class="upgrade-art-card"><span class="upgrade-art-shine"></span><span class="upgrade-art-mark">↑</span><i class="upgrade-art-spark spark-a">✦</i><i class="upgrade-art-spark spark-b">✧</i></div></div><div class="meta"><div class="name">Апгрейд</div></div></div>
       <div class="g-card" onclick="show('cow')"><div class="art">🐮</div><div class="meta"><div class="name">Коровка</div></div></div>
     </div>
   </div>
