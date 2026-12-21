@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 290" width="420" height="290">
+<defs>
+ <linearGradient id="coat" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset=".62" stop-color="#f3f7ff"/><stop offset="1" stop-color="#cbd7e8"/></linearGradient>
+ <linearGradient id="patch" x2=".8" y2="1"><stop stop-color="#3b4658"/><stop offset="1" stop-color="#111a2a"/></linearGradient>
+ <linearGradient id="muzzle" x2=".2" y2="1"><stop stop-color="#ffc4b7"/><stop offset="1" stop-color="#ef8f91"/></linearGradient>
+ <linearGradient id="hat" x2=".2" y2="1"><stop stop-color="#ff6574"/><stop offset=".55" stop-color="#ed304c"/><stop offset="1" stop-color="#a91636"/></linearGradient>
+ <linearGradient id="scarf" x2="0" y2="1"><stop stop-color="#68d5ff"/><stop offset="1" stop-color="#2478d8"/></linearGradient>
+ <radialGradient id="eye"><stop stop-color="#52647d"/><stop offset=".45" stop-color="#182438"/><stop offset="1" stop-color="#070d18"/></radialGradient>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur stdDeviation="9"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="2.5"/></filter>
+ </defs>
+ <ellipse cx="208" cy="260" rx="130" ry="15" fill="#17253b" opacity=".22" filter="url(#shadow)"/>
+ <g id="tail" transform-origin="92px 177px"><path d="M105 177 Q58 166 48 198 Q42 216 27 215" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M27 211 Q8 204 10 225 Q18 244 38 231 Q50 223 42 211Z" fill="#202b3d" stroke="#101827" stroke-width="5"/></g>
+ <!-- rounded little body -->
+ <g id="body">
+  <ellipse cx="194" cy="198" rx="112" ry="64" fill="url(#coat)" stroke="#182438" stroke-width="7"/>
+  <path d="M105 153 Q125 126 158 142 Q175 151 166 177 Q153 204 112 202 Q91 193 105 153Z" fill="url(#patch)"/>
+  <path d="M213 144 Q252 126 282 155 Q298 177 274 198 Q247 214 224 190Z" fill="url(#patch)"/>
+  <path d="M150 232 Q190 246 235 231" fill="none" stroke="#b8c7d9" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+ </g>
+ <!-- legs -->
+ <g stroke="#172338" stroke-width="6" stroke-linejoin="round">
+  <path d="M116 222 Q137 222 151 227 L150 258 Q147 269 126 268 Q108 266 109 254Z" fill="url(#coat)"/>
+  <path d="M109 250 Q130 258 151 249 L150 261 Q146 271 126 269 Q110 267 109 259Z" fill="#263448"/>
+  <path d="M235 221 Q255 216 273 225 L280 256 Q279 269 258 269 Q238 269 236 258Z" fill="url(#coat)"/>
+  <path d="M237 250 Q259 258 278 249 L280 261 Q276 271 258 269 Q239 269 237 260Z" fill="#263448"/>
+ </g>
+ <!-- head ears -->
+ <g id="head">
+  <path d="M115 100 Q64 55 42 86 Q31 116 91 143Z" fill="url(#patch)" stroke="#172338" stroke-width="7"/>
+  <path d="M71 91 Q88 88 105 117 L81 124 Q57 112 71 91Z" fill="#f3a5b0"/>
+  <path d="M306 103 Q354 55 380 84 Q395 115 333 145Z" fill="url(#patch)" stroke="#172338" stroke-width="7"/>
+  <path d="M350 91 Q331 89 317 118 L344 127 Q370 111 350 91Z" fill="#f3a5b0"/>
+  <!-- horns -->
+  <path d="M126 99 Q102 64 117 43 Q142 48 151 89Z" fill="#f7d79a" stroke="#172338" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M300 92 Q315 51 341 47 Q352 73 326 107Z" fill="#f7d79a" stroke="#172338" stroke-width="6" stroke-linejoin="round"/>
+  <!-- face silhouette -->
+  <path d="M105 128 Q104 74 157 64 Q214 42 276 65 Q330 83 331 143 Q337 212 274 230 Q207 252 145 224 Q96 204 105 128Z" fill="url(#coat)" stroke="#172338" stroke-width="8"/>
+  <!-- forehead spot -->
+  <path d="M129 91 Q151 62 185 72 Q210 82 195 111 Q178 135 143 122 Q119 112 129 91Z" fill="url(#patch)"/>
+  <path d="M284 96 Q311 99 314 128 Q306 151 280 142 Q260 128 270 109Z" fill="url(#patch)"/>
+  <!-- eyes -->
+  <g id="eyes">
+   <ellipse cx="173" cy="145" rx="17" ry="23" fill="url(#eye)"/><ellipse cx="274" cy="143" rx="17" ry="23" fill="url(#eye)"/>
+   <ellipse cx="178" cy="137" rx="6" ry="8" fill="#fff"/><ellipse cx="279" cy="135" rx="6" ry="8" fill="#fff"/>
+   <circle cx="165" cy="154" r="3" fill="#9db8d9"/><circle cx="266" cy="152" r="3" fill="#9db8d9"/>
+  </g>
+  <!-- cheeks -->
+  <ellipse cx="133" cy="177" rx="19" ry="10" fill="#f39aa0" opacity=".45"/><ellipse cx="306" cy="175" rx="19" ry="10" fill="#f39aa0" opacity=".45"/>
+  <!-- muzzle -->
+  <path d="M145 174 Q157 151 208 154 Q263 151 292 174 Q307 199 284 219 Q252 239 203 234 Q157 233 139 209 Q130 190 145 174Z" fill="url(#muzzle)" stroke="#172338" stroke-width="7"/>
+  <path d="M161 176 Q191 162 226 166" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+  <ellipse cx="179" cy="190" rx="8" ry="11" fill="#a94f61"/><ellipse cx="261" cy="190" rx="8" ry="11" fill="#a94f61"/>
+  <path d="M218 199 Q215 211 202 211 M218 199 Q222 211 236 211" fill="none" stroke="#8c3d50" stroke-width="5" stroke-linecap="round"/>
+  <path d="M195 218 Q218 235 242 216" fill="none" stroke="#fff7f2" stroke-width="5" stroke-linecap="round"/>
+  <!-- winter hat -->
+  <path d="M105 92 Q111 42 170 27 Q235 4 293 39 Q321 55 323 91 Q266 70 210 88 Q147 106 105 92Z" fill="url(#hat)" stroke="#172338" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M135 62 Q201 16 269 43" fill="none" stroke="#ff9aa2" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+  <path d="M104 85 Q159 104 216 81 Q274 61 326 85 Q340 99 324 112 Q266 91 213 112 Q149 130 106 107 Q91 98 104 85Z" fill="#fff" stroke="#172338" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M126 94 Q183 111 238 88 Q281 74 314 92" fill="none" stroke="#d8e3f0" stroke-width="5" stroke-linecap="round"/>
+  <g id="pom"><circle cx="103" cy="61" r="22" fill="#fff" stroke="#172338" stroke-width="6"/><path d="M90 58 Q103 44 115 58" fill="none" stroke="#dce6f2" stroke-width="4" stroke-linecap="round"/></g>
+ </g>
+ <!-- scarf -->
+ <path d="M125 222 Q208 250 299 218 Q306 239 280 250 Q201 277 129 245Z" fill="url(#scarf)" stroke="#172338" stroke-width="7" stroke-linejoin="round"/>
+ <path d="M263 244 Q293 240 302 252 L289 278 Q275 282 266 271Z" fill="#328fe9" stroke="#172338" stroke-width="6"/>
+ <path d="M148 237 Q203 256 260 239" fill="none" stroke="#b7eaff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+ <g id="snowflakes" fill="#fff" opacity=".95"><path d="M58 48v20m-9-10h18m-15-7 12 14m0-14L52 65" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M361 174v16m-8-8h16m-14-6 12 12m0-12-12 12" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+ <style>
+ #body{transform-origin:190px 230px;animation:breathe 3s ease-in-out infinite}
+ #head{transform-origin:218px 210px;animation:nod 4s ease-in-out infinite}
+ #tail{transform-origin:92px 177px;animation:wag 2.8s ease-in-out infinite}
+ #pom{transform-origin:103px 61px;animation:pom 2.4s ease-in-out infinite}
+ #eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.8s infinite}
+ @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.015,1.025)}}
+ @keyframes nod{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.5deg)}}
+ @keyframes wag{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(14deg)}88%{transform:rotate(-9deg)}}
+ @keyframes pom{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+ @keyframes blink{0%,44%,48%,92%,96%,100%{transform:scaleY(1)}46%,94%{transform:scaleY(.08)}}
+ @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+ </style>
+</svg>
