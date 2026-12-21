@@ -1284,7 +1284,7 @@ function renderUpPicker(){
   const subline=upgradePickerKind==='stake'?'В инвентаре':(price?source+' · '+upgradeMoney(price):'Цена не указана');
   const meta=upgradePickerKind==='target'?'<span class="up-pick-tag '+(kind==='unique'?'unique':'')+'">'+source+'</span><span class="up-pick-tag">×'+actualX.toFixed(2)+'</span><span class="up-pick-chance">'+chance.toFixed(1)+'% шанс</span>':'<span class="up-pick-tag">В инвентаре</span>';
   if(upgradePickerKind==='stake')return '<button type="button" class="up-pick-item up-pick-grid-card" onclick="selectUpgradeItem('+index+')"><span class="up-pick-icon">'+img+'</span><span class="up-pick-plus">＋</span><span class="up-pick-info"><b>'+nm+'</b><small>'+subline+'</small><span class="up-pick-price">'+(price?upgradeMoney(price):'—')+'</span></span></button>';
-  const targetName=nm.replace(/[\\p{Extended_Pictographic}\\uFE0F\\u200D\\u{1F3FB}-\\u{1F3FF}]/gu,'').trim();
+  const targetName=nm.replace(/[\p{Extended_Pictographic}\uFE0F\u200D\u{1F3FB}-\u{1F3FF}]/gu,'').trim();
   return '<button type="button" class="up-pick-item up-pick-grid-card up-pick-target-grid-card" onclick="selectUpgradeItem('+index+')"><span class="up-pick-icon">'+upgradeVisual(it,'target')+'</span><span class="up-pick-info">'+(targetName?'<b>'+targetName+'</b>':'')+'</span><span class="up-pick-price">'+(price?upgradeMoney(price):'Цена не указана')+'</span></button>';
  }).join('');
 }
