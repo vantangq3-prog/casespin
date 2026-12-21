@@ -734,23 +734,52 @@ button:active{filter:brightness(1.1)}
  #upgrade .up-sels .up-card .t{font-size:9px!important}
 }
 
-/* FIX: compact upgrade cards and picker; keep the pointer distinct from the chance sector */
-#upgrade .dial{background-color:#35465e}
+/* UPGRADE FIXES: restore the circular dial pointer and keep the picker compact on mobile */
+#upgrade .dial{
+  width:218px;height:218px;min-width:218px;min-height:218px;flex:0 0 218px;
+  border-radius:50%!important;overflow:visible;background-color:#43536b;
+}
 #upgrade .dial-ar{
-  border:0!important;
-  color:#fff!important;
-  text-shadow:0 2px 3px #000,0 0 5px #fff8;
+  width:0!important;height:0!important;font-size:0!important;line-height:0!important;
+  border-left:12px solid transparent!important;
+  border-right:12px solid transparent!important;
+  border-top:0!important;border-bottom:27px solid #fff!important;
+  color:transparent!important;text-shadow:none!important;
+  bottom:-12px!important;top:auto!important;
 }
 #upgrade .up-card{height:96px!important;min-height:96px!important;padding:6px 7px 5px!important;grid-template-rows:16px 1fr!important}
 #upgrade .up-card .up-card-edit{display:none!important}
 #upgrade .up-card .b{height:66px!important}
 #upgrade .up-card .b img{width:62px!important;height:62px!important}
 #upgrade .up-card .h{grid-column:2!important;grid-row:2!important}
-#upPickModal .up-pick-footer{display:none!important}
-#upPickModal .up-picker-box{max-height:min(66dvh,520px)!important;padding-bottom:7px!important}
-#upPickModal .up-picker-list{padding-bottom:7px!important}
-#upgrade .dial[style*="conic-gradient"]{background-color:#35465e}
 
+/* Avoid GPU-heavy backdrop blur in Telegram WebView. The list alone scrolls. */
+#upPickModal.up-picker{background:rgba(3,6,11,.88)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;align-items:flex-end!important;padding:8px 10px max(8px,env(safe-area-inset-bottom))!important}
+#upPickModal .up-picker-box{
+  width:100%!important;max-height:82dvh!important;height:auto!important;
+  min-height:0!important;overflow:hidden!important;padding:12px 12px 8px!important;
+  border-radius:20px!important;
+}
+#upPickModal .up-picker-head{padding-bottom:8px!important}
+#upPickModal .up-pick-tools{gap:7px!important;padding-bottom:6px!important}
+#upPickModal #upPickSearch{height:46px!important;font-size:15px!important}
+#upPickModal .up-pick-filters button{padding:8px 10px!important}
+#upPickModal .up-pick-price-range label{min-height:40px!important}
+#upPickModal .up-pick-price-range input{height:40px!important}
+#upPickModal .up-pick-count{padding:2px 2px 5px!important}
+#upPickModal .up-picker-list{
+  flex:0 1 auto!important;min-height:0!important;
+  max-height:min(43dvh,360px)!important;overflow-y:auto!important;overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;
+  touch-action:pan-y!important;align-content:start!important;
+  padding:4px 0 6px!important;gap:8px!important;
+}
+#upPickModal .up-pick-grid-card{content-visibility:auto;contain-intrinsic-size:210px 1px}
+#upPickModal .up-pick-footer{display:none!important}
+@media(max-width:390px){
+  #upPickModal .up-picker-box{padding:10px 10px 6px!important}
+  #upPickModal .up-picker-list{max-height:min(40dvh,320px)!important}
+}
 </style>
 </head>
 <body>
