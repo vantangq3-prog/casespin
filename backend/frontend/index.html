@@ -1118,6 +1118,25 @@ body:has(#upPickModal.on){overflow:hidden!important}
   .games-grid .upgrade-game-art:after,.upgrade-scene:before,.upgrade-scene:after{animation:none}
 }
 
+
+/* Smooth bottom-up entrance for both Upgrade gift pickers */
+#upPickModal.up-picker{
+  transition:opacity .34s ease,visibility .34s ease!important;
+}
+#upPickModal .up-picker-box{
+  transform:translate3d(0,42px,0) scale(.985)!important;
+  opacity:0!important;
+  will-change:transform,opacity;
+  transition:transform .42s cubic-bezier(.16,1,.3,1),opacity .3s ease!important;
+}
+#upPickModal.on .up-picker-box{
+  transform:translate3d(0,0,0) scale(1)!important;
+  opacity:1!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #upPickModal.up-picker,#upPickModal .up-picker-box{transition:none!important}
+}
+
 </style>
 </head>
 <body>
