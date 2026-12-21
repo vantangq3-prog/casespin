@@ -610,6 +610,9 @@ button:active{filter:brightness(1.1)}
 #upPickModal .up-pick-footer button{flex:0 0 auto;min-width:130px;height:58px;border:0;border-radius:17px;background:linear-gradient(110deg,#ffe47b,#f4c332);color:#171717;font-size:19px;font-weight:900;box-shadow:0 8px 22px #edbd3c35}
 @media(max-width:390px){#upPickModal .up-picker-box{padding-left:14px;padding-right:14px}#upPickModal .up-pick-grid-card{height:190px;min-height:190px}#upPickModal .up-pick-grid-card .up-pick-icon{height:108px;flex-basis:108px}#upPickModal .up-pick-filters button{padding:10px 11px;font-size:11px}}
 
+/* Big Year artwork has wider transparent margins; enlarge only the artwork inside the same icon slot. */
+#upPickModal .up-pick-big-year img{transform:scale(1.22);transform-origin:center;}
+
 /* TON MINI APP — compact native-feeling upgrade picker */
 .up-picker{padding:8px 10px calc(8px + env(safe-area-inset-bottom));align-items:flex-end;background:#080d18b8;backdrop-filter:blur(8px)}
 .up-picker-box{width:100%;max-width:430px;max-height:min(76dvh,620px);padding:13px 13px 8px;border:1px solid #ffffff16;border-radius:22px 22px 18px 18px;background:var(--panel,linear-gradient(160deg,#202a40,#171f32));box-shadow:0 12px 40px #0008;gap:0}
@@ -1315,7 +1318,8 @@ function renderUpPicker(){
   const meta=upgradePickerKind==='target'?'<span class="up-pick-tag '+(kind==='unique'?'unique':'')+'">'+source+'</span><span class="up-pick-tag">×'+actualX.toFixed(2)+'</span><span class="up-pick-chance">'+chance.toFixed(1)+'% шанс</span>':'<span class="up-pick-tag">В инвентаре</span>';
   if(upgradePickerKind==='stake')return '<button type="button" class="up-pick-item up-pick-grid-card" onclick="selectUpgradeItem('+index+')"><span class="up-pick-icon">'+img+'</span><span class="up-pick-plus">＋</span><span class="up-pick-info"><b>'+nm+'</b><small>'+subline+'</small><span class="up-pick-price">'+(price?upgradeMoney(price):'—')+'</span></span></button>';
   const targetName=nm.replace(/[\p{Extended_Pictographic}\uFE0F\u200D\u{1F3FB}-\u{1F3FF}]/gu,'').trim();
-  return '<button type="button" class="up-pick-item up-pick-grid-card up-pick-target-grid-card '+(kind==='unique'?'up-pick-unique':'')+'" onclick="selectUpgradeItem('+index+')"><span class="up-pick-icon">'+upgradeVisual(it,'target')+'</span><span class="up-pick-info">'+(targetName?'<b>'+targetName+'</b>':'')+'</span><span class="up-pick-price">'+(price?upgradeMoney(price):'Цена не указана')+'</span></button>';
+  const bigYearClass=/big\s*year/i.test(nm)?' up-pick-big-year':'';
+  return '<button type="button" class="up-pick-item up-pick-grid-card up-pick-target-grid-card '+(kind==='unique'?'up-pick-unique':'')+'" onclick="selectUpgradeItem('+index+')"><span class="up-pick-icon'+bigYearClass+'">'+upgradeVisual(it,'target')+'</span><span class="up-pick-info">'+(targetName?'<b>'+targetName+'</b>':'')+'</span><span class="up-pick-price">'+(price?upgradeMoney(price):'Цена не указана')+'</span></button>';
  }).join('');
 }
 function closeUpPicker(){const m=document.getElementById('upPickModal');m.classList.remove('on','target-only-mode')}
