@@ -930,6 +930,19 @@ body:has(#upPickModal.on){overflow:hidden!important}
   max-height:88px!important;
  }
 }
+
+/* Compact gift pickers: artwork, title and price remain readable. */
+#upPickModal .up-pick-grid-card{height:150px!important;min-height:150px!important;max-height:150px!important;padding:6px!important;gap:3px!important;overflow:hidden!important}
+#upPickModal .up-pick-grid-card .up-pick-icon{height:82px!important;min-height:82px!important;max-height:82px!important;flex:0 0 82px!important}
+#upPickModal .up-pick-grid-card .up-pick-icon img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
+#upPickModal .up-pick-grid-card .up-pick-info b{font-size:10px!important;line-height:1.15!important}
+#upPickModal .up-pick-grid-card .up-pick-price{font-size:10px!important;line-height:1.1!important;margin-top:1px!important}
+#upPickModal.target-only-mode .up-pick-target-grid-card{height:150px!important;min-height:150px!important;max-height:150px!important;grid-template-rows:82px minmax(0,1fr) auto!important;padding:6px!important;gap:3px!important}
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon{height:82px!important;min-height:82px!important;max-height:82px!important}
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon img{max-height:80px!important}
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-info b{font-size:10px!important}
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-price{font-size:9px!important}
+#upgrade .dial-ar{will-change:transform;backface-visibility:hidden;transform-origin:50% 100%}
 </style>
 </head>
 <body>
@@ -1211,7 +1224,7 @@ async function loadUpgradeInventory(){
 }
 function upgradeName(it){return String(it.item_name||it.name||'Подарок')}
 function upgradeEmoji(it){const n=upgradeName(it);return /\p{Extended_Pictographic}/u.test(n)?(n.match(/^\S+/)||['🎁'])[0]:'🎁'}
- function upgradeVisual(it){if(it&&it.image_url){const src=String(it.image_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');return '<img src="'+src+'" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode(\'💎\'))">'}if(it&&(it.kind==='unique'||it.rarity==='epic'||String(it.case_id||'').toLowerCase()==='unique'))return '💎';return upgradeEmoji(it)}
+ function upgradeVisual(it,mode){if(it&&it.image_url){const src=String(it.image_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');return '<img src="'+src+'" alt="" loading="lazy" onerror="this.remove()">'}if(mode==='target')return '';if(it&&(it.kind==='unique'||it.rarity==='epic'||String(it.case_id||'').toLowerCase()==='unique'))return '💎';return upgradeEmoji(it)}
  function setUpgradeCard(which,it,empty){const e=document.getElementById(which+'E'),h=document.getElementById(which+'H');e.innerHTML=it?upgradeVisual(it):'+';h.textContent=it?upgradeName(it)+' · '+upgradeMoney(upgradePrice(it)):(empty||'Выбрать')}
 function upgradePrice(it){return Number(it.price_stars||it.value_stars||it.value||0)}
 function upgradeMoney(v){return S.currency==='STARS'?Math.round(v)+' ⭐':(Number(v)/33).toFixed(2)+' GRAM'}
@@ -1271,7 +1284,8 @@ function renderUpPicker(){
   const subline=upgradePickerKind==='stake'?'В инвентаре':(price?source+' · '+upgradeMoney(price):'Цена не указана');
   const meta=upgradePickerKind==='target'?'<span class="up-pick-tag '+(kind==='unique'?'unique':'')+'">'+source+'</span><span class="up-pick-tag">×'+actualX.toFixed(2)+'</span><span class="up-pick-chance">'+chance.toFixed(1)+'% шанс</span>':'<span class="up-pick-tag">В инвентаре</span>';
   if(upgradePickerKind==='stake')return '<button type="button" class="up-pick-item up-pick-grid-card" onclick="selectUpgradeItem('+index+')"><span class="up-pick-icon">'+img+'</span><span class="up-pick-plus">＋</span><span class="up-pick-info"><b>'+nm+'</b><small>'+subline+'</small><span class="up-pick-price">'+(price?upgradeMoney(price):'—')+'</span></span></button>';
-  return '<button type="button" class="up-pick-item up-pick-grid-card up-pick-target-grid-card" onclick="selectUpgradeItem('+index+')"><span class="up-pick-icon">'+img+'</span><span class="up-pick-info"><b>'+nm+'</b></span><span class="up-pick-price">'+(price?upgradeMoney(price):'Цена не указана')+'</span></button>';
+  const targetName=nm.replace(/[\\p{Extended_Pictographic}\\uFE0F\\u200D\\u{1F3FB}-\\u{1F3FF}]/gu,'').trim();
+  return '<button type="button" class="up-pick-item up-pick-grid-card up-pick-target-grid-card" onclick="selectUpgradeItem('+index+')"><span class="up-pick-icon">'+upgradeVisual(it,'target')+'</span><span class="up-pick-info">'+(targetName?'<b>'+targetName+'</b>':'')+'</span><span class="up-pick-price">'+(price?upgradeMoney(price):'Цена не указана')+'</span></button>';
  }).join('');
 }
 function closeUpPicker(){const m=document.getElementById('upPickModal');m.classList.remove('on','target-only-mode')}
@@ -1345,17 +1359,17 @@ function spinUpgradeDial(won,chance){
  const turns=5+Math.floor(Math.random()*3);
  const end=current+turns*360+delta;
  arrow.style.filter='drop-shadow(0 2px 0 #111827) drop-shadow(0 0 8px #8bdcff)';
- const started=performance.now(),duration=5600;
+ const duration=5600;
  return new Promise(resolve=>{
-  const tick=now=>{
-   const p=Math.min(1,(now-started)/duration),ease=1-Math.pow(1-p,4),angle=current+(end-current)*ease;
-   arrow.style.transform='translateX(-50%) rotate('+angle+'deg)';
-   if(p<1)requestAnimationFrame(tick);else{
-    upgradeDialAngle=end;
-    arrow.style.filter='drop-shadow(0 2px 0 #111827) drop-shadow(0 0 5px #8bdcff)';
-    resolve();
-   }
-  };requestAnimationFrame(tick);
+  let settled=false,fallback;
+  const finish=()=>{if(settled)return;settled=true;clearTimeout(fallback);arrow.removeEventListener('transitionend',onEnd);upgradeDialAngle=end;arrow.style.transition='none';resolve()};
+  const onEnd=e=>{if(e.propertyName==='transform')finish()};
+  arrow.style.willChange='transform';arrow.style.transition='none';
+  arrow.style.transform='translateX(-50%) rotate('+current+'deg)';void arrow.offsetWidth;
+  arrow.addEventListener('transitionend',onEnd);
+  arrow.style.transition='transform '+duration+'ms cubic-bezier(.12,.8,.25,1)';
+  fallback=setTimeout(finish,duration+250);
+  requestAnimationFrame(()=>{arrow.style.transform='translateX(-50%) rotate('+end+'deg)'});
  });
 }
 async function doUp(){
