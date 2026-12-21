@@ -942,7 +942,6 @@ body:has(#upPickModal.on){overflow:hidden!important}
 #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon img{max-height:80px!important}
 #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-info b{font-size:10px!important}
 #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-price{font-size:9px!important}
-#upgrade .dial-ar{will-change:transform;backface-visibility:hidden;transform-origin:50% 100%}
 
 /* Shrink the picker window itself; leave gift cards and their artwork untouched. */
 #upPickModal.up-picker{padding:10px 12px!important;align-items:center!important;justify-content:center!important}
@@ -963,8 +962,6 @@ body:has(#upPickModal.on){overflow:hidden!important}
  #upPickModal.target-only-mode .up-picker-list{max-height:65dvh!important}
 }
 
-/* Rotate the pointer around the wheel centre, keeping its tip on the rim. */
-#upgrade .dial-ar{position:absolute!important;left:50%!important;top:50%!important;bottom:auto!important;transform-origin:50% 50%!important}
 /* Compact Fragment unique-gift thumbnails in the target picker. */
 #upPickModal.target-only-mode .up-pick-target-grid-card.up-pick-unique{height:116px!important;min-height:116px!important;max-height:116px!important;grid-template-rows:58px minmax(0,1fr) auto!important;padding:5px!important;gap:2px!important}
 #upPickModal.target-only-mode .up-pick-target-grid-card.up-pick-unique .up-pick-icon{height:58px!important;min-height:58px!important;max-height:58px!important}
@@ -1038,7 +1035,7 @@ body:has(#upPickModal.on){overflow:hidden!important}
     </div>
     <div class="up-body">
       <div class="up-heading"><div><span class="up-kicker">TON GIFT LAB</span><b>АПГРЕЙД ПОДАРКА</b></div><span class="up-live"><i></i> LIVE</span></div>
-      <div class="dial-w"><div class="dial" id="dial"><div class="dial-in"><div class="dial-c"><div class="big">+</div><div class="lbl">Выберите цель</div></div></div><div class="dial-pointer-orbit"><div class="dial-ar" aria-hidden="true">▲</div></div></div></div>
+      <div class="dial-w"><div class="dial" id="dial"><div class="dial-in"><div class="dial-c"><div class="big">+</div><div class="lbl">Выберите цель</div></div></div><div class="dial-ar" aria-hidden="true">▲</div></div></div>
       <div class="chance"><span>ШАНС УЛУЧШЕНИЯ</span><b id="chance">0</b><span>% <i id="upgradeX"></i></span></div>
       <div class="up-sels">
         <div class="up-card" onclick="pickStake()"><div class="t">ВАШ ПОДАРОК</div><div class="b" id="stakeE">+</div><div class="h" id="stakeH">Нажми, чтобы выбрать</div><span class="up-card-edit">ИЗ ИНВЕНТАРЯ ↗</span></div>
@@ -1373,24 +1370,36 @@ function updChance(){
  const span=ch*3.6,start=180-span/2;
  dial.style.background='conic-gradient(from '+start+'deg,#e9c77f 0deg '+span+'deg,#43536b '+span+'deg 360deg)';
 }
-let upgradeDialAngle=180;
+let upgradeDialAngle=0;
 function spinUpgradeDial(won,chance){
- const dial=document.getElementById('dial'),orbit=dial.querySelector('.dial-pointer-orbit');
+ const dial=document.getElementById('dial'),arrow=dial.querySelector('.dial-ar');
  const span=Math.max(1,Math.min(342,Number(chance)||0)*3.6),start=180-span/2;
  dial.style.background='conic-gradient(from '+start+'deg,#e9c77f 0deg '+span+'deg,#43536b '+span+'deg 360deg)';
- const current=upgradeDialAngle,currentNorm=((current%360)+360)%360;
+ const current=upgradeDialAngle;
+ const currentNorm=((current%360)+360)%360;
  let targetNorm;
- if(won){const offset=(Math.random()-.5)*span;targetNorm=(180+offset+360)%360}
- else targetNorm=(180+span/2+Math.random()*(360-span))%360;
- const delta=(targetNorm-currentNorm+360)%360,turns=5+Math.floor(Math.random()*3),end=current+turns*360+delta;
- const duration=5600;
+ if(won){
+  const offset=(Math.random()-.5)*span;
+  targetNorm=((offset%360)+360)%360;
+ }else{
+  const outside=360-span;
+  targetNorm=(span/2+Math.random()*outside)%360;
+ }
+ const delta=(targetNorm-currentNorm+360)%360;
+ const turns=5+Math.floor(Math.random()*3);
+ const end=current+turns*360+delta;
+ arrow.style.filter='drop-shadow(0 2px 0 #111827) drop-shadow(0 0 8px #8bdcff)';
+ const started=performance.now(),duration=5600;
  return new Promise(resolve=>{
-  let settled=false,fallback;
-  const finish=()=>{if(settled)return;settled=true;clearTimeout(fallback);orbit.removeEventListener('transitionend',onEnd);upgradeDialAngle=end;orbit.style.transition='none';resolve()};
-  const onEnd=e=>{if(e.propertyName==='transform')finish()};
-  orbit.style.willChange='transform';orbit.style.transition='none';orbit.style.transform='rotate('+current+'deg)';void orbit.offsetWidth;
-  orbit.addEventListener('transitionend',onEnd);orbit.style.transition='transform '+duration+'ms cubic-bezier(.12,.8,.25,1)';
-  fallback=setTimeout(finish,duration+250);requestAnimationFrame(()=>{orbit.style.transform='rotate('+end+'deg)'});
+  const tick=now=>{
+   const p=Math.min(1,(now-started)/duration),ease=1-Math.pow(1-p,4),angle=current+(end-current)*ease;
+   arrow.style.transform='translateX(-50%) rotate('+angle+'deg)';
+   if(p<1)requestAnimationFrame(tick);else{
+    upgradeDialAngle=end;
+    arrow.style.filter='drop-shadow(0 2px 0 #111827) drop-shadow(0 0 5px #8bdcff)';
+    resolve();
+   }
+  };requestAnimationFrame(tick);
  });
 }
 async function doUp(){
@@ -1593,6 +1602,3 @@ initTonGift();
 </body>
 </html>
 
-/* Orbit the pointer as a rigid radial marker: it travels around the rim and always points inward. */
-#upgrade .dial-pointer-orbit{position:absolute;inset:0;border-radius:50%;pointer-events:none;transform:rotate(180deg);transform-origin:50% 50%;z-index:5}
-#upgrade .dial-pointer-orbit .dial-ar{position:absolute!important;left:50%!important;top:-15px!important;bottom:auto!important;transform:translateX(-50%) rotate(180deg)!important;transform-origin:50% 50%!important;font-size:19px!important;line-height:1!important;color:#fff4d5!important;filter:drop-shadow(0 2px 3px #000) drop-shadow(0 0 7px #f4d99b)!important}
