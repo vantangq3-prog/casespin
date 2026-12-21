@@ -872,7 +872,7 @@ body:has(#upPickModal.on){overflow:hidden!important}
  #upPickModal .up-pick-grid-card .up-pick-icon{height:98px!important;min-height:98px!important;flex-basis:98px!important}
 }
 
-/* В режиме выбора желаемого подарка показываем только список карточек и кнопку закрытия */
+/* Режим выбора желаемого подарка: компактные изображения, читаемые названия и цены */
 #upPickModal.target-only-mode .up-picker-head>div,
 #upPickModal.target-only-mode .up-pick-tools,
 #upPickModal.target-only-mode .up-pick-footer{display:none!important}
@@ -880,27 +880,48 @@ body:has(#upPickModal.on){overflow:hidden!important}
 #upPickModal.target-only-mode .up-picker-list{
  flex:1 1 auto!important;min-height:0!important;padding-top:2px!important;
 }
-#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-info small,
-#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-meta{display:none!important}
-
-
-/* Target picker: give gift artwork enough room and never crop image edges */
 #upPickModal.target-only-mode .up-pick-target-grid-card{
- height:204px!important;min-height:204px!important;overflow:visible!important;
- padding:7px 7px 8px!important;gap:4px!important
+ height:158px!important;min-height:158px!important;max-height:158px!important;
+ box-sizing:border-box!important;overflow:hidden!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:flex-start!important;gap:3px!important;padding:6px!important;
 }
 #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon{
- width:100%!important;height:128px!important;min-height:128px!important;
- flex:0 0 128px!important;overflow:visible!important;padding:0!important
+ width:100%!important;height:82px!important;min-height:82px!important;
+ max-height:82px!important;flex:0 0 82px!important;overflow:hidden!important;
+ display:grid!important;place-items:center!important;margin:0!important;padding:0!important;
 }
 #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon img{
- width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
- object-fit:contain!important;object-position:center center!important;padding:0!important;
+ display:block!important;width:100%!important;height:100%!important;
+ max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center!important;padding:0!important;
+}
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-info{
+ display:block!important;flex:0 0 auto!important;min-height:0!important;
+ width:100%!important;max-width:100%!important;overflow:hidden!important;
+ text-align:center!important;
+}
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-info b{
+ display:-webkit-box!important;width:100%!important;max-width:100%!important;
+ white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;
+ -webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;
+ overflow-wrap:anywhere!important;color:#f7f8ff!important;
+ font-size:10px!important;font-weight:850!important;line-height:1.15!important;
+}
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-info small,
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-meta{display:none!important}
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-price{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ flex:0 0 auto!important;margin:2px 0 0!important;
+ color:#f2d38a!important;font-size:10px!important;font-weight:800!important;
+ line-height:1.15!important;text-align:center!important;white-space:nowrap!important;
 }
 @media(max-width:390px){
- #upPickModal.target-only-mode .up-pick-target-grid-card{height:198px!important;min-height:198px!important}
+ #upPickModal.target-only-mode .up-pick-target-grid-card{
+  height:158px!important;min-height:158px!important;max-height:158px!important;
+ }
  #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon{
-  height:122px!important;min-height:122px!important;flex-basis:122px!important
+  height:78px!important;min-height:78px!important;max-height:78px!important;flex-basis:78px!important;
  }
 }
 
