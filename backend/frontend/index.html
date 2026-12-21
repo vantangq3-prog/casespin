@@ -1119,6 +1119,29 @@ body:has(#upPickModal.on){overflow:hidden!important}
 }
 
 
+/* Premium animated Cow game tile only */
+.games-grid .cow-game-art{position:relative;display:grid;place-items:center;overflow:hidden!important;background:radial-gradient(ellipse at 50% 72%,#c5a05235 0,transparent 52%),radial-gradient(ellipse at 50% 35%,#7ba7ce35 0,transparent 62%),linear-gradient(145deg,#172536 0%,#263b4b 52%,#111d2a 100%)!important}
+.cow-card-scene{position:absolute;inset:0;display:grid;place-items:center;isolation:isolate}
+.cow-card-halo{position:absolute;width:91px;height:91px;border:1px solid #f2d18a70;border-radius:50%;box-shadow:0 0 0 6px #f2d18a0c,0 0 28px #e9bd5a35,inset 0 0 20px #e9bd5a12;animation:cowHaloPulse 3.8s ease-in-out infinite}
+.cow-card-halo:before,.cow-card-halo:after{content:"";position:absolute;inset:-8px;border:1px dashed #f5dca45c;border-radius:50%;animation:cowHaloSpin 22s linear infinite}
+.cow-card-halo:after{inset:8px;border-style:solid;border-color:#ffffff20;animation:cowHaloSpin 16s linear infinite reverse}
+.cow-card-mascot{position:relative;z-index:2;font-size:66px;line-height:1;filter:drop-shadow(0 9px 7px #050b12a8);animation:cowMascotFloat 3s ease-in-out infinite;transform-origin:50% 75%}
+.cow-card-ground{position:absolute;z-index:1;bottom:22px;width:62px;height:10px;border-radius:50%;background:#03091288;filter:blur(5px);animation:cowGroundPulse 3s ease-in-out infinite}
+.cow-card-spark,.cow-card-coin{position:absolute;z-index:3;color:#ffe4a0;text-shadow:0 0 8px #f4c65b,0 0 18px #e9ad43;font-style:normal;pointer-events:none}
+.cow-card-spark{font-size:19px;animation:cowSparkle 2.8s ease-in-out infinite}
+.cow-spark-one{left:23%;top:24%}.cow-spark-two{right:22%;top:32%;font-size:15px;animation-delay:1.2s}
+.cow-card-coin{font-size:14px;color:#f7d27d;animation:cowCoinFloat 3.6s ease-in-out infinite}
+.cow-coin-one{right:23%;bottom:24%}.cow-coin-two{left:22%;bottom:29%;font-size:9px;animation-delay:1.8s}
+.games-grid .g-card:has(.cow-game-art){border-color:#b9d1c34a;box-shadow:0 7px 22px #0005,inset 0 1px 0 #ffffff0b;transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s ease,box-shadow .28s ease}
+.games-grid .g-card:has(.cow-game-art):hover{transform:translateY(-3px);border-color:#e4c77c88;box-shadow:0 12px 30px #0008,0 0 18px #d9b66b26,inset 0 1px 0 #ffffff16}
+@keyframes cowMascotFloat{0%,100%{transform:translateY(2px) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+@keyframes cowHaloPulse{0%,100%{transform:scale(.94);opacity:.68}50%{transform:scale(1.05);opacity:1}}
+@keyframes cowHaloSpin{to{transform:rotate(360deg)}}
+@keyframes cowSparkle{0%,100%{opacity:.3;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(24deg)}}
+@keyframes cowCoinFloat{0%,100%{opacity:.45;transform:translateY(3px) rotate(-12deg)}50%{opacity:1;transform:translateY(-8px) rotate(18deg)}}
+@keyframes cowGroundPulse{0%,100%{transform:scaleX(.82);opacity:.55}50%{transform:scaleX(1.08);opacity:.8}}
+@media(prefers-reduced-motion:reduce){.cow-card-halo,.cow-card-halo:before,.cow-card-halo:after,.cow-card-mascot,.cow-card-ground,.cow-card-spark,.cow-card-coin{animation:none}}
+
 /* Smooth bottom-up entrance for both Upgrade gift pickers */
 #upPickModal.up-picker{
   transition:opacity .34s ease,visibility .34s ease!important;
@@ -1173,7 +1196,7 @@ body:has(#upPickModal.on){overflow:hidden!important}
     <div class="sec">Режимы</div>
     <div class="games-grid">
       <div class="g-card" onclick="show('upgrade')"><div class="art upgrade-game-art"><div class="upgrade-scene"><div class="upgrade-scene-glow"></div><div class="upgrade-wheel"><div class="upgrade-pepe-center"><img src="https://nft.fragment.com/gift/plushpepe-2133.medium.jpg" alt="Plush Pepe"><span>8 777 GRAM</span></div><div class="upgrade-pointer"><b></b></div></div><div class="upgrade-win"><div>✦ ✦ ✦</div><span>WIN</span></div><div class="upgrade-win-burst">✦</div></div></div><div class="meta"><div class="name">Апгрейд</div></div></div>
-      <div class="g-card" onclick="show('cow')"><div class="art">🐮</div><div class="meta"><div class="name">Коровка</div></div></div>
+      <div class="g-card" onclick="show('cow')"><div class="art cow-game-art"><div class="cow-card-scene"><div class="cow-card-halo"></div><span class="cow-card-spark cow-spark-one">✦</span><span class="cow-card-spark cow-spark-two">✧</span><span class="cow-card-coin cow-coin-one">✦</span><span class="cow-card-coin cow-coin-two">●</span><div class="cow-card-mascot">🐮</div><div class="cow-card-ground"></div></div></div><div class="meta"><div class="name">Коровка</div></div></div>
     </div>
   </div>
 
