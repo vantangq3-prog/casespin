@@ -962,6 +962,15 @@ body:has(#upPickModal.on){overflow:hidden!important}
  #upPickModal.target-only-mode .up-picker-box{max-height:74dvh!important}
  #upPickModal.target-only-mode .up-picker-list{max-height:65dvh!important}
 }
+
+/* Rotate the pointer around the wheel centre, keeping its tip on the rim. */
+#upgrade .dial-ar{position:absolute!important;left:50%!important;top:50%!important;bottom:auto!important;transform-origin:50% 50%!important}
+/* Compact Fragment unique-gift thumbnails in the target picker. */
+#upPickModal.target-only-mode .up-pick-target-grid-card.up-pick-unique{height:116px!important;min-height:116px!important;max-height:116px!important;grid-template-rows:58px minmax(0,1fr) auto!important;padding:5px!important;gap:2px!important}
+#upPickModal.target-only-mode .up-pick-target-grid-card.up-pick-unique .up-pick-icon{height:58px!important;min-height:58px!important;max-height:58px!important}
+#upPickModal.target-only-mode .up-pick-target-grid-card.up-pick-unique .up-pick-icon img{max-height:56px!important;max-width:100%!important;width:auto!important;object-fit:contain!important}
+#upPickModal.target-only-mode .up-pick-target-grid-card.up-pick-unique .up-pick-info b{font-size:9px!important;line-height:1.05!important}
+#upPickModal.target-only-mode .up-pick-target-grid-card.up-pick-unique .up-pick-price{font-size:9px!important}
 </style>
 </head>
 <body>
@@ -1304,7 +1313,7 @@ function renderUpPicker(){
   const meta=upgradePickerKind==='target'?'<span class="up-pick-tag '+(kind==='unique'?'unique':'')+'">'+source+'</span><span class="up-pick-tag">×'+actualX.toFixed(2)+'</span><span class="up-pick-chance">'+chance.toFixed(1)+'% шанс</span>':'<span class="up-pick-tag">В инвентаре</span>';
   if(upgradePickerKind==='stake')return '<button type="button" class="up-pick-item up-pick-grid-card" onclick="selectUpgradeItem('+index+')"><span class="up-pick-icon">'+img+'</span><span class="up-pick-plus">＋</span><span class="up-pick-info"><b>'+nm+'</b><small>'+subline+'</small><span class="up-pick-price">'+(price?upgradeMoney(price):'—')+'</span></span></button>';
   const targetName=nm.replace(/[\p{Extended_Pictographic}\uFE0F\u200D\u{1F3FB}-\u{1F3FF}]/gu,'').trim();
-  return '<button type="button" class="up-pick-item up-pick-grid-card up-pick-target-grid-card" onclick="selectUpgradeItem('+index+')"><span class="up-pick-icon">'+upgradeVisual(it,'target')+'</span><span class="up-pick-info">'+(targetName?'<b>'+targetName+'</b>':'')+'</span><span class="up-pick-price">'+(price?upgradeMoney(price):'Цена не указана')+'</span></button>';
+  return '<button type="button" class="up-pick-item up-pick-grid-card up-pick-target-grid-card '+(kind==='unique'?'up-pick-unique':'')+'" onclick="selectUpgradeItem('+index+')"><span class="up-pick-icon">'+upgradeVisual(it,'target')+'</span><span class="up-pick-info">'+(targetName?'<b>'+targetName+'</b>':'')+'</span><span class="up-pick-price">'+(price?upgradeMoney(price):'Цена не указана')+'</span></button>';
  }).join('');
 }
 function closeUpPicker(){const m=document.getElementById('upPickModal');m.classList.remove('on','target-only-mode')}
@@ -1364,31 +1373,23 @@ function spinUpgradeDial(won,chance){
  const dial=document.getElementById('dial'),arrow=dial.querySelector('.dial-ar');
  const span=Math.max(1,Math.min(342,Number(chance)||0)*3.6),start=180-span/2;
  dial.style.background='conic-gradient(from '+start+'deg,#e9c77f 0deg '+span+'deg,#43536b '+span+'deg 360deg)';
- const current=upgradeDialAngle;
- const currentNorm=((current%360)+360)%360;
+ const radius=Math.max(0,dial.clientWidth/2-arrow.offsetHeight/2-5);
+ const current=upgradeDialAngle,currentNorm=((current%360)+360)%360;
  let targetNorm;
- if(won){
-  const offset=(Math.random()-.5)*span;
-  targetNorm=((offset%360)+360)%360;
- }else{
-  const outside=360-span;
-  targetNorm=(span/2+Math.random()*outside)%360;
- }
- const delta=(targetNorm-currentNorm+360)%360;
- const turns=5+Math.floor(Math.random()*3);
- const end=current+turns*360+delta;
+ if(won){const offset=(Math.random()-.5)*span;targetNorm=((offset%360)+360)%360}
+ else targetNorm=(span/2+Math.random()*(360-span))%360;
+ const delta=(targetNorm-currentNorm+360)%360,turns=5+Math.floor(Math.random()*3),end=current+turns*360+delta;
+ const placeAt=angle=>'translate(-50%,-50%) rotate('+angle+'deg) translateY(-'+radius+'px)';
+ arrow.style.position='absolute';arrow.style.left='50%';arrow.style.top='50%';arrow.style.bottom='auto';arrow.style.transformOrigin='50% 50%';
  arrow.style.filter='drop-shadow(0 2px 0 #111827) drop-shadow(0 0 8px #8bdcff)';
  const duration=5600;
  return new Promise(resolve=>{
   let settled=false,fallback;
   const finish=()=>{if(settled)return;settled=true;clearTimeout(fallback);arrow.removeEventListener('transitionend',onEnd);upgradeDialAngle=end;arrow.style.transition='none';resolve()};
   const onEnd=e=>{if(e.propertyName==='transform')finish()};
-  arrow.style.willChange='transform';arrow.style.transition='none';
-  arrow.style.transform='translateX(-50%) rotate('+current+'deg)';void arrow.offsetWidth;
-  arrow.addEventListener('transitionend',onEnd);
-  arrow.style.transition='transform '+duration+'ms cubic-bezier(.12,.8,.25,1)';
-  fallback=setTimeout(finish,duration+250);
-  requestAnimationFrame(()=>{arrow.style.transform='translateX(-50%) rotate('+end+'deg)'});
+  arrow.style.willChange='transform';arrow.style.transition='none';arrow.style.transform=placeAt(current);void arrow.offsetWidth;
+  arrow.addEventListener('transitionend',onEnd);arrow.style.transition='transform '+duration+'ms cubic-bezier(.12,.8,.25,1)';
+  fallback=setTimeout(finish,duration+250);requestAnimationFrame(()=>{arrow.style.transform=placeAt(end)});
  });
 }
 async function doUp(){
