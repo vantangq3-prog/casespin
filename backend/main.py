@@ -641,8 +641,15 @@ async def api_link_wallet(data: LinkWalletRequest):
 async def api_inventory(data: InitData):
     tg_user = get_user_from_init(data.initData)
     items = await get_inventory(tg_user["id"])
-    # Keep this endpoint fast: Telegram thumbnail lookup caused remote waits
-    # whenever the upgrade picker opened. The picker can use gift emoji instead.
+    # Preserve Fragment unique-gift identity and artwork in the inventory response.
+    # Unique gift IDs are stored as market:<slug> when awarded by an upgrade.
+    for item in items:
+        item_id = str(item.get("item_id") or "")
+        if item_id.startswith("market:"):
+            slug = item_id.split(":", 1)[1]
+            item["kind"] = "unique"
+            item["rarity"] = "epic"
+            item["image_url"] = "https://fragment.com/file/gifts/" + urllib.parse.quote(slug, safe="") + "/thumb.webp"
     return {"items": items}
 
 @app.post("/api/inventory/sell")
