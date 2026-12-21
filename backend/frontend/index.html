@@ -1027,28 +1027,31 @@ body:has(#upPickModal.on){overflow:hidden!important}
 @keyframes upgradeSpark{0%,100%{opacity:.45;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(18deg)}}
 @media(prefers-reduced-motion:reduce){.upgrade-art-card,.upgrade-art-shine,.upgrade-art-spark{animation:none}}
 
-/* Plush Pepe upgrade win animation — Upgrade menu icon only */
-.games-grid .upgrade-game-art{position:relative;display:block!important;height:100px;overflow:hidden;background:radial-gradient(ellipse at 68% 50%,#e8bd5b30 0,transparent 38%),radial-gradient(ellipse at 35% 50%,#5b7cfa38 0,transparent 55%),linear-gradient(145deg,#10182c,#1c2948 55%,#111827)}
+/* Premium Upgrade tile: Plush Pepe stake, orbiting pointer and animated WIN */
+.games-grid .upgrade-game-art{position:relative;display:block!important;height:100px;overflow:hidden;background:radial-gradient(ellipse at 68% 50%,#f6cf6a35 0,transparent 42%),radial-gradient(ellipse at 35% 50%,#5b7cfa38 0,transparent 55%),linear-gradient(145deg,#10182c,#1c2948 55%,#111827)}
 .upgrade-scene{position:absolute;inset:0;overflow:hidden}
-.upgrade-scene-glow{position:absolute;width:118px;height:118px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#f5c85a28 0,transparent 68%);animation:upgradeSceneGlow 3.8s ease-in-out infinite}
-.upgrade-stake{position:absolute;z-index:2;left:5px;top:17px;width:57px;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;animation:upgradePepeStake 3.8s cubic-bezier(.45,0,.2,1) infinite}
-.upgrade-stake img{width:53px;height:53px;object-fit:contain;filter:drop-shadow(0 3px 7px #0009)}
-.upgrade-stake span{font-size:7px;line-height:10px;font-weight:900;letter-spacing:.1px;color:#ffe7a2;text-shadow:0 1px 5px #000}
-.upgrade-spinner{position:absolute;z-index:3;left:50%;top:50%;width:43px;height:43px;margin:-22px 0 0 -21px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#202f55,#111a31);border:2px solid #8daeff66;box-shadow:0 0 13px #7196ff55,inset 0 0 8px #0008;animation:upgradeSpinnerPulse 3.8s ease-in-out infinite}
-.upgrade-spinner i{position:absolute;inset:-4px;border-radius:50%;border:2px solid transparent;border-top-color:#ffe08b;border-right-color:#83aaff;filter:drop-shadow(0 0 4px #a5c3ff);animation:upgradeRingSpin 1s linear infinite}
-.upgrade-spinner b{font-size:23px;line-height:1;color:#ffe7a2;text-shadow:0 0 9px #ffd36b;animation:upgradeArrowPulse .7s ease-in-out infinite alternate}
-.upgrade-win{position:absolute;z-index:2;right:5px;top:22px;width:35px;height:47px;border-radius:9px;border:1px solid #ffe6a4aa;background:linear-gradient(145deg,#fff0b5,#d79a35 48%,#80521b);box-shadow:0 0 15px #f4c65c77,inset 0 1px 2px #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;opacity:0;transform:scale(.45) rotate(12deg);animation:upgradeWinReveal 3.8s cubic-bezier(.2,.8,.2,1) infinite}
-.upgrade-win div{font-size:23px;line-height:25px;color:#fff8d5;text-shadow:0 0 8px #fff}
-.upgrade-win span{font-size:8px;font-weight:1000;letter-spacing:1px;color:#654015}
-.upgrade-win-burst{position:absolute;z-index:4;right:8px;top:8px;color:#fff0ae;font-size:22px;text-shadow:0 0 12px #ffca50;opacity:0;animation:upgradeBurst 3.8s ease-out infinite}
-@keyframes upgradePepeStake{0%,12%{transform:translateX(0) scale(1);opacity:1}38%,54%{transform:translateX(31px) scale(.48);opacity:.2}65%,100%{transform:translateX(0) scale(1);opacity:1}}
+.upgrade-scene-glow{position:absolute;width:118px;height:118px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#f5c85a35 0,transparent 68%);animation:upgradeSceneGlow 3.8s ease-in-out infinite}
+.upgrade-stake{position:absolute;z-index:2;left:2px;top:24px;width:43px;height:53px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;animation:upgradePepeStake 3.8s cubic-bezier(.45,0,.2,1) infinite}
+.upgrade-stake img{width:41px;height:41px;object-fit:contain;filter:drop-shadow(0 3px 7px #000b)}
+.upgrade-stake span{font-size:6px;line-height:9px;font-weight:900;letter-spacing:0;color:#ffe7a2;text-shadow:0 1px 5px #000;white-space:nowrap}
+.upgrade-spinner{position:absolute;z-index:3;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#344b78,#111a31 72%);border:2px solid #d5b66e99;box-shadow:0 0 18px #7196ff66,0 0 25px #e6bd5b22,inset 0 0 10px #000b}
+.upgrade-spinner:before{content:'';position:absolute;inset:4px;border-radius:50%;border:1px solid #ffffff35;box-shadow:inset 0 0 8px #8caeff33}
+.upgrade-spinner i{position:absolute;inset:-5px;border-radius:50%;border:2px solid transparent;border-top-color:#ffe08b;border-right-color:#83aaff;filter:drop-shadow(0 0 4px #a5c3ff);animation:upgradeRingSpin 1.15s linear infinite}
+.upgrade-orbit{position:absolute;inset:-9px;border-radius:50%;animation:upgradeOrbit 1.05s linear infinite}
+.upgrade-spinner b{position:absolute;left:50%;top:-5px;transform:translateX(-50%);font-size:16px;line-height:16px;color:#fff4bd;text-shadow:0 0 8px #ffd36b,0 2px 3px #000}
+.upgrade-spinner em{font-style:normal;font-size:19px;line-height:1;color:#ffe7a2;text-shadow:0 0 9px #ffd36b;animation:upgradeArrowPulse .7s ease-in-out infinite alternate}
+.upgrade-win{position:absolute;z-index:4;right:3px;top:28px;width:37px;height:39px;border-radius:9px;border:1px solid #fff0b8;background:linear-gradient(145deg,#fff4c9 0%,#efbd55 38%,#b87822 75%,#714313);box-shadow:0 0 16px #f4c65c99,0 3px 8px #0008,inset 0 1px 3px #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:scale(.35) rotate(18deg);animation:upgradeWinReveal 3.8s cubic-bezier(.2,.8,.2,1) infinite}
+.upgrade-win div{font-size:13px;line-height:13px;color:#fff;text-shadow:0 0 8px #fff}
+.upgrade-win span{font-size:10px;font-weight:1000;letter-spacing:.6px;color:#50300c;text-shadow:0 1px 0 #fff8}
+.upgrade-win-burst{position:absolute;z-index:5;right:7px;top:12px;color:#fff0ae;font-size:22px;text-shadow:0 0 12px #ffca50,0 0 22px #ffb52e;opacity:0;animation:upgradeBurst 3.8s ease-out infinite}
+@keyframes upgradePepeStake{0%,10%{transform:translateX(0) scale(1);opacity:1}32%,51%{transform:translateX(35px) scale(.48);opacity:.15}62%,100%{transform:translateX(0) scale(1);opacity:1}}
 @keyframes upgradeRingSpin{to{transform:rotate(360deg)}}
-@keyframes upgradeSpinnerPulse{0%,20%,58%,100%{transform:scale(1)}36%,48%{transform:scale(1.13);box-shadow:0 0 22px #88aaffaa,inset 0 0 8px #0008}}
-@keyframes upgradeArrowPulse{from{transform:translateY(2px)}to{transform:translateY(-2px)}}
-@keyframes upgradeWinReveal{0%,45%{opacity:0;transform:scale(.45) rotate(12deg)}58%{opacity:1;transform:scale(1.16) rotate(-5deg)}68%,88%{opacity:1;transform:scale(1) rotate(0)}100%{opacity:0;transform:scale(.65) rotate(-8deg)}}
-@keyframes upgradeBurst{0%,52%,100%{opacity:0;transform:scale(.3) rotate(-25deg)}62%{opacity:1;transform:scale(1.3) rotate(20deg)}78%{opacity:.9;transform:scale(1) rotate(0)}}
+@keyframes upgradeOrbit{to{transform:rotate(360deg)}}
+@keyframes upgradeArrowPulse{from{transform:scale(.9)}to{transform:scale(1.13)}}
+@keyframes upgradeWinReveal{0%,48%{opacity:0;transform:scale(.35) rotate(18deg)}59%{opacity:1;transform:scale(1.18) rotate(-7deg)}68%,87%{opacity:1;transform:scale(1) rotate(0)}100%{opacity:0;transform:scale(.6) rotate(-10deg)}}
+@keyframes upgradeBurst{0%,53%,100%{opacity:0;transform:scale(.25) rotate(-25deg)}62%{opacity:1;transform:scale(1.35) rotate(20deg)}79%{opacity:.9;transform:scale(1) rotate(0)}}
 @keyframes upgradeSceneGlow{0%,45%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.8)}65%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}}
-@media(prefers-reduced-motion:reduce){.upgrade-stake,.upgrade-spinner,.upgrade-spinner i,.upgrade-spinner b,.upgrade-win,.upgrade-win-burst,.upgrade-scene-glow{animation:none}}
+@media(prefers-reduced-motion:reduce){.upgrade-stake,.upgrade-spinner i,.upgrade-orbit,.upgrade-spinner em,.upgrade-win,.upgrade-win-burst,.upgrade-scene-glow{animation:none}}
 </style>
 </head>
 <body>
@@ -1068,7 +1071,7 @@ body:has(#upPickModal.on){overflow:hidden!important}
     </div>
     <div class="sec">Режимы</div>
     <div class="games-grid">
-      <div class="g-card" onclick="show('upgrade')"><div class="art upgrade-game-art"><div class="upgrade-scene"><div class="upgrade-scene-glow"></div><div class="upgrade-stake"><img src="https://bubble.gifts/img/c/plushpepe-1e69901c-320.webp" alt="Plush Pepe"><span>8 777 GRAM</span></div><div class="upgrade-spinner"><i></i><b>↑</b></div><div class="upgrade-win"><div>✦</div><span>WIN</span></div><div class="upgrade-win-burst">✦</div></div></div><div class="meta"><div class="name">Апгрейд</div></div></div>
+      <div class="g-card" onclick="show('upgrade')"><div class="art upgrade-game-art"><div class="upgrade-scene"><div class="upgrade-scene-glow"></div><div class="upgrade-stake"><img src="https://bubble.gifts/img/c/plushpepe-1e69901c-320.webp" alt="Plush Pepe"><span>8 777 GRAM</span></div><div class="upgrade-spinner"><i></i><div class="upgrade-orbit"><b>➤</b></div><em>✦</em></div><div class="upgrade-win"><div>✦</div><span>WIN</span></div><div class="upgrade-win-burst">✦</div></div></div><div class="meta"><div class="name">Апгрейд</div></div></div>
       <div class="g-card" onclick="show('cow')"><div class="art">🐮</div><div class="meta"><div class="name">Коровка</div></div></div>
     </div>
   </div>
