@@ -972,6 +972,11 @@ body:has(#upPickModal.on){overflow:hidden!important}
 #upPickModal.target-only-mode .up-pick-target-grid-card.up-pick-unique .up-pick-info b{font-size:9px!important;line-height:1.05!important}
 #upPickModal.target-only-mode .up-pick-target-grid-card.up-pick-unique .up-pick-price{font-size:9px!important}
 
+/* Big Year в «Хочу получить»: карточка той же высоты, что и обычные подарки; не наследует укороченный NFT-формат. */
+#upPickModal.target-only-mode .up-pick-target-grid-card.up-pick-big-year-card{height:150px!important;min-height:150px!important;max-height:150px!important;grid-template-rows:82px minmax(0,1fr) auto!important;padding:6px!important;gap:3px!important}
+#upPickModal.target-only-mode .up-pick-target-grid-card.up-pick-big-year-card .up-pick-icon{height:82px!important;min-height:82px!important;max-height:82px!important}
+#upPickModal.target-only-mode .up-pick-target-grid-card.up-pick-big-year-card .up-pick-icon img{max-height:80px!important;max-width:100%!important;width:auto!important;object-fit:contain!important}
+
 /* Selected Fragment/NFT artwork should fit the target slot instead of dominating it. */
 #upgrade #targetE{display:grid!important;place-items:center!important;overflow:hidden!important}
 #upgrade #targetE img{width:54px!important;height:54px!important;max-width:54px!important;max-height:54px!important;object-fit:contain!important}
@@ -1319,7 +1324,7 @@ function renderUpPicker(){
   if(upgradePickerKind==='stake')return '<button type="button" class="up-pick-item up-pick-grid-card" onclick="selectUpgradeItem('+index+')"><span class="up-pick-icon">'+img+'</span><span class="up-pick-plus">＋</span><span class="up-pick-info"><b>'+nm+'</b><small>'+subline+'</small><span class="up-pick-price">'+(price?upgradeMoney(price):'—')+'</span></span></button>';
   const targetName=nm.replace(/[\p{Extended_Pictographic}\uFE0F\u200D\u{1F3FB}-\u{1F3FF}]/gu,'').trim();
   const bigYearClass=/big\s*year/i.test(nm)?' up-pick-big-year':'';
-  return '<button type="button" class="up-pick-item up-pick-grid-card up-pick-target-grid-card '+(kind==='unique'?'up-pick-unique':'')+'" onclick="selectUpgradeItem('+index+')"><span class="up-pick-icon'+bigYearClass+'">'+upgradeVisual(it,'target')+'</span><span class="up-pick-info">'+(targetName?'<b>'+targetName+'</b>':'')+'</span><span class="up-pick-price">'+(price?upgradeMoney(price):'Цена не указана')+'</span></button>';
+  return '<button type="button" class="up-pick-item up-pick-grid-card up-pick-target-grid-card '+(kind==='unique'?'up-pick-unique':'')+(bigYearClass?' up-pick-big-year-card':'')+'" onclick="selectUpgradeItem('+index+')"><span class="up-pick-icon'+bigYearClass+'">'+upgradeVisual(it,'target')+'</span><span class="up-pick-info">'+(targetName?'<b>'+targetName+'</b>':'')+'</span><span class="up-pick-price">'+(price?upgradeMoney(price):'Цена не указана')+'</span></button>';
  }).join('');
 }
 function closeUpPicker(){const m=document.getElementById('upPickModal');m.classList.remove('on','target-only-mode')}
