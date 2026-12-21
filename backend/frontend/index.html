@@ -862,24 +862,32 @@ body:has(#upPickModal.on){overflow:hidden!important}
  display:block!important;color:#f2d38a!important;font-size:11px!important;
  font-weight:800!important;line-height:1.15!important;margin:2px 0 0!important
 }
-/* В каталоге целей название подарка всегда полностью видно */
+/* Карточки желаемых подарков: изображение не заходит на название */
 #upPickModal .up-pick-target-grid-card{
-  height:204px!important;min-height:204px!important;
-  padding:7px 7px 8px!important;gap:3px!important;
+  height:190px!important;min-height:190px!important;
+  padding:7px 7px 8px!important;gap:4px!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;
 }
 #upPickModal .up-pick-target-grid-card .up-pick-icon{
-  height:82px!important;min-height:82px!important;flex:0 0 82px!important;
+  width:100%!important;height:62px!important;min-height:62px!important;
+  flex:0 0 62px!important;display:grid!important;place-items:center!important;
+  overflow:hidden!important;margin:0!important;
+}
+#upPickModal .up-pick-target-grid-card .up-pick-icon img{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center!important;padding:2px!important;
 }
 #upPickModal .up-pick-target-grid-card .up-pick-info{
   display:block!important;flex:0 0 auto!important;min-height:0!important;
-  width:100%!important;overflow:visible!important;
+  width:100%!important;overflow:hidden!important;text-align:center!important;
 }
 #upPickModal .up-pick-target-grid-card .up-pick-info b{
-  display:block!important;width:100%!important;max-width:100%!important;
-  white-space:normal!important;overflow:visible!important;text-overflow:unset!important;
-  -webkit-line-clamp:unset!important;-webkit-box-orient:initial!important;
-  overflow-wrap:anywhere!important;word-break:normal!important;
-  color:#f7f8ff!important;font-size:11px!important;font-weight:850!important;line-height:1.2!important;
+  display:-webkit-box!important;width:100%!important;max-width:100%!important;
+  white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;
+  -webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;
+  overflow-wrap:anywhere!important;color:#f7f8ff!important;
+  font-size:11px!important;font-weight:850!important;line-height:1.2!important;
 }
 #upPickModal .up-pick-target-grid-card .up-pick-info small{
   display:block!important;font-size:9px!important;line-height:1.1!important;
@@ -887,7 +895,10 @@ body:has(#upPickModal.on){overflow:hidden!important}
 #upPickModal .up-pick-target-grid-card .up-pick-price{
   display:block!important;flex:0 0 auto!important;font-size:10px!important;line-height:1.1!important;
 }
-#upPickModal .up-pick-target-grid-card .up-pick-meta{margin:2px 0 0!important;gap:3px!important;flex:0 0 auto!important}
+#upPickModal .up-pick-target-grid-card .up-pick-meta{
+  display:flex!important;flex:0 0 auto!important;justify-content:center!important;
+  flex-wrap:wrap!important;margin:2px 0 0!important;gap:3px!important;
+}
 #upPickModal .up-pick-target-grid-card .up-pick-tag{font-size:7px!important}
 @media(max-width:390px){
  #upgrade .up-sels .up-card,#upgrade .up-sels .up-card.target-card{
