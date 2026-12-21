@@ -610,8 +610,8 @@ button:active{filter:brightness(1.1)}
 #upPickModal .up-pick-footer button{flex:0 0 auto;min-width:130px;height:58px;border:0;border-radius:17px;background:linear-gradient(110deg,#ffe47b,#f4c332);color:#171717;font-size:19px;font-weight:900;box-shadow:0 8px 22px #edbd3c35}
 @media(max-width:390px){#upPickModal .up-picker-box{padding-left:14px;padding-right:14px}#upPickModal .up-pick-grid-card{height:190px;min-height:190px}#upPickModal .up-pick-grid-card .up-pick-icon{height:108px;flex-basis:108px}#upPickModal .up-pick-filters button{padding:10px 11px;font-size:11px}}
 
-/* Big Year artwork has wider transparent margins; enlarge only the artwork inside the same icon slot. */
-#upPickModal .up-pick-big-year img{transform:scale(1.22);transform-origin:center;}
+/* Big Year has extra empty space inside its source thumbnail; enlarge the artwork, not the card or icon slot. */
+#upPickModal .up-pick-grid-card .up-pick-big-year img{transform:scale(1.55)!important;transform-origin:center center!important;}
 
 /* TON MINI APP — compact native-feeling upgrade picker */
 .up-picker{padding:8px 10px calc(8px + env(safe-area-inset-bottom));align-items:flex-end;background:#080d18b8;backdrop-filter:blur(8px)}
