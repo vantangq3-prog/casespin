@@ -981,6 +981,39 @@ body:has(#upPickModal.on){overflow:hidden!important}
 #upgrade #targetE{display:grid!important;place-items:center!important;overflow:hidden!important}
 #upgrade #targetE img{width:54px!important;height:54px!important;max-width:54px!important;max-height:54px!important;object-fit:contain!important}
 @media(max-width:390px){#upgrade #targetE img{width:48px!important;height:48px!important;max-width:48px!important;max-height:48px!important}}
+
+/* UPGRADE PICKER: плавное появление и фон в палитре самого приложения */
+#upPickModal.up-picker{
+ display:flex!important;
+ background:rgba(12,14,23,.78)!important;
+ backdrop-filter:blur(12px)!important;
+ -webkit-backdrop-filter:blur(12px)!important;
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+ transition:opacity .28s ease,visibility .28s ease;
+}
+#upPickModal.up-picker.on{
+ opacity:1;
+ visibility:visible;
+ pointer-events:auto;
+}
+#upPickModal .up-picker-box{
+ background:linear-gradient(155deg,#1e2540,#161b2e 82%)!important;
+ border:1px solid #2a3355!important;
+ box-shadow:0 22px 60px rgba(0,0,0,.42)!important;
+ transform:translateY(18px) scale(.985);
+ opacity:.92;
+ transition:transform .32s cubic-bezier(.2,.75,.25,1),opacity .24s ease;
+}
+#upPickModal.up-picker.on .up-picker-box{
+ transform:translateY(0) scale(1);
+ opacity:1;
+}
+@media(prefers-reduced-motion:reduce){
+ #upPickModal.up-picker,#upPickModal .up-picker-box{transition:none!important}
+}
+
 </style>
 </head>
 <body>
