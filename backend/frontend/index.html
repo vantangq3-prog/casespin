@@ -943,6 +943,25 @@ body:has(#upPickModal.on){overflow:hidden!important}
 #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-info b{font-size:10px!important}
 #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-price{font-size:9px!important}
 #upgrade .dial-ar{will-change:transform;backface-visibility:hidden;transform-origin:50% 100%}
+
+/* Shrink the picker window itself; leave gift cards and their artwork untouched. */
+#upPickModal.up-picker{padding:10px 12px!important;align-items:center!important;justify-content:center!important}
+#upPickModal .up-picker-box{
+ width:calc(100% - 28px)!important;max-width:390px!important;
+ height:auto!important;max-height:76dvh!important;flex:0 1 auto!important;
+ margin:auto!important;padding:10px 11px 8px!important;
+ border:1px solid #ffffff20!important;border-radius:20px!important;
+ box-shadow:0 18px 55px #000b!important;overflow:hidden!important;
+}
+#upPickModal .up-picker-list{min-height:110px!important;max-height:52dvh!important;flex:0 1 auto!important}
+#upPickModal.target-only-mode .up-picker-box{max-width:390px!important;max-height:72dvh!important}
+#upPickModal.target-only-mode .up-picker-list{max-height:64dvh!important;flex:0 1 auto!important}
+@media(max-width:390px){
+ #upPickModal .up-picker-box{width:calc(100% - 24px)!important;max-height:78dvh!important;padding:9px!important}
+ #upPickModal .up-picker-list{max-height:54dvh!important}
+ #upPickModal.target-only-mode .up-picker-box{max-height:74dvh!important}
+ #upPickModal.target-only-mode .up-picker-list{max-height:65dvh!important}
+}
 </style>
 </head>
 <body>
