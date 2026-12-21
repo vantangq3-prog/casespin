@@ -883,6 +883,27 @@ body:has(#upPickModal.on){overflow:hidden!important}
 #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-info small,
 #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-meta{display:none!important}
 
+
+/* Target picker: give gift artwork enough room and never crop image edges */
+#upPickModal.target-only-mode .up-pick-target-grid-card{
+ height:204px!important;min-height:204px!important;overflow:visible!important;
+ padding:7px 7px 8px!important;gap:4px!important
+}
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon{
+ width:100%!important;height:128px!important;min-height:128px!important;
+ flex:0 0 128px!important;overflow:visible!important;padding:0!important
+}
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon img{
+ width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center center!important;padding:0!important;
+}
+@media(max-width:390px){
+ #upPickModal.target-only-mode .up-pick-target-grid-card{height:198px!important;min-height:198px!important}
+ #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon{
+  height:122px!important;min-height:122px!important;flex-basis:122px!important
+ }
+}
+
 </style>
 </head>
 <body>
