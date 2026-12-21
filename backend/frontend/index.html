@@ -1038,7 +1038,7 @@ body:has(#upPickModal.on){overflow:hidden!important}
     </div>
     <div class="up-body">
       <div class="up-heading"><div><span class="up-kicker">TON GIFT LAB</span><b>АПГРЕЙД ПОДАРКА</b></div><span class="up-live"><i></i> LIVE</span></div>
-      <div class="dial-w"><div class="dial" id="dial"><div class="dial-in"><div class="dial-c"><div class="big">+</div><div class="lbl">Выберите цель</div></div></div><div class="dial-ar" aria-hidden="true">▲</div></div></div>
+      <div class="dial-w"><div class="dial" id="dial"><div class="dial-in"><div class="dial-c"><div class="big">+</div><div class="lbl">Выберите цель</div></div></div><div class="dial-pointer-orbit"><div class="dial-ar" aria-hidden="true">▲</div></div></div></div>
       <div class="chance"><span>ШАНС УЛУЧШЕНИЯ</span><b id="chance">0</b><span>% <i id="upgradeX"></i></span></div>
       <div class="up-sels">
         <div class="up-card" onclick="pickStake()"><div class="t">ВАШ ПОДАРОК</div><div class="b" id="stakeE">+</div><div class="h" id="stakeH">Нажми, чтобы выбрать</div><span class="up-card-edit">ИЗ ИНВЕНТАРЯ ↗</span></div>
@@ -1373,28 +1373,24 @@ function updChance(){
  const span=ch*3.6,start=180-span/2;
  dial.style.background='conic-gradient(from '+start+'deg,#e9c77f 0deg '+span+'deg,#43536b '+span+'deg 360deg)';
 }
-let upgradeDialAngle=0;
+let upgradeDialAngle=180;
 function spinUpgradeDial(won,chance){
- const dial=document.getElementById('dial'),arrow=dial.querySelector('.dial-ar');
+ const dial=document.getElementById('dial'),orbit=dial.querySelector('.dial-pointer-orbit');
  const span=Math.max(1,Math.min(342,Number(chance)||0)*3.6),start=180-span/2;
  dial.style.background='conic-gradient(from '+start+'deg,#e9c77f 0deg '+span+'deg,#43536b '+span+'deg 360deg)';
- const radius=Math.max(0,dial.clientWidth/2-arrow.offsetHeight/2-5);
  const current=upgradeDialAngle,currentNorm=((current%360)+360)%360;
  let targetNorm;
- if(won){const offset=(Math.random()-.5)*span;targetNorm=((offset%360)+360)%360}
- else targetNorm=(span/2+Math.random()*(360-span))%360;
+ if(won){const offset=(Math.random()-.5)*span;targetNorm=(180+offset+360)%360}
+ else targetNorm=(180+span/2+Math.random()*(360-span))%360;
  const delta=(targetNorm-currentNorm+360)%360,turns=5+Math.floor(Math.random()*3),end=current+turns*360+delta;
- const placeAt=angle=>'translate(-50%,-50%) rotate('+angle+'deg) translateY(-'+radius+'px) rotate('+(180-2*angle)+'deg)';
- arrow.style.position='absolute';arrow.style.left='50%';arrow.style.top='50%';arrow.style.bottom='auto';arrow.style.transformOrigin='50% 50%';
- arrow.style.filter='drop-shadow(0 2px 0 #111827) drop-shadow(0 0 8px #8bdcff)';
  const duration=5600;
  return new Promise(resolve=>{
   let settled=false,fallback;
-  const finish=()=>{if(settled)return;settled=true;clearTimeout(fallback);arrow.removeEventListener('transitionend',onEnd);upgradeDialAngle=end;arrow.style.transition='none';resolve()};
+  const finish=()=>{if(settled)return;settled=true;clearTimeout(fallback);orbit.removeEventListener('transitionend',onEnd);upgradeDialAngle=end;orbit.style.transition='none';resolve()};
   const onEnd=e=>{if(e.propertyName==='transform')finish()};
-  arrow.style.willChange='transform';arrow.style.transition='none';arrow.style.transform=placeAt(current);void arrow.offsetWidth;
-  arrow.addEventListener('transitionend',onEnd);arrow.style.transition='transform '+duration+'ms cubic-bezier(.12,.8,.25,1)';
-  fallback=setTimeout(finish,duration+250);requestAnimationFrame(()=>{arrow.style.transform=placeAt(end)});
+  orbit.style.willChange='transform';orbit.style.transition='none';orbit.style.transform='rotate('+current+'deg)';void orbit.offsetWidth;
+  orbit.addEventListener('transitionend',onEnd);orbit.style.transition='transform '+duration+'ms cubic-bezier(.12,.8,.25,1)';
+  fallback=setTimeout(finish,duration+250);requestAnimationFrame(()=>{orbit.style.transform='rotate('+end+'deg)'});
  });
 }
 async function doUp(){
@@ -1596,3 +1592,7 @@ initTonGift();
 
 </body>
 </html>
+
+/* Orbit the pointer as a rigid radial marker: it travels around the rim and always points inward. */
+#upgrade .dial-pointer-orbit{position:absolute;inset:0;border-radius:50%;pointer-events:none;transform:rotate(180deg);transform-origin:50% 50%;z-index:5}
+#upgrade .dial-pointer-orbit .dial-ar{position:absolute!important;left:50%!important;top:-15px!important;bottom:auto!important;transform:translateX(-50%) rotate(180deg)!important;transform-origin:50% 50%!important;font-size:19px!important;line-height:1!important;color:#fff4d5!important;filter:drop-shadow(0 2px 3px #000) drop-shadow(0 0 7px #f4d99b)!important}
