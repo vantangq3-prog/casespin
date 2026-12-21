@@ -872,6 +872,17 @@ body:has(#upPickModal.on){overflow:hidden!important}
  #upPickModal .up-pick-grid-card .up-pick-icon{height:98px!important;min-height:98px!important;flex-basis:98px!important}
 }
 
+/* В режиме выбора желаемого подарка показываем только список карточек и кнопку закрытия */
+#upPickModal.target-only-mode .up-picker-head>div,
+#upPickModal.target-only-mode .up-pick-tools,
+#upPickModal.target-only-mode .up-pick-footer{display:none!important}
+#upPickModal.target-only-mode .up-picker-head{justify-content:flex-end!important;padding:0 0 6px!important}
+#upPickModal.target-only-mode .up-picker-list{
+ flex:1 1 auto!important;min-height:0!important;padding-top:2px!important;
+}
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-info small,
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-meta{display:none!important}
+
 </style>
 </head>
 <body>
@@ -1152,8 +1163,9 @@ function openUpPicker(title,sub,items,kind){
  const range=document.getElementById('upPickPriceRange');if(range)range.style.display=kind==='stake'?'none':'flex';
  const footer=document.getElementById('upPickFooter');if(footer)footer.style.display=kind==='stake'?'flex':'none';
  const sort=document.getElementById('upPickSort');if(sort)sort.textContent='Дешёвые ↑';
+ const modal=document.getElementById('upPickModal');modal.classList.toggle('target-only-mode',kind==='target');
  renderUpPicker();
- document.getElementById('upPickModal').classList.add('on');
+ modal.classList.add('on');
 }
 function resetUpPicker(){
  const q=document.getElementById('upPickSearch');if(q)q.value='';
@@ -1184,7 +1196,7 @@ function renderUpPicker(){
   const price=upgradePrice(it);
   return matchesFilter&&matchesSearch&&price>=minPrice&&price<=maxPrice;
  });
- rows.sort((a,b)=>(upgradePrice(a.it)-upgradePrice(b.it))*(upgradePickerSort==='asc'?1:-1));
+ rows.sort((a,b)=>upgradePrice(a.it)-upgradePrice(b.it));
  const count=document.getElementById('upPickCount');if(count)count.textContent=upgradePickerKind==='stake'?'Мои предметы · '+rows.length:'Найдено '+rows.length+' из '+upgradePickerItems.length;
  if(!rows.length){host.innerHTML='<div class="up-pick-empty">'+(upgradePickerItems.length?'Ничего не найдено. Измени поиск или фильтр.':(upgradePickerKind==='stake'?'В инвентаре пока нет подарков. Открой кейс, чтобы получить предмет.':'Для выбранного подарка и множителя нет доступных целей.'))+'</div>';return}
  host.innerHTML=rows.map(({it,index})=>{
@@ -1200,7 +1212,7 @@ function renderUpPicker(){
   return '<button type="button" class="up-pick-item up-pick-grid-card up-pick-target-grid-card" onclick="selectUpgradeItem('+index+')"><span class="up-pick-icon">'+img+'</span><span class="up-pick-info"><b>'+nm+'</b></span><span class="up-pick-price">'+(price?upgradeMoney(price):'Цена не указана')+'</span></button>';
  }).join('');
 }
-function closeUpPicker(){document.getElementById('upPickModal').classList.remove('on')}
+function closeUpPicker(){const m=document.getElementById('upPickModal');m.classList.remove('on','target-only-mode')}
 async function pickStake(){
  try{await loadUpgradeInventory()}catch(e){alertMsg(e.message);return}
  const usable=upgradeInventory.filter(it=>upgradePrice(it)>0);
