@@ -1371,7 +1371,7 @@ function updChance(){
  dial.style.background='conic-gradient(from '+start+'deg,#e9c77f 0deg '+span+'deg,#43536b '+span+'deg 360deg)';
 }
 let upgradeDialAngle=0;
-function spinUpgradeDial(won,chance){
+async function spinUpgradeDial(won,chance){
  const dial=document.getElementById('dial'),arrow=dial.querySelector('.dial-ar');
  const span=Math.max(1,Math.min(342,Number(chance)||0)*3.6),start=180-span/2;
  dial.style.background='conic-gradient(from '+start+'deg,#e9c77f 0deg '+span+'deg,#43536b '+span+'deg 360deg)';
