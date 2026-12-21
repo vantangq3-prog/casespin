@@ -872,7 +872,7 @@ body:has(#upPickModal.on){overflow:hidden!important}
  #upPickModal .up-pick-grid-card .up-pick-icon{height:98px!important;min-height:98px!important;flex-basis:98px!important}
 }
 
-/* Режим выбора желаемого подарка: компактные изображения, читаемые названия и цены */
+/* Target gift cards: grid layout prevents image area from being squeezed or clipped */
 #upPickModal.target-only-mode .up-picker-head>div,
 #upPickModal.target-only-mode .up-pick-tools,
 #upPickModal.target-only-mode .up-pick-footer{display:none!important}
@@ -881,50 +881,55 @@ body:has(#upPickModal.on){overflow:hidden!important}
  flex:1 1 auto!important;min-height:0!important;padding-top:2px!important;
 }
 #upPickModal.target-only-mode .up-pick-target-grid-card{
- height:158px!important;min-height:158px!important;max-height:158px!important;
- box-sizing:border-box!important;overflow:hidden!important;
- display:flex!important;flex-direction:column!important;align-items:stretch!important;
- justify-content:flex-start!important;gap:3px!important;padding:6px!important;
+ box-sizing:border-box!important;width:100%!important;height:176px!important;
+ min-height:176px!important;max-height:176px!important;padding:7px 6px!important;
+ display:grid!important;grid-template-rows:94px minmax(0,1fr) auto!important;
+ align-items:center!important;justify-items:stretch!important;gap:4px!important;
+ overflow:visible!important;
 }
 #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon{
- width:100%!important;height:82px!important;min-height:82px!important;
- max-height:82px!important;flex:0 0 82px!important;overflow:hidden!important;
- display:grid!important;place-items:center!important;margin:0!important;padding:0!important;
+ box-sizing:border-box!important;width:100%!important;height:94px!important;
+ min-height:94px!important;max-height:94px!important;flex:none!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ overflow:visible!important;margin:0!important;padding:0!important;
 }
 #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon img{
- display:block!important;width:100%!important;height:100%!important;
- max-width:100%!important;max-height:100%!important;
- object-fit:contain!important;object-position:center!important;padding:0!important;
+ display:block!important;width:auto!important;height:auto!important;
+ max-width:100%!important;max-height:90px!important;object-fit:contain!important;
+ object-position:center!important;padding:0!important;margin:auto!important;
 }
 #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-info{
- display:block!important;flex:0 0 auto!important;min-height:0!important;
- width:100%!important;max-width:100%!important;overflow:hidden!important;
- text-align:center!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-width:0!important;min-height:0!important;
+ overflow:visible!important;text-align:center!important;
 }
 #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-info b{
  display:-webkit-box!important;width:100%!important;max-width:100%!important;
  white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;
  -webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;
  overflow-wrap:anywhere!important;color:#f7f8ff!important;
- font-size:10px!important;font-weight:850!important;line-height:1.15!important;
+ font-size:11px!important;font-weight:850!important;line-height:1.2!important;
 }
 #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-info small,
 #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-meta{display:none!important}
 #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-price{
  display:block!important;visibility:visible!important;opacity:1!important;
- flex:0 0 auto!important;margin:2px 0 0!important;
+ width:100%!important;min-width:0!important;margin:0!important;padding:0!important;
  color:#f2d38a!important;font-size:10px!important;font-weight:800!important;
- line-height:1.15!important;text-align:center!important;white-space:nowrap!important;
+ line-height:1.2!important;text-align:center!important;white-space:nowrap!important;
 }
 @media(max-width:390px){
  #upPickModal.target-only-mode .up-pick-target-grid-card{
-  height:158px!important;min-height:158px!important;max-height:158px!important;
+  height:176px!important;min-height:176px!important;max-height:176px!important;
+  grid-template-rows:92px minmax(0,1fr) auto!important;
  }
  #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon{
-  height:78px!important;min-height:78px!important;max-height:78px!important;flex-basis:78px!important;
+  height:92px!important;min-height:92px!important;max-height:92px!important;
+ }
+ #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon img{
+  max-height:88px!important;
  }
 }
-
 </style>
 </head>
 <body>
