@@ -1166,11 +1166,26 @@ let upgradeInventory=[],upgradeRegular=[],upgradeUnique=[],upgradePickerItems=[]
 async function loadUpgradeInventory(){
  const d=await tgApi('/inventory');
  upgradeInventory=Array.isArray(d.items)?d.items:[];
+ const uniqueRows=upgradeInventory.filter(it=>it.rarity==='epic'||String(it.case_id||'').toLowerCase()==='unique');
+ if(uniqueRows.length){
+  try{
+   const r=await fetch('/api/gift-catalog');
+   if(r.ok){
+    const catalog=await r.json();
+    const byId=new Map((Array.isArray(catalog.unique_gifts)?catalog.unique_gifts:[]).map(g=>[String(g.id),g]));
+    upgradeInventory=upgradeInventory.map(it=>{
+     if(!(it.rarity==='epic'||String(it.case_id||'').toLowerCase()==='unique'))return it;
+     const gift=byId.get(String(it.item_id));
+     return gift?{...it,image_url:gift.image_url||gift.image||it.image_url,kind:'unique'}:{...it,kind:'unique'};
+    });
+   }
+  }catch(_){}
+ }
  return upgradeInventory;
 }
 function upgradeName(it){return String(it.item_name||it.name||'Подарок')}
 function upgradeEmoji(it){const n=upgradeName(it);return /\p{Extended_Pictographic}/u.test(n)?(n.match(/^\S+/)||['🎁'])[0]:'🎁'}
- function upgradeVisual(it){if(it&&it.image_url){const src=String(it.image_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');return '<img src="'+src+'" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode(\'💎\'))">'}return upgradeEmoji(it)}
+ function upgradeVisual(it){if(it&&it.image_url){const src=String(it.image_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');return '<img src="'+src+'" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode(\'💎\'))">'}if(it&&(it.kind==='unique'||it.rarity==='epic'||String(it.case_id||'').toLowerCase()==='unique'))return '💎';return upgradeEmoji(it)}
  function setUpgradeCard(which,it,empty){const e=document.getElementById(which+'E'),h=document.getElementById(which+'H');e.innerHTML=it?upgradeVisual(it):'+';h.textContent=it?upgradeName(it)+' · '+upgradeMoney(upgradePrice(it)):(empty||'Выбрать')}
 function upgradePrice(it){return Number(it.price_stars||it.value_stars||it.value||0)}
 function upgradeMoney(v){return S.currency==='STARS'?Math.round(v)+' ⭐':(Number(v)/33).toFixed(2)+' GRAM'}
