@@ -1,93 +1,81 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 290" width="420" height="290">
 <defs>
- <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#172b78"/><stop offset=".58" stop-color="#4542a0"/><stop offset="1" stop-color="#f07e9c"/></linearGradient>
- <linearGradient id="road" x2="0" y2="1"><stop stop-color="#4a4b9b"/><stop offset="1" stop-color="#171d4c"/></linearGradient>
- <linearGradient id="coat" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset=".72" stop-color="#edf3ff"/><stop offset="1" stop-color="#b9c9e8"/></linearGradient>
- <linearGradient id="muzzle" x2=".2" y2="1"><stop stop-color="#ffc17d"/><stop offset="1" stop-color="#ff884b"/></linearGradient>
- <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff647d"/><stop offset="1" stop-color="#c91649"/></linearGradient>
- <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#35baff"/><stop offset="1" stop-color="#1553c8"/></linearGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="7"/></filter>
-</defs>
-<!-- rainy neon street -->
-<path d="M0 0H420V190H0Z" fill="url(#sky)"/>
-<g opacity=".8" fill="#17265d">
- <path d="M0 25H48V157H0ZM54 0H98V151H54ZM105 32H151V158H105ZM160 7H207V158H160ZM215 28H259V158H215ZM270 0H319V158H270ZM328 23H373V158H328ZM381 5H420V160H381Z"/>
-</g>
-<g fill="#ffd47a" opacity=".9"><path d="M12 43h8v13h-8zm28 20h7v12h-7zM67 21h8v14h-8zm20 44h7v12h-7zm32-18h8v14h-8zm28 37h7v12h-7zm35-58h8v13h-8zm26 43h8v13h-8zm33-23h8v13h-8zm30 39h8v13h-8zm35-59h8v13h-8zm25 40h8v13h-8zm34-21h8v13h-8zm28 39h8v13h-8z"/></g>
-<path d="M0 157H420V290H0Z" fill="url(#road)"/>
-<path d="M0 205L420 178M0 265L420 236" stroke="#9e9bff" stroke-width="3" opacity=".25"/>
-<path d="M35 220l38-5m40-6 35-5m42-6 33-4m44-5 34-4m43-4 34-4" stroke="#fff1bc" stroke-width="4" opacity=".35"/>
-<!-- red car behind the cow -->
-<g id="car" transform="translate(-8 70)">
- <path d="M0 55Q7 24 42 17L105 0Q133-5 150 20L177 56Q185 67 178 91L8 91Q-7 82 0 55Z" fill="url(#red)" stroke="#251a49" stroke-width="7"/>
- <path d="M44 19L103 6Q126 4 139 27L149 47H26Z" fill="#193a83" stroke="#251a49" stroke-width="6"/>
- <path d="M7 56H174" stroke="#ff9aa1" stroke-width="5" opacity=".7"/>
- <path d="M0 62H25L21 80H3Z" fill="#fff2a1" filter="url(#glow)"/>
- <path d="M0 62H25L21 80H3Z" fill="#fff3b1"/>
- <path d="M150 60h22l-2 17h-18Z" fill="#fff2ad"/>
- <circle cx="35" cy="91" r="13" fill="#17172f" stroke="#a9b5ed" stroke-width="4"/>
-</g>
-<!-- puddle shadow -->
-<ellipse cx="227" cy="258" rx="158" ry="17" fill="#101437" opacity=".6"/>
-<ellipse cx="235" cy="252" rx="115" ry="8" fill="#79caff" opacity=".22"/>
-<!-- cow body and spots -->
-<g id="cow">
- <g id="tail"><path d="M108 174Q70 155 56 185Q49 199 31 196" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="M32 191Q10 179 8 201Q13 222 34 212Q50 205 43 190Z" fill="#27304e" stroke="#121a39" stroke-width="6"/></g>
- <path d="M92 159Q112 126 165 129L256 136Q301 148 311 196Q315 233 278 246L119 244Q83 232 78 203Q73 179 92 159Z" fill="url(#coat)" stroke="#111a39" stroke-width="8"/>
- <path d="M120 144Q151 125 181 143Q198 157 181 182Q157 205 117 187Q99 175 120 144Z" fill="#242b4c"/>
- <path d="M211 146Q240 132 267 154Q282 176 256 193Q225 202 209 180Z" fill="#242b4c"/>
- <path d="M119 204Q144 193 159 213Q169 234 144 241Q117 245 110 226Z" fill="#252c4e"/>
- <path d="M213 208Q236 192 255 213Q265 234 241 242Q214 244 207 226Z" fill="#252c4e"/>
+ <linearGradient id="coat" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset=".62" stop-color="#f3f7ff"/><stop offset="1" stop-color="#cbd7e8"/></linearGradient>
+ <linearGradient id="patch" x2=".8" y2="1"><stop stop-color="#3b4658"/><stop offset="1" stop-color="#111a2a"/></linearGradient>
+ <linearGradient id="muzzle" x2=".2" y2="1"><stop stop-color="#ffc4b7"/><stop offset="1" stop-color="#ef8f91"/></linearGradient>
+ <linearGradient id="hat" x2=".2" y2="1"><stop stop-color="#ff6574"/><stop offset=".55" stop-color="#ed304c"/><stop offset="1" stop-color="#a91636"/></linearGradient>
+ <linearGradient id="scarf" x2="0" y2="1"><stop stop-color="#68d5ff"/><stop offset="1" stop-color="#2478d8"/></linearGradient>
+ <radialGradient id="eye"><stop stop-color="#52647d"/><stop offset=".45" stop-color="#182438"/><stop offset="1" stop-color="#070d18"/></radialGradient>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur stdDeviation="9"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="2.5"/></filter>
+ </defs>
+ <ellipse cx="208" cy="260" rx="130" ry="15" fill="#17253b" opacity=".22" filter="url(#shadow)"/>
+ <g id="tail" transform-origin="92px 177px"><path d="M105 177 Q58 166 48 198 Q42 216 27 215" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M27 211 Q8 204 10 225 Q18 244 38 231 Q50 223 42 211Z" fill="#202b3d" stroke="#101827" stroke-width="5"/></g>
+ <!-- rounded little body -->
+ <g id="body">
+  <ellipse cx="194" cy="198" rx="112" ry="64" fill="url(#coat)" stroke="#182438" stroke-width="7"/>
+  <path d="M105 153 Q125 126 158 142 Q175 151 166 177 Q153 204 112 202 Q91 193 105 153Z" fill="url(#patch)"/>
+  <path d="M213 144 Q252 126 282 155 Q298 177 274 198 Q247 214 224 190Z" fill="url(#patch)"/>
+  <path d="M150 232 Q190 246 235 231" fill="none" stroke="#b8c7d9" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+ </g>
  <!-- legs -->
- <g stroke="#111a39" stroke-width="7" stroke-linejoin="round">
-  <path d="M108 216Q126 218 143 224L139 258Q135 272 114 269Q95 266 98 250Z" fill="url(#coat)"/>
-  <path d="M98 251Q119 261 140 251L139 262Q135 273 114 270Q98 268 98 258Z" fill="#242c4d"/>
-  <path d="M244 216Q263 211 281 221L294 254Q294 270 273 273Q251 273 247 257Z" fill="url(#coat)"/>
-  <path d="M247 252Q269 263 290 252L294 263Q290 275 273 274Q252 273 248 262Z" fill="#242c4d"/>
+ <g stroke="#172338" stroke-width="6" stroke-linejoin="round">
+  <path d="M116 222 Q137 222 151 227 L150 258 Q147 269 126 268 Q108 266 109 254Z" fill="url(#coat)"/>
+  <path d="M109 250 Q130 258 151 249 L150 261 Q146 271 126 269 Q110 267 109 259Z" fill="#263448"/>
+  <path d="M235 221 Q255 216 273 225 L280 256 Q279 269 258 269 Q238 269 236 258Z" fill="url(#coat)"/>
+  <path d="M237 250 Q259 258 278 249 L280 261 Q276 271 258 269 Q239 269 237 260Z" fill="#263448"/>
  </g>
- <!-- head -->
+ <!-- head ears -->
  <g id="head">
-  <path d="M140 107Q101 71 81 94Q69 121 124 146Z" fill="#27304e" stroke="#111a39" stroke-width="7"/>
-  <path d="M302 102Q346 70 365 98Q374 125 320 147Z" fill="#27304e" stroke="#111a39" stroke-width="7"/>
-  <path d="M154 96Q127 58 147 36Q172 41 181 89Z" fill="#f8d49b" stroke="#111a39" stroke-width="7"/>
-  <path d="M300 88Q318 43 343 46Q355 72 326 108Z" fill="#f8d49b" stroke="#111a39" stroke-width="7"/>
-  <path d="M121 135Q112 79 168 58Q229 34 289 63Q344 91 332 156Q326 218 264 227Q192 240 143 208Q110 183 121 135Z" fill="url(#coat)" stroke="#111a39" stroke-width="8"/>
-  <path d="M153 83Q176 54 205 69Q224 81 206 105Q182 121 157 108Z" fill="#252b4c"/>
+  <path d="M115 100 Q64 55 42 86 Q31 116 91 143Z" fill="url(#patch)" stroke="#172338" stroke-width="7"/>
+  <path d="M71 91 Q88 88 105 117 L81 124 Q57 112 71 91Z" fill="#f3a5b0"/>
+  <path d="M306 103 Q354 55 380 84 Q395 115 333 145Z" fill="url(#patch)" stroke="#172338" stroke-width="7"/>
+  <path d="M350 91 Q331 89 317 118 L344 127 Q370 111 350 91Z" fill="#f3a5b0"/>
+  <!-- horns -->
+  <path d="M126 99 Q102 64 117 43 Q142 48 151 89Z" fill="#f7d79a" stroke="#172338" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M300 92 Q315 51 341 47 Q352 73 326 107Z" fill="#f7d79a" stroke="#172338" stroke-width="6" stroke-linejoin="round"/>
+  <!-- face silhouette -->
+  <path d="M105 128 Q104 74 157 64 Q214 42 276 65 Q330 83 331 143 Q337 212 274 230 Q207 252 145 224 Q96 204 105 128Z" fill="url(#coat)" stroke="#172338" stroke-width="8"/>
+  <!-- forehead spot -->
+  <path d="M129 91 Q151 62 185 72 Q210 82 195 111 Q178 135 143 122 Q119 112 129 91Z" fill="url(#patch)"/>
+  <path d="M284 96 Q311 99 314 128 Q306 151 280 142 Q260 128 270 109Z" fill="url(#patch)"/>
+  <!-- eyes -->
   <g id="eyes">
-   <ellipse cx="199" cy="137" rx="18" ry="25" fill="#10162f"/><ellipse cx="289" cy="126" rx="15" ry="21" fill="#10162f"/>
-   <ellipse cx="204" cy="129" rx="6" ry="8" fill="#fff"/><ellipse cx="294" cy="119" rx="5" ry="7" fill="#fff"/>
+   <ellipse cx="173" cy="145" rx="17" ry="23" fill="url(#eye)"/><ellipse cx="274" cy="143" rx="17" ry="23" fill="url(#eye)"/>
+   <ellipse cx="178" cy="137" rx="6" ry="8" fill="#fff"/><ellipse cx="279" cy="135" rx="6" ry="8" fill="#fff"/>
+   <circle cx="165" cy="154" r="3" fill="#9db8d9"/><circle cx="266" cy="152" r="3" fill="#9db8d9"/>
   </g>
-  <ellipse cx="174" cy="171" rx="17" ry="9" fill="#f58eaa" opacity=".55"/>
-  <path d="M180 157Q197 135 255 139Q310 138 326 164Q339 190 311 208Q276 231 218 216Q174 207 169 184Q166 168 180 157Z" fill="url(#muzzle)" stroke="#111a39" stroke-width="7"/>
-  <path d="M190 160Q225 145 258 151" fill="none" stroke="#fff2d6" stroke-width="6" stroke-linecap="round" opacity=".7"/>
-  <ellipse cx="203" cy="174" rx="7" ry="9" fill="#cf5c39"/><ellipse cx="295" cy="169" rx="7" ry="9" fill="#cf5c39"/>
-  <!-- santa hat -->
-  <path d="M134 94Q143 35 202 24Q263 10 309 54Q324 69 322 91Q259 71 213 99Q163 116 134 94Z" fill="#ed254b" stroke="#111a39" stroke-width="7"/>
-  <path d="M160 65Q214 25 273 50" fill="none" stroke="#ff8190" stroke-width="7" stroke-linecap="round"/>
-  <path d="M130 88Q192 111 244 85Q288 67 324 89Q340 102 323 116Q266 94 222 117Q167 133 131 108Q117 99 130 88Z" fill="#fff" stroke="#111a39" stroke-width="7"/>
-  <circle cx="132" cy="66" r="21" fill="#fff" stroke="#111a39" stroke-width="6"/>
+  <!-- cheeks -->
+  <ellipse cx="133" cy="177" rx="19" ry="10" fill="#f39aa0" opacity=".45"/><ellipse cx="306" cy="175" rx="19" ry="10" fill="#f39aa0" opacity=".45"/>
+  <!-- muzzle -->
+  <path d="M145 174 Q157 151 208 154 Q263 151 292 174 Q307 199 284 219 Q252 239 203 234 Q157 233 139 209 Q130 190 145 174Z" fill="url(#muzzle)" stroke="#172338" stroke-width="7"/>
+  <path d="M161 176 Q191 162 226 166" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+  <ellipse cx="179" cy="190" rx="8" ry="11" fill="#a94f61"/><ellipse cx="261" cy="190" rx="8" ry="11" fill="#a94f61"/>
+  <path d="M218 199 Q215 211 202 211 M218 199 Q222 211 236 211" fill="none" stroke="#8c3d50" stroke-width="5" stroke-linecap="round"/>
+  <path d="M195 218 Q218 235 242 216" fill="none" stroke="#fff7f2" stroke-width="5" stroke-linecap="round"/>
+  <!-- winter hat -->
+  <path d="M105 92 Q111 42 170 27 Q235 4 293 39 Q321 55 323 91 Q266 70 210 88 Q147 106 105 92Z" fill="url(#hat)" stroke="#172338" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M135 62 Q201 16 269 43" fill="none" stroke="#ff9aa2" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+  <path d="M104 85 Q159 104 216 81 Q274 61 326 85 Q340 99 324 112 Q266 91 213 112 Q149 130 106 107 Q91 98 104 85Z" fill="#fff" stroke="#172338" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M126 94 Q183 111 238 88 Q281 74 314 92" fill="none" stroke="#d8e3f0" stroke-width="5" stroke-linecap="round"/>
+  <g id="pom"><circle cx="103" cy="61" r="22" fill="#fff" stroke="#172338" stroke-width="6"/><path d="M90 58 Q103 44 115 58" fill="none" stroke="#dce6f2" stroke-width="4" stroke-linecap="round"/></g>
  </g>
- <!-- blue scarf -->
- <path d="M132 215Q212 244 304 211Q319 225 299 244Q216 274 137 240Z" fill="url(#blue)" stroke="#111a39" stroke-width="7"/>
- <g id="scarfTail"><path d="M275 238Q301 231 315 244L306 280Q289 285 275 271Z" fill="#1675dc" stroke="#111a39" stroke-width="6"/><path d="M286 251l8 7m-11 5 8 7" stroke="#bceeff" stroke-width="4" stroke-linecap="round"/></g>
-</g>
-<!-- gift and sparkles -->
-<g id="gift" transform="translate(331 226) rotate(-8)"><rect x="-24" y="-13" width="49" height="37" rx="8" fill="#d82451" stroke="#6b153c" stroke-width="4"/><path d="M0-13V24M-24 0H25" stroke="#ffd45c" stroke-width="8"/><path d="M0-13Q-30-31-22-41Q-8-46 0-13Q8-48 23-39Q31-26 0-13Z" fill="#ffd34e" stroke="#a85a37" stroke-width="4"/></g>
-<g fill="#ffe58c"><path d="M57 128l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path d="M371 145l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></g>
-<g fill="none" stroke="#ff8ad7" stroke-width="4" stroke-linecap="round"><path d="M352 65q12-14 23 0q0 13-12 20q-11-8-11-20Z"/><path d="M65 245q8-10 16 0q0 9-8 15q-8-6-8-15Z"/></g>
-<style>
-#cow{transform-origin:220px 240px;animation:hop 2.8s ease-in-out infinite}
-#head{transform-origin:232px 210px;animation:nod 3.4s ease-in-out infinite}
-#tail{transform-origin:95px 175px;animation:wag 1.8s ease-in-out infinite}
-#scarfTail{transform-origin:292px 242px;animation:scarf 1.4s ease-in-out infinite}
-#eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
-#gift{transform-origin:331px 226px;animation:gift 2.8s ease-in-out infinite}
-@keyframes hop{0%,100%{transform:translateY(0)}48%{transform:translateY(-8px)}58%{transform:translateY(-8px)}}
-@keyframes nod{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}
-@keyframes wag{0%,100%{transform:rotate(0)}30%{transform:rotate(15deg)}65%{transform:rotate(-10deg)}}
-@keyframes scarf{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
-@keyframes blink{0%,45%,49%,92%,96%,100%{transform:scaleY(1)}47%,94%{transform:scaleY(.08)}}
-@keyframes gift{0%,100%{transform:translate(331px,226px) rotate(-8deg)}50%{transform:translate(331px,222px) rotate(3deg)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style>
+ <!-- scarf -->
+ <path d="M125 222 Q208 250 299 218 Q306 239 280 250 Q201 277 129 245Z" fill="url(#scarf)" stroke="#172338" stroke-width="7" stroke-linejoin="round"/>
+ <path d="M263 244 Q293 240 302 252 L289 278 Q275 282 266 271Z" fill="#328fe9" stroke="#172338" stroke-width="6"/>
+ <path d="M148 237 Q203 256 260 239" fill="none" stroke="#b7eaff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+ <g id="snowflakes" fill="#fff" opacity=".95"><path d="M58 48v20m-9-10h18m-15-7 12 14m0-14L52 65" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M361 174v16m-8-8h16m-14-6 12 12m0-12-12 12" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+ <style>
+ #body{transform-origin:190px 230px;animation:breathe 3s ease-in-out infinite}
+ #head{transform-origin:218px 210px;animation:nod 4s ease-in-out infinite}
+ #tail{transform-origin:92px 177px;animation:wag 2.8s ease-in-out infinite}
+ #pom{transform-origin:103px 61px;animation:pom 2.4s ease-in-out infinite}
+ #eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.8s infinite}
+ @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.015,1.025)}}
+ @keyframes nod{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.5deg)}}
+ @keyframes wag{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(14deg)}88%{transform:rotate(-9deg)}}
+ @keyframes pom{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+ @keyframes blink{0%,44%,48%,92%,96%,100%{transform:scaleY(1)}46%,94%{transform:scaleY(.08)}}
+ @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+ </style>
 </svg>
