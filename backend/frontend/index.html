@@ -1137,6 +1137,22 @@ body:has(#upPickModal.on){overflow:hidden!important}
   #upPickModal.up-picker,#upPickModal .up-picker-box{transition:none!important}
 }
 
+
+/* Interpolate the upgrade chance arc smoothly in either direction */
+@property --upgrade-sector{
+  syntax:"<angle>";
+  inherits:false;
+  initial-value:0deg;
+}
+#upgrade .dial{
+  --upgrade-sector:0deg;
+  background:conic-gradient(from calc(180deg - var(--upgrade-sector) / 2),#e9c77f 0deg var(--upgrade-sector),#43536b var(--upgrade-sector) 360deg)!important;
+  transition:--upgrade-sector .72s cubic-bezier(.22,.75,.25,1)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #upgrade .dial{transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1531,11 +1547,11 @@ async function selectUpgradeItem(i){
 }
 function updChance(){
  const out=document.getElementById('chance'),dial=document.getElementById('dial'),xLabel=document.getElementById('upgradeX');
- if(!stake||!target){out.textContent='0';if(xLabel)xLabel.textContent='';dial.style.background='conic-gradient(from 180deg,#43536b 0deg 360deg)';return}
+ if(!stake||!target){out.textContent='0';if(xLabel)xLabel.textContent='';dial.style.setProperty('--upgrade-sector','0deg');return}
  const actualX=upgradePrice(target)/upgradePrice(stake),ch=Math.min(95,92/actualX);
  out.textContent=ch.toFixed(1);if(xLabel)xLabel.textContent=' · ×'+actualX.toFixed(2);
  const span=ch*3.6,start=180-span/2;
- dial.style.background='conic-gradient(from '+start+'deg,#e9c77f 0deg '+span+'deg,#43536b '+span+'deg 360deg)';
+ dial.style.setProperty('--upgrade-sector',span+'deg');
 }
 let upgradeDialAngle=0;
 async function spinUpgradeDial(won,chance){
