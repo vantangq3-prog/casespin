@@ -982,24 +982,33 @@ body:has(#upPickModal.on){overflow:hidden!important}
 #upgrade #targetE img{width:54px!important;height:54px!important;max-width:54px!important;max-height:54px!important;object-fit:contain!important}
 @media(max-width:390px){#upgrade #targetE img{width:48px!important;height:48px!important;max-width:48px!important;max-height:48px!important}}
 
-/* UPGRADE PICKER: содержимое скрыто до открытия всего окна */
+/* UPGRADE PICKER: плавное совместное появление окна и содержимого */
 #upPickModal.up-picker{
- display:none!important;
+ display:flex!important;
+ visibility:hidden!important;
+ opacity:0!important;
+ pointer-events:none!important;
  background:rgba(12,14,23,.78)!important;
  backdrop-filter:blur(12px)!important;
  -webkit-backdrop-filter:blur(12px)!important;
- transition:none!important;
+ transition:opacity .22s ease,visibility .22s ease!important;
 }
 #upPickModal.up-picker.on{
- display:flex!important;
+ visibility:visible!important;
+ opacity:1!important;
+ pointer-events:auto!important;
 }
 #upPickModal .up-picker-box{
  background:linear-gradient(155deg,#1e2540,#161b2e 82%)!important;
  border:1px solid #2a3355!important;
  box-shadow:0 22px 60px rgba(0,0,0,.42)!important;
- transform:none!important;
+ transform:translateY(14px) scale(.985)!important;
+ opacity:0!important;
+ transition:transform .24s cubic-bezier(.2,.8,.2,1),opacity .2s ease!important;
+}
+#upPickModal.on .up-picker-box{
+ transform:translateY(0) scale(1)!important;
  opacity:1!important;
- transition:none!important;
 }
 
 </style>
@@ -1383,14 +1392,16 @@ async function autoPickUpgradeTarget(){
  if(!choices.length){target=null;document.getElementById('targetE').textContent='+';document.getElementById('targetH').textContent='Нет цели ×'+uMult;updChance();alertMsg('Нет подарка с множителем ×'+uMult+' или выше');return}
  target=choices[0];setUpgradeCard('target',target);document.getElementById('targetH').textContent=upgradeName(target)+' · '+upgradeMoney(upgradePrice(target))+' · ×'+(upgradePrice(target)/base).toFixed(2);updChance();
 }
-function selectUpgradeItem(i){
+async function selectUpgradeItem(i){
  const it=upgradePickerItems[i];if(!it)return;
- if(upgradePickerKind==='stake'){
+ const selectingStake=upgradePickerKind==='stake';
+ if(selectingStake){
   stake=it;setUpgradeCard('stake',it);target=null;setUpgradeCard('target',null,'Выбрать цель');
  }else{
   target=it;setUpgradeCard('target',it);
  }
  closeUpPicker();updChance();
+ if(selectingStake)await autoPickUpgradeTarget();
 }
 function updChance(){
  const out=document.getElementById('chance'),dial=document.getElementById('dial'),xLabel=document.getElementById('upgradeX');
