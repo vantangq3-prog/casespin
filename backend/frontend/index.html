@@ -860,6 +860,68 @@ button:active{filter:brightness(1.1)}
  #upgrade .up-sels .up-card .b img{width:78px!important;height:78px!important;max-height:78px!important}
 }
 
+
+/* HARD OVERRIDE: show the complete gift image at a genuinely larger size */
+#upgrade .up-sels{display:grid!important;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr)!important;align-items:stretch!important;gap:4px!important}
+#upgrade .up-sels .up-card,
+#upgrade .up-sels .up-card.target-card{
+  box-sizing:border-box!important;
+  height:158px!important;min-height:158px!important;
+  padding:8px 4px!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:17px 104px 1fr!important;
+  gap:2px!important;
+  overflow:visible!important;
+  text-align:center!important;
+}
+#upgrade .up-sels .up-card .t{
+  grid-column:1!important;grid-row:1!important;
+  width:100%!important;font-size:9px!important;
+  letter-spacing:0!important;white-space:normal!important;
+  text-align:center!important;line-height:1.15!important;
+}
+#upgrade .up-sels .up-card .b,
+#upgrade .up-sels .up-card #stakeE,
+#upgrade .up-sels .up-card #targetE{
+  grid-column:1!important;grid-row:2!important;
+  width:100%!important;height:104px!important;min-height:104px!important;
+  margin:0!important;padding:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  overflow:visible!important;font-size:58px!important;
+}
+#upgrade .up-sels .up-card .b img{
+  display:block!important;
+  width:100px!important;height:100px!important;
+  min-width:100px!important;min-height:100px!important;
+  max-width:100px!important;max-height:100px!important;
+  object-fit:contain!important;object-position:center!important;
+  flex:0 0 100px!important;
+}
+#upgrade .up-sels .up-card .h{
+  grid-column:1!important;grid-row:3!important;
+  width:100%!important;min-width:0!important;
+  margin:0!important;padding:0!important;
+  text-align:center!important;font-size:10px!important;
+  line-height:1.2!important;display:-webkit-box!important;
+  -webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;
+  overflow:hidden!important;overflow-wrap:anywhere!important;
+}
+#upgrade .up-sels .up-card .up-card-edit{display:none!important}
+@media(max-width:390px){
+ #upgrade .up-sels .up-card,#upgrade .up-sels .up-card.target-card{
+  height:148px!important;min-height:148px!important;
+  grid-template-rows:17px 96px 1fr!important;
+ }
+ #upgrade .up-sels .up-card .b,
+ #upgrade .up-sels .up-card #stakeE,
+ #upgrade .up-sels .up-card #targetE{height:96px!important;min-height:96px!important}
+ #upgrade .up-sels .up-card .b img{
+  width:92px!important;height:92px!important;min-width:92px!important;min-height:92px!important;
+  max-width:92px!important;max-height:92px!important;flex-basis:92px!important;
+ }
+}
+
 </style>
 </head>
 <body>
