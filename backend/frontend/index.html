@@ -1393,14 +1393,13 @@ async function spinUpgradeDial(won,chance){
  const turns=5+Math.floor(Math.random()*3);
  const end=current+turns*360+delta;
  arrow.style.filter='drop-shadow(0 2px 0 #111827) drop-shadow(0 0 8px #8bdcff)';
- const duration=5600;
+ const duration=7000;
  const fromTransform='translateX(-50%) rotate('+current+'deg)';
  const toTransform='translateX(-50%) rotate('+end+'deg)';
- // Animate the pointer on the browser compositor instead of updating it on
- // every JavaScript animation frame, avoiding main-thread frame drops.
+ // Smooth acceleration and deceleration, with the animation kept on the compositor.
  const animation=arrow.animate(
   [{transform:fromTransform},{transform:toTransform}],
-  {duration,easing:'cubic-bezier(0.12,0.8,0.25,1)',fill:'forwards'}
+  {duration,easing:'cubic-bezier(0.4,0,0.2,1)',fill:'forwards'}
  );
  try{await animation.finished}catch(_e){}
  arrow.style.transform=toTransform;
