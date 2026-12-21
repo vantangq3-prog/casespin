@@ -780,6 +780,45 @@ button:active{filter:brightness(1.1)}
   #upPickModal .up-picker-box{padding:10px 10px 6px!important}
   #upPickModal .up-picker-list{max-height:min(40dvh,320px)!important}
 }
+
+/* FINAL: smaller dial pointer; larger item cards in both upgrade slots */
+#upgrade .dial-ar{
+  border-left:7px solid transparent!important;
+  border-right:7px solid transparent!important;
+  border-bottom:16px solid #fff!important;
+  border-top:0!important;
+  width:0!important;height:0!important;
+  bottom:-8px!important;top:auto!important;
+}
+#upgrade .up-sels .up-card{
+  height:132px!important;min-height:132px!important;
+  padding:9px 9px!important;
+  grid-template-columns:88px minmax(0,1fr)!important;
+  grid-template-rows:20px 1fr!important;
+  column-gap:8px!important;
+}
+#upgrade .up-sels .up-card .b{
+  width:84px!important;height:88px!important;
+  font-size:50px!important;
+}
+#upgrade .up-sels .up-card .b img{
+  width:82px!important;height:82px!important;
+}
+#upgrade .up-sels .up-card .t{font-size:11px!important}
+#upgrade .up-sels .up-card .h{
+  font-size:12px!important;line-height:1.35!important;
+  -webkit-line-clamp:5!important;
+}
+@media(max-width:390px){
+  #upgrade .up-sels .up-card{
+    height:124px!important;min-height:124px!important;
+    grid-template-columns:76px minmax(0,1fr)!important;
+    padding:8px 7px!important;column-gap:6px!important;
+  }
+  #upgrade .up-sels .up-card .b{width:72px!important;height:80px!important}
+  #upgrade .up-sels .up-card .b img{width:70px!important;height:70px!important}
+}
+
 </style>
 </head>
 <body>
