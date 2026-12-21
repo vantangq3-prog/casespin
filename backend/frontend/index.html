@@ -982,16 +982,16 @@ body:has(#upPickModal.on){overflow:hidden!important}
 #upgrade #targetE img{width:54px!important;height:54px!important;max-width:54px!important;max-height:54px!important;object-fit:contain!important}
 @media(max-width:390px){#upgrade #targetE img{width:48px!important;height:48px!important;max-width:48px!important;max-height:48px!important}}
 
-/* UPGRADE PICKER: показывать всё меню целиком, без поэтапного проявления текста */
+/* UPGRADE PICKER: содержимое скрыто до открытия всего окна */
 #upPickModal.up-picker{
- display:flex!important;
+ display:none!important;
  background:rgba(12,14,23,.78)!important;
  backdrop-filter:blur(12px)!important;
  -webkit-backdrop-filter:blur(12px)!important;
- opacity:1!important;
- visibility:visible!important;
- pointer-events:auto!important;
  transition:none!important;
+}
+#upPickModal.up-picker.on{
+ display:flex!important;
 }
 #upPickModal .up-picker-box{
  background:linear-gradient(155deg,#1e2540,#161b2e 82%)!important;
