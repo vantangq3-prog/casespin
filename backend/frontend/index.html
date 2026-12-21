@@ -971,6 +971,11 @@ body:has(#upPickModal.on){overflow:hidden!important}
 #upPickModal.target-only-mode .up-pick-target-grid-card.up-pick-unique .up-pick-icon img{max-height:56px!important;max-width:100%!important;width:auto!important;object-fit:contain!important}
 #upPickModal.target-only-mode .up-pick-target-grid-card.up-pick-unique .up-pick-info b{font-size:9px!important;line-height:1.05!important}
 #upPickModal.target-only-mode .up-pick-target-grid-card.up-pick-unique .up-pick-price{font-size:9px!important}
+
+/* Selected Fragment/NFT artwork should fit the target slot instead of dominating it. */
+#upgrade #targetE{display:grid!important;place-items:center!important;overflow:hidden!important}
+#upgrade #targetE img{width:54px!important;height:54px!important;max-width:54px!important;max-height:54px!important;object-fit:contain!important}
+@media(max-width:390px){#upgrade #targetE img{width:48px!important;height:48px!important;max-width:48px!important;max-height:48px!important}}
 </style>
 </head>
 <body>
@@ -1379,7 +1384,7 @@ function spinUpgradeDial(won,chance){
  if(won){const offset=(Math.random()-.5)*span;targetNorm=((offset%360)+360)%360}
  else targetNorm=(span/2+Math.random()*(360-span))%360;
  const delta=(targetNorm-currentNorm+360)%360,turns=5+Math.floor(Math.random()*3),end=current+turns*360+delta;
- const placeAt=angle=>'translate(-50%,-50%) rotate('+angle+'deg) translateY(-'+radius+'px)';
+ const placeAt=angle=>'translate(-50%,-50%) rotate('+angle+'deg) translateY(-'+radius+'px) rotate('+(180-2*angle)+'deg)';
  arrow.style.position='absolute';arrow.style.left='50%';arrow.style.top='50%';arrow.style.bottom='auto';arrow.style.transformOrigin='50% 50%';
  arrow.style.filter='drop-shadow(0 2px 0 #111827) drop-shadow(0 0 8px #8bdcff)';
  const duration=5600;
