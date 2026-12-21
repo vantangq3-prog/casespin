@@ -819,6 +819,47 @@ button:active{filter:brightness(1.1)}
   #upgrade .up-sels .up-card .b img{width:70px!important;height:70px!important}
 }
 
+
+/* FINAL OVERRIDE: larger full gift artwork, no clipping in either upgrade card */
+#upgrade .up-sels{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr)!important;gap:6px!important}
+#upgrade .up-sels .up-card{
+  height:148px!important;min-height:148px!important;
+  padding:9px 7px!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:18px 88px 1fr!important;
+  row-gap:3px!important;
+  overflow:visible!important;
+  text-align:center!important;
+}
+#upgrade .up-sels .up-card .t{
+  grid-column:1!important;grid-row:1!important;
+  font-size:10px!important;white-space:nowrap!important;
+  overflow:visible!important;text-align:center!important;
+}
+#upgrade .up-sels .up-card .b{
+  grid-column:1!important;grid-row:2!important;
+  width:100%!important;height:88px!important;min-height:88px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  overflow:visible!important;
+}
+#upgrade .up-sels .up-card .b img{
+  display:block!important;width:86px!important;height:86px!important;
+  max-width:100%!important;max-height:86px!important;
+  object-fit:contain!important;object-position:center!important;
+}
+#upgrade .up-sels .up-card .h{
+  grid-column:1!important;grid-row:3!important;
+  width:100%!important;min-width:0!important;
+  text-align:center!important;font-size:10px!important;line-height:1.2!important;
+  -webkit-line-clamp:2!important;overflow-wrap:anywhere!important;
+}
+#upgrade .up-sels .up-card .up-card-edit{display:none!important}
+@media(max-width:390px){
+ #upgrade .up-sels .up-card{height:138px!important;min-height:138px!important;grid-template-rows:17px 80px 1fr!important}
+ #upgrade .up-sels .up-card .b{height:80px!important;min-height:80px!important}
+ #upgrade .up-sels .up-card .b img{width:78px!important;height:78px!important;max-height:78px!important}
+}
+
 </style>
 </head>
 <body>
