@@ -1272,7 +1272,7 @@ body:has(#upPickModal.on){overflow:hidden!important}
 
 
 /* Restore the actual runner scene structure and visibility */
-.games-grid .run-game-art{position:relative!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% 70%,#1d75a766,transparent 58%),linear-gradient(160deg,#07152d,#102b50 58%,#081225)!important}
+.games-grid .run-game-art{height:136px!important;position:relative!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% 70%,#1d75a766,transparent 58%),linear-gradient(160deg,#07152d,#102b50 58%,#081225)!important}
 .run-scene{position:absolute;inset:0;overflow:hidden;isolation:isolate}
 .run-city{position:absolute;inset:0 0 42%;opacity:.55;background:linear-gradient(180deg,#0b1c3c,#173e68);mask-image:linear-gradient(#000,transparent)}
 .run-city:before{content:"";position:absolute;inset:15% 0 0;background:repeating-linear-gradient(90deg,transparent 0 12px,#294d72 12px 22px,transparent 22px 31px);clip-path:polygon(0 28%,10% 28%,10% 0,25% 0,25% 35%,39% 35%,39% 10%,55% 10%,55% 30%,72% 30%,72% 0,88% 0,88% 25%,100% 25%,100% 100%,0 100%)}
@@ -1303,7 +1303,7 @@ body:has(#upPickModal.on){overflow:hidden!important}
 .run-city{animation:runCameraCity 4.8s ease-in-out infinite!important}
 .run-road{animation:runCameraRoad 4.8s ease-in-out infinite!important}
 @keyframes runLandThree{
-0%,2.25%{left:8%;transform:translate(-50%,0) rotate(0)}
+0%,100%{left:-18%;transform:translate(-50%,0) rotate(0)}
 6.75%{left:23%;transform:translate(-50%,-39px) rotate(-12deg)}
 10.5%,12.75%{left:23%;transform:translate(-50%,0) rotate(0)}
 18.75%{left:50%;transform:translate(-50%,-40px) rotate(12deg)}
@@ -1315,15 +1315,15 @@ body:has(#upPickModal.on){overflow:hidden!important}
 56.25%{left:123%;transform:translate(-50%,-42px) rotate(-12deg)}
 60%,62.25%{left:123%;transform:translate(-50%,0) rotate(0)}
 69%{left:146%;transform:translate(-50%,-42px) rotate(12deg)}
-75%,99%{left:146%;transform:translate(-50%,0) rotate(0)}
-100%{left:8%;transform:translate(-50%,0) rotate(0)}
+75%,99.8%{left:146%;transform:translate(-50%,0) rotate(0)}
+99.9%{left:-18%;transform:translate(-50%,0) rotate(0)}
 }
 @keyframes runHatchA{0%,12.75%,100%{transform:translateX(-50%) rotateX(28deg) scale(1);filter:brightness(1)}6.75%,10.5%{transform:translateX(-50%) rotateX(28deg) scale(1.18);filter:brightness(1.9);box-shadow:0 0 22px #8de5ff}}
 @keyframes runHatchB{0%,24.75%,100%{transform:translateX(-50%) rotateX(28deg) scale(1);filter:brightness(1)}18.75%,22.5%{transform:translateX(-50%) rotateX(28deg) scale(1.18);filter:brightness(1.9);box-shadow:0 0 22px #8de5ff}}
 @keyframes runHatchC{0%,36.75%,100%{transform:translateX(-50%) rotateX(28deg) scale(1);filter:brightness(1)}30.75%,34.5%{transform:translateX(-50%) rotateX(28deg) scale(1.2);filter:brightness(2);box-shadow:0 0 25px #ffe39a}}
 @keyframes runCameraCity{0%,100%{transform:translateX(0) scale(1)}25%,48%{transform:translateX(-9px) scale(1.04)}68%,88%{transform:translateX(-19px) scale(1.08)}}
 @keyframes runCameraRoad{0%,100%{transform:perspective(100px) rotateX(17deg) translateX(0)}25%,48%{transform:perspective(100px) rotateX(17deg) translateX(-8px)}68%,88%{transform:perspective(100px) rotateX(17deg) translateX(-16px)}}
-@keyframes runLandShadow{0%,5%,18%,23%,37%,42%,56%,78%,100%{transform:scaleX(1);opacity:.65}12%,31%,50%{transform:scaleX(.45);opacity:.2}}
+@keyframes runLandShadow{0%,100%{left:-18%;transform:translateX(-50%) scaleX(1);opacity:.55}6.75%,10.5%,18.75%,22.5%,30.75%,34.5%{transform:translateX(-50%) scaleX(.45);opacity:.2}12.75%{left:23%;transform:translateX(-50%) scaleX(1);opacity:.65}24.75%{left:50%;transform:translateX(-50%) scaleX(1);opacity:.65}36.75%{left:77%;transform:translateX(-50%) scaleX(1);opacity:.65}43.5%{left:100%;transform:translateX(-50%) scaleX(.45);opacity:.2}47.25%,49.5%{left:100%;transform:translateX(-50%) scaleX(1);opacity:.4}56.25%{left:123%;transform:translateX(-50%) scaleX(.45);opacity:.2}60%,62.25%{left:123%;transform:translateX(-50%) scaleX(1);opacity:.3}69%{left:146%;transform:translateX(-50%) scaleX(.45);opacity:.15}75%,99.8%{left:146%;transform:translateX(-50%) scaleX(1);opacity:0}99.9%{left:-18%;transform:translateX(-50%) scaleX(1);opacity:0}}
 
 
 
