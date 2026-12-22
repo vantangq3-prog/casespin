@@ -1327,6 +1327,154 @@ body:has(#upPickModal.on){overflow:hidden!important}
 
 
 
+
+/* CASES — premium catalog and opening screen */
+#cases .sec{
+  padding:18px 17px 14px;
+  font-size:23px;
+  letter-spacing:-.7px;
+  color:#f8edda;
+}
+#cases .sec:after{
+  content:"Коллекция подарков";
+  display:block;
+  margin-top:5px;
+  color:#a99d88;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.25px;
+}
+#cases .cases-list{padding:2px 14px 24px;gap:12px}
+#caseCatalog{display:flex;flex-direction:column;gap:12px}
+#cases .c-row{
+  min-height:86px;
+  padding:14px;
+  gap:13px;
+  overflow:hidden;
+  border-radius:19px;
+  border:1px solid #d9b66d35;
+  background:
+    radial-gradient(ellipse at 4% 0%,#d6ae5b18,transparent 48%),
+    linear-gradient(145deg,#26313e 0%,#171f29 58%,#111720 100%);
+  box-shadow:0 12px 26px #0005,inset 0 1px #ffffff12;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+#cases .c-row:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(112deg,#ffffff08,transparent 38%,transparent 72%,#e7c78308);
+}
+#cases .c-row:active{
+  transform:scale(.982);
+  border-color:#e4c27e88;
+  box-shadow:0 7px 18px #0006,inset 0 1px #ffffff16;
+}
+#cases .c-row .ic{
+  position:relative;
+  flex:0 0 54px;
+  width:54px;height:54px;
+  border-radius:16px;
+  font-size:31px;
+  background:radial-gradient(circle at 35% 20%,#fff3,transparent 68%),linear-gradient(145deg,#465364,#202a36);
+  border:1px solid #f0d69a35;
+  box-shadow:inset 0 1px #fff3,0 7px 16px #0005;
+}
+#cases .c-row .inf{position:relative;min-width:0}
+#cases .c-row .nm{font-size:14px;font-weight:850;line-height:1.25;color:#fff4df}
+#cases .c-row .pr{font-size:12px;margin-top:6px;color:#e8c77f;font-weight:800;letter-spacing:.1px}
+#cases .c-row .bt{
+  position:relative;
+  flex:0 0 auto;
+  padding:10px 13px;
+  border-radius:12px;
+  font-size:11px;
+  letter-spacing:.1px;
+  white-space:nowrap;
+}
+#caseopen .c-title{
+  padding:16px 14px 12px;
+  font-size:22px;
+  letter-spacing:-.5px;
+  color:#f7e8c9;
+  text-shadow:0 3px 18px #d2a85a20;
+}
+#caseopen .roule-wrap{
+  height:140px;
+  margin:12px 0 18px;
+  padding:5px 0;
+  background:linear-gradient(180deg,#ffffff05,transparent 28%,transparent 72%,#0002);
+  border-top:1px solid #d9b66d18;
+  border-bottom:1px solid #d9b66d18;
+}
+#caseopen .roule-item{
+  width:98px;height:122px;
+  border-radius:17px;
+  border:1px solid #d9b66d42;
+  background:linear-gradient(150deg,#303c49,#171f29 78%);
+  box-shadow:0 8px 18px #0005,inset 0 1px #ffffff12;
+  font-size:36px;
+}
+#caseopen .roule-item span{
+  max-width:86px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  color:#c8b99c;
+  font-size:10px;
+}
+#caseopen .sel{
+  top:4px;bottom:4px;
+  width:104px;margin-left:-52px;
+  border:2px solid #f0d28e;
+  border-radius:18px;
+  background:linear-gradient(180deg,#e9c77912,#e9c77905);
+  box-shadow:0 0 0 1px #17120b,0 0 24px #d6ad5b42,inset 0 0 15px #e8c77e12;
+}
+#caseopen .open-row{padding:0 16px 12px}
+#caseopen .open-main{
+  min-height:52px;
+  border-radius:16px;
+  font-size:15px;
+  letter-spacing:.1px;
+}
+#caseopen .mults{gap:8px;padding-bottom:18px}
+#caseopen .m-btn{
+  min-width:48px;height:39px;
+  border-radius:12px;
+  border:1px solid #d7b36a38;
+  background:linear-gradient(145deg,#27323f,#151c25);
+  color:#e7ddca;
+}
+#caseopen .m-btn.on{
+  background:linear-gradient(145deg,#f3dda8,#bd914b);
+  color:#1b160d;
+  border-color:#f6dfa5;
+  box-shadow:0 5px 16px #c99a4b35,inset 0 1px #fff9;
+}
+#caseopen .drops-t{
+  padding:4px 16px 11px;
+  color:#f3e5cb;
+  font-size:15px;
+}
+#caseopen .drops{gap:9px;padding:0 14px 24px}
+#caseopen .drop{
+  min-height:94px;
+  border-radius:15px;
+  border:1px solid #d9b66d25;
+  background:linear-gradient(150deg,#26313e,#151c25);
+  box-shadow:0 8px 18px #0003,inset 0 1px #ffffff0b;
+}
+#caseopen .drop .e{font-size:29px;filter:drop-shadow(0 5px 7px #0006)}
+#caseopen .drop .n{color:#c8b99c;line-height:1.3}
+#caseopen .drop .p{color:#e8c77f;margin-top:5px}
+@media(max-width:360px){
+  #cases .c-row{gap:9px;padding:11px}
+  #cases .c-row .ic{flex-basis:48px;width:48px;height:48px;font-size:27px}
+  #cases .c-row .bt{padding:9px 10px}
+}
+
 </style>
 </head>
 <body>
