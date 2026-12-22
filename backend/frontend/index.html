@@ -1726,7 +1726,7 @@ body:has(#upPickModal.on){overflow:hidden!important}
 
   <div class="bot">
     <div class="ni on" data-s="games"><div class="ic">🎮</div>Игры</div>
-    <div class="ni" data-s="cases"><div class="ic">📦</div>Кейсы</div>
+    <div class="ni" data-s="cases"><span class="nav-badge">Бесплатно</span><div class="ic">📦</div>Кейсы</div>
     <div class="ni" data-s="tasks"><div class="ic">✅</div>Задания</div>
     <div class="ni" data-s="bonuses"><div class="ic">🎁</div>Бонусы</div>
   </div>
@@ -2284,6 +2284,26 @@ initTonGift();
 @media(max-width:370px){
   .bot{width:calc(100% - 16px);min-height:80px;padding:10px 6px 8px}
   .ni{min-height:58px;font-size:12px;padding-left:2px;padding-right:2px}
-  .ni[data-s="cases"]:after{font-size:10px;padding:4px 9px 5px}
+  .nav-badge{
+  position:absolute;
+  top:-10px;
+  left:50%;
+  transform:translateX(-50%);
+  display:block;
+  width:max-content;
+  max-width:calc(100% - 8px);
+  height:auto;
+  padding:5px 11px 6px;
+  border-radius:20px;
+  background:linear-gradient(180deg,#ffe98a,#ffd34f);
+  color:#382b0b;
+  font-size:11px!important;
+  line-height:1!important;
+  font-weight:950;
+  letter-spacing:0;
+  white-space:nowrap;
+  text-shadow:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.6);
+  pointer-events:none;
 }
 @media(prefers-reduced-motion:reduce){.ni{transition:none}}
