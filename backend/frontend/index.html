@@ -1279,7 +1279,7 @@ body:has(#upPickModal.on){overflow:hidden!important}
 .run-road{position:absolute;left:-15%;right:-15%;bottom:-10%;height:62%;transform:perspective(100px) rotateX(17deg);background:linear-gradient(180deg,#243d60,#101b32);border-top:2px solid #6cc9ff66;box-shadow:0 -8px 24px #48baff22}
 .run-road i{position:absolute;top:0;bottom:0;width:4px;background:repeating-linear-gradient(180deg,#c8edff 0 10px,transparent 10px 24px);opacity:.5;animation:runRoadMove .42s linear infinite}
 .run-road i:nth-child(1){left:28%}.run-road i:nth-child(2){left:50%;animation-delay:-.14s}.run-road i:nth-child(3){left:72%;animation-delay:-.28s}
-.run-hatch{position:absolute;z-index:2;bottom:17%;width:35px;height:19px;border-radius:50%;background:radial-gradient(ellipse,#050b18 0 48%,#263d5a 52% 64%,#6acbff 68% 73%,#1d4268 78%);box-shadow:0 0 13px #42bfff77;transform:rotateX(28deg)}
+.run-hatch{position:absolute;z-index:2;bottom:17%;width:35px;height:19px;border-radius:50%;background:radial-gradient(ellipse,#050b18 0 43%,#263d5a 48% 61%,#6acbff 65% 72%,#1d4268 78%);box-shadow:0 0 13px #42bfff77;transform:translateX(-50%) rotateX(28deg)}
 .run-hero{position:absolute;z-index:4;bottom:22%;width:34px;height:54px;filter:drop-shadow(0 0 9px #66d8ff88)}
 .run-head{position:absolute;top:0;left:11px;width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#fff,#65d6ff 75%);box-shadow:inset -3px -3px 0 #3386c5}
 .run-body{position:absolute;top:15px;left:9px;width:18px;height:25px;border-radius:9px 9px 6px 6px;background:linear-gradient(100deg,#a8efff,#2585d0);border:1px solid #d5f8ff}
@@ -1287,7 +1287,7 @@ body:has(#upPickModal.on){overflow:hidden!important}
 .run-leg-a{left:10px;animation:runLegA .24s ease-in-out infinite alternate}
 .run-leg-b{right:9px;animation:runLegB .24s ease-in-out infinite alternate}
 .run-shadow{position:absolute;z-index:3;bottom:17%;width:38px;height:7px;border-radius:50%;background:#020817aa;filter:blur(4px)}
-.run-win{position:absolute;z-index:5;top:8px;left:50%;transform:translateX(-50%);font-size:15px;font-weight:900;letter-spacing:3px;color:#ffe7a0;text-shadow:0 0 8px #ffbd4b;opacity:0}
+.run-win{position:absolute;z-index:5;top:8px;left:50%;transform:translateX(-50%);font-size:15px;font-weight:900;letter-spacing:3px;color:#ffe7a0;text-shadow:0 0 8px #ffbd4b,0 0 20px #ff9f24;opacity:0;white-space:nowrap;animation:runThirdWin 6s ease-out infinite}
 .run-spark{position:absolute;z-index:5;color:#b9edff;text-shadow:0 0 10px #55caff;animation:runSpark 1.8s ease-in-out infinite}
 .run-spark-a{left:18%;top:23%;font-size:18px}.run-spark-b{right:17%;top:36%;animation-delay:-.9s}
 @keyframes runLegA{to{transform:rotate(28deg)}}@keyframes runLegB{to{transform:rotate(-28deg)}}
@@ -1298,7 +1298,7 @@ body:has(#upPickModal.on){overflow:hidden!important}
 .run-hatch-a{left:23%!important;animation:runHatchA 6s ease-in-out infinite!important}
 .run-hatch-b{left:50%!important;animation:runHatchB 6s ease-in-out infinite!important}
 .run-hatch-c{left:77%!important;animation:runHatchC 6s ease-in-out infinite!important}
-.run-hero{left:8%!important;bottom:32%!important;animation:runLandThree 6s cubic-bezier(.35,.05,.6,1) infinite!important}
+.run-hero{left:8%!important;bottom:32%!important;transform:translateX(-50%);animation:runLandThree 6s cubic-bezier(.35,.05,.6,1) infinite!important}
 .run-shadow{left:8%!important;bottom:14%!important;animation:runLandShadow 6s ease-in-out infinite!important}
 .run-city{animation:runCameraCity 6s ease-in-out infinite!important}
 .run-road{animation:runCameraRoad 6s ease-in-out infinite!important}
@@ -1340,7 +1340,7 @@ body:has(#upPickModal.on){overflow:hidden!important}
     <div class="sec">Режимы</div>
     <div class="games-grid">
       <div class="g-card" onclick="show('upgrade')"><div class="art upgrade-game-art"><div class="upgrade-scene"><div class="upgrade-scene-glow"></div><div class="upgrade-wheel"><div class="upgrade-pepe-center"><img src="https://nft.fragment.com/gift/plushpepe-2133.medium.jpg" alt="Plush Pepe"><span>8 777 GRAM</span></div><div class="upgrade-pointer"><b></b></div></div><div class="upgrade-win"><div>✦ ✦ ✦</div><span>WIN</span></div><div class="upgrade-win-burst">✦</div></div></div><div class="meta"><div class="name">Апгрейд</div></div></div>
-      <div class="g-card" onclick="show('cow')"><div class="art run-game-art"><div class="run-scene"><div class="run-city"></div><div class="run-road"><i></i><i></i><i></i></div><div class="run-hatch run-hatch-a"></div><div class="run-hatch run-hatch-b"></div><div class="run-hatch run-hatch-c"></div><div class="run-hero"><i class="run-head"></i><i class="run-body"></i><i class="run-leg run-leg-a"></i><i class="run-leg run-leg-b"></i></div><div class="run-shadow"></div><div class="run-win">✦ WIN ✦</div><span class="run-spark run-spark-a">✦</span><span class="run-spark run-spark-b">✧</span></div></div><div class="meta"><div class="name">Побег</div></div></div>
+      <div class="g-card" onclick="show('cow')"><div class="art run-game-art"><div class="run-scene"><div class="run-city"></div><div class="run-road"><i></i><i></i><i></i></div><div class="run-hatch run-hatch-a"></div><div class="run-hatch run-hatch-b"></div><div class="run-hatch run-hatch-c"></div><div class="run-hero"><i class="run-head"></i><i class="run-body"></i><i class="run-leg run-leg-a"></i><i class="run-leg run-leg-b"></i></div><div class="run-shadow"></div><div class="run-win">✦ WIN ✦</div><span class="run-spark run-spark-a">✦</span><span class="run-spark run-spark-b">✧</span></div></div><div class="meta"><div class="name">Коровка</div></div></div>
     </div>
   </div>
 
