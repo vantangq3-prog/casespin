@@ -1297,29 +1297,6 @@ body:has(#upPickModal.on){overflow:hidden!important}
 @keyframes runThirdWin{0%,57%{opacity:0;transform:translate(-50%,-8px) scale(.7)}64%,90%{opacity:1;transform:translate(-50%,0) scale(1.12)}100%{opacity:0;transform:translate(-50%,-5px) scale(.8)}}
 
 
-/* Premium polish for the three-hatch runner card — preserves the jump sequence */
-.run-game-art{background:radial-gradient(ellipse at 50% 82%,#1b91cf55,transparent 55%),linear-gradient(145deg,#061126 0%,#102d52 48%,#071326 100%)!important}
-.run-scene:before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#8ee8ff0c 48%,transparent 68%),radial-gradient(ellipse at 50% 100%,transparent 28%,#02081788 100%);animation:runLightSweep 4.8s ease-in-out infinite}
-.run-scene:after{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:45%;pointer-events:none;background:repeating-linear-gradient(105deg,transparent 0 34px,#8bdfff0b 35px 36px,transparent 37px 70px);animation:runSpeedLines 1.1s linear infinite}
-.run-city{filter:drop-shadow(0 8px 10px #02081799)}
-.run-road{border-top:2px solid #9ceaffaa;box-shadow:0 -8px 28px #48baff33,inset 0 12px 25px #9de8ff0a}
-.run-road:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#8feaff0c 50%,transparent);pointer-events:none}
-.run-hatch{width:43px;height:23px;margin-left:-4px;border:1px solid #8ce5ff88;box-shadow:0 0 8px #42bfff88,inset 0 0 8px #55caff66;transition:filter .2s}
-.run-hatch:before{content:"";position:absolute;inset:-5px -7px;border:1px solid #74dfff55;border-radius:50%;animation:runHatchPulse 1.7s ease-out infinite}
-.run-hatch:after{content:"";position:absolute;left:18%;right:18%;top:43%;height:2px;border-radius:50%;background:#a9edff99;box-shadow:0 0 7px #65d9ff}
-.run-hatch-b:before{animation-delay:-.55s}.run-hatch-c:before{animation-delay:-1.1s}
-.run-hero{filter:drop-shadow(0 0 7px #66d8ffbb) drop-shadow(0 5px 3px #02081799)}
-.run-hero:before{content:"";position:absolute;left:-9px;top:12px;width:13px;height:29px;border-radius:100%;background:linear-gradient(90deg,transparent,#78dcff88);filter:blur(4px);transform:skewY(-25deg);animation:runTrail .28s ease-in-out infinite alternate}
-.run-head:after{content:"";position:absolute;right:3px;top:6px;width:3px;height:3px;border-radius:50%;background:#06213b;box-shadow:0 0 3px #fff}
-.run-body{box-shadow:inset 3px 0 5px #fff8,0 0 9px #47c9ff55}
-.run-shadow{height:8px;background:#020817cc;box-shadow:0 0 9px #42bfff55}
-.run-win{padding:5px 15px;border:1px solid #ffe6a877;border-radius:20px;background:linear-gradient(180deg,#65451bcc,#171b2dcc);box-shadow:0 0 18px #ffca5b77,inset 0 0 10px #ffe5a533;letter-spacing:4px}
-.run-spark{filter:drop-shadow(0 0 5px #72dfff)}
-@keyframes runLightSweep{0%,100%{transform:translateX(-22%);opacity:.35}50%{transform:translateX(22%);opacity:1}}
-@keyframes runSpeedLines{from{transform:translateY(-18px)}to{transform:translateY(18px)}}
-@keyframes runHatchPulse{0%{transform:scale(.75);opacity:.8}100%{transform:scale(1.45);opacity:0}}
-@keyframes runTrail{from{opacity:.35;transform:translateX(0) skewY(-25deg)}to{opacity:.9;transform:translateX(-5px) skewY(-25deg)}}
-
 </style>
 </head>
 <body>
