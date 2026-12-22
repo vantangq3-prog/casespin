@@ -1247,22 +1247,25 @@ body:has(#upPickModal.on){overflow:hidden!important}
 @keyframes cowCityCamera{0%,24%{transform:translateX(0) scale(1)}35%,100%{transform:translateX(-7px) scale(1.035)}}
 @media(prefers-reduced-motion:reduce){.cow-card-car,.cow-card-city{animation:none!important}}
 
-/* GIF fills the complete artwork viewport; crop only empty outer margins */
+/* Show the entire GIF frame clearly, using the largest undistorted size */
 .games-grid .cow-game-art{position:relative!important;overflow:hidden!important}
 .games-grid .cow-card-camera{position:absolute!important;inset:0!important;overflow:hidden!important}
 .games-grid .cow-card-mascot{
   position:absolute!important;
   z-index:5!important;
-  inset:0!important;
+  left:50%!important;
+  top:50%!important;
+  right:auto!important;
+  bottom:auto!important;
   display:block!important;
   width:100%!important;
-  height:100%!important;
-  max-width:none!important;
-  max-height:none!important;
-  object-fit:cover!important;
-  object-position:center 58%!important;
+  height:auto!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
   margin:0!important;
-  transform:none!important;
+  transform:translate(-50%,-50%)!important;
   animation:none!important;
   filter:drop-shadow(0 4px 8px #020817aa)!important;
 }
