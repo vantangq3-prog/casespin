@@ -1271,34 +1271,38 @@ body:has(#upPickModal.on){overflow:hidden!important}
 }
 
 
-/* Animated obstacle-run game icon */
+/* Three-hatch run: moving camera, three jumps, victory on hatch three */
 .games-grid .run-game-art{position:relative!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% 70%,#1d75a766,transparent 58%),linear-gradient(160deg,#07152d,#102b50 58%,#081225)!important}
 .run-scene{position:absolute;inset:0;overflow:hidden;isolation:isolate}
-.run-city{position:absolute;inset:0 0 42%;opacity:.55;background:linear-gradient(180deg,#0b1c3c,#173e68);mask-image:linear-gradient(#000,transparent)}
+.run-city{position:absolute;inset:0 0 42%;opacity:.55;background:linear-gradient(180deg,#0b1c3c,#173e68);mask-image:linear-gradient(#000,transparent);animation:runCameraCity 5.2s ease-in-out infinite}
 .run-city:before{content:"";position:absolute;inset:15% 0 0;background:repeating-linear-gradient(90deg,transparent 0 12px,#294d72 12px 22px,transparent 22px 31px);clip-path:polygon(0 28%,10% 28%,10% 0,25% 0,25% 35%,39% 35%,39% 10%,55% 10%,55% 30%,72% 30%,72% 0,88% 0,88% 25%,100% 25%,100% 100%,0 100%)}
-.run-road{position:absolute;left:-15%;right:-15%;bottom:-10%;height:62%;transform:perspective(100px) rotateX(17deg);background:linear-gradient(180deg,#243d60,#101b32);border-top:2px solid #6cc9ff66;box-shadow:0 -8px 24px #48baff22}
-.run-road i{position:absolute;top:0;bottom:0;width:4px;background:repeating-linear-gradient(180deg,#c8edff 0 10px,transparent 10px 24px);opacity:.5;animation:runRoadMove .7s linear infinite}
-.run-road i:nth-child(1){left:28%}.run-road i:nth-child(2){left:50%;animation-delay:-.23s}.run-road i:nth-child(3){left:72%;animation-delay:-.46s}
+.run-road{position:absolute;left:-15%;right:-15%;bottom:-10%;height:62%;transform:perspective(100px) rotateX(17deg);background:linear-gradient(180deg,#243d60,#101b32);border-top:2px solid #6cc9ff66;box-shadow:0 -8px 24px #48baff22;animation:runCameraRoad 5.2s ease-in-out infinite}
+.run-road i{position:absolute;top:0;bottom:0;width:4px;background:repeating-linear-gradient(180deg,#c8edff 0 10px,transparent 10px 24px);opacity:.5;animation:runRoadMove .42s linear infinite}
+.run-road i:nth-child(1){left:28%}.run-road i:nth-child(2){left:50%;animation-delay:-.14s}.run-road i:nth-child(3){left:72%;animation-delay:-.28s}
 .run-hatch{position:absolute;z-index:2;bottom:17%;width:35px;height:19px;border-radius:50%;background:radial-gradient(ellipse,#050b18 0 48%,#263d5a 52% 64%,#6acbff 68% 73%,#1d4268 78%);box-shadow:0 0 13px #42bfff77;transform:rotateX(28deg)}
-.run-hatch-a{left:16%;animation:runHatchOne 2.8s ease-in-out infinite}
-.run-hatch-b{right:13%;animation:runHatchTwo 2.8s ease-in-out infinite}
-.run-hero{position:absolute;z-index:4;left:50%;bottom:22%;width:34px;height:54px;transform:translateX(-50%);animation:runJump 2.8s cubic-bezier(.35,.05,.6,1) infinite;filter:drop-shadow(0 0 9px #66d8ff88)}
+.run-hatch-a{left:16%;animation:runObstacleOne 5.2s linear infinite}
+.run-hatch-b{left:16%;animation:runObstacleTwo 5.2s linear infinite}
+.run-hatch-c{left:16%;animation:runObstacleThree 5.2s linear infinite}
+.run-hero{position:absolute;z-index:4;left:50%;bottom:22%;width:34px;height:54px;transform:translateX(-50%);animation:runThreeJumps 5.2s cubic-bezier(.35,.05,.6,1) infinite;filter:drop-shadow(0 0 9px #66d8ff88)}
 .run-head{position:absolute;top:0;left:11px;width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#fff,#65d6ff 75%);box-shadow:inset -3px -3px 0 #3386c5}
 .run-body{position:absolute;top:15px;left:9px;width:18px;height:25px;border-radius:9px 9px 6px 6px;background:linear-gradient(100deg,#a8efff,#2585d0);border:1px solid #d5f8ff}
 .run-leg{position:absolute;top:36px;width:7px;height:17px;border-radius:5px;background:#d7f5ff;transform-origin:top}
-.run-leg-a{left:10px;animation:runLegA .32s ease-in-out infinite alternate}
-.run-leg-b{right:9px;animation:runLegB .32s ease-in-out infinite alternate}
-.run-shadow{position:absolute;z-index:3;left:calc(50% - 19px);bottom:17%;width:38px;height:7px;border-radius:50%;background:#020817aa;filter:blur(4px);animation:runShadow 2.8s ease-in-out infinite}
-.run-win{position:absolute;z-index:5;top:8px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:900;letter-spacing:3px;color:#ffe7a0;text-shadow:0 0 8px #ffbd4b;animation:runWin 2.8s ease-in-out infinite}
+.run-leg-a{left:10px;animation:runLegA .24s ease-in-out infinite alternate}
+.run-leg-b{right:9px;animation:runLegB .24s ease-in-out infinite alternate}
+.run-shadow{position:absolute;z-index:3;left:calc(50% - 19px);bottom:17%;width:38px;height:7px;border-radius:50%;background:#020817aa;filter:blur(4px);animation:runThreeShadow 5.2s ease-in-out infinite}
+.run-win{position:absolute;z-index:5;top:8px;left:50%;transform:translateX(-50%);font-size:15px;font-weight:900;letter-spacing:3px;color:#ffe7a0;text-shadow:0 0 8px #ffbd4b;opacity:0;animation:runThirdWin 5.2s ease-in-out infinite}
 .run-spark{position:absolute;z-index:5;color:#b9edff;text-shadow:0 0 10px #55caff;animation:runSpark 1.8s ease-in-out infinite}
 .run-spark-a{left:18%;top:23%;font-size:18px}.run-spark-b{right:17%;top:36%;animation-delay:-.9s}
-@keyframes runJump{0%,12%,50%,100%{transform:translate(-50%,0) rotate(0)}25%{transform:translate(calc(-50% - 17px),-34px) rotate(-13deg)}37%{transform:translate(calc(-50% + 17px),-29px) rotate(12deg)}}
-@keyframes runShadow{0%,12%,50%,100%{transform:scaleX(1);opacity:.65}25%,37%{transform:scaleX(.55);opacity:.25}}
-@keyframes runHatchOne{0%,12%,100%{transform:translateX(0) scale(1)}25%{transform:translateX(-9px) scale(1.08)}}
-@keyframes runHatchTwo{0%,37%,100%{transform:translateX(0)}50%{transform:translateX(-9px) scale(1.08)}}
+@keyframes runThreeJumps{0%,7%,25%,41%,59%,75%,100%{transform:translate(-50%,0) rotate(0)}13%{transform:translate(calc(-50% - 5px),-37px) rotate(-12deg)}31%{transform:translate(calc(-50% + 4px),-36px) rotate(10deg)}47%{transform:translate(calc(-50% - 4px),-38px) rotate(-11deg)}65%{transform:translate(calc(-50% + 5px),-40px) rotate(12deg)}82%,100%{transform:translate(-50%,0) rotate(0)}}
+@keyframes runObstacleOne{0%{transform:translateX(260px) scale(.65);opacity:0}8%{opacity:1}18%{transform:translateX(0) scale(1)}28%{transform:translateX(-260px) scale(1.25);opacity:0}100%{transform:translateX(-260px);opacity:0}}
+@keyframes runObstacleTwo{0%,29%{transform:translateX(260px) scale(.65);opacity:0}36%{opacity:1}47%{transform:translateX(0) scale(1)}57%{transform:translateX(-260px) scale(1.25);opacity:0}100%{transform:translateX(-260px);opacity:0}}
+@keyframes runObstacleThree{0%,58%{transform:translateX(260px) scale(.65);opacity:0}65%{opacity:1}76%{transform:translateX(0) scale(1)}86%,100%{transform:translateX(-260px) scale(1.25);opacity:0}}
+@keyframes runCameraCity{0%,100%{transform:translateX(0) scale(1)}30%,62%{transform:translateX(-15px) scale(1.06)}82%{transform:translateX(-26px) scale(1.1)}}
+@keyframes runCameraRoad{0%,100%{transform:perspective(100px) rotateX(17deg) translateX(0)}30%,62%{transform:perspective(100px) rotateX(17deg) translateX(-9px)}82%{transform:perspective(100px) rotateX(17deg) translateX(-18px)}}
+@keyframes runThreeShadow{0%,7%,25%,41%,59%,75%,100%{transform:scaleX(1);opacity:.65}13%,31%,47%,65%{transform:scaleX(.48);opacity:.2}}
+@keyframes runThirdWin{0%,78%{opacity:0;transform:translate(-50%,-8px) scale(.7)}84%,96%{opacity:1;transform:translate(-50%,0) scale(1.12)}100%{opacity:0;transform:translate(-50%,-5px) scale(.8)}}
 @keyframes runLegA{to{transform:rotate(28deg)}}@keyframes runLegB{to{transform:rotate(-28deg)}}
 @keyframes runRoadMove{to{background-position:0 24px}}
-@keyframes runWin{0%,42%,100%{opacity:0;transform:translate(-50%,-5px) scale(.8)}55%,78%{opacity:1;transform:translate(-50%,0) scale(1)}}
 @keyframes runSpark{0%,100%{opacity:.3;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(25deg)}}
 @media(prefers-reduced-motion:reduce){.run-game-art *{animation:none!important}}
 
@@ -1322,7 +1326,7 @@ body:has(#upPickModal.on){overflow:hidden!important}
     <div class="sec">Режимы</div>
     <div class="games-grid">
       <div class="g-card" onclick="show('upgrade')"><div class="art upgrade-game-art"><div class="upgrade-scene"><div class="upgrade-scene-glow"></div><div class="upgrade-wheel"><div class="upgrade-pepe-center"><img src="https://nft.fragment.com/gift/plushpepe-2133.medium.jpg" alt="Plush Pepe"><span>8 777 GRAM</span></div><div class="upgrade-pointer"><b></b></div></div><div class="upgrade-win"><div>✦ ✦ ✦</div><span>WIN</span></div><div class="upgrade-win-burst">✦</div></div></div><div class="meta"><div class="name">Апгрейд</div></div></div>
-      <div class="g-card" onclick="show('cow')"><div class="art run-game-art"><div class="run-scene"><div class="run-city"></div><div class="run-road"><i></i><i></i><i></i></div><div class="run-hatch run-hatch-a"></div><div class="run-hatch run-hatch-b"></div><div class="run-hero"><i class="run-head"></i><i class="run-body"></i><i class="run-leg run-leg-a"></i><i class="run-leg run-leg-b"></i></div><div class="run-shadow"></div><div class="run-win">✦ WIN ✦</div><span class="run-spark run-spark-a">✦</span><span class="run-spark run-spark-b">✧</span></div></div><div class="meta"><div class="name">Побег</div></div></div>
+      <div class="g-card" onclick="show('cow')"><div class="art run-game-art"><div class="run-scene"><div class="run-city"></div><div class="run-road"><i></i><i></i><i></i></div><div class="run-hatch run-hatch-a"></div><div class="run-hatch run-hatch-b"></div><div class="run-hatch run-hatch-c"></div><div class="run-hero"><i class="run-head"></i><i class="run-body"></i><i class="run-leg run-leg-a"></i><i class="run-leg run-leg-b"></i></div><div class="run-shadow"></div><div class="run-win">✦ WIN ✦</div><span class="run-spark run-spark-a">✦</span><span class="run-spark run-spark-b">✧</span></div></div><div class="meta"><div class="name">Побег</div></div></div>
     </div>
   </div>
 
