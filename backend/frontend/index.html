@@ -1144,14 +1144,14 @@ body:has(#upPickModal.on){overflow:hidden!important}
 
 /* Cow tile: proportional mascot, two clear jumps and a tracked camera */
 .games-grid .cow-game-art{isolation:isolate}
-.cow-card-camera{position:absolute;inset:0;overflow:hidden;z-index:2;animation:cowCameraTrack 5.2s cubic-bezier(.45,0,.25,1) infinite;will-change:transform}
+.cow-card-camera{position:absolute;inset:0;overflow:hidden;z-index:2;animation:none;transform:none}
 .cow-card-lane{position:absolute;left:-18%;right:-18%;bottom:18px;height:20px;border-top:1px solid #e8d7a45c;background:linear-gradient(180deg,#b8d5df16,#09142175);transform:perspective(70px) rotateX(12deg);box-shadow:0 -5px 16px #b4d8e51a}
 .cow-card-hatch{position:absolute;bottom:25px;width:34px;height:17px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#07111d 0 42%,#314b60 45% 58%,#d4b875 62% 70%,#5a7180 73%);border:1px solid #d9c38b;box-shadow:0 3px 7px #020711aa,0 0 10px #d8bd7755;animation:cowHatchGlow 5.2s ease-in-out infinite}
 .cow-card-hatch i{position:absolute;inset:3px 7px;border-radius:50%;border:1px solid #8eabc0;opacity:.5}
 .cow-hatch-one{left:18%}.cow-hatch-two{left:78%;animation-delay:2.6s}
-.cow-card-mascot{position:absolute;z-index:4;left:50%;bottom:30px;width:96px;height:auto;max-height:68px;object-fit:contain;filter:drop-shadow(0 7px 5px #020711b8);transform-origin:50% 85%;animation:cowTwoHops 5.2s cubic-bezier(.22,.72,.28,1) infinite;will-change:transform}
+.cow-card-mascot{position:absolute;z-index:4;left:50%;bottom:30px;width:96px;height:auto;max-height:68px;object-fit:contain;filter:drop-shadow(0 7px 5px #020711b8);transform-origin:50% 85%;animation:none;will-change:auto;transform:translateX(-50%)}
 .cow-card-mascot-shadow{position:absolute;z-index:3;left:50%;bottom:27px;width:48px;height:7px;margin-left:-24px;border-radius:50%;background:#020711b0;filter:blur(4px);animation:cowHopShadow 5.2s ease-in-out infinite}
-.cow-card-victory{position:absolute;z-index:5;left:50%;top:9px;white-space:nowrap;transform:translateX(-50%) scale(.6);opacity:0;color:#ffe9a7;font-size:12px;font-weight:1000;letter-spacing:2px;text-shadow:0 0 8px #f4c65b,0 2px 3px #000;animation:cowVictory 5.2s ease-in-out infinite}
+.cow-card-victory{display:none}
 .cow-card-halo{z-index:0}
 .cow-card-spark,.cow-card-coin{z-index:6}
 @keyframes cowTwoHops{
@@ -1266,7 +1266,7 @@ body:has(#upPickModal.on){overflow:hidden!important}
     <div class="sec">Режимы</div>
     <div class="games-grid">
       <div class="g-card" onclick="show('upgrade')"><div class="art upgrade-game-art"><div class="upgrade-scene"><div class="upgrade-scene-glow"></div><div class="upgrade-wheel"><div class="upgrade-pepe-center"><img src="https://nft.fragment.com/gift/plushpepe-2133.medium.jpg" alt="Plush Pepe"><span>8 777 GRAM</span></div><div class="upgrade-pointer"><b></b></div></div><div class="upgrade-win"><div>✦ ✦ ✦</div><span>WIN</span></div><div class="upgrade-win-burst">✦</div></div></div><div class="meta"><div class="name">Апгрейд</div></div></div>
-      <div class="g-card" onclick="show('cow')"><div class="art cow-game-art"><div class="cow-card-scene"><div class="cow-card-halo"></div><div class="cow-card-camera"><div class="cow-card-city"></div><div class="cow-card-car"><i></i><b></b></div><div class="cow-card-lane"></div><div class="cow-card-hatch cow-hatch-one"><i></i></div><div class="cow-card-hatch cow-hatch-two"><i></i></div><div class="cow-card-mascot-shadow"></div><img class="cow-card-mascot" src="/assets/cow-card.svg" alt="Коровка"><div class="cow-card-victory"><span>✦</span> WIN <span>✦</span></div></div><span class="cow-card-spark cow-spark-one">✦</span><span class="cow-card-spark cow-spark-two">✧</span><span class="cow-card-coin cow-coin-one">✦</span><span class="cow-card-coin cow-coin-two">●</span><div class="cow-card-ground"></div></div></div><div class="meta"><div class="name">Коровка</div></div></div>
+      <div class="g-card" onclick="show('cow')"><div class="art cow-game-art"><div class="cow-card-scene"><div class="cow-card-halo"></div><div class="cow-card-camera"><div class="cow-card-city"></div><div class="cow-card-car"><i></i><b></b></div><div class="cow-card-lane"></div><div class="cow-card-hatch cow-hatch-one"><i></i></div><div class="cow-card-hatch cow-hatch-two"><i></i></div><div class="cow-card-mascot-shadow"></div><img class="cow-card-mascot" src="/assets/cow-victory.gif" alt="Коровка"><div class="cow-card-victory"><span>✦</span> WIN <span>✦</span></div></div><span class="cow-card-spark cow-spark-one">✦</span><span class="cow-card-spark cow-spark-two">✧</span><span class="cow-card-coin cow-coin-one">✦</span><span class="cow-card-coin cow-coin-two">●</span><div class="cow-card-ground"></div></div></div><div class="meta"><div class="name">Коровка</div></div></div>
     </div>
   </div>
 
