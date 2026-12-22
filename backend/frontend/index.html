@@ -1298,18 +1298,18 @@ body:has(#upPickModal.on){overflow:hidden!important}
 .run-hatch-a{left:23%!important;animation:runHatchA 6s ease-in-out infinite!important}
 .run-hatch-b{left:50%!important;animation:runHatchB 6s ease-in-out infinite!important}
 .run-hatch-c{left:77%!important;animation:runHatchC 6s ease-in-out infinite!important}
-.run-hero{left:8%!important;bottom:calc(17% + 19px)!important;transform:translateX(-50%);animation:runLandThree 6s cubic-bezier(.35,.05,.6,1) infinite!important}
-.run-shadow{left:8%!important;bottom:14%!important;animation:runLandShadow 6s ease-in-out infinite!important}
+.run-hero{left:8%;bottom:calc(17% + 19px);transform:translateX(-50%);animation:runLandThree 6s cubic-bezier(.35,.05,.6,1) infinite}
+.run-shadow{left:8%;bottom:14%;transform:translateX(-50%);animation:runLandShadow 6s ease-in-out infinite}
 .run-city{animation:runCameraCity 6s ease-in-out infinite!important}
 .run-road{animation:runCameraRoad 6s ease-in-out infinite!important}
 @keyframes runLandThree{
-0%,5%{left:8%;transform:translateY(0) rotate(0)}
-12%{left:23%;transform:translateY(-39px) rotate(-12deg)}
-18%,23%{left:23%;transform:translateY(0) rotate(0)}
-31%{left:50%;transform:translateY(-40px) rotate(12deg)}
-37%,42%{left:50%;transform:translateY(0) rotate(0)}
-50%{left:77%;transform:translateY(-42px) rotate(-12deg)}
-56%,78%,100%{left:77%;transform:translateY(0) rotate(0)}
+0%,5%{left:8%;transform:translate(-50%,0) rotate(0)}
+12%{left:23%;transform:translate(-50%,-39px) rotate(-12deg)}
+18%,23%{left:23%;transform:translate(-50%,0) rotate(0)}
+31%{left:50%;transform:translate(-50%,-40px) rotate(12deg)}
+37%,42%{left:50%;transform:translate(-50%,0) rotate(0)}
+50%{left:77%;transform:translate(-50%,-42px) rotate(-12deg)}
+56%,78%,100%{left:77%;transform:translate(-50%,0) rotate(0)}
 }
 @keyframes runHatchA{0%,18%,100%{transform:translateX(-50%) rotateX(28deg) scale(1);filter:brightness(1)}12%,15%{transform:translateX(-50%) rotateX(28deg) scale(1.18);filter:brightness(1.9);box-shadow:0 0 22px #8de5ff}}
 @keyframes runHatchB{0%,37%,100%{transform:translateX(-50%) rotateX(28deg) scale(1);filter:brightness(1)}31%,34%{transform:translateX(-50%) rotateX(28deg) scale(1.18);filter:brightness(1.9);box-shadow:0 0 22px #8de5ff}}
