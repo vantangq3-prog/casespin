@@ -1271,6 +1271,29 @@ body:has(#upPickModal.on){overflow:hidden!important}
 }
 
 
+/* Restore the actual runner scene structure and visibility */
+.games-grid .run-game-art{position:relative!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% 70%,#1d75a766,transparent 58%),linear-gradient(160deg,#07152d,#102b50 58%,#081225)!important}
+.run-scene{position:absolute;inset:0;overflow:hidden;isolation:isolate}
+.run-city{position:absolute;inset:0 0 42%;opacity:.55;background:linear-gradient(180deg,#0b1c3c,#173e68);mask-image:linear-gradient(#000,transparent)}
+.run-city:before{content:"";position:absolute;inset:15% 0 0;background:repeating-linear-gradient(90deg,transparent 0 12px,#294d72 12px 22px,transparent 22px 31px);clip-path:polygon(0 28%,10% 28%,10% 0,25% 0,25% 35%,39% 35%,39% 10%,55% 10%,55% 30%,72% 30%,72% 0,88% 0,88% 25%,100% 25%,100% 100%,0 100%)}
+.run-road{position:absolute;left:-15%;right:-15%;bottom:-10%;height:62%;transform:perspective(100px) rotateX(17deg);background:linear-gradient(180deg,#243d60,#101b32);border-top:2px solid #6cc9ff66;box-shadow:0 -8px 24px #48baff22}
+.run-road i{position:absolute;top:0;bottom:0;width:4px;background:repeating-linear-gradient(180deg,#c8edff 0 10px,transparent 10px 24px);opacity:.5;animation:runRoadMove .42s linear infinite}
+.run-road i:nth-child(1){left:28%}.run-road i:nth-child(2){left:50%;animation-delay:-.14s}.run-road i:nth-child(3){left:72%;animation-delay:-.28s}
+.run-hatch{position:absolute;z-index:2;bottom:17%;width:35px;height:19px;border-radius:50%;background:radial-gradient(ellipse,#050b18 0 48%,#263d5a 52% 64%,#6acbff 68% 73%,#1d4268 78%);box-shadow:0 0 13px #42bfff77;transform:rotateX(28deg)}
+.run-hero{position:absolute;z-index:4;bottom:22%;width:34px;height:54px;filter:drop-shadow(0 0 9px #66d8ff88)}
+.run-head{position:absolute;top:0;left:11px;width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#fff,#65d6ff 75%);box-shadow:inset -3px -3px 0 #3386c5}
+.run-body{position:absolute;top:15px;left:9px;width:18px;height:25px;border-radius:9px 9px 6px 6px;background:linear-gradient(100deg,#a8efff,#2585d0);border:1px solid #d5f8ff}
+.run-leg{position:absolute;top:36px;width:7px;height:17px;border-radius:5px;background:#d7f5ff;transform-origin:top}
+.run-leg-a{left:10px;animation:runLegA .24s ease-in-out infinite alternate}
+.run-leg-b{right:9px;animation:runLegB .24s ease-in-out infinite alternate}
+.run-shadow{position:absolute;z-index:3;bottom:17%;width:38px;height:7px;border-radius:50%;background:#020817aa;filter:blur(4px)}
+.run-win{position:absolute;z-index:5;top:8px;left:50%;transform:translateX(-50%);font-size:15px;font-weight:900;letter-spacing:3px;color:#ffe7a0;text-shadow:0 0 8px #ffbd4b;opacity:0}
+.run-spark{position:absolute;z-index:5;color:#b9edff;text-shadow:0 0 10px #55caff;animation:runSpark 1.8s ease-in-out infinite}
+.run-spark-a{left:18%;top:23%;font-size:18px}.run-spark-b{right:17%;top:36%;animation-delay:-.9s}
+@keyframes runLegA{to{transform:rotate(28deg)}}@keyframes runLegB{to{transform:rotate(-28deg)}}
+@keyframes runRoadMove{to{background-position:0 24px}}
+@keyframes runSpark{0%,100%{opacity:.3;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(25deg)}}
+@media(prefers-reduced-motion:reduce){.run-game-art *{animation:none!important}}
 /* Land visibly on hatch 1, hatch 2, then hatch 3; camera tracks forward */
 .run-hatch-a{left:23%!important;animation:runHatchA 6s ease-in-out infinite!important}
 .run-hatch-b{left:50%!important;animation:runHatchB 6s ease-in-out infinite!important}
