@@ -2182,8 +2182,12 @@ async function toggleCur(){
  catch(e){alertMsg(e.message)}
 }
 function prizeView(it){
- const name=String(it.name||'🎁');const emoji=(name.match(/^\\S+/)||['🎁'])[0];
- return {id:it.id,e:emoji,n:name.replace(/^\\S+\\s*/,''),p:S.currency==='STARS'?Number(it.value_stars||it.price_stars||0):Number(it.value_gram||0),image_url:it.image_url||''};
+ const name=String(it.name||'🎁');
+ const match=name.match(/^\S+/);
+ const emoji=match?match[0]:'🎁';
+ const label=name.replace(/^\S+\s*/,'').trim()||name;
+ const isTeddy=/мишк|teddy bear/i.test(name);
+ return {id:it.id,e:isTeddy?'🧸':emoji,n:isTeddy?'Мишка':label,p:S.currency==='STARS'?Number(it.value_stars||it.price_stars||0):Number(it.value_gram||0),image_url:isTeddy?'':(it.image_url||'')};
 }
 function casePrizeArt(x){
  const safe=v=>String(v||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -2213,7 +2217,7 @@ async function spin(){
   const track=document.getElementById('roule'),winIdx=24;
   track.innerHTML=Array.from({length:48},(_,i)=>{const x=i===winIdx?winner:items[i%items.length];return '<div class="roule-item">'+casePrizeArt(x)+'<span>'+x.n+'</span></div>'}).join('');
   track.style.transition='none';track.style.transform='translateX(0)';
-  requestAnimationFrame(()=>{const target=track.children[winIdx];const center=target.offsetLeft+target.offsetWidth/2;const viewport=track.parentElement.clientWidth;track.style.transition='transform 4.8s cubic-bezier(0.10,0.78,0.18,1)';track.style.transform='translateX(-'+Math.max(0,center-viewport/2)+'px)'});
+  requestAnimationFrame(()=>{const target=track.children[winIdx],wrap=track.parentElement;const itemCenter=target.getBoundingClientRect().left+target.getBoundingClientRect().width/2;const wrapCenter=wrap.getBoundingClientRect().left+wrap.getBoundingClientRect().width/2;const shift=itemCenter-wrapCenter;track.style.transition='transform 4.8s cubic-bezier(0.10,0.78,0.18,1)';track.style.transform='translateX(-'+shift+'px)'});
   setTimeout(()=>{S.gramBal=Number(result.balance_gram||0);S.starsBal=Number(result.balance_stars||0);S.opens+=S.mult;ui();modal(winner.e,winner.n,currentMoney(currentCasePrice(c)*S.mult));spinning=false;btn.disabled=false;if(cur==='free')refreshFreeCaseProgress()},4200);
  }catch(e){spinning=false;btn.disabled=false;alertMsg(e.message)}
 }
