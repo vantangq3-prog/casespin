@@ -478,6 +478,20 @@ async def api_cases():
         "unique_gifts": unique_gifts
     }
 
+@app.post("/api/free-case-progress")
+async def api_free_case_progress(data: InitData):
+    tg_user = get_user_from_init(data.initData)
+    db = await get_db()
+    try:
+        async with db.execute("SELECT COUNT(DISTINCT r.referred_id) AS n FROM referrals r WHERE r.referrer_id=? AND EXISTS (SELECT 1 FROM opens o WHERE o.user_id=r.referred_id AND o.case_id='free')", (tg_user["id"],)) as cur:
+            qualified = int((await cur.fetchone())["n"] or 0)
+        async with db.execute("SELECT COUNT(*) AS n FROM opens WHERE user_id=? AND case_id='free'", (tg_user["id"],)) as cur:
+            opened = int((await cur.fetchone())["n"] or 0)
+        return {"opened": opened, "qualified_referrals": qualified, "unlocked": 1 + qualified // 3, "next_referrals": (3 - qualified % 3) % 3, "can_open": opened < 1 + qualified // 3}
+    finally:
+        await db.close()
+
+
 @app.post("/api/open")
 async def api_open_case(data: OpenCaseRequest):
     currency = str(data.currency or "GRAM").strip().upper()
@@ -503,6 +517,16 @@ async def api_open_case(data: OpenCaseRequest):
                 ]
         if not case:
             raise HTTPException(404, "Case not found")
+        if str(data.case_id) == "free":
+            if quantity != 1:
+                raise HTTPException(400, "Бесплатный кейс можно открывать только x1")
+            async with db.execute("SELECT COUNT(DISTINCT r.referred_id) AS n FROM referrals r WHERE r.referrer_id=? AND EXISTS (SELECT 1 FROM opens o WHERE o.user_id=r.referred_id AND o.case_id='free')", (tg_user["id"],)) as cur:
+                qualified = int((await cur.fetchone())["n"] or 0)
+            async with db.execute("SELECT COUNT(*) AS n FROM opens WHERE user_id=? AND case_id='free'", (tg_user["id"],)) as cur:
+                opened = int((await cur.fetchone())["n"] or 0)
+            if opened >= 1 + qualified // 3:
+                remaining = 3 - qualified % 3
+                raise HTTPException(403, "Чтобы открыть бесплатный кейс снова, пригласи ещё {} человек{} по своей ссылке и дождись, пока каждый откроет бесплатный кейс".format(remaining, "" if remaining == 1 else "а"))
         async with db.execute("SELECT balance, stars_balance FROM users WHERE user_id = ?", (tg_user["id"],)) as cur:
             user = await cur.fetchone()
         if not user:
