@@ -1633,6 +1633,11 @@ body:has(.app>#cow.active)>.bot{display:none!important}
     <div class="c-title" id="cName">Case</div>
     <div class="roule-wrap"><div class="sel"></div><div class="roule" id="roule"></div></div>
     <div class="open-row"><button class="open-main" id="openBtn" onclick="spin()">Открыть</button></div>
+    <div id="freeCaseInvite" style="display:none;margin:0 16px 14px;padding:14px;border:1px solid #d9b66f55;border-radius:16px;background:linear-gradient(145deg,#282219,#171511);color:#f7e8c8">
+      <div style="font-weight:900;font-size:14px;margin-bottom:6px">🎁 Бесплатное открытие</div>
+      <div id="freeCaseProgress" style="font-size:12px;line-height:1.45;color:#d9c9a8">Первое открытие доступно бесплатно. Для следующего пригласи 3 друзей — каждый должен открыть этот кейс.</div>
+      <button onclick="shareFreeCaseInvite()" style="width:100%;margin-top:11px;border:0;border-radius:11px;padding:11px;background:linear-gradient(135deg,#f6d98b,#c99a45);color:#241b0b;font-weight:900">Пригласить друзей</button>
+    </div>
     <div class="mults">
       <button class="m-btn on" data-m="1">x1</button>
       <button class="m-btn" data-m="2">x2</button>
@@ -2147,6 +2152,9 @@ function prizeView(it){
 }
 function openCase(id){
  cur=id;const c=CASES[id];if(!c){alertMsg('Кейс не найден');return}
+ const freeBox=document.getElementById('freeCaseInvite');if(freeBox)freeBox.style.display=id==='free'?'block':'none';
+ document.querySelectorAll('.m-btn[data-m]').forEach(b=>{b.style.display=id==='free'&&b.dataset.m!=='1'?'none':''});
+ if(id==='free')refreshFreeCaseProgress();
  document.getElementById('cName').textContent=c.name;
  const price=currentCasePrice(c)*S.mult;
  document.getElementById('openBtn').textContent=price===0?'Открыть бесплатно':'Открыть · '+currentMoney(price);
@@ -2158,6 +2166,7 @@ function openCase(id){
 }
 async function spin(){
  if(spinning)return;const c=CASES[cur];if(!c)return;
+ if(cur==='free'&&S.mult!==1){S.mult=1;alertMsg('Бесплатный кейс открывается только x1');return;}
  spinning=true;const btn=document.getElementById('openBtn');btn.disabled=true;
  try{
   const result=await tgApi('/open',{case_id:cur,quantity:S.mult,currency:S.currency});
@@ -2166,8 +2175,25 @@ async function spin(){
   track.innerHTML=Array.from({length:48},(_,i)=>{const x=i===winIdx?winner:items[i%items.length];return '<div class="roule-item"><div>'+x.e+'</div><span>'+x.n+'</span></div>'}).join('');
   track.style.transition='none';track.style.transform='translateX(0)';
   requestAnimationFrame(()=>{track.style.transition='transform 4s cubic-bezier(0.12,0.8,0.25,1)';track.style.transform='translateX(-'+(winIdx*103-(Math.min(window.innerWidth,430)/2)+50)+'px)'});
-  setTimeout(()=>{S.gramBal=Number(result.balance_gram||0);S.starsBal=Number(result.balance_stars||0);S.opens+=S.mult;ui();modal(winner.e,winner.n,currentMoney(currentCasePrice(c)*S.mult));spinning=false;btn.disabled=false},4200);
+  setTimeout(()=>{S.gramBal=Number(result.balance_gram||0);S.starsBal=Number(result.balance_stars||0);S.opens+=S.mult;ui();modal(winner.e,winner.n,currentMoney(currentCasePrice(c)*S.mult));spinning=false;btn.disabled=false;if(cur==='free')refreshFreeCaseProgress()},4200);
  }catch(e){spinning=false;btn.disabled=false;alertMsg(e.message)}
+}
+async function refreshFreeCaseProgress(){
+ try{
+  const p=await tgApi('/free-case-progress');
+  const el=document.getElementById('freeCaseProgress');if(!el)return;
+  if(p.can_open){
+   el.textContent=p.opened===0?'Первое открытие доступно бесплатно. Для следующего пригласи 3 друзей — каждый должен открыть этот кейс.':'Доступно открытий: '+p.unlocked+'. Уже открыто тобой: '+p.opened+'. Можно открыть ещё раз!';
+  }else{
+   const left=p.next_referrals||3;
+   el.textContent='Ты уже открыл бесплатный кейс. Для следующего открытия пригласи ещё '+left+' '+(left===1?'человека':'человек')+' — каждый должен перейти по твоей ссылке и открыть этот кейс. Прогресс: '+p.qualified_referrals+'/3.';
+  }
+ }catch(e){console.warn('Free case progress:',e)}
+}
+function shareFreeCaseInvite(){
+ const link=document.getElementById('refLink')?.textContent||('https://t.me/TonGiftapp_bot?start=ref'+uid);
+ const url='https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent('Залетай в TonGift и открой бесплатный кейс!');
+ if(tg?.openTelegramLink)tg.openTelegramLink(url);else if(navigator.clipboard)navigator.clipboard.writeText(link).then(()=>alertMsg('Ссылка скопирована'));
 }
 async function initTonGift(){
  try{
