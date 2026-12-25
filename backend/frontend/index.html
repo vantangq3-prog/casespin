@@ -1570,14 +1570,10 @@ body:has(#upPickModal.on){overflow:hidden!important}
 @media(max-width:370px){.bot{width:calc(100% - 16px)!important;min-height:76px;padding:8px 5px}.ni{min-height:56px;font-size:12px;padding-left:2px;padding-right:2px}}
 @media(prefers-reduced-motion:reduce){.ni{transition:none}}
 
-/* Keep bottom navigation visible on every app screen */
-.app>.bot{
-  display:flex!important;
-  visibility:visible!important;
-  opacity:1!important;
-  pointer-events:auto!important;
-  z-index:99999!important;
-}
+/* Bottom tabs are shown only on the four main sections */
+.app>.bot{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:99999!important}
+.app:has(>.screen.active:not(#games):not(#cases):not(#tasks):not(#bonuses))>.bot{display:none!important}
+.app:has(>.screen.active:not(#games):not(#cases):not(#tasks):not(#bonuses)){padding-bottom:0!important}
 </style>
 </head>
 <body>
