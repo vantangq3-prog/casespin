@@ -673,7 +673,7 @@ async def api_open_case(data: OpenCaseRequest):
         if available < total:
             raise HTTPException(400, "Недостаточно {} для выбранного количества".format(currency))
         results = []
-        for _ in range(quantity):
+        for open_index in range(quantity):
             if str(data.case_id).startswith("custom_"):
                 chosen = random.choice(case["items"])
                 rarity = chosen.get("rarity", "common")
@@ -721,7 +721,7 @@ async def api_open_case(data: OpenCaseRequest):
                     "price_date": chosen.get("price_date")
                 }
             else:
-                result = open_case(data.case_id)
+                result = open_case(data.case_id, safe_only=(quantity > 1 and open_index > 0))
             if not result:
                 raise HTTPException(500, "Ошибка открытия кейса")
             # Enrich the actual winning item with the same image metadata used by
