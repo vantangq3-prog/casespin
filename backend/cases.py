@@ -58,7 +58,7 @@ CASES: Dict[str, Dict[str, Any]] = {
         "items": _weighted_items(teddy=880, rose=60, cake=50, gram_010=10),
     },
     "spider": {
-        "id": "spider", "name": "Spider's Lair", "description": "Подарки до 1.52 GRAM",
+        "id": "spider", "name": "Spider's Lair", "description": "Шанс на редкий подарок до 3.03 GRAM",
         "price": 1.62, "image": "🕷️",
         "items": _weighted_items(cake=700, flowers=100, diamond=100, rose=100),
     },
