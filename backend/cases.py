@@ -45,22 +45,22 @@ CASES: Dict[str, Dict[str, Any]] = {
     },
     "marriage": {
         "id": "marriage", "name": "Marriage Union", "description": "Подарки и сюрпризы",
-        "price": 8.98, "image": "💍",
+        "price": 3.13, "image": "💍",
         "items": _items("ring", "diamond", "teddy", "rose", "gift", "cake"),
     },
     "egg": {
         "id": "egg", "name": "Mysterious Egg", "description": "Таинственные подарки",
-        "price": 7.5, "image": "🥚",
+        "price": 1.62, "image": "🥚",
         "items": _items("teddy", "rose", "cake", "flowers"),
     },
     "spider": {
         "id": "spider", "name": "Spider's Lair", "description": "Редкие находки",
-        "price": 12, "image": "🕷️",
+        "price": 3.13, "image": "🕷️",
         "items": _items("rose", "gift", "ring", "diamond"),
     },
     "pepe": {
         "id": "pepe", "name": "Pepe Box", "description": "Подарки Pepe",
-        "price": 5, "image": "🐸",
+        "price": 3.13, "image": "🐸",
         "items": _items("teddy", "gift", "cake", "cup"),
     },
 }
