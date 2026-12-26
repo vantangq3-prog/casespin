@@ -106,14 +106,24 @@ def get_all_cases() -> List[Dict]:
 def get_case(case_id: str) -> Dict | None:
     return CASES.get(case_id)
 
-def open_case(case_id: str) -> Dict | None:
+def open_case(case_id: str, safe_only: bool = False) -> Dict | None:
     case = get_case(case_id)
     if not case:
         return None
     pool = []
     for item in case["items"]:
+        explicit_stars = GIFT_PRICES_STARS.get(item["id"])
+        item_gram = float(item.get("gram_amount") or 0) if item.get("kind") == "balance" else (
+            float(stars_to_gram(explicit_stars)) if explicit_stars is not None else 0
+        )
+        # In multi-open batches, only the first roll may award a prize
+        # worth more than the case price. Later rolls use the lower-value pool.
+        if safe_only and item_gram > float(case["price"]):
+            continue
         weight = max(1, int(item.get("drop_weight") or RARITIES.get(item["rarity"], {"weight": 1})["weight"]))
         pool.extend([item] * weight)
+    if not pool:
+        return None
     chosen = random.choice(pool)
     rarity_info = RARITIES[chosen["rarity"]]
     explicit_stars = GIFT_PRICES_STARS.get(chosen["id"])
