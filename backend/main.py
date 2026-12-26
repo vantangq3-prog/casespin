@@ -530,6 +530,10 @@ async def api_cases():
             case["items"] = [dict(item) for item in unique_hunt_items]
         elif case.get("id") == "gift_mix":
             case["items"] = [dict(item) for item in gift_mix_items]
+        if case.get("id") in ("unique_hunt", "gift_mix") and case["items"]:
+            per_item_chance = 100.0 / len(case["items"])
+            for item in case["items"]:
+                item["chance_percent"] = round(per_item_chance, 4)
     def normalize_gift_emoji(value):
         value = str(value or "").strip()
         return re.sub(r"[\ufe0e\ufe0f]", "", value.split()[0] if value else "")
