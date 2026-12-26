@@ -1850,6 +1850,37 @@ body{position:relative!important;left:auto!important;right:auto!important}
  #upPickModal.target-only-mode .up-pick-list{gap:8px!important}
 }
 
+
+/* Larger target artwork and more legible gift names. */
+#upPickModal.target-only-mode .up-pick-target-grid-card{
+ grid-template-rows:108px minmax(0,1fr) auto!important;
+}
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon{
+ width:100%!important;height:108px!important;min-height:108px!important;max-height:108px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+}
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon img{
+ display:block!important;width:100%!important;height:100%!important;
+ max-width:100%!important;max-height:106px!important;
+ object-fit:contain!important;object-position:center!important;
+}
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-info{
+ min-height:30px!important;padding:1px 2px!important;
+}
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-info b{
+ font-size:13px!important;line-height:1.18!important;font-weight:900!important;
+ -webkit-line-clamp:2!important;
+}
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-price{
+ font-size:11px!important;line-height:1.15!important;
+}
+@media(max-width:390px){
+ #upPickModal.target-only-mode .up-pick-target-grid-card{grid-template-rows:104px minmax(0,1fr) auto!important}
+ #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon{height:104px!important;min-height:104px!important;max-height:104px!important}
+ #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon img{max-height:102px!important}
+ #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-info b{font-size:12px!important}
+}
+
 /* Normalize every target gift card frame, regardless of gift kind/name. */
 #upPickModal.target-only-mode .up-pick-target-grid-card{
  height:174px!important;
@@ -2145,7 +2176,21 @@ async function loadUpgradeInventory(){
 }
 function upgradeName(it){return String(it.item_name||it.name||'Подарок')}
 function upgradeEmoji(it){const n=upgradeName(it);return /\p{Extended_Pictographic}/u.test(n)?(n.match(/^\S+/)||['🎁'])[0]:'🎁'}
- function upgradeVisual(it,mode){if(it&&it.image_url){const src=String(it.image_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');return '<img src="'+src+'" alt="" loading="lazy" onerror="this.remove()">'}if(mode==='target')return '';if(it&&(it.kind==='unique'||it.rarity==='epic'||String(it.case_id||'').toLowerCase()==='unique'))return '💎';return upgradeEmoji(it)}
+function upgradeImageUrl(it){
+ if(!it)return '';
+ const raw=it.image_url||it.imageUrl||it.image||it.photo_url||it.thumbnail_url||it.thumbnail||'';
+ if(raw)return String(raw).startsWith('//')?'https:'+String(raw):String(raw);
+ if(it.image_file_id)return '/api/telegram-gift-image?file_id='+encodeURIComponent(it.image_file_id);
+ return '';
+}
+function upgradeVisual(it,mode){
+ const src=upgradeImageUrl(it),fallback=(it&&(it.kind==='unique'||it.rarity==='epic'||String(it.case_id||'').toLowerCase()==='unique'))?'💎':upgradeEmoji(it);
+ if(src){
+  const safe=src.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  return '<img src="'+safe+'" alt="" loading="eager" decoding="async" onerror="this.replaceWith(document.createTextNode(\''+fallback+'\'))">';
+ }
+ return fallback;
+}
  function setUpgradeCard(which,it,empty){const e=document.getElementById(which+'E'),h=document.getElementById(which+'H');e.innerHTML=it?upgradeVisual(it):'+';h.textContent=it?upgradeName(it)+' · '+upgradeMoney(upgradePrice(it)):(empty||'Выбрать')}
 function upgradePrice(it){return Number(it.price_stars||it.value_stars||it.value||0)}
 function upgradeMoney(v){return S.currency==='STARS'?Math.round(v)+' ⭐':(Number(v)/33).toFixed(2)+' GRAM'}
