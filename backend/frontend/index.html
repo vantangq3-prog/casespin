@@ -1642,6 +1642,16 @@ body:has(.app>#cow.active)>.bot{display:none!important}
 @keyframes caseScreenIn{from{opacity:.65;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:370px){#caseopen .case-spin-lane{height:72px;min-height:72px}#caseopen .case-spin-lane .roule-item{width:64px;flex-basis:64px}}
 
+
+/* FIX: compact prize preview cards — prevent oversized empty image areas */
+#caseopen #drops.drops{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;gap:9px!important;padding:0 13px 24px!important;width:100%;box-sizing:border-box}
+#caseopen #drops .drop{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:auto!important;min-width:0!important;height:132px!important;min-height:132px!important;max-height:132px!important;padding:9px 5px!important;box-sizing:border-box!important;overflow:hidden!important}
+#caseopen #drops .drop .e{display:flex!important;flex:0 0 52px!important;width:52px!important;height:52px!important;min-height:52px!important;max-height:52px!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;font-size:32px!important}
+#caseopen #drops .drop .e img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
+#caseopen #drops .drop .n{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden!important;max-width:100%!important;line-height:1.15!important;font-size:10px!important}
+#caseopen #drops .drop .p{flex:0 0 auto!important;font-size:10px!important;line-height:1.1!important;margin:0!important}
+@media(max-width:360px){#caseopen #drops.drops{gap:7px!important;padding-left:9px!important;padding-right:9px!important}#caseopen #drops .drop{height:124px!important;min-height:124px!important;max-height:124px!important}}
+
 </style>
 </head>
 <body>
