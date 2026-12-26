@@ -86,8 +86,11 @@ def get_all_cases() -> List[Dict]:
         copied["price_gram"] = float(case["price"])
         copied["price_stars"] = gram_to_stars(case["price"])
         copied["items"] = []
+        total_weight = sum(max(1, int(item.get("drop_weight") or RARITIES.get(item["rarity"], {"weight": 1})["weight"])) for item in case["items"])
         for item in case["items"]:
             enriched = {**item}
+            item_weight = max(1, int(item.get("drop_weight") or RARITIES.get(item["rarity"], {"weight": 1})["weight"]))
+            enriched["chance_percent"] = round(item_weight * 100 / total_weight, 4) if total_weight else 0
             explicit_stars = GIFT_PRICES_STARS.get(item["id"])
             if item.get("kind") == "balance":
                 enriched["value_gram"] = float(item.get("gram_amount") or 0)
