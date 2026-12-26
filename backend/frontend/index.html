@@ -2154,8 +2154,17 @@ function toggleCur(){S.currency=S.currency==='GRAM'?'STARS':'GRAM';ui()}
 function show(id){
  if(typeof stopCowLoop==='function')stopCowLoop();
  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- if(id==='cow'&&typeof startCowLoop==='function')startCowLoop();
+ const nextScreen=document.getElementById(id);
+ if(!nextScreen)return;
+ nextScreen.classList.add('active');
+ if(id==='cow'){
+  window.scrollTo(0,0);
+  nextScreen.scrollTop=0;
+  requestAnimationFrame(()=>{
+   if(typeof resizeRoad==='function')resizeRoad();
+   if(typeof startCowLoop==='function')startCowLoop();
+  });
+ }
  document.querySelectorAll('.ni').forEach(n=>n.classList.toggle('on',n.dataset.s===id));
 }
 document.querySelectorAll('.ni').forEach(n=>n.onclick=()=>show(n.dataset.s));
