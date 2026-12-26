@@ -675,7 +675,13 @@ async def api_open_case(data: OpenCaseRequest):
         results = []
         for open_index in range(quantity):
             if str(data.case_id).startswith("custom_"):
-                chosen = random.choice(case["items"])
+                custom_pool = case["items"]
+                if quantity > 1 and open_index > 0:
+                    safe_pool = [item for item in custom_pool
+                                 if float(stars_to_gram(item.get("price_stars") or 0)) <= float(price_gram)]
+                    if safe_pool:
+                        custom_pool = safe_pool
+                chosen = random.choice(custom_pool)
                 rarity = chosen.get("rarity", "common")
                 rarity_info = RARITIES.get(rarity, RARITIES["common"])
                 result = {
@@ -685,7 +691,13 @@ async def api_open_case(data: OpenCaseRequest):
                     "case_name": case["name"], "price_stars": chosen.get("price_stars")
                 }
             elif str(data.case_id) == "gift_mix":
-                chosen = random.choice(gift_mix_items)
+                gift_pool = gift_mix_items
+                if quantity > 1 and open_index > 0:
+                    safe_pool = [item for item in gift_pool
+                                 if float(item.get("value_gram") or 0) <= float(price_gram)]
+                    if safe_pool:
+                        gift_pool = safe_pool
+                chosen = random.choice(gift_pool)
                 result = {
                     **chosen,
                     "id": chosen["id"], "name": chosen["name"],
@@ -701,7 +713,13 @@ async def api_open_case(data: OpenCaseRequest):
                     "telegram_gift_id": chosen.get("telegram_gift_id")
                 }
             elif str(data.case_id) == "unique_hunt":
-                chosen = random.choice(unique_hunt_items)
+                unique_pool = unique_hunt_items
+                if quantity > 1 and open_index > 0:
+                    safe_pool = [item for item in unique_pool
+                                 if float(item.get("market_price_gram") or item.get("value_gram") or 0) <= float(price_gram)]
+                    if safe_pool:
+                        unique_pool = safe_pool
+                chosen = random.choice(unique_pool)
                 result = {
                     **chosen,
                     "id": chosen["id"], "slug": chosen.get("slug"),
