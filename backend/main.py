@@ -489,11 +489,19 @@ async def api_cases():
     # the 24.1 GRAM case price, avoiding ultra-expensive outlier NFTs.
     unique_hunt_items = [
         {**gift, "rarity": "epic", "rarity_name": "Уникальный подарок",
-         "color": RARITIES["epic"]["color"],
+         "color": RARITIES["epic"]["color"], "kind": "unique",
          "value_gram": float(gift.get("market_price_gram") or 0),
          "value_stars": float(gift.get("value_stars") or gift.get("price_stars") or 0)}
         for gift in unique_gifts
         if 0 < float(gift.get("market_price_gram") or 0) <= 24.0
+    ] + [
+        {**gift, "rarity": "common", "rarity_name": "Обычный подарок",
+         "color": RARITIES["common"]["color"], "kind": "regular",
+         "value_stars": float(gift.get("price_stars") or 0),
+         "value_gram": float(stars_to_gram(gift.get("price_stars") or 0)),
+         "image_url": ("/api/telegram-gift-image?file_id=" + urllib.parse.quote(gift["image_file_id"], safe="")) if gift.get("image_file_id") else None}
+        for gift in regular_gifts
+        if 0 < float(gift.get("price_stars") or 0) <= gram_to_stars(24.0)
     ]
     max_regular_stars = gram_to_stars(3.13)
     gift_mix_items = [
@@ -586,13 +594,25 @@ async def api_open_case(data: OpenCaseRequest):
             market_catalog = await get_market_unique_gifts()
         except HTTPException:
             market_catalog = [dict(x) for x in _market_gifts_cache["items"]]
+        try:
+            regular_catalog = await get_telegram_regular_gifts()
+        except HTTPException:
+            regular_catalog = [dict(x) for x in _telegram_gifts_cache["items"]]
         unique_hunt_items = [
             {**gift, "rarity": "epic", "rarity_name": "Уникальный подарок",
-             "color": RARITIES["epic"]["color"],
+             "color": RARITIES["epic"]["color"], "kind": "unique",
              "value_gram": float(gift.get("market_price_gram") or 0),
              "value_stars": float(gift.get("value_stars") or gift.get("price_stars") or 0)}
             for gift in market_catalog
             if 0 < float(gift.get("market_price_gram") or 0) <= 24.0
+        ] + [
+            {**gift, "rarity": "common", "rarity_name": "Обычный подарок",
+             "color": RARITIES["common"]["color"], "kind": "regular",
+             "value_stars": float(gift.get("price_stars") or 0),
+             "value_gram": float(stars_to_gram(gift.get("price_stars") or 0)),
+             "image_url": ("/api/telegram-gift-image?file_id=" + urllib.parse.quote(gift["image_file_id"], safe="")) if gift.get("image_file_id") else None}
+            for gift in regular_catalog
+            if 0 < float(gift.get("price_stars") or 0) <= gram_to_stars(24.0)
         ]
         if not unique_hunt_items:
             raise HTTPException(503, "NFT-каталог временно недоступен. Попробуй немного позже")
@@ -674,12 +694,13 @@ async def api_open_case(data: OpenCaseRequest):
                     "color": RARITIES["epic"]["color"],
                     "value": chosen.get("value_stars", 0),
                     "case_id": data.case_id, "case_name": case["name"],
-                    "kind": "unique",
+                    "kind": chosen.get("kind", "unique"),
                     "price_stars": chosen.get("price_stars") or chosen.get("value_stars"),
                     "value_stars": chosen.get("value_stars") or chosen.get("price_stars"),
-                    "value_gram": chosen.get("market_price_gram"),
+                    "value_gram": chosen.get("market_price_gram") or chosen.get("value_gram"),
                     "market_price_gram": chosen.get("market_price_gram"),
                     "image_url": chosen.get("image_url"),
+                    "telegram_gift_id": chosen.get("telegram_gift_id"),
                     "price_source": chosen.get("price_source"),
                     "price_date": chosen.get("price_date")
                 }
