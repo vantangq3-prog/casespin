@@ -2328,12 +2328,12 @@ async function pickStake(){
 }
 async function pickTarget(){
  if(!stake){alertMsg('Сначала выбери свой предмет');return}
- if(!upgradeRegular.length&&!upgradeUnique.length){
+ if(!upgradeRegular.length||!upgradeUnique.length){
   try{
    const r=await fetch('/api/gift-catalog');if(!r.ok){let detail='Не удалось загрузить каталог подарков';try{const e=await r.json();detail=e.detail||detail}catch(_){}throw new Error(detail)}
    const data=await r.json();
-   upgradeRegular=Array.isArray(data.regular_gifts)?data.regular_gifts:[];
-   upgradeUnique=Array.isArray(data.unique_gifts)?data.unique_gifts:[];
+   if(Array.isArray(data.regular_gifts)&&data.regular_gifts.length)upgradeRegular=data.regular_gifts;
+   if(Array.isArray(data.unique_gifts)&&data.unique_gifts.length)upgradeUnique=data.unique_gifts;
   }catch(e){alertMsg(e.message);return}
  }
  const min=upgradePrice(stake)*uMult;
@@ -2344,10 +2344,10 @@ async function pickTarget(){
 }
 async function autoPickUpgradeTarget(){
  if(!stake){alertMsg('Сначала выбери свой предмет');return}
- if(!upgradeRegular.length&&!upgradeUnique.length){
+ if(!upgradeRegular.length||!upgradeUnique.length){
   try{
    const r=await fetch('/api/gift-catalog');if(!r.ok){let detail='Не удалось загрузить каталог подарков';try{const e=await r.json();detail=e.detail||detail}catch(_){}throw new Error(detail)}
-   const data=await r.json();upgradeRegular=Array.isArray(data.regular_gifts)?data.regular_gifts:[];upgradeUnique=Array.isArray(data.unique_gifts)?data.unique_gifts:[];
+   const data=await r.json();if(Array.isArray(data.regular_gifts)&&data.regular_gifts.length)upgradeRegular=data.regular_gifts;if(Array.isArray(data.unique_gifts)&&data.unique_gifts.length)upgradeUnique=data.unique_gifts;
   }catch(e){alertMsg(e.message);return}
  }
  const base=upgradePrice(stake),min=base*uMult;
