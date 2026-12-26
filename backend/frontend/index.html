@@ -2638,7 +2638,7 @@ initTonGift();
   }
   const resize=()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
   resize();addEventListener('resize',resize,{passive:true});
-  let raf=0;const tick=()=>{raf=requestAnimationFrame(tick);const t=performance.now()*.00025;objects.forEach(({mesh,seed})=>{mesh.rotation.x+=.0015;mesh.rotation.y+=.002;mesh.position.y+=Math.sin(t*2+seed)*.0008});renderer.render(scene,camera)};tick();
+  objects.forEach(({mesh,seed})=>{mesh.rotation.x+=seed*.015;mesh.rotation.y+=seed*.02});renderer.render(scene,camera);
  }catch(e){canvas.style.display='none';console.warn('TonGift 3D ambience unavailable',e)}
 })();
 </script>
