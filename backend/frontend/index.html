@@ -1624,6 +1624,24 @@ body:has(.app>#cow.active)>.bot{display:none!important}
 #caseopen .drop:active{transform:scale(.97)}
 @media(min-width:520px){#caseopen .drops{grid-template-columns:repeat(4,minmax(0,1fr));max-width:650px;margin:auto}}
 @media(max-width:360px){#caseopen .roule-item{width:88px}#caseopen .drops{gap:7px;padding-left:10px;padding-right:10px}#caseopen .drop{min-height:106px}}
+/* CASE ROULETTE — centered gold frame and smooth multi-open lanes */
+#caseopen .roule-wrap{height:auto;min-height:0;padding:10px 0;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+#caseopen .case-spin-lane{height:78px;min-height:78px;position:relative;overflow:hidden;display:flex;align-items:center;background:linear-gradient(90deg,#090f16b8,#ffffff04 18%,#ffffff04 82%,#090f16b8)}
+#caseopen .case-spin-lane .roule{height:100%;display:flex;align-items:center;gap:7px;padding:5px 0;will-change:transform}
+#caseopen .case-spin-lane .roule-item{width:68px;height:66px;flex:0 0 68px;gap:3px;border-radius:12px;padding:4px 2px;border-width:1px}
+#caseopen .case-spin-lane .prize-art{width:34px!important;height:34px!important}
+#caseopen .case-spin-lane .prize-emoji{font-size:27px!important}
+#caseopen .case-spin-lane .roule-item span{max-width:62px;font-size:8px}
+#caseopen .case-spin-lane .sel{position:absolute;left:50%;top:3px;bottom:3px;width:74px;margin:0;transform:translateX(-50%);border:2px solid #f5d991;border-radius:13px;background:linear-gradient(180deg,#f1d18b16,#f1d18b04);box-shadow:0 0 0 1px #101720,0 0 20px #d9ae5b55,inset 0 0 12px #f4d58c1b;z-index:4;pointer-events:none}
+#caseopen .m-btn{transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s,border-color .22s,box-shadow .22s,color .22s}
+#caseopen .m-btn:active{transform:scale(.92)}
+#caseopen .m-btn.on{transform:translateY(-2px);box-shadow:0 7px 18px #c99a4b44,inset 0 1px #fff9}
+#caseopen .open-main{transition:transform .2s,filter .2s,box-shadow .2s}
+#caseopen .open-main:active{transform:scale(.975);filter:brightness(1.08)}
+#caseopen.screen.active{animation:caseScreenIn .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes caseScreenIn{from{opacity:.65;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:370px){#caseopen .case-spin-lane{height:72px;min-height:72px}#caseopen .case-spin-lane .roule-item{width:64px;flex-basis:64px}}
+
 </style>
 </head>
 <body>
@@ -2201,24 +2219,44 @@ function openCase(id){
  document.getElementById('cName').textContent=c.name;
  const price=currentCasePrice(c)*S.mult;
  document.getElementById('openBtn').textContent=price===0?'Открыть бесплатно':'Открыть · '+currentMoney(price);
- const items=(c.items||[]).map(prizeView),track=document.getElementById('roule');
- track.innerHTML=Array.from({length:48},(_,i)=>{const x=items[i%items.length];return '<div class="roule-item">'+casePrizeArt(x)+'<span>'+x.n+'</span></div>'}).join('');
- track.style.transition='none';track.style.transform='translateX(0)';
+ const items=(c.items||[]).map(prizeView);renderCaseLanes(items,1);
  document.getElementById('drops').innerHTML=items.map(x=>'<div class="drop"><div class="e">'+(x.image_url?'<img src="'+String(x.image_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="" loading="lazy" onerror="this.outerHTML=\''+x.e+'\'">':x.e)+'</div><div class="n">'+x.n+'</div><div class="p">'+(x.p?currentMoney(x.p):'')+'</div></div>').join('');
  show('caseopen');
+}
+function renderCaseLanes(items,count,winners=[]){
+ const host=document.querySelector('#caseopen .roule-wrap');if(!host)return;
+ const laneCount=Math.max(1,Math.min(5,count||1)),targetIndex=34;
+ host.innerHTML=Array.from({length:laneCount},(_,lane)=>{
+  const winner=winners[lane];
+  const cards=Array.from({length:40},(_,i)=>{const x=i===targetIndex&&winner?winner:items[(i+lane*3)%items.length];return '<div class="roule-item">'+casePrizeArt(x)+'<span>'+x.n+'</span></div>'}).join('');
+  return '<div class="case-spin-lane"><div class="sel"></div><div class="roule">'+cards+'</div></div>';
+ }).join('');
+ return targetIndex;
 }
 async function spin(){
  if(spinning)return;const c=CASES[cur];if(!c)return;
  if(cur==='free'&&S.mult!==1){S.mult=1;alertMsg('Бесплатный кейс открывается только x1');return;}
  spinning=true;const btn=document.getElementById('openBtn');btn.disabled=true;
  try{
-  const result=await tgApi('/open',{case_id:cur,quantity:S.mult,currency:S.currency});
-  const won=result.item||result.items[result.items.length-1],winner=prizeView(won),items=(c.items||[]).map(prizeView);
-  const track=document.getElementById('roule'),winIdx=24;
-  track.innerHTML=Array.from({length:48},(_,i)=>{const x=i===winIdx?winner:items[i%items.length];return '<div class="roule-item">'+casePrizeArt(x)+'<span>'+x.n+'</span></div>'}).join('');
-  track.style.transition='none';track.style.transform='translateX(0)';
-  requestAnimationFrame(()=>{const target=track.children[winIdx],wrap=track.parentElement;const itemCenter=target.getBoundingClientRect().left+target.getBoundingClientRect().width/2;const wrapCenter=wrap.getBoundingClientRect().left+wrap.getBoundingClientRect().width/2;const shift=itemCenter-wrapCenter;track.style.transition='transform 4.8s cubic-bezier(0.10,0.78,0.18,1)';track.style.transform='translateX(-'+shift+'px)'});
-  setTimeout(()=>{S.gramBal=Number(result.balance_gram||0);S.starsBal=Number(result.balance_stars||0);S.opens+=S.mult;ui();modal(winner.e,winner.n,currentMoney(currentCasePrice(c)*S.mult));spinning=false;btn.disabled=false;if(cur==='free')refreshFreeCaseProgress()},4200);
+  const quantity=Math.max(1,Math.min(5,Number(S.mult)||1));
+  const result=await tgApi('/open',{case_id:cur,quantity,currency:S.currency});
+  const wonItems=Array.isArray(result.items)&&result.items.length?result.items:(result.item?[result.item]:[]);
+  if(!wonItems.length)throw new Error('Сервер не вернул выигранные подарки');
+  const winners=wonItems.map(prizeView),items=(c.items||[]).map(prizeView);
+  const targetIndex=renderCaseLanes(items,winners.length,winners),lanes=[...document.querySelectorAll('#caseopen .case-spin-lane')];
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   lanes.forEach(lane=>{const track=lane.querySelector('.roule'),target=track.children[targetIndex];if(!target)return;
+    const itemRect=target.getBoundingClientRect(),laneRect=lane.getBoundingClientRect();
+    const shift=itemRect.left+itemRect.width/2-(laneRect.left+laneRect.width/2);
+    track.style.transition='none';track.style.transform='translateX(0)';
+    requestAnimationFrame(()=>{track.style.transition='transform 4.8s cubic-bezier(0.10,0.78,0.18,1)';track.style.transform='translateX(-'+shift+'px)'});
+   });
+  }));
+  setTimeout(()=>{S.gramBal=Number(result.balance_gram||0);S.starsBal=Number(result.balance_stars||0);S.opens+=winners.length;ui();
+   if(winners.length===1)modal(winners[0].e,winners[0].n,currentMoney(currentCasePrice(c)));
+   else modal('🎁',winners.length+' подарков получено',winners.map(x=>x.n).join(' · '));
+   spinning=false;btn.disabled=false;if(cur==='free')refreshFreeCaseProgress();
+  },4900);
  }catch(e){spinning=false;btn.disabled=false;alertMsg(e.message)}
 }
 async function refreshFreeCaseProgress(){
