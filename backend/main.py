@@ -489,6 +489,13 @@ async def api_cases():
     # Never block the main Mini App startup on external gift catalog APIs.
     schedule_catalog_refresh("telegram", get_telegram_regular_gifts)
     schedule_catalog_refresh("market", get_market_unique_gifts)
+    # Give the first case catalogue request a chance to include NFT previews.
+    market_refresh = _catalog_refresh_tasks.get("market")
+    if market_refresh and not market_refresh.done():
+        try:
+            await asyncio.wait_for(asyncio.shield(market_refresh), timeout=12)
+        except (asyncio.TimeoutError, Exception):
+            pass
     regular_gifts = [dict(x) for x in _telegram_gifts_cache["items"]]
     unique_gifts = [dict(x) for x in _market_gifts_cache["items"]]
     def normalize_gift_emoji(value):
