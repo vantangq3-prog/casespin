@@ -2505,8 +2505,9 @@ function prizeView(it){
  const emoji=match?match[0]:'🎁';
  const label=name.replace(/^\S+\s*/,'').trim()||name;
  const isTeddy=/мишк|teddy bear/i.test(name);
- const gramValue=Number(it.gram_amount||it.value_gram||0);
- return {id:it.id,e:isGram?'💎':(isTeddy?'🧸':emoji),n:isGram?name:(isTeddy?'Мишка':label),p:isGram?gramValue:(S.currency==='STARS'?Number(it.value_stars||it.price_stars||0):Number(it.value_gram||0)),isGram,image_url:isTeddy||isGram?'':(it.image_url||'')};
+ const starsValue=Number(it.value_stars||it.price_stars||0);
+ const gramValue=Number(it.gram_amount||it.value_gram||(starsValue?starsValue/33:0));
+ return {id:it.id,e:isGram?'💎':(isTeddy?'🧸':emoji),n:isGram?name:(isTeddy?'Мишка':label),p:gramValue,isGram,image_url:isTeddy||isGram?'':(it.image_url||'')};
 }
 function casePrizeArt(x){
  const safe=v=>String(v||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -2521,7 +2522,7 @@ function openCase(id){
  const price=currentCasePrice(c)*S.mult;
  document.getElementById('openBtn').textContent=price===0?'Открыть бесплатно':'Открыть · '+currentMoney(price);
  const items=(c.items||[]).map(prizeView);renderCaseLanes(items,1);
- document.getElementById('drops').innerHTML=items.map(x=>'<div class="drop"><div class="e">'+(x.image_url?'<img src="'+String(x.image_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="" loading="lazy" onerror="this.outerHTML=\''+x.e+'\'">':x.e)+'</div><div class="n">'+x.n+'</div><div class="p">'+(x.p?(x.isGram?Number(x.p).toFixed(2)+' GRAM':currentMoney(x.p)):'')+'</div></div>').join('');
+ document.getElementById('drops').innerHTML=items.map(x=>'<div class="drop"><div class="e">'+(x.image_url?'<img src="'+String(x.image_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="" loading="lazy" onerror="this.outerHTML=\''+x.e+'\'">':x.e)+'</div><div class="n">'+x.n+'</div><div class="p">'+(x.p?Number(x.p).toFixed(2)+' GRAM':''+'</div></div>').join('');
  show('caseopen');
 }
 function renderCaseLanes(items,count,winners=[]){
