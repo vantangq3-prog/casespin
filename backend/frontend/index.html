@@ -2536,7 +2536,7 @@ function openCase(id){
  const price=currentCasePrice(c)*S.mult;
  document.getElementById('openBtn').textContent=price===0?'Открыть бесплатно':'Открыть · '+currentMoney(price);
  const items=(c.items||[]).map(prizeView);renderCaseLanes(items,1);
-  document.getElementById('drops').innerHTML=items.map(x=>'<div class="drop"><div class="e">'+casePrizeArt(x)+'</div><div class="n">'+x.n+'</div><div class="p">'+(x.p?Number(x.p).toFixed(2)+' GRAM':'')+'</div>'+(x.chance?'<div class="p">'+x.chance.toFixed(2)+'% за одно открытие</div>':'')+'</div>').join('');
+  document.getElementById('drops').innerHTML=items.map(x=>'<div class="drop"><div class="e">'+casePrizeArt(x)+'</div><div class="n">'+x.n+'</div><div class="p">'+(x.p?Number(x.p).toFixed(2)+' GRAM':'')+'</div></div>').join('');
  show('caseopen');
 }
 function renderCaseLanes(items,count,winners=[]){
@@ -2612,3 +2612,35 @@ initTonGift();
 
 </body>
 </html>
+
+
+/* Compact upgrade gift picker: keep artwork balanced and always show title + price. */
+#upPickModal .up-pick-grid-card .up-pick-icon,
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon{
+ height:64px!important;min-height:64px!important;max-height:64px!important;flex:0 0 64px!important;
+}
+#upPickModal .up-pick-grid-card .up-pick-icon img,
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon img{
+ width:64px!important;height:64px!important;max-width:64px!important;max-height:64px!important;
+ object-fit:contain!important;padding:2px!important;
+}
+#upPickModal .up-pick-grid-card .up-pick-info,
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-info{
+ display:block!important;min-height:25px!important;width:100%!important;overflow:hidden!important;
+}
+#upPickModal .up-pick-grid-card .up-pick-info b,
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-info b{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#fff!important;font-size:11px!important;line-height:1.2!important;
+ white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+#upPickModal .up-pick-grid-card .up-pick-price,
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-price{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#f4d99e!important;font-size:11px!important;line-height:1.2!important;
+ margin-top:2px!important;text-align:center!important;
+}
+#upPickModal.target-only-mode .up-pick-target-grid-card{
+ height:142px!important;min-height:142px!important;max-height:142px!important;
+ grid-template-rows:64px minmax(25px,1fr) auto!important;
+}
