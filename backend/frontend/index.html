@@ -2536,7 +2536,7 @@ function openCase(id){
  const price=currentCasePrice(c)*S.mult;
  document.getElementById('openBtn').textContent=price===0?'Открыть бесплатно':'Открыть · '+currentMoney(price);
  const items=(c.items||[]).map(prizeView);renderCaseLanes(items,1);
- document.getElementById('drops').innerHTML=items.map(x=>'<div class="drop"><div class="e">'+(x.image_url?'<img src="'+String(x.image_url).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" alt="" loading="lazy" onerror="this.outerHTML=\''+x.e+'\'">':x.e)+'</div><div class="n">'+x.n+'</div><div class="p">'+(x.p?Number(x.p).toFixed(2)+' GRAM':''+'</div></div>').join('');
+  document.getElementById('drops').innerHTML=items.map(x=>'<div class="drop"><div class="e">'+casePrizeArt(x)+'</div><div class="n">'+x.n+'</div><div class="p">'+(x.p?Number(x.p).toFixed(2)+' GRAM':'')+'</div></div>').join('');
  show('caseopen');
 }
 function renderCaseLanes(items,count,winners=[]){
