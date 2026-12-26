@@ -314,7 +314,7 @@ async def startup():
         async with db.execute("SELECT value FROM settings WHERE key = 'starter_case_prices_v3_applied'") as cur:
             starter_price_migration = await cur.fetchone()
         if not starter_price_migration:
-            for case_id, price in (("marriage", "0.90"), ("egg", "0.55"), ("spider", "1.62"), ("pepe", "1.62")):
+            for case_id, price in (("marriage", "0.90"), ("egg", "0.55"), ("spider", "1.62"), ("pepe", "1.62"), ("gift_mix", "0.90")):
                 await db.execute(
                     "INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
                     ("case_price:" + case_id, price)
