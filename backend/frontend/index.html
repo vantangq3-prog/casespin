@@ -2401,6 +2401,7 @@ async function doUp(){
   await loadUpgradeInventory();
   const user=await tgApi('/user');S.gramBal=Number(user.balance||0);S.starsBal=Number(user.stars_balance||0);S.currency=user.preferred_currency||S.currency;ui();
   modal(won?upgradeEmoji(wonTarget):'💔',won?'Успех!':'Неудача',won?'Получен подарок: '+upgradeName(wonTarget):'Подарок потерян · шанс '+Number(result.chance||0).toFixed(1)+'%');
+   if(won){const resultIcon=document.getElementById('mE'),resultImage=upgradeImageUrl(wonTarget);if(resultIcon&&resultImage){const safeImage=resultImage.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');resultIcon.innerHTML='<img class="upgrade-result-image" src="'+safeImage+'" alt="" onerror="this.replaceWith(document.createTextNode(\''+upgradeEmoji(wonTarget)+'\'))">'}}
   stake=target=null;
   setUpgradeCard('stake',null,'Выбрать');setUpgradeCard('target',null,'Выбрать цель');
   updChance();
@@ -2615,35 +2616,19 @@ initTonGift();
 
 
 /* Compact upgrade gift picker: keep artwork balanced and always show title + price. */
+/* Adaptive compact picker cards: artwork yields space to a readable title and price. */
+#upPickModal .up-pick-grid-card,
+#upPickModal.target-only-mode .up-pick-target-grid-card{height:auto!important;min-height:112px!important;max-height:none!important;grid-template-rows:48px auto auto!important;align-content:start!important;padding:5px!important;gap:3px!important}
 #upPickModal .up-pick-grid-card .up-pick-icon,
-#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon{
- height:64px!important;min-height:64px!important;max-height:64px!important;flex:0 0 64px!important;
-}
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon{height:48px!important;min-height:48px!important;max-height:48px!important;flex:0 0 48px!important}
 #upPickModal .up-pick-grid-card .up-pick-icon img,
-#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon img{
- width:64px!important;height:64px!important;max-width:64px!important;max-height:64px!important;
- object-fit:contain!important;padding:2px!important;
-}
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon img{width:48px!important;height:48px!important;max-width:48px!important;max-height:48px!important;object-fit:contain!important;padding:1px!important}
 #upPickModal .up-pick-grid-card .up-pick-info,
-#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-info{
- display:block!important;min-height:25px!important;width:100%!important;overflow:hidden!important;
-}
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-info{display:block!important;min-height:0!important;width:100%!important;overflow:visible!important}
 #upPickModal .up-pick-grid-card .up-pick-info b,
-#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-info b{
- display:block!important;visibility:visible!important;opacity:1!important;
- color:#fff!important;font-size:11px!important;line-height:1.2!important;
- white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
-}
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-info b{display:-webkit-box!important;visibility:visible!important;opacity:1!important;color:#fff!important;font-size:10px!important;line-height:1.15!important;white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;overflow-wrap:anywhere!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important}
 #upPickModal .up-pick-grid-card .up-pick-price,
-#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-price{
- display:block!important;visibility:visible!important;opacity:1!important;
- color:#f4d99e!important;font-size:11px!important;line-height:1.2!important;
- margin-top:2px!important;text-align:center!important;
-}
-#upPickModal.target-only-mode .up-pick-target-grid-card{
- height:142px!important;min-height:142px!important;max-height:142px!important;
- grid-template-rows:64px minmax(25px,1fr) auto!important;
-}
-
-/* Lift the selected gift artwork in the 'Your gift' picker only. */
-#upPickModal:not(.target-only-mode) .up-pick-grid-card.up-pick-nft .up-pick-icon{transform:translateY(-8px)!important}
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-price{display:block!important;visibility:visible!important;opacity:1!important;color:#f4d99e!important;font-size:10px!important;line-height:1.15!important;margin-top:1px!important;text-align:center!important;white-space:nowrap!important}
+/* Lift only NFT artwork in the 'Your gift' picker. */
+#upPickModal:not(.target-only-mode) .up-pick-grid-card.up-pick-nft .up-pick-icon{transform:translateY(-5px)!important}
+#mE img.upgrade-result-image{display:block;width:76px;height:76px;max-width:100%;object-fit:contain;margin:0 auto}
