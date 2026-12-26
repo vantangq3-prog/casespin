@@ -495,9 +495,21 @@ async def api_cases():
         for gift in unique_gifts
         if 0 < float(gift.get("market_price_gram") or 0) <= 24.0
     ]
+    max_regular_stars = gram_to_stars(3.13)
+    gift_mix_items = [
+        {**gift, "rarity": "common", "rarity_name": "Обычный подарок",
+         "color": RARITIES["common"]["color"],
+         "value_stars": float(gift.get("price_stars") or 0),
+         "value_gram": float(stars_to_gram(gift.get("price_stars") or 0)),
+         "image_url": ("/api/telegram-gift-image?file_id=" + urllib.parse.quote(gift["image_file_id"], safe="")) if gift.get("image_file_id") else None}
+        for gift in regular_gifts
+        if 0 < float(gift.get("price_stars") or 0) <= max_regular_stars
+    ]
     for case in cases:
         if case.get("id") == "unique_hunt":
             case["items"] = [dict(item) for item in unique_hunt_items]
+        elif case.get("id") == "gift_mix":
+            case["items"] = [dict(item) for item in gift_mix_items]
     def normalize_gift_emoji(value):
         value = str(value or "").strip()
         return re.sub(r"[\ufe0e\ufe0f]", "", value.split()[0] if value else "")
@@ -551,6 +563,24 @@ async def api_open_case(data: OpenCaseRequest):
         raise HTTPException(400, "Можно открыть от 1 до 5 кейсов за раз")
     case = get_case(data.case_id)
     unique_hunt_items = []
+    gift_mix_items = []
+    if str(data.case_id) == "gift_mix":
+        try:
+            regular_catalog = await get_telegram_regular_gifts()
+        except HTTPException:
+            regular_catalog = [dict(x) for x in _telegram_gifts_cache["items"]]
+        max_regular_stars = gram_to_stars(float(case.get("price", 3.13))) if case else gram_to_stars(3.13)
+        gift_mix_items = [
+            {**gift, "rarity": "common", "rarity_name": "Обычный подарок",
+             "color": RARITIES["common"]["color"],
+             "value_stars": float(gift.get("price_stars") or 0),
+             "value_gram": float(stars_to_gram(gift.get("price_stars") or 0)),
+             "image_url": ("/api/telegram-gift-image?file_id=" + urllib.parse.quote(gift["image_file_id"], safe="")) if gift.get("image_file_id") else None}
+            for gift in regular_catalog
+            if 0 < float(gift.get("price_stars") or 0) <= max_regular_stars
+        ]
+        if not gift_mix_items:
+            raise HTTPException(503, "Каталог обычных подарков Telegram пока недоступен")
     if str(data.case_id) == "unique_hunt":
         try:
             market_catalog = await get_market_unique_gifts()
@@ -617,6 +647,22 @@ async def api_open_case(data: OpenCaseRequest):
                     "rarity_name": rarity_info["name"], "color": rarity_info["color"],
                     "value": rarity_info.get("value", 0), "case_id": data.case_id,
                     "case_name": case["name"], "price_stars": chosen.get("price_stars")
+                }
+            elif str(data.case_id) == "gift_mix":
+                chosen = random.choice(gift_mix_items)
+                result = {
+                    **chosen,
+                    "id": chosen["id"], "name": chosen["name"],
+                    "rarity": "common", "rarity_name": "Обычный подарок",
+                    "color": RARITIES["common"]["color"],
+                    "value": chosen.get("value_stars", 0),
+                    "case_id": data.case_id, "case_name": case["name"],
+                    "kind": "regular",
+                    "price_stars": chosen.get("price_stars"),
+                    "value_stars": chosen.get("value_stars"),
+                    "value_gram": chosen.get("value_gram"),
+                    "image_url": chosen.get("image_url"),
+                    "telegram_gift_id": chosen.get("telegram_gift_id")
                 }
             elif str(data.case_id) == "unique_hunt":
                 chosen = random.choice(unique_hunt_items)
