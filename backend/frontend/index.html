@@ -1942,6 +1942,11 @@ body{position:relative!important;left:auto!important;right:auto!important}
 #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-info b{display:-webkit-box!important;visibility:visible!important;opacity:1!important;color:#fff!important;font-size:10px!important;line-height:1.15!important;white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;overflow-wrap:anywhere!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important}
 #upPickModal .up-pick-grid-card .up-pick-price,
 #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-price{display:block!important;visibility:visible!important;opacity:1!important;color:#f4d99e!important;font-size:10px!important;line-height:1.15!important;margin-top:1px!important;text-align:center!important;white-space:nowrap!important}
+/* Smaller image on the main "Your gift" upgrade card; only the selected stake card. */
+#upgrade .up-sels .up-card #stakeE img{width:48px!important;height:48px!important;max-width:48px!important;max-height:48px!important;object-fit:contain!important}
+/* NFT thumbnails are slightly larger only inside the "Your gift" picker menu. */
+#upPickModal:not(.target-only-mode) .up-pick-grid-card.up-pick-nft .up-pick-icon{height:54px!important;min-height:54px!important;max-height:54px!important;flex:0 0 54px!important}
+#upPickModal:not(.target-only-mode) .up-pick-grid-card.up-pick-nft .up-pick-icon img{width:54px!important;height:54px!important;max-width:54px!important;max-height:54px!important;object-fit:contain!important}
 /* Lift only NFT artwork in the 'Your gift' picker. */
 #upPickModal:not(.target-only-mode) .up-pick-grid-card.up-pick-nft .up-pick-icon{transform:translateY(-5px)!important}
 #mE img.upgrade-result-image{display:block;width:76px;height:76px;max-width:100%;object-fit:contain;margin:0 auto}
