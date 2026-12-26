@@ -670,7 +670,10 @@ async def api_open_case(data: OpenCaseRequest):
         total_gram = round(price_gram * quantity, 2)
         available_gram = float(user["balance"] or 0)
         available = available_gram if currency == "GRAM" else gram_to_stars(available_gram)
-        if available < total:
+        # Compare at the currency's supported precision so an exact balance
+        # (for example 0.90 GRAM for a 0.90 GRAM case) is not rejected
+        # because of floating-point representation noise.
+        if round(available, 2) + 1e-8 < round(total, 2):
             raise HTTPException(400, "Недостаточно {} для выбранного количества".format(currency))
         results = []
         for open_index in range(quantity):
