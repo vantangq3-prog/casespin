@@ -499,13 +499,20 @@ async def api_cases():
     unique_gifts = [dict(x) for x in _market_gifts_cache["items"]]
     # Unique Hunt is deliberately capped: its displayed maximum floor is below
     # the 24.1 GRAM case price, avoiding ultra-expensive outlier NFTs.
+    # Keep a little under half of the eligible NFT catalogue, trimming just over half.
+    eligible_unique_gifts = [
+        gift for gift in unique_gifts
+        if 0 < float(gift.get("market_price_gram") or 0) <= 24.0
+    ]
+    eligible_unique_gifts.sort(key=lambda gift: float(gift.get("market_price_gram") or 0))
+    keep_unique_count = max(1, int(len(eligible_unique_gifts) * 0.45)) if eligible_unique_gifts else 0
+    selected_unique_gifts = eligible_unique_gifts[:keep_unique_count]
     unique_hunt_items = [
         {**gift, "rarity": "epic", "rarity_name": "Уникальный подарок",
          "color": RARITIES["epic"]["color"], "kind": "unique",
          "value_gram": float(gift.get("market_price_gram") or 0),
          "value_stars": float(gift.get("value_stars") or gift.get("price_stars") or 0)}
-        for gift in unique_gifts
-        if 0 < float(gift.get("market_price_gram") or 0) <= 24.0
+        for gift in selected_unique_gifts
     ] + [
         {**gift, "rarity": "common", "rarity_name": "Обычный подарок",
          "color": RARITIES["common"]["color"], "kind": "regular",
