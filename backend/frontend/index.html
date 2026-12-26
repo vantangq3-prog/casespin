@@ -6,7 +6,21 @@
 <title>TonGift</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg:#0c0e17;--card:#161b2e;--card2:#1e2540;--border:#2a3355;--accent:#5b7cfa;--accent2:#8ba3ff;--green:#2ee59d;--pink:#ff6b9d;--orange:#ffb84d;--text:#e8ecf4;--muted:#6b7a99}
+:root{
+--bg:#07060f;
+--card:#140f28;
+--card2:#1c1438;
+--border:#3b2a6b;
+--accent:#a855f7;
+--accent2:#c084fc;
+--green:#34d399;
+--pink:#e879f9;
+--orange:#fbbf24;
+--text:#f3e8ff;
+--muted:#9ca3c7;
+--glow:0 0 20px rgba(168,85,247,.35);
+--glass:rgba(30,20,60,.55);
+}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
 .app{max-width:430px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:78px}
@@ -1727,6 +1741,75 @@ body:has(.app>#cow.active)>.bot{display:none!important}
  #caseopen .drops>.drop,#caseopen #drops>.drop{height:130px!important;min-height:130px!important;max-height:130px!important}
 }
 
+
+/* === PREMIUM NEON REDESIGN === */
+body{
+  background: radial-gradient(ellipse at 50% 0%, #1a0b2e 0%, #07060f 55%) !important;
+}
+.header{
+  background: rgba(10,8,20,.85) !important;
+  border-bottom: 1px solid rgba(168,85,247,.15);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+.bal-pill, .av, .g-card, .c-row, .up-card, .m-btn{
+  background: linear-gradient(145deg, rgba(40,25,70,.7), rgba(20,12,40,.85)) !important;
+  border: 1px solid rgba(168,85,247,.25) !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.banner{
+  background: linear-gradient(135deg, #1a0a3a 0%, #2d1b6e 45%, #1e0f4a 100%) !important;
+  border: 1px solid rgba(168,85,247,.35);
+  box-shadow: 0 8px 32px rgba(124,58,237,.25), inset 0 1px 0 rgba(255,255,255,.08);
+  position: relative;
+  overflow: hidden;
+}
+.banner::before{
+  content:"";
+  position:absolute; inset:0;
+  background: radial-gradient(circle at 80% 20%, rgba(168,85,247,.25), transparent 55%);
+  pointer-events:none;
+}
+.banner-btn, .open-main, .up-go, .c-row .bt, .topup{
+  background: linear-gradient(135deg, #9333ea, #a855f7 40%, #c084fc) !important;
+  box-shadow: 0 4px 18px rgba(168,85,247,.45), 0 0 0 1px rgba(255,255,255,.1) inset;
+  border: none !important;
+}
+.banner-btn:active, .open-main:active, .c-row .bt:active{
+  transform: scale(.97);
+  filter: brightness(1.1);
+}
+.g-card, .c-row{
+  transition: transform .15s ease, box-shadow .2s ease, border-color .2s;
+}
+.g-card:active, .c-row:active{
+  transform: scale(.97);
+  border-color: rgba(192,132,252,.55) !important;
+  box-shadow: 0 0 24px rgba(168,85,247,.3);
+}
+.nav, .bottom-nav, .tabbar{
+  background: rgba(10,8,22,.92) !important;
+  border-top: 1px solid rgba(168,85,247,.18);
+  backdrop-filter: blur(18px);
+}
+.m-btn.on, .tab.active, .nav-item.active{
+  background: linear-gradient(135deg, #7c3aed, #a855f7) !important;
+  box-shadow: 0 0 16px rgba(168,85,247,.4);
+  border-color: transparent !important;
+}
+.roule-item{
+  background: linear-gradient(160deg, #1c1438, #120c24) !important;
+  border: 1.5px solid rgba(168,85,247,.3) !important;
+}
+.sel{
+  border-color: #e879f9 !important;
+  box-shadow: 0 0 22px rgba(232,121,249,.45) !important;
+}
+/* glass cards */
+.card-glass{
+  background: rgba(30,20,60,.55) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(168,85,247,.22);
+}
 </style>
 
 <style>
