@@ -2608,40 +2608,7 @@ initTonGift();
 
 
 
-<script type="module">
-(async()=>{
- const canvas=document.getElementById('app3dScene');if(!canvas)return;
- try{
-  const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js');
-  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
-  const scene=new THREE.Scene();
-  const camera=new THREE.PerspectiveCamera(42,1,.1,80);camera.position.z=12;
-  scene.add(new THREE.AmbientLight(0xc9d9f0,1.35));
-  const gold=new THREE.PointLight(0xd8ae61,24,24);gold.position.set(-5,5,7);scene.add(gold);
-  const blue=new THREE.PointLight(0x7197c8,18,22);blue.position.set(5,-3,6);scene.add(blue);
-  const objects=[];
-  const materials=[
-   new THREE.MeshPhysicalMaterial({color:0xd9b66f,metalness:.78,roughness:.2,clearcoat:1,clearcoatRoughness:.12}),
-   new THREE.MeshPhysicalMaterial({color:0x8298b4,metalness:.68,roughness:.23,clearcoat:1}),
-   new THREE.MeshPhysicalMaterial({color:0x293849,metalness:.55,roughness:.24,clearcoat:1})
-  ];
-  for(let i=0;i<15;i++){
-   let geo;
-   if(i%3===0)geo=new THREE.IcosahedronGeometry(.22+(i%4)*.045,1);
-   else if(i%3===1)geo=new THREE.TorusGeometry(.2+(i%4)*.035,.045,12,32);
-   else geo=new THREE.OctahedronGeometry(.23+(i%3)*.06,0);
-   const mesh=new THREE.Mesh(geo,materials[i%3]);
-   mesh.position.set(Math.sin(i*2.37)*5.7,Math.cos(i*1.71)*8.5,-2-(i%4)*.7);
-   mesh.rotation.set(i*.7,i*.43,i*.31);scene.add(mesh);
-   objects.push({mesh,seed:i});
-  }
-  const resize=()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
-  resize();addEventListener('resize',resize,{passive:true});
-  objects.forEach(({mesh,seed})=>{mesh.rotation.x+=seed*.015;mesh.rotation.y+=seed*.02});renderer.render(scene,camera);
- }catch(e){canvas.style.display='none';console.warn('TonGift 3D ambience unavailable',e)}
-})();
-</script>
+
 
 </body>
 </html>
