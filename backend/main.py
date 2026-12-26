@@ -246,19 +246,6 @@ async def api_gift_catalog():
 
     regular_gifts = [dict(x) for x in _telegram_gifts_cache["items"]]
     unique_gifts = [dict(x) for x in _market_gifts_cache["items"]]
-    # Unique Hunt is deliberately capped: its displayed maximum floor is below
-    # the 24.1 GRAM case price, avoiding ultra-expensive outlier NFTs.
-    unique_hunt_items = [
-        {**gift, "rarity": "epic", "rarity_name": "Уникальный подарок",
-         "color": RARITIES["epic"]["color"],
-         "value_gram": float(gift.get("market_price_gram") or 0),
-         "value_stars": float(gift.get("value_stars") or gift.get("price_stars") or 0)}
-        for gift in unique_gifts
-        if 0 < float(gift.get("market_price_gram") or 0) <= 24.0
-    ]
-    for case in cases:
-        if case.get("id") == "unique_hunt":
-            case["items"] = [dict(item) for item in unique_hunt_items]
     for gift in regular_gifts:
         file_id = gift.get("image_file_id")
         if file_id:
@@ -498,6 +485,19 @@ async def api_cases():
             pass
     regular_gifts = [dict(x) for x in _telegram_gifts_cache["items"]]
     unique_gifts = [dict(x) for x in _market_gifts_cache["items"]]
+    # Unique Hunt is deliberately capped: its displayed maximum floor is below
+    # the 24.1 GRAM case price, avoiding ultra-expensive outlier NFTs.
+    unique_hunt_items = [
+        {**gift, "rarity": "epic", "rarity_name": "Уникальный подарок",
+         "color": RARITIES["epic"]["color"],
+         "value_gram": float(gift.get("market_price_gram") or 0),
+         "value_stars": float(gift.get("value_stars") or gift.get("price_stars") or 0)}
+        for gift in unique_gifts
+        if 0 < float(gift.get("market_price_gram") or 0) <= 24.0
+    ]
+    for case in cases:
+        if case.get("id") == "unique_hunt":
+            case["items"] = [dict(item) for item in unique_hunt_items]
     def normalize_gift_emoji(value):
         value = str(value or "").strip()
         return re.sub(r"[\ufe0e\ufe0f]", "", value.split()[0] if value else "")
