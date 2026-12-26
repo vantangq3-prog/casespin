@@ -2414,24 +2414,3 @@ initTonGift();
 
 </body>
 </html>
-
-
-/* Final target-picker sizing: every NFT thumbnail stays inside the same image slot. */
-#upPickModal.target-only-mode .up-pick-target-grid-card,
-#upPickModal.target-only-mode .up-pick-target-grid-card.up-pick-unique,
-#upPickModal.target-only-mode .up-pick-target-grid-card.up-pick-big-year-card{
- box-sizing:border-box!important;height:176px!important;min-height:176px!important;max-height:176px!important;
- grid-template-rows:94px minmax(0,1fr) auto!important;padding:7px 6px!important;gap:4px!important;
-}
-#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon,
-#upPickModal.target-only-mode .up-pick-target-grid-card.up-pick-unique .up-pick-icon,
-#upPickModal.target-only-mode .up-pick-target-grid-card.up-pick-big-year-card .up-pick-icon{
- box-sizing:border-box!important;width:100%!important;height:94px!important;min-height:94px!important;max-height:94px!important;
- display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;
-}
-#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon img,
-#upPickModal.target-only-mode .up-pick-target-grid-card.up-pick-unique .up-pick-icon img,
-#upPickModal.target-only-mode .up-pick-target-grid-card.up-pick-big-year-card .up-pick-icon img{
- display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
- object-fit:contain!important;object-position:center!important;transform:none!important;padding:4px!important;margin:0 auto!important;
-}
