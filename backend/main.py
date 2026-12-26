@@ -296,6 +296,23 @@ def get_user_from_init(init_data: str) -> dict:
 @app.on_event("startup")
 async def startup():
     await init_db()
+    # Apply the recalculated built-in case prices once. Later admin price edits remain intact.
+    db = await get_db()
+    try:
+        async with db.execute("SELECT value FROM settings WHERE key = 'builtin_case_prices_v2_applied'") as cur:
+            price_migration = await cur.fetchone()
+        if not price_migration:
+            for case_id, price in (("marriage", "3.13"), ("egg", "1.62"), ("spider", "3.13"), ("pepe", "3.13")):
+                await db.execute(
+                    "INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                    ("case_price:" + case_id, price)
+                )
+            await db.execute(
+                "INSERT INTO settings(key,value) VALUES('builtin_case_prices_v2_applied','1')"
+            )
+            await db.commit()
+    finally:
+        await db.close()
     db = await get_db()
     await db.execute("""CREATE TABLE IF NOT EXISTS upgrade_history (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
