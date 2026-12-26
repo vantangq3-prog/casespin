@@ -1728,6 +1728,29 @@ body:has(.app>#cow.active)>.bot{display:none!important}
 }
 
 </style>
+
+<style>
+/* Prevent the whole mini-app viewport from drifting sideways on horizontal swipes */
+html,body{
+ width:100%!important;
+ max-width:100%!important;
+ overflow-x:clip!important;
+ overscroll-behavior-x:none!important;
+}
+body{position:relative!important;left:auto!important;right:auto!important}
+.app{
+ width:100%!important;
+ max-width:480px!important;
+ margin-left:auto!important;
+ margin-right:auto!important;
+ overflow-x:clip!important;
+}
+#cases,#caseopen,#upgrade,#games,#tasks,#bonus{
+ max-width:100%!important;
+ overflow-x:clip!important;
+}
+</style>
+
 </head>
 <body>
 <canvas id="app3dScene" aria-hidden="true"></canvas>
