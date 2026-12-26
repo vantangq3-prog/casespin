@@ -2491,6 +2491,11 @@ function ui(){
  document.getElementById('itm').textContent=Object.values(S.inv).reduce((a,b)=>a+b,0);
  const host=document.getElementById('caseCatalog');
  if(host) host.innerHTML=Object.values(CASES).map(c=>'<div class="c-row" onclick="openCase(\''+c.id+'\')"><div class="ic">'+(c.image||'🎁')+'</div><div class="inf"><div class="nm">'+c.name+'</div><div class="pr">'+(currentCasePrice(c)===0?'Бесплатно':currentMoney(currentCasePrice(c)))+'</div></div><button class="bt">Открыть</button></div>').join('');
+ const activeCase=document.getElementById('caseopen');
+ if(activeCase?.classList.contains('active')&&CASES[cur]){
+  const activePrice=currentCasePrice(CASES[cur])*S.mult;
+  document.getElementById('openBtn').textContent=activePrice===0?'Открыть бесплатно':'Открыть · '+currentMoney(activePrice);
+ }
  save();
 }
 async function toggleCur(){
