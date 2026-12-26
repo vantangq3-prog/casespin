@@ -246,6 +246,19 @@ async def api_gift_catalog():
 
     regular_gifts = [dict(x) for x in _telegram_gifts_cache["items"]]
     unique_gifts = [dict(x) for x in _market_gifts_cache["items"]]
+    # Unique Hunt is deliberately capped: its displayed maximum floor is below
+    # the 24.1 GRAM case price, avoiding ultra-expensive outlier NFTs.
+    unique_hunt_items = [
+        {**gift, "rarity": "epic", "rarity_name": "Уникальный подарок",
+         "color": RARITIES["epic"]["color"],
+         "value_gram": float(gift.get("market_price_gram") or 0),
+         "value_stars": float(gift.get("value_stars") or gift.get("price_stars") or 0)}
+        for gift in unique_gifts
+        if 0 < float(gift.get("market_price_gram") or 0) <= 24.0
+    ]
+    for case in cases:
+        if case.get("id") == "unique_hunt":
+            case["items"] = [dict(item) for item in unique_hunt_items]
     for gift in regular_gifts:
         file_id = gift.get("image_file_id")
         if file_id:
@@ -309,6 +322,17 @@ async def startup():
                 )
             await db.execute(
                 "INSERT INTO settings(key,value) VALUES('builtin_case_prices_v2_applied','1')"
+            )
+            await db.commit()
+        async with db.execute("SELECT value FROM settings WHERE key = 'unique_hunt_price_v1_applied'") as cur:
+            unique_price_migration = await cur.fetchone()
+        if not unique_price_migration:
+            await db.execute(
+                "INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                ("case_price:unique_hunt", "24.1")
+            )
+            await db.execute(
+                "INSERT INTO settings(key,value) VALUES('unique_hunt_price_v1_applied','1')"
             )
             await db.commit()
     finally:
@@ -519,6 +543,22 @@ async def api_open_case(data: OpenCaseRequest):
     if quantity < 1 or quantity > 5:
         raise HTTPException(400, "Можно открыть от 1 до 5 кейсов за раз")
     case = get_case(data.case_id)
+    unique_hunt_items = []
+    if str(data.case_id) == "unique_hunt":
+        try:
+            market_catalog = await get_market_unique_gifts()
+        except HTTPException:
+            market_catalog = [dict(x) for x in _market_gifts_cache["items"]]
+        unique_hunt_items = [
+            {**gift, "rarity": "epic", "rarity_name": "Уникальный подарок",
+             "color": RARITIES["epic"]["color"],
+             "value_gram": float(gift.get("market_price_gram") or 0),
+             "value_stars": float(gift.get("value_stars") or gift.get("price_stars") or 0)}
+            for gift in market_catalog
+            if 0 < float(gift.get("market_price_gram") or 0) <= 24.0
+        ]
+        if not unique_hunt_items:
+            raise HTTPException(503, "NFT-каталог временно недоступен. Попробуй немного позже")
     db = await get_db()
     try:
         await db.execute("BEGIN IMMEDIATE")
@@ -570,6 +610,25 @@ async def api_open_case(data: OpenCaseRequest):
                     "rarity_name": rarity_info["name"], "color": rarity_info["color"],
                     "value": rarity_info.get("value", 0), "case_id": data.case_id,
                     "case_name": case["name"], "price_stars": chosen.get("price_stars")
+                }
+            elif str(data.case_id) == "unique_hunt":
+                chosen = random.choice(unique_hunt_items)
+                result = {
+                    **chosen,
+                    "id": chosen["id"], "slug": chosen.get("slug"),
+                    "name": chosen["name"], "rarity": "epic",
+                    "rarity_name": "Уникальный подарок",
+                    "color": RARITIES["epic"]["color"],
+                    "value": chosen.get("value_stars", 0),
+                    "case_id": data.case_id, "case_name": case["name"],
+                    "kind": "unique",
+                    "price_stars": chosen.get("price_stars") or chosen.get("value_stars"),
+                    "value_stars": chosen.get("value_stars") or chosen.get("price_stars"),
+                    "value_gram": chosen.get("market_price_gram"),
+                    "market_price_gram": chosen.get("market_price_gram"),
+                    "image_url": chosen.get("image_url"),
+                    "price_source": chosen.get("price_source"),
+                    "price_date": chosen.get("price_date")
                 }
             else:
                 result = open_case(data.case_id)
