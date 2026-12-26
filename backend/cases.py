@@ -35,6 +35,10 @@ GIFT_ITEMS = {
 def _items(*keys: str) -> List[Dict[str, Any]]:
     return [dict(GIFT_ITEMS[key]) for key in keys]
 
+def _weighted_items(**weights: int) -> List[Dict[str, Any]]:
+    """Case-specific ticket weights; each case controls its own drop odds."""
+    return [dict(GIFT_ITEMS[key], drop_weight=int(weight)) for key, weight in weights.items()]
+
 # Prices are the original TonGift case prices in GRAM. Stars are derived
 # centrally at 33 Stars per GRAM: 8.98 -> 296, 7.50 -> 248, etc.
 CASES: Dict[str, Dict[str, Any]] = {
@@ -46,22 +50,22 @@ CASES: Dict[str, Dict[str, Any]] = {
     "marriage": {
         "id": "marriage", "name": "Marriage Union", "description": "Доступные подарки и сюрпризы",
         "price": 0.90, "image": "💍",
-        "items": _items("teddy", "rose", "gift", "gram_001", "gram_002", "gram_010"),
+        "items": _weighted_items(rose=860, cake=100, diamond=25, gift=15),
     },
     "egg": {
         "id": "egg", "name": "Mysterious Egg", "description": "Недорогие подарки с приятными шансами",
         "price": 0.55, "image": "🥚",
-        "items": _items("teddy", "gram_001", "gram_002", "gram_010"),
+        "items": _weighted_items(teddy=880, rose=60, cake=50, gram_010=10),
     },
     "spider": {
         "id": "spider", "name": "Spider's Lair", "description": "Подарки до 1.52 GRAM",
         "price": 1.62, "image": "🕷️",
-        "items": _items("teddy", "rose", "gift", "cake", "flowers", "gram_001", "gram_002", "gram_010", "gram_020"),
+        "items": _weighted_items(cake=700, flowers=100, diamond=100, rose=100),
     },
     "pepe": {
         "id": "pepe", "name": "Pepe Box", "description": "Подарки Pepe по доступной цене",
         "price": 1.62, "image": "🐸",
-        "items": _items("teddy", "gift", "cake", "flowers", "gram_001", "gram_002", "gram_010", "gram_020"),
+        "items": _weighted_items(cake=700, flowers=100, diamond=100, gift=100),
     },
     "gift_mix": {
         "id": "gift_mix", "name": "Gift Mix", "description": "Классические подарки Telegram",
@@ -105,7 +109,7 @@ def open_case(case_id: str) -> Dict | None:
         return None
     pool = []
     for item in case["items"]:
-        weight = RARITIES.get(item["rarity"], {"weight": 1})["weight"]
+        weight = max(1, int(item.get("drop_weight") or RARITIES.get(item["rarity"], {"weight": 1})["weight"]))
         pool.extend([item] * weight)
     chosen = random.choice(pool)
     rarity_info = RARITIES[chosen["rarity"]]
