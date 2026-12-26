@@ -1749,6 +1749,26 @@ body{position:relative!important;left:auto!important;right:auto!important}
  max-width:100%!important;
  overflow-x:clip!important;
 }
+
+/* Upgrade — normalize every target NFT image to the same visual frame */
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon{
+  width:100%!important;height:94px!important;min-height:94px!important;
+  max-height:94px!important;display:grid!important;place-items:center!important;
+  overflow:hidden!important;
+}
+#upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon img{
+  display:block!important;width:90px!important;height:90px!important;
+  min-width:90px!important;min-height:90px!important;
+  max-width:90px!important;max-height:90px!important;
+  object-fit:contain!important;object-position:center!important;
+  padding:0!important;margin:0 auto!important;flex:none!important;
+}
+@media(max-width:390px){
+  #upPickModal.target-only-mode .up-pick-target-grid-card .up-pick-icon img{
+    width:88px!important;height:88px!important;min-width:88px!important;
+    min-height:88px!important;max-width:88px!important;max-height:88px!important;
+  }
+}
 </style>
 
 </head>
