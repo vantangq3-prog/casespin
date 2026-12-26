@@ -2415,7 +2415,7 @@ async function doUp(){
  btn.disabled=true;btn.textContent='Прокрутка…';
  try{
   const result=await tgApi('/upgrade_gift',{inv_id:Number(stake.id),multi:uMult,target_id:String(target.id)});
-  const won=!!result.win,wonTarget=result.target||target;
+  const won=!!result.win,wonTarget={...(target||{}),...(result.target||{})};
   await spinUpgradeDial(won,Number(result.chance||0));
   await loadUpgradeInventory();
   const user=await tgApi('/user');S.gramBal=Number(user.balance||0);S.starsBal=Number(user.stars_balance||0);S.currency=user.preferred_currency||S.currency;ui();
