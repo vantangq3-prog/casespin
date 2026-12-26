@@ -1652,6 +1652,81 @@ body:has(.app>#cow.active)>.bot{display:none!important}
 #caseopen #drops .drop .p{flex:0 0 auto!important;font-size:10px!important;line-height:1.1!important;margin:0!important}
 @media(max-width:360px){#caseopen #drops.drops{gap:7px!important;padding-left:9px!important;padding-right:9px!important}#caseopen #drops .drop{height:124px!important;min-height:124px!important;max-height:124px!important}}
 
+
+/* FINAL FIX — prize list must use equal, fixed grid tracks */
+#caseopen .drops,
+#caseopen #drops.drops{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;
+ grid-auto-rows:138px!important;
+ align-items:stretch!important;
+ justify-items:stretch!important;
+ gap:10px!important;
+ width:100%!important;
+ max-width:none!important;
+ margin:0!important;
+ padding:0 13px 26px!important;
+ box-sizing:border-box!important;
+}
+#caseopen .drops>.drop,
+#caseopen #drops>.drop{
+ display:flex!important;
+ position:relative!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ align-self:stretch!important;
+ width:100%!important;
+ height:138px!important;
+ min-height:138px!important;
+ max-height:138px!important;
+ min-width:0!important;
+ margin:0!important;
+ padding:9px 6px!important;
+ box-sizing:border-box!important;
+ overflow:hidden!important;
+}
+#caseopen .drops>.drop>.e,
+#caseopen #drops>.drop>.e{
+ display:flex!important;
+ flex:0 0 58px!important;
+ width:58px!important;
+ height:58px!important;
+ min-height:58px!important;
+ max-height:58px!important;
+ align-items:center!important;
+ justify-content:center!important;
+ overflow:hidden!important;
+}
+#caseopen .drops>.drop>.e img,
+#caseopen #drops>.drop>.e img{
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ max-width:100%!important;
+ max-height:100%!important;
+ object-fit:contain!important;
+}
+#caseopen .drops>.drop>.n,#caseopen #drops>.drop>.n{
+ flex:0 0 auto!important;
+ width:100%!important;
+ max-height:25px!important;
+ overflow:hidden!important;
+ text-align:center!important;
+ line-height:1.2!important;
+ overflow-wrap:anywhere!important;
+}
+#caseopen .drops>.drop>.p,#caseopen #drops>.drop>.p{
+ flex:0 0 auto!important;
+ margin:3px 0 0!important;
+ line-height:1.1!important;
+}
+@media(max-width:370px){
+ #caseopen .drops,#caseopen #drops.drops{grid-auto-rows:130px!important;gap:8px!important;padding-left:10px!important;padding-right:10px!important}
+ #caseopen .drops>.drop,#caseopen #drops>.drop{height:130px!important;min-height:130px!important;max-height:130px!important}
+}
+
 </style>
 </head>
 <body>
