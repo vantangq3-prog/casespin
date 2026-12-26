@@ -66,7 +66,7 @@ CASES: Dict[str, Dict[str, Any]] = {
     "gift_mix": {
         "id": "gift_mix", "name": "Gift Mix", "description": "Классические подарки Telegram",
         "price": 3.13, "image": "🎀",
-        "items": _items("teddy", "rose", "gift", "cake", "flowers"),
+        "items": [],
     },
     "unique_hunt": {
         "id": "unique_hunt", "name": "Unique Hunt", "description": "Настоящие NFT-подарки Telegram с Fragment",
