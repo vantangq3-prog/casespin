@@ -2501,6 +2501,18 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
 @media(min-width:700px){#games .tg-pink-hero{max-width:520px;margin-left:auto!important;margin-right:auto!important}#games .tg-pink-grid{max-width:520px;margin:0 auto}}
 @media(max-width:370px){#games .tg-pink-hero{aspect-ratio:1.42/1!important}#games .tg-pink-hero h2{font-size:27px!important}#games .tg-pink-grid{gap:8px!important;padding-left:9px!important;padding-right:9px!important}}
 
+
+/* TRUE REALTIME 3D CHARACTERS — Pepe / Upgrade / Cow */
+#games .flat-frog{overflow:visible}
+#games .flat-frog svg{display:none!important}
+#games .flat-frog .tg-object3d{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 16px 16px #08051c88)}
+.up-3d-stage{height:118px;position:relative;margin:0 auto 5px;max-width:330px;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 50% 70%,#d7a84a26,transparent 65%),linear-gradient(110deg,#141b2a66,#1a233566);border:1px solid #d9b66f26;box-shadow:inset 0 1px #fff1,0 8px 22px #0004}
+.up-3d-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.up-3d-stage>span{position:absolute;left:12px;bottom:8px;font-size:8px;font-weight:950;letter-spacing:2px;color:#f4d99e99;pointer-events:none}
+#tgCow3D{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;pointer-events:none}
+#cowCanvas{z-index:3!important}
+.road-tools,.road-progress,.road-hud{z-index:5!important}
+@media(max-height:700px){.up-3d-stage{height:96px}}
 </style>
 
 </head>
@@ -2522,6 +2534,7 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
         <button class="banner-btn" onclick="show('cases')">Открыть кейсы <b>›</b></button>
       </div>
       <div class="flat-frog" aria-hidden="true">
+        <canvas id="tgPepe3D" class="tg-object3d" aria-hidden="true"></canvas>
         <svg viewBox="0 0 190 170">
           <path d="M37 118 Q22 94 42 70 Q54 55 73 66 Q95 47 116 66 Q141 54 154 77 Q170 104 146 128 Q122 148 72 140 Q48 136 37 118Z" fill="#61d77a" stroke="#248d61" stroke-width="4"/>
           <ellipse cx="67" cy="57" rx="27" ry="29" fill="#76e58b" stroke="#248d61" stroke-width="4"/>
@@ -2601,6 +2614,7 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
     </div>
     <div class="up-body">
       <div class="up-heading"><div><span class="up-kicker">TON GIFT LAB</span><b>АПГРЕЙД ПОДАРКА</b></div><span class="up-live"><i></i> LIVE</span></div>
+      <div class="up-3d-stage"><canvas id="tgUpgrade3D" class="tg-object3d" aria-label="3D-сцена апгрейда"></canvas><span>GIFT EVOLUTION</span></div>
       <div class="dial-w"><div class="dial" id="dial"><div class="dial-in"><div class="dial-c"><div class="big">+</div><div class="lbl">Выберите цель</div></div></div><div class="dial-ar" aria-hidden="true">▲</div></div></div>
       <div class="chance"><span>ШАНС УЛУЧШЕНИЯ</span><b id="chance">0</b><span>% <i id="upgradeX"></i></span></div>
       <div class="up-sels">
@@ -2640,7 +2654,7 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
 
   <div class="screen" id="cow">
     <div class="road-head"><button class="back" onclick="cowExit()">←</button><div class="road-logo">TON<span>GIFT</span> ROAD</div><div class="road-balance"><span>G</span><b class="bal">0.00</b></div></div>
-    <div class="road-world" id="roadWorld"><canvas id="roadCanvas"></canvas><canvas id="cowCanvas" aria-hidden="true"></canvas>
+    <div class="road-world" id="roadWorld"><canvas id="roadCanvas"></canvas><canvas id="tgCow3D" aria-label="Трёхмерная коровка"></canvas><canvas id="cowCanvas" aria-hidden="true"></canvas>
       <div class="road-tools"><button class="road-tool" id="roadSound">♪</button><button class="road-tool" id="roadWinter">❄ Зима <i class="road-switch on" id="roadSnowSwitch"></i></button><div class="road-grow"></div><button class="road-tool" onclick="modal('ⓘ','TON Gift Road','Демо-режим. Монеты виртуальные.')">ⓘ</button><button class="road-tool" onclick="modal('?','Как играть','Выбери ставку и сложность. Каждый успешный шаг повышает множитель. Забери выигрыш или продолжай путь. Избегай машин.')">?</button></div>
       <div class="road-toast" id="roadToast"></div><div class="road-progress" id="roadProgress" aria-label="Прогресс маршрута"><span data-roadstep="1"></span><span data-roadstep="2"></span><span data-roadstep="3"></span><span data-roadstep="4"></span><span data-roadstep="5"></span><span data-roadstep="6"></span><span data-roadstep="7"></span><span data-roadstep="8"></span><span data-roadstep="9"></span><span data-roadstep="10"></span></div><div class="road-hud"><span>Шаг: <b id="roadStep">0</b>/10</span><span id="roadStatus">Готов к старту</span></div>
     </div>
@@ -3046,7 +3060,7 @@ function cow(x,y,z,t,crushed=false){
  /* soft contact shadow remains on the sidewalk while the cow is airborne */
  cc.save();cc.translate(x,groundY);cc.globalAlpha=jump?.22:.34;cc.fillStyle='#304d6c';cc.filter='blur(5px)';cc.beginPath();cc.ellipse(0,2,spriteW*.43,spriteH*.075,0,0,Math.PI*2);cc.fill();cc.restore();
  cc.save();cc.translate(x,groundY-lift);
- if(cowSpriteReady){if(crushed){cc.globalAlpha=.96;cc.drawImage(cowSprite,-spriteW*.57,-spriteH*.30,spriteW*1.14,spriteH*.30)}else{cc.translate(0,-spriteH);cc.scale(1,breathe*(jump?.94:1));cc.drawImage(cowSprite,-spriteW/2,0,spriteW,spriteH)}}
+ if(window.__tongiftCow3D){window.__tongiftCow3D(x,groundY,spriteW,spriteH,lift,crushed)}else if(cowSpriteReady){if(crushed){cc.globalAlpha=.96;cc.drawImage(cowSprite,-spriteW*.57,-spriteH*.30,spriteW*1.14,spriteH*.30)}else{cc.translate(0,-spriteH);cc.scale(1,breathe*(jump?.94:1));cc.drawImage(cowSprite,-spriteW/2,0,spriteW,spriteH)}}
  cc.restore();
 }
 function snow(t){if(!winter)return;for(let p of flakes){const xx=p.x*w+Math.sin(t+p.y*10)*7,yy=((p.y+t*p.v)%1)*h;el(xx+1,yy+2,p.r+1,p.r+1,'#54759b44');el(xx,yy,p.r,p.r,'#ffffffc9')}}
@@ -3211,6 +3225,127 @@ async function initTonGift(){
  }catch(e){console.warn(e);alertMsg(e.message)}
 }
 
+
+/* Three independent, procedural WebGL assets used inside the game UI. */
+function initTongift3DObjects(){
+ if(!window.THREE)return;
+ const T=window.THREE;
+ const mat=(color,roughness=.3,metalness=0,extra={})=>new T.MeshPhysicalMaterial({color,roughness,metalness,clearcoat:.8,clearcoatRoughness:.18,...extra});
+ const sphere=(g,m,x,y,z,sx,sy,sz)=>{const o=new T.Mesh(new T.SphereGeometry(1,32,24),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);g.add(o);return o};
+ const addLight=(scene,color,intensity,x,y,z)=>{const l=new T.PointLight(color,intensity,18);l.position.set(x,y,z);scene.add(l)};
+ const mount=(canvas,build,opts={})=>{
+  if(!canvas)return null;
+  try{
+   const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
+   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+   renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;
+   const scene=new T.Scene();scene.add(new T.HemisphereLight(0xe5eaff,0x263044,2.1));
+   const key=new T.DirectionalLight(0xffedcf,3.3);key.position.set(-3,5,7);scene.add(key);
+   addLight(scene,opts.glow||0x8c65ff,opts.power||24,3,1,3);
+   addLight(scene,opts.fill||0x63dfff,17,-3,-1,2);
+   const camera=opts.ortho?new T.OrthographicCamera(-2,2,1.4,-1.4,.1,80):new T.PerspectiveCamera(34,1,.1,80);
+   if(!opts.ortho)camera.position.set(0,0,7.2);
+   const root=new T.Group();scene.add(root);build(root,scene);
+   let raf=0,live=true;const clock=new T.Clock();
+   const resize=()=>{
+    const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);
+    renderer.setSize(w,h,false);
+    if(opts.ortho){const hh=opts.orthoHeight||2.8,ww=hh*w/h;camera.left=-ww/2;camera.right=ww/2;camera.top=hh/2;camera.bottom=-hh/2}
+    else camera.aspect=w/h;
+    camera.updateProjectionMatrix();
+   };
+   resize();const ro=window.ResizeObserver?new ResizeObserver(resize):null;if(ro)ro.observe(canvas);else window.addEventListener('resize',resize);
+   const tick=()=>{if(!live)return;const t=clock.getElapsedTime();if(opts.update)opts.update(root,t,camera);renderer.render(scene,camera);if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)raf=requestAnimationFrame(tick)};
+   const start=()=>{if(live&& !raf){clock.start();tick()}};
+   const stop=()=>{cancelAnimationFrame(raf);raf=0};
+   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});
+   if(opts.pauseWhenInactive){const check=()=>{const active=document.getElementById(opts.pauseWhenInactive)?.classList.contains('active');if(active)start();else stop()};setInterval(check,700);check()}else start();
+   return {renderer,scene,camera,root,resize,stop};
+  }catch(e){console.warn('3D object could not start',e);canvas.style.display='none';return null}
+ };
+
+ /* Pepe: sculpted frog head, cheeks, eyes, scarf and a polished winter crown. */
+ mount(document.getElementById('tgPepe3D'),(g)=>{
+  const skin=mat(0x55c96b,.27,0,{subsurface:0.12}),lightSkin=mat(0x7ce58b,.24),dark=mat(0x173b2d,.35),white=mat(0xffffff,.16),iris=mat(0x172b2b,.14),pink=mat(0xf28bb7,.3),gold=mat(0xf4c45f,.18,.88),scarf=mat(0xd94e9c,.24);
+  sphere(g,skin,0,-.16,0,1.12,.91,.7);
+  sphere(g,lightSkin,-.02,.16,.12,1.04,.78,.7);
+  sphere(g,skin,-.61,.72,.03,.43,.48,.42);sphere(g,skin,.61,.72,.03,.43,.48,.42);
+  sphere(g,white,-.61,.72,.39,.255,.31,.16);sphere(g,white,.61,.72,.39,.255,.31,.16);
+  sphere(g,iris,-.56,.69,.535,.115,.18,.08);sphere(g,iris,.66,.69,.535,.115,.18,.08);
+  sphere(g,white,-.59,.77,.595,.045,.06,.025);sphere(g,white,.63,.77,.595,.045,.06,.025);
+  sphere(g,pink,-.79,-.08,.56,.18,.1,.05);sphere(g,pink,.79,-.08,.56,.18,.1,.05);
+  const mouthPts=[new T.Vector3(-.43,-.26,.66),new T.Vector3(-.2,-.4,.72),new T.Vector3(.08,-.42,.73),new T.Vector3(.36,-.27,.66)];
+  g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(mouthPts),32,.025,8,false),dark));
+  /* scarf collar and flowing tail */
+  const collar=new T.Mesh(new T.TorusGeometry(.72,.16,16,64),scarf);collar.position.set(0,-.52,.12);collar.rotation.x=.12;g.add(collar);
+  const tail=sphere(g,scarf,.62,-.82,.18,.19,.52,.13);tail.rotation.z=-.42;
+  /* tiny premium crown */
+  const crown=new T.Mesh(new T.CylinderGeometry(.42,.48,.22,6),gold);crown.position.set(0,1.13,.02);crown.rotation.y=.3;g.add(crown);
+  for(let i=0;i<3;i++){const spike=new T.Mesh(new T.ConeGeometry(.12,.27,5),gold);spike.position.set((i-1)*.25,1.35,.02);g.add(spike)}
+  const gem=new T.Mesh(new T.OctahedronGeometry(.12,0),mat(0x9deaff,.12,.25,{emissive:0x168cff,emissiveIntensity:.7}));gem.position.set(0,1.18,.43);g.add(gem);
+ },{glow:0x72ff9b,power:25,update:(g,t)=>{g.rotation.y=Math.sin(t*.7)*.22;g.rotation.x=Math.sin(t*.9)*.035;g.position.y=Math.sin(t*1.6)*.045}});
+
+ /* Upgrade: an actual dimensional gift chest with metallic bands, bow and energy halo. */
+ mount(document.getElementById('tgUpgrade3D'),(g)=>{
+  const box=mat(0x653bd1,.22,.48,{emissive:0x25105f,emissiveIntensity:.32}),gold=mat(0xf4c65f,.17,.9),cream=mat(0xffe6a3,.2,.6),gem=mat(0x9beaff,.1,.2,{transmission:.25,thickness:.8,emissive:0x168bd0,emissiveIntensity:.6});
+  const chest=new T.Mesh(new T.BoxGeometry(1.35,.88,.92,1,1,1),box);chest.position.y=-.12;g.add(chest);
+  const lid=new T.Mesh(new T.BoxGeometry(1.48,.2,1.02),gold);lid.position.y=.42;g.add(lid);
+  const band=new T.Mesh(new T.BoxGeometry(.2,1.02,.96),gold);band.position.set(0,-.1,.48);g.add(band);
+  const front=new T.Mesh(new T.BoxGeometry(.48,.43,.06),cream);front.position.set(0,-.12,.52);g.add(front);
+  const lock=new T.Mesh(new T.OctahedronGeometry(.18,0),gem);lock.position.set(0,-.1,.61);g.add(lock);
+  const bow1=new T.Mesh(new T.TorusGeometry(.28,.09,12,32,.0+Math.PI*1.7),gold);bow1.position.set(-.2,.65,.1);bow1.rotation.z=.45;g.add(bow1);
+  const bow2=bow1.clone();bow2.position.x=.2;bow2.rotation.z=-.45;g.add(bow2);
+  const halo=new T.Mesh(new T.TorusGeometry(1.35,.025,8,100),cream);halo.rotation.x=1.15;halo.position.y=.05;g.add(halo);
+  const halo2=new T.Mesh(new T.TorusGeometry(1.58,.012,8,100),gem);halo2.rotation.set(.7,-.5,.4);g.add(halo2);
+  for(let i=0;i<7;i++){const shard=new T.Mesh(new T.OctahedronGeometry(.07+(i%2)*.035,0),i%2?gold:gem);const a=i/7*Math.PI*2;shard.position.set(Math.cos(a)*1.25,Math.sin(a)*.8,.1);g.add(shard)}
+ },{glow:0xffc45b,fill:0x8b66ff,power:35,update:(g,t)=>{g.rotation.y=Math.sin(t*.6)*.22;g.rotation.x=Math.sin(t*.8)*.04;g.position.y=Math.sin(t*1.4)*.035}});
+
+ /* Cow: modeled body, real legs, hooves, spots, muzzle, horns and ears. */
+ const cowState={x:0,y:0,scale:1,visible:false,crushed:false};
+ const cowMount=mount(document.getElementById('tgCow3D'),(g)=>{
+  const white=mat(0xf7f7f2,.3),black=mat(0x20232b,.4),pink=mat(0xf19aa7,.32),horn=mat(0xe6d6a8,.26),eye=mat(0x11151c,.12),hoof=mat(0x36323a,.35);
+  sphere(g,white,0,0,0,.92,.57,.53);
+  sphere(g,white,.59,.22,.03,.55,.55,.5);
+  sphere(g,pink,.94,-.02,.42,.34,.23,.16);
+  sphere(g,black,.64,.62,.04,.16,.23,.15);sphere(g,black,.64,.62,.04,.09,.16,.17);
+  sphere(g,eye,.73,.34,.46,.065,.09,.04);sphere(g,eye,1.02,.34,.39,.065,.09,.04);
+  sphere(g,white,.71,.38,.49,.022,.03,.015);sphere(g,white,1,.38,.42,.022,.03,.015);
+  sphere(g,black,-.55,.26,.38,.35,.3,.16);sphere(g,black,.05,-.28,.49,.26,.2,.12);
+  sphere(g,black,-.12,.49,-.28,.27,.2,.12);
+  /* ears */
+  const ear1=sphere(g,white,.25,.58,-.05,.35,.13,.2);ear1.rotation.z=.35;
+  const ear2=sphere(g,white,.94,.55,-.03,.32,.13,.2);ear2.rotation.z=-.35;
+  /* horns */
+  const h1=new T.Mesh(new T.ConeGeometry(.11,.34,12),horn);h1.position.set(.35,.91,.02);h1.rotation.z=-.22;g.add(h1);
+  const h2=h1.clone();h2.position.x=.83;h2.rotation.z=.22;g.add(h2);
+  /* four articulated legs */
+  const legs=[];
+  for(const x of [-.54,.48])for(const z of [-.27,.3]){
+   const leg=new T.Group();leg.position.set(x,-.35,z);g.add(leg);
+   const shin=new T.Mesh(new T.CylinderGeometry(.105,.12,.48,18),white);shin.position.y=-.22;leg.add(shin);
+   const foot=new T.Mesh(new T.BoxGeometry(.25,.16,.27),hoof);foot.position.set(.02,-.48,.02);leg.add(foot);legs.push(leg);
+  }
+  g.userData.legs=legs;
+  /* tail with tuft */
+  const tail=new T.Mesh(new T.CylinderGeometry(.035,.055,.62,12),white);tail.position.set(-.91,.05,-.06);tail.rotation.z=Math.PI/2.7;g.add(tail);
+  const tuft=sphere(g,black,-1.12,-.16,-.06,.12,.17,.12);
+ },{ortho:true,orthoHeight:4.5,pauseWhenInactive:'cow',update:(g,t,camera)=>{
+  const el=document.getElementById('roadWorld'),w=el?.clientWidth||1,h=el?.clientHeight||1;
+  if(cowState.visible){
+   const worldW=4.5*w/h,worldH=4.5;
+   g.position.set((cowState.x/w-.5)*worldW,(.5-cowState.y/h)*worldH,0);
+   g.scale.setScalar(cowState.scale*worldH/h);
+   g.visible=true;
+   g.rotation.y=Math.sin(t*1.8)*.08;
+   g.rotation.z=Math.sin(t*2.1)*.018;
+   (g.userData.legs||[]).forEach((leg,i)=>{leg.rotation.z=Math.sin(t*7+i*Math.PI)*.12});
+  }else g.visible=false;
+ }});
+ window.__tongiftCow3D=(x,y,spriteW,spriteH,lift,crushed)=>{
+  cowState.x=x;cowState.y=y-lift-spriteH*.5;cowState.scale=spriteW*5/Math.max(1,document.getElementById('roadWorld')?.clientHeight||1)/1.9;cowState.visible=true;cowState.crushed=!!crushed;
+ };
+}
+
 /* Tongift real-time 3D treasure scene (Three.js / WebGL) */
 (function(){
  const canvas=document.getElementById('tgReal3D');
@@ -3289,10 +3424,10 @@ async function initTonGift(){
    document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});
   }catch(e){console.warn('Tongift 3D scene unavailable',e);canvas.style.display='none'}
  };
- if(window.THREE){boot();return}
+ if(window.THREE){boot();initTongift3DObjects();return}
  const script=document.createElement('script');
  script.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.1/three.min.js';
- script.onload=boot;script.onerror=()=>{canvas.style.display='none'};
+ script.onload=()=>{boot();initTongift3DObjects()};script.onerror=()=>{canvas.style.display='none';['tgPepe3D','tgUpgrade3D','tgCow3D'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none'})};
  document.head.appendChild(script);
 })();
 
