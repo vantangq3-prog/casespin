@@ -2504,15 +2504,35 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
 
 /* TRUE REALTIME 3D CHARACTERS — Pepe / Upgrade / Cow */
 #games .flat-frog{overflow:visible}
-#games .flat-frog svg{display:none!important}
-#games .flat-frog .tg-object3d{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 16px 16px #08051c88)}
+#games .flat-frog svg{display:block!important;overflow:visible;filter:drop-shadow(0 13px 15px #10102b66);animation:pepeFloat 3.2s ease-in-out infinite;transform-origin:50% 70%}
+
 .up-3d-stage{height:118px;position:relative;margin:0 auto 5px;max-width:330px;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 50% 70%,#d7a84a26,transparent 65%),linear-gradient(110deg,#141b2a66,#1a233566);border:1px solid #d9b66f26;box-shadow:inset 0 1px #fff1,0 8px 22px #0004}
-.up-3d-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.up-3d-stage canvas{display:none}
 .up-3d-stage>span{position:absolute;left:12px;bottom:8px;font-size:8px;font-weight:950;letter-spacing:2px;color:#f4d99e99;pointer-events:none}
-#tgCow3D{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;pointer-events:none}
+#tgCow3D{display:none}
 #cowCanvas{z-index:3!important}
 .road-tools,.road-progress,.road-hud{z-index:5!important}
 @media(max-height:700px){.up-3d-stage{height:96px}}
+
+/* Lightweight animated game art — works without WebGL */
+@keyframes pepeFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1.5deg)}}
+#games .flat-frog svg>path:first-child{transform-box:fill-box;transform-origin:center;animation:pepeBreathe 2.4s ease-in-out infinite}
+#games .flat-frog svg>ellipse:nth-of-type(1),#games .flat-frog svg>ellipse:nth-of-type(2){animation:pepeBlink 4.8s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pepeBreathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.035)}}
+@keyframes pepeBlink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}
+.up-3d-stage{height:118px;position:relative;display:grid;place-items:center;isolation:isolate}
+.up-gift-anim{position:relative;width:76px;height:65px;margin-top:3px;filter:drop-shadow(0 12px 12px #0008);animation:giftHover 2.1s ease-in-out infinite}
+.up-gift-anim:before{content:"";position:absolute;left:4px;right:4px;bottom:2px;height:43px;border-radius:8px 8px 13px 13px;background:linear-gradient(110deg,#5b35bd,#a66cff 48%,#47248f);border:2px solid #d5b6ff;box-shadow:inset 0 2px 8px #fff5,0 0 24px #a46cff66}
+.up-gift-anim:after{content:"";position:absolute;left:0;right:0;top:17px;height:11px;background:linear-gradient(90deg,#f8d77c,#fff0b0,#d69b36);border:1px solid #fff0ba;border-radius:3px;box-shadow:0 0 14px #f4cb70aa}
+.up-gift-anim i{position:absolute;z-index:2;left:33px;top:13px;width:11px;height:48px;background:linear-gradient(90deg,#d69b36,#fff0ad,#d69b36);border-radius:3px}
+.up-gift-anim b,.up-gift-anim em{position:absolute;z-index:3;top:-2px;color:#ffe7a0;font-size:30px;font-style:normal;text-shadow:0 0 12px #ffe7a0;animation:bowPulse 1.7s ease-in-out infinite}
+.up-gift-anim b{left:12px;transform:rotate(-25deg)}.up-gift-anim em{right:10px;transform:rotate(25deg)}
+@keyframes giftHover{0%,100%{transform:translateY(3px) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes bowPulse{0%,100%{filter:brightness(1);scale:1}50%{filter:brightness(1.5);scale:1.13}}
+.up-3d-stage:before,.up-3d-stage:after{content:"✦";position:absolute;color:#ffe7a0;text-shadow:0 0 12px #f6c75c;animation:orbitSpark 3s linear infinite}
+.up-3d-stage:before{left:22%;top:25%;font-size:17px}.up-3d-stage:after{right:22%;top:18%;font-size:12px;animation-delay:-1.3s}
+@keyframes orbitSpark{0%{transform:translateY(8px) rotate(0);opacity:.25}50%{opacity:1}100%{transform:translateY(-13px) rotate(180deg);opacity:.2}}
+@media(prefers-reduced-motion:reduce){#games .flat-frog svg,.up-gift-anim,.up-gift-anim b,.up-gift-anim em,.up-3d-stage:before,.up-3d-stage:after{animation:none!important}}
 </style>
 
 </head>
@@ -2534,7 +2554,7 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
         <button class="banner-btn" onclick="show('cases')">Открыть кейсы <b>›</b></button>
       </div>
       <div class="flat-frog" aria-hidden="true">
-        <canvas id="tgPepe3D" class="tg-object3d" aria-hidden="true"></canvas>
+        
         <svg viewBox="0 0 190 170">
           <path d="M37 118 Q22 94 42 70 Q54 55 73 66 Q95 47 116 66 Q141 54 154 77 Q170 104 146 128 Q122 148 72 140 Q48 136 37 118Z" fill="#61d77a" stroke="#248d61" stroke-width="4"/>
           <ellipse cx="67" cy="57" rx="27" ry="29" fill="#76e58b" stroke="#248d61" stroke-width="4"/>
@@ -2614,7 +2634,7 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
     </div>
     <div class="up-body">
       <div class="up-heading"><div><span class="up-kicker">TON GIFT LAB</span><b>АПГРЕЙД ПОДАРКА</b></div><span class="up-live"><i></i> LIVE</span></div>
-      <div class="up-3d-stage"><canvas id="tgUpgrade3D" class="tg-object3d" aria-label="3D-сцена апгрейда"></canvas><span>GIFT EVOLUTION</span></div>
+      <div class="up-3d-stage"><div class="up-gift-anim" aria-hidden="true"><i></i><b>✦</b><em>✧</em></div><span>GIFT EVOLUTION</span></div>
       <div class="dial-w"><div class="dial" id="dial"><div class="dial-in"><div class="dial-c"><div class="big">+</div><div class="lbl">Выберите цель</div></div></div><div class="dial-ar" aria-hidden="true">▲</div></div></div>
       <div class="chance"><span>ШАНС УЛУЧШЕНИЯ</span><b id="chance">0</b><span>% <i id="upgradeX"></i></span></div>
       <div class="up-sels">
@@ -2654,7 +2674,7 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
 
   <div class="screen" id="cow">
     <div class="road-head"><button class="back" onclick="cowExit()">←</button><div class="road-logo">TON<span>GIFT</span> ROAD</div><div class="road-balance"><span>G</span><b class="bal">0.00</b></div></div>
-    <div class="road-world" id="roadWorld"><canvas id="roadCanvas"></canvas><canvas id="tgCow3D" aria-label="Трёхмерная коровка"></canvas><canvas id="cowCanvas" aria-hidden="true"></canvas>
+    <div class="road-world" id="roadWorld"><canvas id="roadCanvas"></canvas><canvas id="cowCanvas" aria-hidden="true"></canvas>
       <div class="road-tools"><button class="road-tool" id="roadSound">♪</button><button class="road-tool" id="roadWinter">❄ Зима <i class="road-switch on" id="roadSnowSwitch"></i></button><div class="road-grow"></div><button class="road-tool" onclick="modal('ⓘ','TON Gift Road','Демо-режим. Монеты виртуальные.')">ⓘ</button><button class="road-tool" onclick="modal('?','Как играть','Выбери ставку и сложность. Каждый успешный шаг повышает множитель. Забери выигрыш или продолжай путь. Избегай машин.')">?</button></div>
       <div class="road-toast" id="roadToast"></div><div class="road-progress" id="roadProgress" aria-label="Прогресс маршрута"><span data-roadstep="1"></span><span data-roadstep="2"></span><span data-roadstep="3"></span><span data-roadstep="4"></span><span data-roadstep="5"></span><span data-roadstep="6"></span><span data-roadstep="7"></span><span data-roadstep="8"></span><span data-roadstep="9"></span><span data-roadstep="10"></span></div><div class="road-hud"><span>Шаг: <b id="roadStep">0</b>/10</span><span id="roadStatus">Готов к старту</span></div>
     </div>
@@ -3056,11 +3076,11 @@ function cow(x,y,z,t,crushed=false){
  cc.clearRect(0,0,w,h);
  const spriteW=w*.29*.96,spriteH=spriteW*290/420,groundY=y+34*z;
  const lift=jump?Math.sin(jt*Math.PI)*Math.min(46,h*.085):0;
- const breathe=1+Math.sin(t*2.1)*.006;
+ const breathe=1+Math.sin(t*2.1)*.025;
  /* soft contact shadow remains on the sidewalk while the cow is airborne */
  cc.save();cc.translate(x,groundY);cc.globalAlpha=jump?.22:.34;cc.fillStyle='#304d6c';cc.filter='blur(5px)';cc.beginPath();cc.ellipse(0,2,spriteW*.43,spriteH*.075,0,0,Math.PI*2);cc.fill();cc.restore();
- cc.save();cc.translate(x,groundY-lift);
- if(window.__tongiftCow3D){window.__tongiftCow3D(x,groundY,spriteW,spriteH,lift,crushed)}else if(cowSpriteReady){if(crushed){cc.globalAlpha=.96;cc.drawImage(cowSprite,-spriteW*.57,-spriteH*.30,spriteW*1.14,spriteH*.30)}else{cc.translate(0,-spriteH);cc.scale(1,breathe*(jump?.94:1));cc.drawImage(cowSprite,-spriteW/2,0,spriteW,spriteH)}}
+ cc.save();cc.translate(x,groundY-lift);cc.rotate(Math.sin(t*2.4)*.025);cc.scale(1,1+Math.sin(t*2.1)*.012);
+ if(cowSpriteReady){if(crushed){cc.globalAlpha=.96;cc.drawImage(cowSprite,-spriteW*.57,-spriteH*.30,spriteW*1.14,spriteH*.30)}else{cc.translate(0,-spriteH);cc.scale(1,breathe*(jump?.94:1));cc.drawImage(cowSprite,-spriteW/2,0,spriteW,spriteH)}}
  cc.restore();
 }
 function snow(t){if(!winter)return;for(let p of flakes){const xx=p.x*w+Math.sin(t+p.y*10)*7,yy=((p.y+t*p.v)%1)*h;el(xx+1,yy+2,p.r+1,p.r+1,'#54759b44');el(xx,yy,p.r,p.r,'#ffffffc9')}}
