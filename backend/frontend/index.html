@@ -3252,13 +3252,13 @@ async function initTonGift(){
     const inner=new T.Mesh(new T.CylinderGeometry(.17,.17,.072,48),goldLight);inner.rotation.x=Math.PI/2;inner.position.z=.006;c.add(inner);
     const star=new T.Mesh(new T.OctahedronGeometry(.105,0),goldLight);star.position.z=.055;c.add(star);
     c.position.set([-.95,1.55,1.15,-1.2,.95][i],[.85,.75,-.85,-.35,-1.05][i],[.2,-.25,.1,.4,-.2][i]);
-    c.rotation.set(.25+i*.12,.3+i*.4,.15);c.userData.phase=i*1.7;group.add(c);coins.push(c);
+    c.rotation.set(.25+i*.12,.3+i*.4,.15);c.userData.phase=i*1.7;c.userData.baseY=c.position.y;group.add(c);coins.push(c);
    }
    // Tiny premium sparkle shards
    const shards=[];
    for(let i=0;i<13;i++){
     const m=new T.Mesh(new T.IcosahedronGeometry(.045+(i%3)*.018,0),i%2?goldLight:crystal);
-    m.position.set(Math.sin(i*2.4)*1.8,Math.cos(i*1.7)*1.35,(i%4)*.22-.3);m.userData.phase=i*.8;group.add(m);shards.push(m);
+    m.position.set(Math.sin(i*2.4)*1.8,Math.cos(i*1.7)*1.35,(i%4)*.22-.3);m.userData.phase=i*.8;m.userData.baseY=m.position.y;group.add(m);shards.push(m);
    }
    const floorGlow=new T.Mesh(new T.CircleGeometry(1.6,64),new T.MeshBasicMaterial({color:0x9a48dc,transparent:true,opacity:.12,depthWrite:false}));floorGlow.position.set(.25,-1.05,-.8);floorGlow.scale.set(1.2,.35,1);group.add(floorGlow);
    const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3269,25 +3269,29 @@ async function initTonGift(){
    }
    resizeObserver=window.ResizeObserver?new ResizeObserver(resize):null;
    if(resizeObserver)resizeObserver.observe(canvas);else window.addEventListener('resize',resize);
+   let running=false;
    function draw(){
-    raf=requestAnimationFrame(draw);
+    if(!running)return;
     const t=clock.getElapsedTime();
     if(!reduced){
      group.rotation.y=Math.sin(t*.42)*.12;group.rotation.x=Math.sin(t*.34)*.045;
      gem.rotation.y=t*.48;gem.rotation.x=Math.sin(t*.7)*.13;
      gemCore.rotation.y=-t*.32;ring.rotation.z=t*.22;ring2.rotation.y=-t*.18;
-     coins.forEach(c=>{c.rotation.y=t*.8+c.userData.phase;c.position.y+=Math.sin(t*1.2+c.userData.phase)*.0009});
-     shards.forEach(m=>{m.rotation.x=t*.5+m.userData.phase;m.rotation.y=t*.7;m.position.y+=Math.sin(t*1.5+m.userData.phase)*.0007});
+     coins.forEach(c=>{c.rotation.y=t*.8+c.userData.phase;c.position.y=c.userData.baseY+Math.sin(t*1.2+c.userData.phase)*.09});
+     shards.forEach(m=>{m.rotation.x=t*.5+m.userData.phase;m.rotation.y=t*.7;m.position.y=m.userData.baseY+Math.sin(t*1.5+m.userData.phase)*.07});
     }
     renderer.render(scene,camera);
+    if(!reduced)raf=requestAnimationFrame(draw);else running=false;
    }
-   draw();
-   document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf)}else if(!reduced)draw()});
+   function start(){if(running)return;running=true;draw()}
+   function stop(){running=false;cancelAnimationFrame(raf)}
+   start();
+   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});
   }catch(e){console.warn('Tongift 3D scene unavailable',e);canvas.style.display='none'}
  };
  if(window.THREE){boot();return}
  const script=document.createElement('script');
- script.src='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';
+ script.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.1/three.min.js';
  script.onload=boot;script.onerror=()=>{canvas.style.display='none'};
  document.head.appendChild(script);
 })();
