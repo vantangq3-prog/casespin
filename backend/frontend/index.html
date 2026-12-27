@@ -1752,6 +1752,28 @@ body:has(.app>#cow.active)>.bot{display:none!important}
 #games .bot{background:rgba(255,247,252,.98)!important;border-top:1px solid #efc9e6!important;box-shadow:0 -4px 14px #b65b9812!important;padding:8px 4px 14px}
 #games .ni{color:#765d7c!important}#games .ni.on{color:#e33d91!important;background:#f8d9ed!important;text-shadow:0 1px 8px #e33d9133}
 #games .ni .ic{font-size:19px}
+
+/* First reference: purple winter Pepe theme */
+#games{background:radial-gradient(ellipse at 50% -10%,#4c318d 0%,#21123f 48%,#100a25 100%)!important;color:#f5efff!important}
+#games .tg-pink-header{background:transparent!important}
+#games .tg-pink-header .logo{color:#fff!important;text-shadow:0 2px 12px #a88aff88}
+#games .tg-pink-header .logo-i{filter:drop-shadow(0 3px 8px #9d7cff99)}
+#games .tg-pink-header .bal-pill{background:linear-gradient(135deg,#3b2868,#21143f)!important;border:1px solid #9473d9!important;color:#fff!important;box-shadow:0 3px 12px #09051c88!important}
+#games .tg-pink-hero{background:radial-gradient(ellipse at 76% 75%,#9c7aff 0%,#6244a8 28%,transparent 62%),radial-gradient(ellipse at 15% 5%,#6e54bb 0%,transparent 54%),linear-gradient(135deg,#51358c 0%,#33205f 55%,#21143f 100%)!important;border:1px solid #9e83e9!important;box-shadow:0 8px 24px #08051c99,inset 0 1px 0 #ffffff35!important}
+#games .tg-pink-hero h2{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 3px 10px #130a35!important}
+#games .tg-pink-hero .banner-btn{background:linear-gradient(180deg,#b79aff,#7954d2)!important;border:1px solid #d5c6ff!important;box-shadow:0 4px 12px #10072d99!important}
+#games .pepe-art{position:absolute;right:0;bottom:-5px;width:62%;height:100%;display:flex;align-items:flex-end;justify-content:center;font-size:clamp(125px,43vw,180px);line-height:1;filter:drop-shadow(0 12px 9px #08051c99);z-index:2}
+#games .pepe-scarf{position:absolute;font-size:35px;right:33%;bottom:22%;transform:rotate(-20deg);filter:drop-shadow(0 3px 5px #09051c99)}
+#games .hero-snow{color:#e8dcff!important;text-shadow:0 0 12px #d6c5ff!important}
+#games .tg-pink-title{color:#f5efff!important}
+#games .tg-pink-game{background:linear-gradient(145deg,#493273,#24173f)!important;border:1px solid #9d83d6!important;box-shadow:0 6px 18px #08051c99,inset 0 1px 0 #ffffff25!important}
+#games .tg-game-art{background:radial-gradient(ellipse at 50% 40%,#7356b0,#2b1c4b 72%)!important;display:flex;align-items:center;justify-content:center}
+#games .wheel-3d,#games .cow-3d{display:block;font-size:clamp(76px,24vw,112px);line-height:1;filter:drop-shadow(0 9px 7px #08051caa)}
+#games .tg-pink-game .meta{background:linear-gradient(180deg,#382657,#211538)!important}
+#games .tg-pink-game .name{color:#fff!important}
+#games .bot{background:rgba(25,15,47,.98)!important;border-top:1px solid #60478e!important;box-shadow:0 -5px 18px #08051c88!important}
+#games .ni{color:#b5a4d5!important}
+#games .ni.on{color:#e0d1ff!important;background:#49336f!important;text-shadow:0 0 9px #bca3ff88!important}
 /* Reference proportion pass: 256px-wide source panel scales proportionally */
 #games .tg-pink-header{height:44px;padding:3px 13px}
 #games .tg-pink-header .logo{font-size:18px}
@@ -2178,17 +2200,17 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
     </div>
     <div class="banner tg-pink-hero">
       <div class="hero-copy"><h2>Зимний<br>дроп</h2><button class="banner-btn" onclick="show('cases')">Смотреть ›</button></div>
-      <div class="hero-bunny"><img src="/tg-pink-bunny.webp" alt="" /></div>
+      <div class="hero-bunny pepe-art" aria-hidden="true">🐸<span class="pepe-scarf">🧣</span></div>
       <span class="hero-snow snow1">✦</span><span class="hero-snow snow2">❄</span><span class="hero-snow snow3">♡</span>
     </div>
     <div class="sec tg-pink-title">Игры</div>
     <div class="games-grid tg-pink-grid">
       <div class="g-card tg-pink-game" onclick="show('upgrade')">
-        <div class="tg-game-art tg-wheel-art"><img src="/tg-pink-upgrade.webp" alt="" /></div>
+        <div class="tg-game-art tg-wheel-art" aria-hidden="true"><span class="wheel-3d">🎡</span></div>
         <div class="meta"><div class="name">Апгрейд <b>›</b></div></div>
       </div>
       <div class="g-card tg-pink-game" onclick="show('cow')">
-        <div class="tg-game-art tg-cow-art"><img src="/tg-pink-cow.webp" alt="" /></div>
+        <div class="tg-game-art tg-cow-art" aria-hidden="true"><span class="cow-3d">🐄</span></div>
         <div class="meta"><div class="name">Коровка <b>›</b></div></div>
       </div>
     </div>
