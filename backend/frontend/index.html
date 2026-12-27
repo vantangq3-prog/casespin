@@ -2187,6 +2187,48 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
 #games .ni{color:#765d7c!important}#games .ni.on{color:#e33d91!important;text-shadow:0 1px 8px #e33d9133}
 @media(min-width:700px){#games .tg-pink-hero{height:260px;min-height:260px}#games .tg-pink-grid{max-width:520px}}
 
+
+/* Full first-reference rebuild: purple winter scene and custom artwork */
+#games{
+ background:
+ radial-gradient(ellipse 120% 48% at 50% -8%,rgba(131,91,211,.48),transparent 72%),
+ radial-gradient(ellipse at 12% 45%,rgba(76,49,135,.2),transparent 48%),
+ linear-gradient(180deg,#1d1239 0%,#130d2b 58%,#0d0920 100%)!important;
+ color:#f8f4ff!important; min-height:100dvh!important; padding-bottom:4px!important;
+}
+#games:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.34;background-image:radial-gradient(2px 2px at 12% 13%,#fff 60%,transparent 100%),radial-gradient(1.5px 1.5px at 77% 9%,#d8c6ff 60%,transparent 100%),radial-gradient(2px 2px at 91% 36%,#fff 60%,transparent 100%),radial-gradient(1px 1px at 26% 58%,#d8c6ff 60%,transparent 100%),radial-gradient(2px 2px at 68% 71%,#fff 60%,transparent 100%);background-size:230px 190px}
+#games .tg-pink-header{height:56px!important;padding:7px 16px!important;position:relative;z-index:2}
+#games .tg-pink-header .logo{color:#fff!important;font-size:21px!important;letter-spacing:-.6px;text-shadow:0 2px 14px #b69aff77}
+#games .tg-pink-header .logo-i{width:34px!important;height:34px!important;font-size:27px!important}
+#games .tg-pink-header .bal-pill{height:32px!important;padding:0 13px!important;border-radius:20px!important;background:linear-gradient(145deg,#493273,#21143e)!important;border:1px solid #9274cf!important;color:#fff!important;box-shadow:0 4px 14px #08051c88,inset 0 1px #ffffff25!important;font-size:11px!important}
+#games .tg-pink-hero{
+ width:calc(100% - 24px)!important;aspect-ratio:1.55/1!important;height:auto!important;min-height:0!important;max-height:300px!important;
+ margin:4px 12px 16px!important;padding:22px 18px!important;border-radius:23px!important;overflow:hidden!important;
+ background:radial-gradient(ellipse at 76% 75%,#9b7be8 0%,#6549a9 25%,transparent 60%),radial-gradient(ellipse at 12% 0%,#6f56b8 0%,transparent 54%),linear-gradient(135deg,#4f358c 0%,#34215f 58%,#21153f 100%)!important;
+ border:1px solid #a48be8!important;box-shadow:0 12px 30px #08051c99,inset 0 1px 0 #ffffff35!important;
+}
+#games .tg-pink-hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#ffffff13,transparent 38%,transparent 68%,#d8c6ff12);border-radius:inherit}
+#games .hero-copy{z-index:5;max-width:48%}
+#games .tg-pink-hero h2{font-size:clamp(29px,8vw,42px)!important;line-height:.98!important;max-width:100%!important;margin:0 0 17px!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:1000!important;letter-spacing:-1.3px!important;text-shadow:0 3px 12px #10072e!important}
+#games .tg-pink-hero .banner-btn{padding:10px 16px!important;border-radius:22px!important;background:linear-gradient(180deg,#c1a8ff,#805ed0)!important;border:1px solid #e0d4ff!important;color:#fff!important;font-size:12px!important;font-weight:950!important;box-shadow:0 5px 13px #10072d99,inset 0 1px #fff9!important}
+#games .hero-bunny{position:absolute!important;right:-2%!important;bottom:-4%!important;width:62%!important;height:103%!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;z-index:3!important;pointer-events:none}
+#games .hero-bunny img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;filter:drop-shadow(0 13px 10px #08051c99)!important}
+#games .hero-snow{z-index:4!important;color:#f0e9ff!important;text-shadow:0 0 13px #e1d4ff!important}
+#games .tg-pink-title{padding:4px 17px 12px!important;color:#f7f1ff!important;font-size:20px!important;font-style:normal!important;font-weight:950!important;letter-spacing:.1px}
+#games .tg-pink-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;padding:0 12px 18px!important}
+#games .tg-pink-game{aspect-ratio:.91!important;min-width:0!important;border-radius:21px!important;overflow:hidden!important;background:linear-gradient(150deg,#49336f 0%,#271943 100%)!important;border:1px solid #9276c9!important;box-shadow:0 8px 22px #08051c99,inset 0 1px #ffffff28!important}
+#games .tg-game-art{height:calc(100% - 43px)!important;min-height:0!important;padding:5px!important;display:flex!important;align-items:center!important;justify-content:center!important;background:radial-gradient(ellipse at 50% 42%,#7255ad 0%,#39265f 68%,#271943 100%)!important}
+#games .tg-game-art img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;filter:drop-shadow(0 8px 8px #0b061e99)!important}
+#games .tg-pink-game .meta{height:43px!important;padding:8px 8px!important;display:flex!important;align-items:center!important;justify-content:center!important;background:linear-gradient(180deg,#382657,#211538)!important;border-top:1px solid #8065b2!important}
+#games .tg-pink-game .name{display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;color:#fff!important;font-size:14px!important;font-weight:950!important}
+#games .tg-pink-game .name b{font-size:19px!important;color:#d9c9ff!important}
+#games .bot{background:rgba(22,13,42,.98)!important;border-top:1px solid #61498e!important;box-shadow:0 -7px 20px #08051c88!important;backdrop-filter:blur(16px)}
+#games .ni{color:#b6a7d6!important}
+#games .ni.on{color:#eee5ff!important;background:#49336f!important;text-shadow:0 0 10px #c7b1ff88!important}
+#games .ni .ic{filter:drop-shadow(0 2px 4px #08051c88)}
+@media(min-width:700px){#games .tg-pink-hero{max-width:520px;margin-left:auto!important;margin-right:auto!important}#games .tg-pink-grid{max-width:520px;margin:0 auto}}
+@media(max-width:370px){#games .tg-pink-hero{aspect-ratio:1.42/1!important}#games .tg-pink-hero h2{font-size:27px!important}#games .tg-pink-grid{gap:8px!important;padding-left:9px!important;padding-right:9px!important}}
+
 </style>
 
 </head>
@@ -2200,17 +2242,17 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
     </div>
     <div class="banner tg-pink-hero">
       <div class="hero-copy"><h2>Зимний<br>дроп</h2><button class="banner-btn" onclick="show('cases')">Смотреть ›</button></div>
-      <div class="hero-bunny pepe-art" aria-hidden="true">🐸<span class="pepe-scarf">🧣</span></div>
+      <div class="hero-bunny pepe-art"><img src="/pepe-winter.svg" alt="Pepe в зимнем шарфе"></div>
       <span class="hero-snow snow1">✦</span><span class="hero-snow snow2">❄</span><span class="hero-snow snow3">♡</span>
     </div>
     <div class="sec tg-pink-title">Игры</div>
     <div class="games-grid tg-pink-grid">
       <div class="g-card tg-pink-game" onclick="show('upgrade')">
-        <div class="tg-game-art tg-wheel-art" aria-hidden="true"><span class="wheel-3d">🎡</span></div>
+        <div class="tg-game-art tg-wheel-art"><img src="/upgrade-wheel.svg" alt="3D колесо апгрейда"></div>
         <div class="meta"><div class="name">Апгрейд <b>›</b></div></div>
       </div>
       <div class="g-card tg-pink-game" onclick="show('cow')">
-        <div class="tg-game-art tg-cow-art" aria-hidden="true"><span class="cow-3d">🐄</span></div>
+        <div class="tg-game-art tg-cow-art"><img src="/cow-winter.svg" alt="3D Коровка"></div>
         <div class="meta"><div class="name">Коровка <b>›</b></div></div>
       </div>
     </div>
