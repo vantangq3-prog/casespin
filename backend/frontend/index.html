@@ -1792,6 +1792,44 @@ body:has(.app>#cow.active)>.bot{display:none!important}
 #games .ni .ic{font-size:18px}
 @media(min-width:700px){#games .tg-pink-hero{height:auto;min-height:0;max-height:340px;aspect-ratio:1.31/1}#games .tg-pink-grid{max-width:520px}}
 
+
+/* Winter drop hero — square in-app promotional panel */
+#games .tg-winter-square{
+  width:calc(100% - 24px)!important;aspect-ratio:1/1!important;height:auto!important;min-height:0!important;max-height:none!important;
+  margin:5px 12px 15px!important;padding:17px!important;position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  border-radius:25px!important;background:
+    radial-gradient(ellipse at 75% 53%,#9b69e9 0%,#6742a9 27%,transparent 58%),
+    radial-gradient(ellipse at 15% 8%,#613e9b 0%,transparent 50%),
+    linear-gradient(145deg,#24113f 0%,#160d2b 56%,#090817 100%)!important;
+  border:1px solid #9c79d8!important;box-shadow:0 15px 34px #05030f99,inset 0 1px #ffffff38!important;
+}
+#games .tg-winter-square:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 24%,#fff 60%,transparent 100%),radial-gradient(2px 2px at 82% 18%,#e7d8ff 60%,transparent 100%),radial-gradient(1.5px 1.5px at 44% 61%,#fff 60%,transparent 100%),radial-gradient(2px 2px at 91% 74%,#fff 60%,transparent 100%);background-size:120px 130px}
+#games .winter-brand{position:absolute;left:17px;top:15px;z-index:8;display:flex;align-items:center;gap:6px;color:#fff;font-size:12px;font-weight:950;letter-spacing:.7px;text-shadow:0 2px 10px #08051c}
+#games .winter-brand-mark{width:20px;height:20px;display:grid;place-items:center;border-radius:7px;background:linear-gradient(145deg,#ff9fe0,#9568f0);box-shadow:0 3px 10px #08051c88}
+#games .hero-copy{position:absolute!important;left:17px!important;top:54px!important;z-index:6!important;width:54%!important;max-width:54%!important}
+#games .winter-kicker{display:block;margin-bottom:8px;color:#e3c9ff;font-size:8px;font-weight:950;letter-spacing:1.7px}
+#games .tg-winter-square .hero-copy h2{font-size:clamp(31px,8.5vw,43px)!important;line-height:.98!important;letter-spacing:-1.5px!important;margin:0 0 8px!important;color:#fff!important;text-shadow:0 3px 14px #120729,0 0 20px #c28aff55!important}
+#games .tg-winter-square .hero-copy p{max-width:150px;margin:0 0 11px;color:#e4d8ff;font-size:10px;line-height:1.35;font-weight:650}
+#games .tg-winter-square .banner-btn{display:flex;align-items:center;gap:9px;padding:9px 13px!important;border:1px solid #f4d8ff!important;border-radius:13px!important;background:linear-gradient(110deg,#ff8fd5,#9a6cff 70%,#7554e8)!important;color:#fff!important;font-size:10px!important;font-weight:950!important;box-shadow:0 6px 16px #0b061e99,inset 0 1px #fff9!important}
+#games .winter-frog{position:absolute;right:-5px;top:66px;width:68%;height:59%;z-index:4;filter:drop-shadow(0 13px 10px #08051c99);animation:winterFrogFloat 4s ease-in-out infinite}
+#games .winter-frog svg{width:100%;height:100%;overflow:visible}
+#games .winter-float{position:absolute;z-index:5;color:#f7eaff;text-shadow:0 0 12px #fff,0 0 22px #bb8cff;pointer-events:none}
+#games .float-a{right:12%;top:17%;font-size:22px}#games .float-b{right:5%;top:47%;font-size:23px}#games .float-c{left:48%;top:36%;font-size:19px}
+#games .winter-coin{position:absolute;z-index:5;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff1a7,#e7a83d 65%,#a65b26);border:2px solid #fff0b5;color:#7a3c2b;font-size:10px;font-weight:1000;box-shadow:0 4px 10px #09051b88,0 0 13px #ffd77a66}
+#games .coin-a{right:8%;top:29%}#games .coin-b{left:49%;top:15%}
+#games .winter-hud{position:absolute;z-index:7;left:13px;right:13px;bottom:12px;display:flex;flex-direction:column;gap:8px}
+#games .winter-progress{padding:9px 11px;border:1px solid #e8d6ff55;border-radius:13px;background:linear-gradient(110deg,#21143bdc,#39235ddc);box-shadow:0 5px 15px #08051c66,inset 0 1px #ffffff19;backdrop-filter:blur(8px)}
+#games .winter-progress-top{display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:9px}
+#games .winter-progress-top span{color:#e9c5ff;font-weight:950}
+#games .winter-progress-track{height:6px;margin-top:6px;border-radius:8px;background:#ffffff24;overflow:hidden}
+#games .winter-progress-track i{display:block;width:72%;height:100%;border-radius:8px;background:linear-gradient(90deg,#ff8fd5,#b18aff,#75e5ff);box-shadow:0 0 10px #d4a0ff}
+#games .winter-mini-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#games .winter-mini-cards span{min-width:0;padding:7px 4px;border:1px solid #c5a5ef55;border-radius:10px;background:linear-gradient(145deg,#4a2d70dd,#25183fe8);color:#f5edff;text-align:center;font-size:8px;font-weight:800;white-space:nowrap;box-shadow:0 4px 10px #09051b55}
+#games .winter-mini-cards b{margin-right:3px;color:#ffcaed;font-size:10px}
+@keyframes winterFrogFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+@media(min-width:700px){#games .tg-winter-square{max-width:520px;margin-left:auto!important;margin-right:auto!important}}
+@media(max-width:370px){#games .tg-winter-square{padding:13px!important;border-radius:21px!important}#games .hero-copy{left:13px!important;top:49px!important}#games .winter-brand{left:13px;top:12px}#games .winter-frog{right:-9px;top:77px;width:72%;height:55%}#games .winter-hud{left:10px;right:10px;bottom:10px}#games .winter-mini-cards span{font-size:7px;padding:6px 2px}}
+
 </style>
 
 <style>
@@ -2240,11 +2278,62 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
       <div class="logo"><div class="logo-i tg-present">🎁</div> TonGift</div>
       <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
     </div>
-    <div class="banner tg-pink-hero">
-      <div class="hero-copy"><h2>Зимний<br>дроп</h2><button class="banner-btn" onclick="show('cases')">Смотреть ›</button></div>
-      <div class="hero-bunny pepe-art"><img src="/pepe-winter.svg" alt="Pepe в зимнем шарфе"></div>
-      <span class="hero-snow snow1">✦</span><span class="hero-snow snow2">❄</span><span class="hero-snow snow3">♡</span>
-    </div>
+    <section class="banner tg-pink-hero tg-winter-square" aria-label="Зимний дроп TongiFt">
+      <div class="winter-brand"><span class="winter-brand-mark">✦</span>TongiFt</div>
+      <div class="hero-copy">
+        <span class="winter-kicker">МАГИЧЕСКИЙ СЕЗОН</span>
+        <h2>Зимний<br>дроп</h2>
+        <p>Поймай свой редкий подарок</p>
+        <button class="banner-btn" onclick="show('cases')">Открыть кейсы <span>›</span></button>
+      </div>
+      <div class="winter-frog" aria-hidden="true">
+        <svg viewBox="0 0 320 330" role="img">
+          <defs>
+            <linearGradient id="frogBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9ff91"/><stop offset=".38" stop-color="#5edb75"/><stop offset="1" stop-color="#168e68"/></linearGradient>
+            <linearGradient id="frogLight" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#e4ffc0"/><stop offset="1" stop-color="#74e98c"/></linearGradient>
+            <linearGradient id="frogScarf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9bd6"/><stop offset=".55" stop-color="#d94db3"/><stop offset="1" stop-color="#8d3eaf"/></linearGradient>
+            <linearGradient id="frogCrystal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".3" stop-color="#a7f4ff"/><stop offset=".7" stop-color="#8c7dff"/><stop offset="1" stop-color="#f6a8ff"/></linearGradient>
+            <linearGradient id="frogSnow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b9d5ff"/></linearGradient>
+            <filter id="frogShadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur stdDeviation="7"/></filter>
+            <filter id="frogGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <ellipse cx="168" cy="303" rx="111" ry="15" fill="#08051d" opacity=".45" filter="url(#frogShadow)"/>
+          <path d="M47 281 Q53 251 91 250 L245 250 Q284 253 291 281 Q297 302 270 307 L66 307 Q38 302 47 281Z" fill="url(#frogSnow)" stroke="#d7eaff" stroke-width="4"/>
+          <path d="M64 278 Q103 263 151 275 T275 273" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+          <ellipse cx="169" cy="226" rx="93" ry="76" fill="url(#frogBody)" stroke="#167f67" stroke-width="4"/>
+          <ellipse cx="166" cy="237" rx="60" ry="49" fill="url(#frogLight)" opacity=".8"/>
+          <ellipse cx="99" cy="261" rx="42" ry="23" transform="rotate(-20 99 261)" fill="#42c96e" stroke="#168e68" stroke-width="4"/>
+          <ellipse cx="240" cy="260" rx="43" ry="23" transform="rotate(19 240 260)" fill="#42c96e" stroke="#168e68" stroke-width="4"/>
+          <path d="M86 180 Q69 130 102 101 Q124 82 145 113 Q165 82 189 104 Q216 83 237 111 Q265 140 244 187 Q220 220 165 220 Q111 217 86 180Z" fill="url(#frogBody)" stroke="#167f67" stroke-width="4"/>
+          <ellipse cx="119" cy="116" rx="35" ry="38" fill="url(#frogLight)" stroke="#167f67" stroke-width="4"/>
+          <ellipse cx="211" cy="116" rx="35" ry="38" fill="url(#frogLight)" stroke="#167f67" stroke-width="4"/>
+          <ellipse cx="120" cy="117" rx="21" ry="25" fill="#fff"/>
+          <ellipse cx="210" cy="117" rx="21" ry="25" fill="#fff"/>
+          <ellipse cx="126" cy="122" rx="11" ry="16" fill="#26324d"/>
+          <ellipse cx="204" cy="122" rx="11" ry="16" fill="#26324d"/>
+          <circle cx="130" cy="115" r="5" fill="#fff"/><circle cx="208" cy="115" r="5" fill="#fff"/>
+          <ellipse cx="93" cy="177" rx="14" ry="8" fill="#ff9bb9" opacity=".7"/><ellipse cx="237" cy="177" rx="14" ry="8" fill="#ff9bb9" opacity=".7"/>
+          <path d="M139 183 Q165 202 190 182" fill="none" stroke="#176d59" stroke-width="5" stroke-linecap="round"/>
+          <path d="M91 197 Q165 217 242 197 L238 226 Q164 246 96 225Z" fill="url(#frogScarf)" stroke="#a43d9a" stroke-width="4"/>
+          <path d="M202 221 Q229 222 235 241 L225 281 Q211 290 197 278 L194 242Z" fill="url(#frogScarf)" stroke="#a43d9a" stroke-width="4"/>
+          <path d="M101 205 Q165 223 234 205" fill="none" stroke="#ffd5f0" stroke-width="5" opacity=".8"/>
+          <path d="M235 205 Q249 183 263 169" fill="none" stroke="#4bcf78" stroke-width="18" stroke-linecap="round"/>
+          <path d="M263 169 Q275 164 280 175" fill="none" stroke="#2ba968" stroke-width="15" stroke-linecap="round"/>
+          <g filter="url(#frogGlow)">
+            <path d="M270 132 L287 150 L278 180 L257 184 L244 161 L252 139Z" fill="url(#frogCrystal)" stroke="#e9faff" stroke-width="3"/>
+            <path d="M270 132 L270 179 L257 184 L252 139Z" fill="#fff" opacity=".45"/>
+            <path d="M270 132 L287 150 L270 158Z" fill="#fff" opacity=".75"/>
+          </g>
+          <path d="M69 145 Q52 128 59 111 M259 112 Q274 94 286 100" fill="none" stroke="#d9f3ff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+        </svg>
+      </div>
+      <span class="winter-float float-a">✦</span><span class="winter-float float-b">❄</span><span class="winter-float float-c">✧</span>
+      <span class="winter-coin coin-a">G</span><span class="winter-coin coin-b">★</span>
+      <div class="winter-hud">
+        <div class="winter-progress"><div class="winter-progress-top"><b>Зимний уровень</b><span>72%</span></div><div class="winter-progress-track"><i></i></div></div>
+        <div class="winter-mini-cards"><span><b>✦</b> Редкие подарки</span><span><b>❄</b> Сезонные кейсы</span><span><b>★</b> Бонусы</span></div>
+      </div>
+    </section>
     <div class="sec tg-pink-title">Игры</div>
     <div class="games-grid tg-pink-grid">
       <div class="g-card tg-pink-game" onclick="show('upgrade')">
