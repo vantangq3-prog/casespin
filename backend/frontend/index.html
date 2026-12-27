@@ -2058,6 +2058,29 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
 #games .bot{background:rgba(255,247,252,.98)!important;border-top:1px solid #efc9e6!important;box-shadow:0 -4px 14px #b65b9812!important}
 #games .ni{color:#765d7c!important}#games .ni.on{color:#e33d91!important;text-shadow:0 1px 8px #e33d9133}
 
+
+/* Exact pink reference home: use supplied artwork, not emoji approximations */
+#games{background:linear-gradient(180deg,#f5dff2 0%,#fff5fb 55%,#f8e9f5 100%)!important;color:#29152f!important;min-height:100%}
+#games .tg-exact-header{height:48px;padding:5px 13px;background:transparent!important;border:0!important;box-shadow:none!important;display:flex;align-items:center;justify-content:space-between}
+#games .tg-exact-header .logo{font-size:18px;font-weight:950;letter-spacing:-.7px;color:#27152e;display:flex;align-items:center;gap:6px}
+#games .tg-exact-header .logo-i{width:27px;height:27px;display:grid;place-items:center;background:none!important;box-shadow:none!important;font-size:23px;filter:hue-rotate(295deg) saturate(1.35)}
+#games .tg-exact-header .bal-pill{height:26px;padding:0 10px;border:1px solid #e8acd0!important;border-radius:22px;background:linear-gradient(100deg,#f6cfe7,#fff1f9)!important;color:#3a1c3b!important;font-size:10px;font-weight:900;box-shadow:0 2px 6px #b85b981a!important;flex-direction:row-reverse;gap:4px}
+#games .tg-exact-banner{height:208px;min-height:208px;margin:0 4px 8px;padding:23px 13px 14px;border-radius:17px;border:1px solid #fff;background:radial-gradient(ellipse at 82% 65%,#f6bde2 0%,transparent 49%),linear-gradient(145deg,#d9a8ff 0%,#f4b9e3 48%,#ffd9ee 100%)!important;box-shadow:0 5px 16px #b95d9b2b!important;overflow:hidden;position:relative}
+#games .tg-exact-banner h2{position:relative;z-index:3;font-size:25px;line-height:1.02;max-width:48%;font-weight:950;font-style:italic;letter-spacing:-.9px;color:#fff!important;background:none!important;-webkit-text-fill-color:#fff!important;text-shadow:0 2px 8px #9b4c8b33;margin:0 0 11px}
+#games .tg-exact-banner p{display:none}
+#games .tg-exact-banner .banner-btn{position:relative;z-index:4;padding:6px 12px;border-radius:20px;background:linear-gradient(100deg,#ed4c9b,#d92f83)!important;color:#fff!important;font-size:10px;border:1px solid #ffffff99;box-shadow:0 3px 8px #d63b8a44}
+#games .tg-exact-banner .banner-e{position:absolute;right:0;top:0;bottom:0;width:58%;height:100%;display:flex;align-items:flex-end;justify-content:center;line-height:1;filter:drop-shadow(0 8px 10px #9f529344);z-index:1}
+#games .tg-exact-banner .banner-e img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+#games .tg-snow{position:absolute;color:#fff;text-shadow:0 1px 9px #fff;font-size:22px;z-index:2;pointer-events:none}
+#games .tg-snow-a{right:43%;top:24px}#games .tg-snow-b{right:6%;top:25px;font-size:28px}#games .tg-snow-c{left:40%;bottom:18px;font-size:18px}
+#games .tg-games-title{padding:5px 13px 7px;color:#2b1732;font-size:17px;font-style:italic;font-weight:950}
+#games .tg-exact-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0 7px 12px}
+#games .tg-exact-games .g-card{min-width:0;padding:0;margin:0;border:1px solid #fff!important;border-radius:16px!important;background:transparent!important;box-shadow:0 4px 12px #a95a942b!important;overflow:hidden;aspect-ratio:104/140}
+#games .tg-exact-games .g-card img{display:block;width:100%;height:100%;object-fit:fill;border-radius:15px}
+#games .bot{background:rgba(255,247,252,.98)!important;border-top:1px solid #efc9e6!important;box-shadow:0 -4px 14px #b65b9812!important}
+#games .ni{color:#765d7c!important}#games .ni.on{color:#e33d91!important;text-shadow:0 1px 8px #e33d9133}
+@media(min-width:700px){#games .tg-exact-banner{height:260px;min-height:260px}#games .tg-exact-games{max-width:520px}}
+
 </style>
 
 </head>
@@ -2065,27 +2088,21 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
 <canvas id="app3dScene" aria-hidden="true"></canvas>
 <div class="app">
   <div class="screen active" id="games">
-    <div class="header tg-ref-header">
-      <div class="logo"><div class="logo-i">🎁</div> TonGift</div>
+    <div class="header tg-exact-header">
+      <div class="logo"><div class="logo-i tg-gift-logo">🎁</div> TonGift</div>
       <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
     </div>
-    <div class="banner tg-ref-banner">
+    <div class="banner tg-exact-banner">
       <h2>Зимний<br>дроп</h2>
-      <p>Особые зимние подарки</p>
+      <p> </p>
       <button class="banner-btn" onclick="show('cases')">Смотреть ›</button>
-      <div class="banner-e tg-pink-bunny">🐰</div>
+      <div class="banner-e"><img src="/tg-pink-bunny.webp" alt="Зимний зайчик"></div>
       <span class="tg-snow tg-snow-a">❄</span><span class="tg-snow tg-snow-b">✧</span><span class="tg-snow tg-snow-c">❄</span>
     </div>
-    <div class="sec">Игры</div>
-    <div class="games-grid tg-ref-games">
-      <div class="g-card" onclick="show('upgrade')">
-        <div class="art tg-wheel-art"><div class="tg-wheel"><span>◆</span></div></div>
-        <div class="meta"><div class="name">Апгрейд <i>›</i></div></div>
-      </div>
-      <div class="g-card" onclick="show('cow')">
-        <div class="art tg-cow-art"><div class="tg-cow-plush">🐮<span>♥</span></div></div>
-        <div class="meta"><div class="name">Коровка <i>›</i></div></div>
-      </div>
+    <div class="sec tg-games-title">Игры</div>
+    <div class="games-grid tg-exact-games">
+      <div class="g-card" onclick="show('upgrade')"><img src="/tg-pink-upgrade.webp" alt="Апгрейд"></div>
+      <div class="g-card" onclick="show('cow')"><img src="/tg-pink-cow.webp" alt="Коровка"></div>
     </div>
   </div>
 
