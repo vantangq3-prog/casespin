@@ -2490,6 +2490,78 @@ body {
   letter-spacing: -0.2px;
 }
 
+
+/* === CONCEPT 1:1 IMAGE HOME === */
+.concept-home {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #0a0618;
+}
+.concept-bg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 100vh;
+  object-fit: cover;
+  object-position: top center;
+  pointer-events: none;
+  user-select: none;
+}
+.hotspot {
+  position: absolute;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  z-index: 10;
+  -webkit-tap-highlight-color: transparent;
+}
+/* approximate zones for 9:16 concept layout */
+.hs-look {
+  left: 6%;
+  top: 22%;
+  width: 38%;
+  height: 8%;
+}
+.hs-upgrade {
+  left: 5%;
+  top: 52%;
+  width: 42%;
+  height: 22%;
+}
+.hs-cow {
+  left: 52%;
+  top: 52%;
+  width: 43%;
+  height: 22%;
+}
+.hs-cases {
+  left: 26%;
+  bottom: 2%;
+  width: 22%;
+  height: 9%;
+}
+.hs-tasks {
+  left: 50%;
+  bottom: 2%;
+  width: 22%;
+  height: 9%;
+}
+.hs-bonuses {
+  left: 74%;
+  bottom: 2%;
+  width: 22%;
+  height: 9%;
+}
+/* hide old bottom nav on games when using concept */
+#games ~ .bot,
+.screen.active#games + .bot {
+  /* keep bot visible for other screens */
+}
+
 </style>
 
 <style>
@@ -2966,35 +3038,15 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
 <canvas id="app3dScene" aria-hidden="true"></canvas>
 <div class="app">
   <div class="screen active" id="games">
-    <div class="header tg-header-v1">
-      <div class="logo"><div class="logo-i">✦</div> TonGift</div>
-      <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
-    </div>
-
-    <section class="banner-v1" onclick="show('cases')">
-      <div class="banner-v1-glow"></div>
-      <div class="banner-v1-content">
-        <h2>Зимний<br>дроп</h2>
-        <button class="banner-v1-btn" onclick="event.stopPropagation();show('cases')">Смотреть ›</button>
-      </div>
-      <img class="banner-v1-frog" src="assets/frog-winter.png" alt="Frog">
-      <div class="banner-v1-snow">❄ ✦ ❄ ✧ ❄</div>
-    </section>
-
-    <div class="sec-v1">Игры</div>
-    <div class="games-grid-v1">
-      <div class="g-card-v1" onclick="show('upgrade')">
-        <div class="g-card-v1-art">
-          <img src="assets/upgrade-wheel.png" alt="Апгрейд">
-        </div>
-        <div class="g-card-v1-name">Апгрейд</div>
-      </div>
-      <div class="g-card-v1" onclick="show('cow')">
-        <div class="g-card-v1-art">
-          <img src="assets/cow-winter.png" alt="Коровка">
-        </div>
-        <div class="g-card-v1-name">Коровка</div>
-      </div>
+    <div class="concept-home">
+      <img class="concept-bg" src="assets/home-concept.png" alt="TonGift">
+      <!-- clickable zones -->
+      <button class="hotspot hs-look" onclick="show('cases')" aria-label="Смотреть"></button>
+      <button class="hotspot hs-upgrade" onclick="show('upgrade')" aria-label="Апгрейд"></button>
+      <button class="hotspot hs-cow" onclick="show('cow')" aria-label="Коровка"></button>
+      <button class="hotspot hs-cases" onclick="show('cases')" aria-label="Кейсы"></button>
+      <button class="hotspot hs-tasks" onclick="show('tasks')" aria-label="Задания"></button>
+      <button class="hotspot hs-bonuses" onclick="show('bonuses')" aria-label="Бонусы"></button>
     </div>
   </div>
 
