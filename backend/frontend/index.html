@@ -2254,6 +2254,56 @@ body {
   filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.7));
 }
 
+
+/* === 1:1 First Concept Assets === */
+.frog-img {
+  width: 150px !important;
+  height: auto !important;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 24px rgba(0,0,0,.45));
+  display: block;
+}
+.flat-frog {
+  position: absolute !important;
+  right: -4px !important;
+  bottom: -12px !important;
+  width: 150px !important;
+  z-index: 3 !important;
+  pointer-events: none;
+}
+.game-art-img {
+  width: 100% !important;
+  height: 110px !important;
+  object-fit: contain !important;
+  display: block;
+  padding: 6px;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,.35));
+}
+.flat-upgrade-art, .flat-cow-art {
+  height: 118px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 0%, rgba(167,139,250,.25), transparent 70%) !important;
+}
+.flat-hero-copy {
+  position: relative;
+  z-index: 4;
+  max-width: 55%;
+}
+.flat-hero-copy h2 {
+  font-size: 28px !important;
+  font-weight: 900 !important;
+  line-height: 1.1 !important;
+  margin-bottom: 14px !important;
+}
+.banner-btn {
+  font-size: 14px !important;
+  padding: 11px 18px !important;
+}
+.flat-level { display: none !important; }
+.flat-kicker, .flat-hero-copy p { display: none !important; }
+
 </style>
 
 <style>
@@ -2741,25 +2791,7 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
         <h2>Зимний<br>дроп</h2>
         <button class="banner-btn" onclick="show('cases')">Смотреть ›</button>
       </div>
-      <div class="flat-frog" aria-hidden="true">
-        
-        <svg viewBox="0 0 190 170">
-          <path d="M37 118 Q22 94 42 70 Q54 55 73 66 Q95 47 116 66 Q141 54 154 77 Q170 104 146 128 Q122 148 72 140 Q48 136 37 118Z" fill="#61d77a" stroke="#248d61" stroke-width="4"/>
-          <ellipse cx="67" cy="57" rx="27" ry="29" fill="#76e58b" stroke="#248d61" stroke-width="4"/>
-          <ellipse cx="126" cy="57" rx="27" ry="29" fill="#76e58b" stroke="#248d61" stroke-width="4"/>
-          <ellipse cx="68" cy="58" rx="15" ry="19" fill="#fff"/><ellipse cx="126" cy="58" rx="15" ry="19" fill="#fff"/>
-          <ellipse cx="72" cy="61" rx="8" ry="12" fill="#20243c"/><ellipse cx="122" cy="61" rx="8" ry="12" fill="#20243c"/>
-          <circle cx="75" cy="56" r="4" fill="#fff"/><circle cx="125" cy="56" r="4" fill="#fff"/>
-          <ellipse cx="49" cy="105" rx="10" ry="6" fill="#ff9bc8"/><ellipse cx="144" cy="105" rx="10" ry="6" fill="#ff9bc8"/>
-          <path d="M79 111 Q96 123 113 110" fill="none" stroke="#176c50" stroke-width="4" stroke-linecap="round"/>
-          <path d="M40 104 Q94 123 151 103 L146 125 Q95 145 46 126Z" fill="#ec78c6" stroke="#a83c91" stroke-width="3"/>
-          <path d="M119 120 L139 122 L134 158 L116 153Z" fill="#d957b2" stroke="#a83c91" stroke-width="3"/>
-          <path d="M142 109 Q156 91 161 80" fill="none" stroke="#43bd70" stroke-width="12" stroke-linecap="round"/>
-          <path d="M160 65 L174 80 L165 99 L148 98 L141 81Z" fill="#a6eaff" stroke="#fff" stroke-width="3"/>
-          <path d="M160 65 L160 96 L148 98 L141 81Z" fill="#fff" opacity=".6"/>
-          <path d="M28 142 Q94 132 164 143 L175 157 Q94 168 17 157Z" fill="#eaf4ff" stroke="#b9d8ff" stroke-width="3"/>
-        </svg>
-      </div>
+      <div class="flat-frog" aria-hidden="true"><img src="assets/frog-winter.png" alt="Frog" class="frog-img"></div>
       <div class="flat-level">
         <div class="flat-level-head"><b>Зимний уровень</b><strong>72%</strong></div>
         <div class="flat-progress"><i></i></div>
@@ -2769,11 +2801,11 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
     <div class="sec tg-pink-title">Игры</div>
     <div class="games-grid tg-pink-grid">
       <div class="g-card tg-pink-game" onclick="show('upgrade')">
-        <div class="tg-game-art flat-upgrade-art"><svg viewBox="0 0 140 140" aria-label="Апгрейд"><circle cx="70" cy="70" r="58" fill="#6d43b8" stroke="#bda0ff" stroke-width="4"/><circle cx="70" cy="70" r="45" fill="#442477" stroke="#8f69db" stroke-width="3"/><path d="M70 27 L82 58 L113 70 L82 82 L70 113 L58 82 L27 70 L58 58Z" fill="#f2c45e"/><path d="M70 45 L78 64 L97 70 L78 77 L70 96 L63 77 L44 70 L63 64Z" fill="#ffe49a"/><path d="M70 17 L70 31 M123 70 L109 70 M70 123 L70 109 M17 70 L31 70" stroke="#f7d77c" stroke-width="5" stroke-linecap="round"/></svg></div>
+        <div class="tg-game-art flat-upgrade-art"><img src="assets/upgrade-wheel.png" alt="Upgrade" class="game-art-img"></div>
         <div class="meta"><div class="name">Апгрейд</div></div>
       </div>
       <div class="g-card tg-pink-game" onclick="show('cow')">
-        <div class="tg-game-art flat-cow-art"><svg viewBox="0 0 150 140" aria-label="Коровка"><path d="M37 44 L27 22 L54 33 Q75 25 97 33 L123 21 L115 49 Q131 69 121 101 Q111 126 76 127 Q40 126 29 101 Q19 70 37 44Z" fill="#fff" stroke="#252238" stroke-width="5" stroke-linejoin="round"/><path d="M39 54 Q48 42 62 52 L59 70 L39 75Z M91 49 Q111 43 118 63 L104 76 L89 66Z M56 101 Q75 91 93 105 L88 120 L60 119Z" fill="#272638"/><ellipse cx="58" cy="76" rx="7" ry="10" fill="#252238"/><ellipse cx="94" cy="76" rx="7" ry="10" fill="#252238"/><circle cx="60" cy="73" r="2.5" fill="#fff"/><circle cx="96" cy="73" r="2.5" fill="#fff"/><ellipse cx="76" cy="94" rx="25" ry="17" fill="#f48eb7" stroke="#252238" stroke-width="4"/><ellipse cx="67" cy="94" rx="3.5" ry="5" fill="#a94373"/><ellipse cx="85" cy="94" rx="3.5" ry="5" fill="#a94373"/><path d="M67 109 Q76 114 85 109" fill="none" stroke="#8d3b63" stroke-width="3" stroke-linecap="round"/><path d="M52 32 Q45 14 60 17 Q70 19 70 32 M89 31 Q94 14 108 19 Q116 25 106 38" fill="#fff" stroke="#252238" stroke-width="4"/></svg></div>
+        <div class="tg-game-art flat-cow-art"><img src="assets/cow-winter.png" alt="Cow" class="game-art-img"></div>
         <div class="meta"><div class="name">Коровка</div></div>
       </div>
     </div>
