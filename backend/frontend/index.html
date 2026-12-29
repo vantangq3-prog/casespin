@@ -2505,27 +2505,38 @@ body {
 
 
 
-/* === CONCEPT HOME — full screen edge to edge === */
+
+
+
+/* === CONCEPT HOME — balanced beautiful size === */
 .concept-home {
-  position: fixed;
-  inset: 0;
+  position: relative;
   width: 100%;
-  height: 100%;
+  min-height: 100vh;
   overflow: hidden;
-  background: #0a0618;
-  z-index: 1;
+  background:
+    radial-gradient(ellipse 130% 90% at 50% -20%, #2a1560 0%, transparent 55%),
+    #08051a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 12px 78px;
+  box-sizing: border-box;
 }
 .concept-bg {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  max-width: 380px;
+  height: auto;
+  object-fit: contain;
+  object-position: top center;
   pointer-events: none;
   user-select: none;
-  border-radius: 0;
-  box-shadow: none;
-  transform: none;
+  border-radius: 22px;
+  box-shadow:
+    0 18px 48px rgba(0,0,0,.5),
+    0 0 0 1px rgba(167,139,250,.18),
+    0 0 40px rgba(109,40,217,.18);
 }
 .hotspot {
   position: absolute;
@@ -2536,50 +2547,46 @@ body {
   cursor: pointer;
   z-index: 10;
   -webkit-tap-highlight-color: transparent;
-  border-radius: 12px;
+  border-radius: 14px;
 }
 .hotspot:active {
-  background: rgba(167,139,250,.12);
+  background: rgba(167,139,250,.14);
 }
 .hs-look {
-  left: 6%;
-  top: 20%;
-  width: 36%;
-  height: 8%;
+  left: 14%;
+  top: 24%;
+  width: 32%;
+  height: 6.5%;
 }
 .hs-upgrade {
-  left: 4%;
-  top: 48%;
-  width: 44%;
-  height: 20%;
+  left: 12%;
+  top: 53%;
+  width: 36%;
+  height: 17%;
 }
 .hs-cow {
   left: 52%;
-  top: 48%;
-  width: 44%;
-  height: 20%;
+  top: 53%;
+  width: 36%;
+  height: 17%;
 }
 .hs-cases {
-  left: 26%;
-  bottom: 1%;
-  width: 22%;
-  height: 9%;
+  left: 30%;
+  bottom: 86px;
+  width: 18%;
+  height: 7%;
 }
 .hs-tasks {
   left: 50%;
-  bottom: 1%;
-  width: 22%;
-  height: 9%;
+  bottom: 86px;
+  width: 18%;
+  height: 7%;
 }
 .hs-bonuses {
-  left: 74%;
-  bottom: 1%;
-  width: 22%;
-  height: 9%;
-}
-/* hide default bottom nav on games to avoid double nav */
-body:has(#games.screen.active) .bot {
-  display: none !important;
+  left: 70%;
+  bottom: 86px;
+  width: 18%;
+  height: 7%;
 }
 
 </style>
