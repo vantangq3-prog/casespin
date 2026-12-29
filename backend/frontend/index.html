@@ -3077,6 +3077,20 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
 .up-3d-stage:after{right:22%!important;top:18%!important;font-size:14px!important}
 #games .cow-card-mascot{width:112px!important;max-height:90px!important}
 #games .cow-card-halo{width:104px!important;height:104px!important}
+
+/* Definitively remove the bottom navigation bar (including the "Бесплатно" tag). */
+.bot, body>.bot{display:none!important;visibility:hidden!important;pointer-events:none!important}
+.bot:before,.bot:after,.bot .ni:after,body>.bot .ni:after{display:none!important;content:none!important}
+.app{padding-bottom:0!important}
+
+/* Give the home artwork a little layered motion and atmospheric depth. */
+.concept-home{isolation:isolate!important}
+.concept-home:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 32%,transparent 35%,rgba(4,5,18,.12) 72%,rgba(4,5,18,.42) 100%),linear-gradient(115deg,rgba(132,100,255,.07),transparent 38%,rgba(255,208,112,.06) 72%,transparent)}
+.concept-home:after{content:"";position:absolute;inset:-25% -70%;z-index:2;pointer-events:none;background:linear-gradient(108deg,transparent 42%,rgba(255,255,255,.055) 49%,transparent 56%);transform:translateX(-45%);animation:homeLightSweep 12s ease-in-out infinite}
+.concept-bg{position:relative;z-index:0;animation:homeDepth 20s ease-in-out infinite alternate;filter:saturate(1.07) contrast(1.035)}
+@keyframes homeDepth{0%{transform:scale(1)}100%{transform:scale(1.025) translateY(-.35%)}}
+@keyframes homeLightSweep{0%,30%{transform:translateX(-45%);opacity:0}55%{opacity:1}85%,100%{transform:translateX(45%);opacity:0}}
+@media(prefers-reduced-motion:reduce){.concept-bg,.concept-home:after{animation:none!important}}
 </style>
 
 </head>
@@ -3707,6 +3721,10 @@ async function spin(){
   const result=await tgApi('/open',{case_id:cur,quantity,currency:S.currency});
   const wonItems=Array.isArray(result.items)&&result.items.length?result.items:(result.item?[result.item]:[]);
   if(!wonItems.length)throw new Error('Сервер не вернул выигранные подарки');
+  /* Apply the server-confirmed balance immediately so every menu/header balance stays in sync. */
+  if(result.balance_gram!==undefined)S.gramBal=Number(result.balance_gram);
+  if(result.balance_stars!==undefined)S.starsBal=Number(result.balance_stars);
+  ui();
   const winners=wonItems.map(prizeView),items=(c.items||[]).map(prizeView);
   const targetIndex=renderCaseLanes(items,winners.length,winners),lanes=[...document.querySelectorAll('#caseopen .case-spin-lane')];
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
