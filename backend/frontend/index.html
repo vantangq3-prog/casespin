@@ -3028,52 +3028,6 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
 #caseopen .drop{background:linear-gradient(155deg,#202a3d,#111827);border-color:#ffffff18;box-shadow:inset 0 1px #ffffff0b,0 6px 16px #0003}
 #caseopen .drop .e{filter:drop-shadow(0 5px 8px #0008)}
 #caseopen .drops-t{padding-top:8px;color:#f4dfb1;letter-spacing:.2px}
-
-/* Native home screen: all labels, cards and controls are real interface elements. */
-.home-native{position:relative;isolation:isolate;min-height:100svh;padding:calc(env(safe-area-inset-top) + 10px) 16px calc(92px + env(safe-area-inset-bottom));overflow:hidden;background:radial-gradient(ellipse at 82% 18%,#38206a 0,transparent 36%),radial-gradient(ellipse at 8% 52%,#1d1948 0,transparent 42%),linear-gradient(180deg,#100b24 0%,#0b1020 58%,#090d19 100%);color:#f7f3ff}
-.home-native:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;background-image:radial-gradient(#c9b9ff 0.7px,transparent .7px);background-size:27px 27px;mask-image:linear-gradient(180deg,#000,transparent 78%)}
-.home-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 17px}
-.home-brand{display:flex;align-items:center;gap:9px}.home-brand-mark{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#ffc76b,#f17b43);color:#281334;font-size:23px;box-shadow:0 5px 20px #f28a4b55,inset 0 1px #fff8}
-.home-brand-name{font-size:20px;line-height:1;font-weight:950;letter-spacing:-.7px}.home-brand-name small{display:block;margin-top:5px;font-size:8px;letter-spacing:2px;color:#9e9ab8;font-weight:800}
-.home-balance{display:flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid #ffffff20;border-radius:999px;background:linear-gradient(135deg,#282341dd,#171a2ddd);box-shadow:inset 0 1px #ffffff12,0 6px 18px #0003;font-size:13px}.home-balance .curIcon{color:#c7a8ff;font-size:10px;font-weight:900;letter-spacing:.5px}.home-balance b{font-size:14px}
-.home-hero{position:relative;min-height:285px;padding:24px 17px 37px;border:1px solid #bca3ff36;border-radius:27px;overflow:hidden;background:radial-gradient(ellipse at 78% 55%,#7948c966,transparent 45%),linear-gradient(135deg,#302052 0%,#211943 48%,#172b4b 100%);box-shadow:0 18px 48px #0005,inset 0 1px #ffffff20}
-.home-hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#ffffff0b,transparent 42%,#9ddaff0b 75%,transparent)}
-.home-hero-glow{position:absolute;width:210px;height:210px;right:-50px;top:24px;border-radius:50%;background:#a66dff33;filter:blur(35px)}
-.home-hero-copy{position:relative;z-index:3;width:65%;max-width:245px}
-.home-season{display:inline-flex;align-items:center;padding:6px 9px;border-radius:8px;background:#ffffff13;border:1px solid #ffffff22;color:#e3c9ff;font-size:9px;font-weight:900;letter-spacing:1.2px}
-.home-hero h1{margin-top:15px;font-size:clamp(23px,6.6vw,30px);line-height:1.04;letter-spacing:-1.1px;font-weight:950;text-shadow:0 3px 20px #0005}
-.home-hero p{margin-top:10px;max-width:220px;color:#c5bddb;font-size:11px;line-height:1.5}
-.home-primary{display:flex;align-items:center;gap:12px;margin-top:17px;padding:11px 13px;border:0;border-radius:12px;background:linear-gradient(110deg,#f3bd69,#f08c62);color:#291638;font-size:11px;font-weight:950;box-shadow:0 7px 20px #ef9b6750;cursor:pointer}
-.home-primary span{font-size:16px}
-.home-pepe-stage{position:absolute;z-index:2;right:-8px;top:35px;width:51%;height:205px;display:grid;place-items:center}
-.home-pepe-stage canvas{position:relative;z-index:2;width:100%;height:100%;filter:drop-shadow(0 13px 15px #0008)}
-.home-pepe-aura{position:absolute;width:145px;height:145px;border-radius:50%;background:radial-gradient(circle,#9d72ff66 0%,#7352c533 48%,transparent 72%);filter:blur(8px)}
-.home-pepe-ring{position:absolute;width:142px;height:142px;border:1px solid #d5bdff4d;border-radius:50%;box-shadow:0 0 24px #a77bff22,inset 0 0 20px #a77bff12;transform:rotateX(66deg) rotate(-18deg)}
-.home-spark{position:absolute;z-index:4;color:#f8d48b;text-shadow:0 0 12px #ffc86d;font-size:18px;animation:homeSpark 3s ease-in-out infinite}.home-spark-one{right:13%;top:8%}.home-spark-two{left:4%;bottom:18%;animation-delay:1.2s}
-.home-hero-foot{position:absolute;z-index:3;left:18px;bottom:15px;color:#a89cbe;font-size:8px;font-weight:900;letter-spacing:1.3px}.home-hero-foot i{color:#f2bd78;font-style:normal;padding:0 5px}
-.home-section-head{display:flex;align-items:end;justify-content:space-between;margin:23px 2px 12px}.home-section-head>div>span{font-size:8px;letter-spacing:1.5px;color:#9d91b9;font-weight:900}.home-section-head h2{margin-top:4px;font-size:19px;letter-spacing:-.5px;font-weight:900}.home-live{display:flex;align-items:center;gap:5px;color:#8ee4c0;font-size:8px;font-weight:900;letter-spacing:1px;padding-bottom:3px}.home-live i{width:6px;height:6px;border-radius:50%;background:#53dba1;box-shadow:0 0 9px #53dba1}
-.home-feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.home-feature{position:relative;display:flex;flex-direction:column;align-items:stretch;min-width:0;min-height:188px;padding:12px;border:1px solid #ffffff1a;border-radius:19px;text-align:left;color:#f7f3ff;overflow:hidden;cursor:pointer;box-shadow:0 12px 26px #0004,inset 0 1px #ffffff12;transition:transform .18s,border-color .18s}
-.home-feature:active{transform:scale(.975);border-color:#c3a2ff88}
-.home-upgrade{background:radial-gradient(ellipse at 70% 42%,#8d65d955,transparent 55%),linear-gradient(145deg,#30244d,#191a35)}
-.home-cow{background:radial-gradient(ellipse at 70% 40%,#4a8f9c55,transparent 55%),linear-gradient(145deg,#183c4c,#172638)}
-.home-feature-kicker{position:relative;z-index:2;color:#b8a9d2;font-size:8px;font-weight:900;letter-spacing:1px}
-.home-feature-art{position:relative;display:grid;place-items:center;height:105px;margin:2px -3px 0}
-.home-feature-art canvas{width:100%;height:112px;filter:drop-shadow(0 9px 10px #0008)}
-.home-art-glow{position:absolute;width:95px;height:75px;border-radius:50%;background:#ad83ff55;filter:blur(22px)}
-.home-cow-figure{font-size:67px;line-height:1;filter:drop-shadow(0 9px 7px #0008);transform:rotate(-7deg);animation:homeCowBob 3.2s ease-in-out infinite}
-.home-cow-figure:after{content:"";position:absolute}
-.home-cow-star{position:absolute;top:10px;right:17px;color:#ffe4a0;text-shadow:0 0 12px #ffd36d;font-size:17px}
-.home-feature-title{display:flex;justify-content:space-between;align-items:center;margin-top:auto;font-size:15px;font-weight:950}.home-feature-title b{color:#d9c0ff;font-size:17px}
-.home-feature-sub{margin-top:4px;color:#aaa5c2;font-size:9px;line-height:1.3}
-.home-bottom-nav{position:fixed;z-index:80;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(398px,calc(100% - 24px));display:grid;grid-template-columns:repeat(4,1fr);padding:7px 6px;border:1px solid #ffffff1c;border-radius:19px;background:linear-gradient(145deg,#211d35ed,#111827f2);backdrop-filter:blur(18px);box-shadow:0 12px 35px #0009,inset 0 1px #ffffff12}
-.home-nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;border:0;border-radius:13px;background:transparent;color:#8f8aa7;cursor:pointer}.home-nav-item span{font-size:19px;line-height:1}.home-nav-item small{font-size:9px;font-weight:800}.home-nav-item.selected{color:#f2d6a0;background:linear-gradient(180deg,#f0c77b1c,#f0c77b08);box-shadow:inset 0 0 0 1px #e9c27d22}
-@keyframes homeSpark{0%,100%{transform:translateY(0) scale(.9);opacity:.65}50%{transform:translateY(-7px) scale(1.15);opacity:1}}
-@keyframes homeCowBob{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-6px) rotate(-3deg)}}
-@media(max-width:370px){.home-hero{min-height:270px;padding-left:14px}.home-hero-copy{width:68%}.home-pepe-stage{right:-13px;width:49%;top:39px}.home-feature{padding:10px;min-height:178px}.home-feature-art{height:96px}.home-cow-figure{font-size:60px}.home-hero h1{font-size:23px}}
-@media(min-height:780px){.home-hero{min-height:310px}.home-pepe-stage{height:225px}.home-feature{min-height:202px}}
-@media(prefers-reduced-motion:reduce){.home-spark,.home-cow-figure{animation:none}}
-
 </style>
 
 </head>
@@ -3081,52 +3035,16 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
 <canvas id="app3dScene" aria-hidden="true"></canvas>
 <div class="app">
   <div class="screen active" id="games">
-    <main class="home-native">
-      <header class="home-topbar">
-        <div class="home-brand"><span class="home-brand-mark">✦</span><span class="home-brand-name">TonGift<small>GIFTS • GAMES</small></span></div>
-        <div class="home-balance"><span class="curIcon">GRAM</span><b class="bal">0</b></div>
-      </header>
-
-      <section class="home-hero">
-        <div class="home-hero-glow"></div>
-        <div class="home-hero-copy">
-          <span class="home-season">✧ WINTER DROP</span>
-          <h1>Твоя коллекция<br>начинается здесь</h1>
-          <p>Открывай кейсы, улучшай подарки и собирай редкие предметы.</p>
-          <button class="home-primary" onclick="show('cases')">Смотреть коллекцию <span>↗</span></button>
-        </div>
-        <div class="home-pepe-stage">
-          <div class="home-pepe-aura"></div>
-          <div class="home-pepe-ring"></div>
-          <canvas id="tgPepe3D" aria-label="3D зимний Пепе"></canvas>
-          <span class="home-spark home-spark-one">✦</span><span class="home-spark home-spark-two">✧</span>
-        </div>
-        <span class="home-hero-foot">LIMITED WINTER SERIES <i>•</i> 2026</span>
-      </section>
-
-      <div class="home-section-head"><div><span>ВЫБИРАЙ СВОЙ ПУТЬ</span><h2>Играй и получай</h2></div><span class="home-live"><i></i> LIVE</span></div>
-      <section class="home-feature-grid">
-        <button class="home-feature home-upgrade" onclick="show('upgrade')">
-          <span class="home-feature-kicker">01 / BOOST</span>
-          <span class="home-feature-art"><span class="home-art-glow"></span><canvas id="tgUpgrade3D" aria-label="3D сундук апгрейда"></canvas></span>
-          <span class="home-feature-title">Апгрейд <b>↗</b></span>
-          <span class="home-feature-sub">Прокачай свой подарок</span>
-        </button>
-        <button class="home-feature home-cow" onclick="show('cow')">
-          <span class="home-feature-kicker">02 / ADVENTURE</span>
-          <span class="home-feature-art"><span class="home-cow-figure">🐮</span><span class="home-cow-star">✦</span></span>
-          <span class="home-feature-title">Коровка <b>↗</b></span>
-          <span class="home-feature-sub">Испытай удачу на дороге</span>
-        </button>
-      </section>
-
-      <nav class="home-bottom-nav" aria-label="Основная навигация">
-        <button class="home-nav-item selected" onclick="show('games')"><span>⌂</span><small>Игры</small></button>
-        <button class="home-nav-item" onclick="show('cases')"><span>▣</span><small>Кейсы</small></button>
-        <button class="home-nav-item" onclick="show('tasks')"><span>☷</span><small>Задания</small></button>
-        <button class="home-nav-item" onclick="show('bonuses')"><span>✧</span><small>Бонусы</small></button>
-      </nav>
-    </main>
+    <div class="concept-home">
+      <img class="concept-bg" src="assets/home-concept.png" alt="TonGift">
+      <!-- clickable zones -->
+      <button class="hotspot hs-look" onclick="show('cases')" aria-label="Смотреть"></button>
+      <button class="hotspot hs-upgrade" onclick="show('upgrade')" aria-label="Апгрейд"></button>
+      <button class="hotspot hs-cow" onclick="show('cow')" aria-label="Коровка"></button>
+      <button class="hotspot hs-cases" onclick="show('cases')" aria-label="Кейсы"></button>
+      <button class="hotspot hs-tasks" onclick="show('tasks')" aria-label="Задания"></button>
+      <button class="hotspot hs-bonuses" onclick="show('bonuses')" aria-label="Бонусы"></button>
+    </div>
   </div>
 
 <div class="screen" id="cases">
