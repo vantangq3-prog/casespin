@@ -3056,6 +3056,12 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
 @keyframes homeLightSweep{0%,28%{transform:translateX(-48%) rotate(-5deg);opacity:0}52%{opacity:.9}84%,100%{transform:translateX(48%) rotate(-5deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.concept-bg,.concept-home:after{animation:none!important}}
 @media(max-width:380px){.home-atmosphere{opacity:.52}}
+
+/* Keep the mini-app viewport fixed: no page bounce, vertical/horizontal swipe or pinch zoom. */
+html,body{width:100%;height:100%;min-height:0;overflow:hidden!important;overscroll-behavior:none!important;overscroll-behavior-x:none!important;overscroll-behavior-y:none!important;}
+body{position:fixed;inset:0;touch-action:pan-x pan-y;}
+.app{height:100dvh;min-height:0;max-height:100dvh;overflow:hidden!important;overscroll-behavior:none!important;}
+.screen{height:calc(100dvh - 54px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain; -webkit-overflow-scrolling:touch;}
 </style>
 
 </head>
@@ -3064,7 +3070,7 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
 <div class="app">
   <div class="screen active" id="games">
     <div class="concept-home">
-      <canvas class="home-atmosphere" id="homeAtmosphere" aria-hidden="true"></canvas>
+      
       <img class="concept-bg" src="assets/home-concept.png" alt="TonGift">
       <!-- clickable zones -->
       <button class="hotspot hs-look" onclick="show('cases')" aria-label="Смотреть"></button>
@@ -3754,35 +3760,6 @@ async function initTonGift(){
 
 /* Three independent, procedural WebGL assets used inside the game UI. */
 
-/* Lightweight real WebGL atmosphere layered over the home artwork. */
-function initHomeAtmosphere(){
- const canvas=document.getElementById('homeAtmosphere');
- if(!canvas||!window.THREE||canvas.dataset.ready)return;
- canvas.dataset.ready='1';
- const T=window.THREE;
- try{
-  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35));
-  renderer.setClearColor(0x000000,0);
-  const scene=new T.Scene();
-  const camera=new T.PerspectiveCamera(42,1,.1,80);camera.position.z=10;
-  const glow=(color,intensity,x,y,z)=>{const l=new T.PointLight(color,intensity,18);l.position.set(x,y,z);scene.add(l)};
-  glow(0x8b6cff,18,-3,1,1);glow(0x63dfff,11,3,-2,0);glow(0xffcf82,8,0,3,-1);
-  const count=105;
-  const positions=new Float32Array(count*3),sizes=new Float32Array(count);
-  for(let i=0;i<count;i++){positions[i*3]=(Math.random()-.5)*12;positions[i*3+1]=(Math.random()-.5)*20;positions[i*3+2]=(Math.random()-.5)*5-1;sizes[i]=.6+Math.random()*1.8}
-  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(positions,3));geo.setAttribute('aSize',new T.BufferAttribute(sizes,1));
-  const mat=new T.PointsMaterial({color:0xd9d2ff,size:.035,transparent:true,opacity:.58,depthWrite:false,blending:T.AdditiveBlending});
-  const dust=new T.Points(geo,mat);scene.add(dust);
-  const resize=()=>{const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
-  resize();const ro=window.ResizeObserver?new ResizeObserver(resize):null;if(ro)ro.observe(canvas);else window.addEventListener('resize',resize);
-  let raf=0,live=true;const clock=new T.Clock();
-  const tick=()=>{if(!live)return;const t=clock.getElapsedTime();dust.rotation.y=Math.sin(t*.12)*.08;dust.rotation.x=Math.sin(t*.16)*.035;dust.position.y=Math.sin(t*.18)*.12;renderer.render(scene,camera);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)raf=requestAnimationFrame(tick)};
-  tick();
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){live=false;cancelAnimationFrame(raf)}else if(!live){live=true;clock.start();tick()}});
- }catch(e){console.warn('Home atmosphere unavailable',e);canvas.style.display='none'}
-}
-
 function initTongift3DObjects(){
  if(!window.THREE)return;
  const T=window.THREE;
@@ -3980,14 +3957,22 @@ function initTongift3DObjects(){
    document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});
   }catch(e){console.warn('Tongift 3D scene unavailable',e);canvas.style.display='none'}
  };
- if(window.THREE){boot();initHomeAtmosphere();
-initTongift3DObjects();return}
+ if(window.THREE){boot();initTongift3DObjects();return}
  const script=document.createElement('script');
  script.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.1/three.min.js';
  script.onload=()=>{boot();initTongift3DObjects()};script.onerror=()=>{canvas.style.display='none';['tgPepe3D','tgUpgrade3D','tgCow3D'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none'})};
  document.head.appendChild(script);
 })();
 
+
+/* Block browser page scrolling, pull-to-refresh and pinch gestures; keep inner pickers usable. */
+(()=>{
+ const canScroll=e=>!!e.closest('.up-picker-list,.up-pick-filters,.modal-scroll,.scroll-area');
+ document.addEventListener('touchmove',e=>{if(!canScroll(e.target))e.preventDefault()},{passive:false});
+ document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+ document.addEventListener('gesturechange',e=>e.preventDefault(),{passive:false});
+ document.addEventListener('wheel',e=>{if(!canScroll(e.target))e.preventDefault()},{passive:false});
+})();
 initTonGift();
 
 </script>
