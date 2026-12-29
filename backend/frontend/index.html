@@ -473,7 +473,7 @@ button:active{filter:brightness(1.1)}
 #cow .cow-player.cow-3d canvas{display:block;width:100%;height:100%}
 #cow .cow-car{display:none!important}
 
-#cow{padding-bottom:0!important;height:100dvh;min-height:0;display:none;flex-direction:column;overflow:hidden}#cow.active{display:flex}.app:has(#cow.active){padding-bottom:0}.app:has(#cow.active) .bot{display:flex!important}
+#cow{padding-bottom:0!important;height:100dvh;min-height:0;display:none;flex-direction:column;overflow:hidden}#cow.active{display:flex}.app:has(#cow.active){padding-bottom:0}
 .road-head{height:42px;flex-shrink:0;display:flex;align-items:center;padding:4px 12px;gap:12px;background:#191d30}.road-logo{font-size:19px;font-weight:1000;margin:auto}.road-logo span{color:#ffd34f}
 .road-balance{display:flex;gap:6px;align-items:center;background:#ffffff18;border:1px solid #ffffff25;border-radius:20px;padding:5px 10px;font-size:13px}.road-balance span,.road-coin{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#63beff,#2361ef);font-weight:900;color:#fff}
 .road-world{position:relative;flex:1 1 0;min-height:0;overflow:hidden;background:#8296b5}#roadCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}#cowCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;pointer-events:none}
@@ -3078,9 +3078,6 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
 #games .cow-card-mascot{width:112px!important;max-height:90px!important}
 #games .cow-card-halo{width:104px!important;height:104px!important}
 
-/* Definitively remove the bottom navigation bar (including the "Бесплатно" tag). */
-.bot, body>.bot{display:none!important;visibility:hidden!important;pointer-events:none!important}
-.bot:before,.bot:after,.bot .ni:after,body>.bot .ni:after{display:none!important;content:none!important}
 .app{padding-bottom:0!important}
 
 /* Give the home artwork a little layered motion and atmospheric depth. */
@@ -3260,12 +3257,6 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
   </div>
 
 </div>
-  <div class="bot">
-    <div class="ni on" data-s="games"><div class="ic">🎮</div>Игры</div>
-    <div class="ni" data-s="cases"><div class="ic">📦</div>Кейсы</div>
-    <div class="ni" data-s="tasks"><div class="ic">✅</div>Задания</div>
-    <div class="ni" data-s="bonuses"><div class="ic">🎁</div>Бонусы</div>
-  </div>
 
 <div class="modal" id="modal">
   <div class="mbox">
@@ -3317,8 +3308,6 @@ function show(id){
  const nextScreen=document.getElementById(id);
  if(!nextScreen)return;
  nextScreen.classList.add('active');
- const bot=document.querySelector('.bot');
- if(bot) bot.style.display = (id==='games') ? 'none' : '';
  if(id==='cow'){
   window.scrollTo(0,0);
   nextScreen.scrollTop=0;
