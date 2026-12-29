@@ -50,7 +50,7 @@ CASES: Dict[str, Dict[str, Any]] = {
     "marriage": {
         "id": "marriage", "name": "Marriage Union", "description": "Доступные подарки и сюрпризы",
         "price": 0.90, "image": "💍",
-        "items": _weighted_items(rose=860, cake=100, diamond=25, gift=15),
+        "items": _weighted_items(rose=800, cake=150, diamond=10, gift=40),
     },
     "egg": {
         "id": "egg", "name": "Mysterious Egg", "description": "Недорогие подарки с приятными шансами",
