@@ -2547,6 +2547,15 @@ body {
 /* hide real bottom nav always when concept home is used */
 /* bot hidden only on games via JS */
 
+
+/* Visible home controls: do not rely on transparent hotspots alone. */
+.home-visible-actions{position:absolute;left:5%;right:5%;top:43%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;z-index:40;pointer-events:auto}
+.home-action-card{min-width:0;min-height:132px;padding:8px 5px 10px;border:1px solid rgba(219,190,255,.28);border-radius:17px;background:linear-gradient(155deg,rgba(37,25,72,.92),rgba(12,11,30,.94));box-shadow:0 8px 25px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.12);display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#fff;font:900 10px/1.1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:.5px}
+.home-action-card img{display:block;width:100%;height:88px;object-fit:contain;filter:drop-shadow(0 5px 9px rgba(0,0,0,.4))}
+.home-action-card:active{transform:scale(.97)}
+.home-visible-links{position:absolute;left:7%;right:7%;bottom:3%;z-index:41;display:flex;justify-content:space-around;gap:7px;pointer-events:auto}
+.home-visible-links button{flex:1;min-width:0;padding:10px 4px;border:1px solid rgba(211,185,255,.28);border-radius:12px;background:rgba(22,15,46,.92);color:#f4eaff;font-size:9px;font-weight:900;letter-spacing:.3px}
+@media(max-height:700px){.home-visible-actions{top:40%}.home-action-card{min-height:108px}.home-action-card img{height:67px}.home-visible-links{bottom:2%}}
 </style>
 
 <style>
@@ -3079,6 +3088,25 @@ body{position:fixed;inset:0;touch-action:pan-x pan-y;}
       <button class="hotspot hs-cases" onclick="show('cases')" aria-label="Кейсы"></button>
       <button class="hotspot hs-tasks" onclick="show('tasks')" aria-label="Задания"></button>
       <button class="hotspot hs-bonuses" onclick="show('bonuses')" aria-label="Бонусы"></button>
+      <div class="home-visible-actions">
+        <button class="home-action-card" type="button" onclick="show('upgrade')">
+          <img src="assets/upgrade-wheel.png" alt="">
+          <span>АПГРЕЙД</span>
+        </button>
+        <button class="home-action-card" type="button" onclick="show('cow')">
+          <img src="assets/cow-card.svg" alt="">
+          <span>КОРОВКА</span>
+        </button>
+        <button class="home-action-card" type="button" onclick="show('cases')">
+          <img src="assets/frog-winter.png" alt="">
+          <span>КЕЙСЫ</span>
+        </button>
+      </div>
+      <div class="home-visible-links">
+        <button type="button" onclick="show('tasks')">ЗАДАНИЯ</button>
+        <button type="button" onclick="show('bonuses')">БОНУСЫ</button>
+        <button type="button" onclick="show('profile')">ПРОФИЛЬ</button>
+      </div>
     </div>
   </div>
 
