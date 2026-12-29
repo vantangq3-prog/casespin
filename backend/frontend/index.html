@@ -3021,6 +3021,34 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
 @keyframes homeLightSweep{0%,30%{transform:translateX(-45%);opacity:0}55%{opacity:1}85%,100%{transform:translateX(45%);opacity:0}}
 @media(prefers-reduced-motion:reduce){.concept-bg,.concept-home:after{animation:none!important}}
 
+/* Make the full-screen artwork feel like a living scene, not a flat screenshot. */
+.concept-home{background:#090515!important;perspective:900px}
+.concept-home:before{
+ background:
+  radial-gradient(ellipse at 50% 24%,rgba(160,115,255,.13),transparent 48%),
+  radial-gradient(ellipse at 82% 66%,rgba(255,190,92,.10),transparent 38%),
+  radial-gradient(ellipse at 12% 78%,rgba(87,117,255,.12),transparent 42%),
+  linear-gradient(180deg,rgba(8,5,24,.04),transparent 22%,transparent 72%,rgba(5,4,18,.24)),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px);
+ background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 4px;
+ mix-blend-mode:screen;opacity:.72;animation:homeAtmosphere 16s ease-in-out infinite alternate
+}
+.concept-home:after{
+ inset:-35% -80%;
+ background:
+  linear-gradient(108deg,transparent 39%,rgba(255,255,255,.025) 45%,rgba(255,255,255,.12) 49%,rgba(180,151,255,.045) 52%,transparent 58%),
+  radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(0,0,0,.20) 100%);
+ animation:homeLightSweep 14s ease-in-out infinite
+}
+.concept-bg{
+ animation:homeDepth 24s cubic-bezier(.45,0,.55,1) infinite alternate!important;
+ filter:saturate(1.11) contrast(1.055) brightness(1.025) drop-shadow(0 0 18px rgba(113,82,210,.10))!important;
+ backface-visibility:hidden
+}
+@keyframes homeAtmosphere{0%{opacity:.48;filter:hue-rotate(-5deg)}100%{opacity:.82;filter:hue-rotate(7deg)}}
+@keyframes homeDepth{0%{transform:scale(1.005) translate3d(0,0,0)}100%{transform:scale(1.035) translate3d(0,-.45%,0)}}
+@media(prefers-reduced-motion:reduce){.concept-home:before{animation:none!important;opacity:.65}}
+
 /* Clear, consistent navigation for every section. */
 .screen-back{flex:0 0 34px;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 12px #0005;border:1px solid #ffffff18}
 .screen .header{gap:9px}
