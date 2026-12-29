@@ -3020,6 +3020,14 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
 @keyframes homeDepth{0%{transform:scale(1)}100%{transform:scale(1.025) translateY(-.35%)}}
 @keyframes homeLightSweep{0%,30%{transform:translateX(-45%);opacity:0}55%{opacity:1}85%,100%{transform:translateX(45%);opacity:0}}
 @media(prefers-reduced-motion:reduce){.concept-bg,.concept-home:after{animation:none!important}}
+
+/* Clear, consistent navigation for every section. */
+.screen-back{flex:0 0 34px;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 12px #0005;border:1px solid #ffffff18}
+.screen .header{gap:9px}
+#caseopen .roule-item{will-change:transform}
+#caseopen .drop{background:linear-gradient(155deg,#202a3d,#111827);border-color:#ffffff18;box-shadow:inset 0 1px #ffffff0b,0 6px 16px #0003}
+#caseopen .drop .e{filter:drop-shadow(0 5px 8px #0008)}
+#caseopen .drops-t{padding-top:8px;color:#f4dfb1;letter-spacing:.2px}
 </style>
 
 </head>
@@ -3234,20 +3242,39 @@ function ui(){
  save();
 }
 function toggleCur(){S.currency=S.currency==='GRAM'?'STARS':'GRAM';ui()}
-function show(id){
- if(typeof stopCowLoop==='function')stopCowLoop();
- document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+let screenHistory=[];
+function goBack(){
+ const current=document.querySelector('.screen.active')?.id;
+ let previous=screenHistory.pop();
+ while(previous&&!document.getElementById(previous))previous=screenHistory.pop();
+ if(!previous||previous===current)previous='games';
+ show(previous,false);
+}
+function show(id,remember=true){
+ const current=document.querySelector('.screen.active')?.id;
  const nextScreen=document.getElementById(id);
  if(!nextScreen)return;
+ if(remember&&current&&current!==id)screenHistory.push(current);
+ if(typeof stopCowLoop==='function')stopCowLoop();
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
  nextScreen.classList.add('active');
- if(id==='cow'){
-  window.scrollTo(0,0);
-  nextScreen.scrollTop=0;
-  requestAnimationFrame(()=>{
-   if(typeof resizeRoad==='function')resizeRoad();
-   if(typeof startCowLoop==='function')startCowLoop();
-  });
+ const header=nextScreen.querySelector('.header');
+ if(header&&!header.querySelector('.screen-back')&&id!=='games'){
+  const back=document.createElement('button');
+  back.className='back screen-back';back.type='button';back.textContent='←';
+  back.setAttribute('aria-label','Назад');back.addEventListener('click',goBack);
+  header.insertBefore(back,header.firstChild);
  }
+ if(tg?.BackButton){
+  if(id==='games')tg.BackButton.hide();
+  else{tg.BackButton.show();tg.BackButton.offClick(goBack);tg.BackButton.onClick(goBack);}
+ }
+ window.scrollTo(0,0);
+ nextScreen.scrollTop=0;
+ if(id==='cow')requestAnimationFrame(()=>{
+  if(typeof resizeRoad==='function')resizeRoad();
+  if(typeof startCowLoop==='function')startCowLoop();
+ });
 }
 
 function openCase(id){
@@ -3644,13 +3671,19 @@ async function spin(){
   if(result.balance_gram!==undefined)S.gramBal=Number(result.balance_gram);
   if(result.balance_stars!==undefined)S.starsBal=Number(result.balance_stars);
   ui();
-  const winners=wonItems.map(prizeView),items=(c.items||[]).map(prizeView);
-  const targetIndex=renderCaseLanes(items,winners.length,winners),lanes=[...document.querySelectorAll('#caseopen .case-spin-lane')];
+  const winners=wonItems.map(prizeView);
+  const items=(c.items||[]).map(prizeView);
+  const reelItems=items.length?items:winners;
+  const targetIndex=renderCaseLanes(reelItems,winners.length,winners);
+  const lanes=[...document.querySelectorAll('#caseopen .case-spin-lane')];
+  // Measure only after resetting each fresh reel; this keeps the server's actual prize under the pointer.
+  lanes.forEach(lane=>{const track=lane.querySelector('.roule');if(track){track.style.transition='none';track.style.transform='translateX(0)'}});
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
-   lanes.forEach(lane=>{const track=lane.querySelector('.roule'),target=track.children[targetIndex];if(!target)return;
-    const itemRect=target.getBoundingClientRect(),laneRect=lane.getBoundingClientRect();
-    const shift=itemRect.left+itemRect.width/2-(laneRect.left+laneRect.width/2);
-    track.style.transition='none';track.style.transform='translateX(0)';
+   lanes.forEach(lane=>{
+    const track=lane.querySelector('.roule'),targetCard=track?.children[targetIndex];
+    if(!track||!targetCard)return;
+    const cardRect=targetCard.getBoundingClientRect(),laneRect=lane.getBoundingClientRect();
+    const shift=cardRect.left+cardRect.width/2-(laneRect.left+laneRect.width/2);
     requestAnimationFrame(()=>{track.style.transition='transform 4.8s cubic-bezier(0.10,0.78,0.18,1)';track.style.transform='translateX(-'+shift+'px)'});
    });
   }));
