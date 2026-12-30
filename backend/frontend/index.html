@@ -2589,6 +2589,20 @@ body {
 .cases-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:0 14px 24px}.case-tile{min-width:0;position:relative;overflow:hidden;border-radius:19px;border:1px solid #a88aff55;background:linear-gradient(155deg,#211742,#100e24 75%);box-shadow:0 8px 20px #0005;cursor:pointer;min-height:192px}.case-tile:active{transform:scale(.975)}.case-tile-art{height:139px;display:grid;place-items:center;position:relative;overflow:hidden;font-size:76px;background:radial-gradient(ellipse at 50% 60%,#9c7aff55,transparent 58%),linear-gradient(145deg,#211344,#15102b)}.case-tile-art:before{content:'✦   ❄   ✧';position:absolute;top:10px;left:10px;color:#e2d6ff66;font-size:12px;letter-spacing:8px}.case-tile-art:after{content:'';position:absolute;bottom:0;left:0;right:0;height:25px;background:linear-gradient(transparent,#bca8ff22)}.case-tile-art span{position:relative;z-index:1;filter:drop-shadow(0 8px 10px #0009)}.case-tile .case-tag{position:absolute;right:8px;top:8px;z-index:2;border:1px solid #d6b7ff77;background:#5b2caacc;color:#fff;border-radius:12px;padding:5px 8px;font-size:9px;font-weight:900}.case-tile-info{padding:10px 10px 12px;display:flex;align-items:center;gap:5px;justify-content:space-between}.case-tile-info b{font-size:11px;line-height:1.25;color:#fff;min-width:0}.case-tile-price{white-space:nowrap;border-radius:12px;background:linear-gradient(135deg,#7542df,#a66cff);padding:7px 8px;color:white;font-size:10px;font-weight:900;box-shadow:0 3px 10px #7542df55}.case-tile.free .case-tile-price{background:linear-gradient(135deg,#238f72,#36c99a)}
 @media(max-width:370px){.cases-hero{min-height:250px;padding:22px 14px 15px}.cases-hero-gift{right:-12px;transform:scale(.88)}.cases-hero h1{font-size:31px}.case-tile-art{height:122px;font-size:66px}.case-tile{min-height:174px}.case-tile-info{padding:8px}.case-tile-price{font-size:9px;padding:6px}}
 
+
+/* Refined cases artwork: use the same illustrated winter character language as the home screen. */
+.cases-hero{min-height:300px;background:radial-gradient(ellipse at 75% 55%,#8060e977,transparent 45%),linear-gradient(145deg,#191039,#21134d 54%,#10152c);}
+.cases-hero-character{position:absolute;z-index:1;right:-5px;top:15px;width:62%;height:230px;object-fit:contain;filter:drop-shadow(0 13px 18px #09051b99);animation:caseCharacterFloat 4.5s ease-in-out infinite;}
+@keyframes caseCharacterFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.cases-hero-copy{z-index:2}.cases-hero-balance{margin-top:42px}.cases-hero-snow{position:absolute;z-index:2;right:13px;top:12px;color:#e8ddff8c;font-size:16px;letter-spacing:7px;pointer-events:none}
+.case-tile{min-height:215px;background:linear-gradient(160deg,#292052,#15112d 75%);border-color:#b9a2ff55;box-shadow:0 10px 24px #07051388,inset 0 1px #ffffff18;}
+.case-tile-art{height:157px;background:radial-gradient(ellipse at 50% 68%,#9d7cff55,transparent 58%),linear-gradient(145deg,#2c2059,#15112d);}
+.case-tile-art img{position:relative;z-index:1;width:90%;height:145px;object-fit:contain;filter:drop-shadow(0 12px 12px #08051c99);transition:transform .35s ease;}
+.case-tile:active .case-tile-art img{transform:scale(.94)}
+.case-tile-info{padding:10px 10px 12px;min-height:54px}.case-tile-info b{font-size:11px;letter-spacing:.1px}.case-tile-price{background:linear-gradient(135deg,#8154ed,#b18aff);border:1px solid #d5c0ff55;box-shadow:0 4px 12px #8855ff55;}
+.case-tile.free .case-tile-price{background:linear-gradient(135deg,#31a985,#50dfb1);color:#082c25}.case-tile.theme-ice .case-tile-art{background:radial-gradient(ellipse at 50% 68%,#8ce8ff55,transparent 58%),linear-gradient(145deg,#183d66,#151a38)}.case-tile.theme-royal .case-tile-art,.case-tile.theme-premium .case-tile-art{background:radial-gradient(ellipse at 50% 68%,#f2ce8055,transparent 58%),linear-gradient(145deg,#49351d,#1d142c)}.case-tile.theme-night .case-tile-art{background:radial-gradient(ellipse at 50% 68%,#a37bff55,transparent 58%),linear-gradient(145deg,#24174c,#100d26)}
+.case-tile .case-tag{background:linear-gradient(135deg,#8959f0,#c19cff);border-color:#e4d7ff;color:white;letter-spacing:.5px;box-shadow:0 4px 12px #0005}
+@media(max-width:370px){.cases-hero{min-height:278px}.cases-hero-character{height:210px;width:64%;right:-10px}.cases-hero-balance{margin-top:30px}.case-tile{min-height:197px}.case-tile-art{height:140px}.case-tile-art img{height:132px}}
 </style>
 
 <style>
@@ -3234,9 +3248,10 @@ body:has(#games.active){zoom:1!important;width:100%!important;min-height:100dvh!
       <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
     </div>
     <section class="cases-hero">
-      <div class="cases-hero-copy"><span class="cases-kicker">TON GIFT COLLECTION</span><h1>Кейсы</h1><p>Открой кейс и получи<br>крутой приз!</p></div>
-      <div class="cases-hero-gift" aria-hidden="true"><span class="gift-spark s1">✦</span><span class="gift-spark s2">❄</span><div class="gift-box"><i></i><b>✧</b></div></div>
-      <div class="cases-hero-balance"><span>👛</span><b class="bal">0</b><small class="curIcon">GRAM</small><button onclick="show('profile')" aria-label="Пополнить баланс">＋</button></div>
+      <div class="cases-hero-copy"><span class="cases-kicker">TON GIFT COLLECTION</span><h1>Кейсы</h1><p>Открывай зимние кейсы<br>и забирай подарки</p></div>
+      <img class="cases-hero-character" src="assets/frog-winter.png" alt="" aria-hidden="true">
+      <div class="cases-hero-snow" aria-hidden="true">❄　✧　❅</div>
+      <div class="cases-hero-balance"><span>◈</span><b class="bal">0</b><small class="curIcon">GRAM</small><button onclick="show('profile')" aria-label="Пополнить баланс">＋</button></div>
     </section>
     <div class="cases-filter" id="casesFilter">
       <button class="active" data-filter="all" onclick="setCaseFilter('all',this)">🎁 Все</button>
@@ -3851,19 +3866,27 @@ function setCaseFilter(filter,button){
 function renderCaseCatalog(){
  const host=document.getElementById('caseCatalog');if(!host)return;
  let rows=Object.values(CASES);
- if(caseCatalogFilter==='popular')rows=rows.filter(c=>/popular|popular|хит|попул|winter|зим/i.test(String(c.name||'')+' '+String(c.id||'')));
+ if(caseCatalogFilter==='popular')rows=rows.filter(c=>/хит|попул|winter|зим/i.test(String(c.name||'')+' '+String(c.id||'')));
  if(caseCatalogFilter==='top')rows=rows.slice().sort((a,b)=>currentCasePrice(b)-currentCasePrice(a));
- if(caseCatalogFilter==='premium')rows=rows.filter(c=>/premium|прем|vip|gold|royal/i.test(String(c.name||'')+' '+String(c.id||'')));
+ if(caseCatalogFilter==='premium')rows=rows.filter(c=>/premium|прем|vip|gold|royal|unique/i.test(String(c.name||'')+' '+String(c.id||'')));
  if(!rows.length&&caseCatalogFilter!=='all')rows=Object.values(CASES);
- const icons=['🎁','👑','🎄','❔','💎','✨','🎀','🧸'];
+ const artById={
+  free:'assets/frog-winter.png',
+  pepe:'pepe-winter.svg',
+  marriage:'assets/case-ring.svg',
+  egg:'assets/case-egg.svg',
+  spider:'assets/case-spider.svg',
+  gift_mix:'assets/case-gift.svg',
+  unique_hunt:'assets/case-ring.svg'
+ };
+ const themes={free:'frog',pepe:'pepe',marriage:'royal',egg:'ice',spider:'night',gift_mix:'gift',unique_hunt:'premium'};
  host.innerHTML=rows.map((c,i)=>{
   const price=currentCasePrice(c),name=String(c.name||'Кейс');
   const safeName=name.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  const art=String(c.image||icons[i%icons.length]);
-  const safeArt=art.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  const tag=/premium|прем|vip|gold|royal/i.test(name)?'VIP':(i===0?'ХИТ':'');
-  return '<article class="case-tile '+(price===0?'free':'')+'" onclick="openCase(\''+String(c.id).replace(/'/g,'')+'\')">'+(tag?'<span class="case-tag">'+tag+'</span>':'')+'<div class="case-tile-art"><span>'+safeArt+'</span></div><div class="case-tile-info"><b>'+safeName+'</b><span class="case-tile-price">'+(price===0?'Бесплатно':currentMoney(price))+'</span></div></article>';
- }).join('')||'<div class="case-tile"><div class="case-tile-art">🎁</div><b>Кейсы скоро появятся</b></div>';
+  const art=artById[c.id]||'assets/case-gift.svg';
+  const tag=c.id==='free'?'БЕСПЛАТНО':(themes[c.id]==='premium'?'NFT':(i===0?'ПОПУЛЯРНЫЙ':''));
+  return '<article class="case-tile '+(price===0?'free':'')+' theme-'+(themes[c.id]||'gift')+'" onclick="openCase(\''+String(c.id).replace(/'/g,'')+'\')">'+(tag?'<span class="case-tag">'+tag+'</span>':'')+'<div class="case-tile-art"><img src="'+art+'" alt="" loading="lazy"></div><div class="case-tile-info"><b>'+safeName+'</b><span class="case-tile-price">'+(price===0?'Бесплатно':currentMoney(price))+'</span></div></article>';
+ }).join('')||'<div class="case-tile"><div class="case-tile-art"><img src="assets/case-gift.svg" alt=""></div><b>Кейсы скоро появятся</b></div>';
 }
 async function toggleCur(){
  const next=S.currency==='GRAM'?'STARS':'GRAM';
