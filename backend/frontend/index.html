@@ -2494,7 +2494,6 @@ body {
   transform: none !important;
   max-width: none !important;
 }
-.home-balance-live{position:absolute;z-index:27;left:69.5%;top:2.15%;width:28%;height:5.1%;display:flex;align-items:center;justify-content:center;border-radius:12px;background:linear-gradient(180deg,#9460e9 0%,#6f3cc5 100%);box-shadow:0 2px 4px #10052f88,inset 0 1px 0 #ffffff35;color:#fff;font-size:clamp(16px,4.8vw,28px);font-weight:1000;letter-spacing:-.6px;text-shadow:0 1px 2px #392078;white-space:nowrap;pointer-events:none}
 .hotspot {
   position: absolute;
   background: transparent;
@@ -3097,8 +3096,7 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
 <div class="app">
   <div class="screen active" id="games">
     <div class="concept-home">
-      <img class="concept-bg" src="assets/home-concept.png" alt="TonGift">
-      <div class="home-balance-live"><span id="homeBalanceValue">0.00</span></div>
+      <canvas class="concept-bg" id="homeArtwork" width="720" height="1280" role="img" aria-label="TonGift"></canvas>
       <div class="home-garland left" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="home-garland right" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="home-frog-snow" aria-hidden="true"><i>❄</i><i>✧</i><i>❅</i><i>❄</i><i>✦</i><i>❅</i><i>❄</i><i>✧</i><i>❅</i><i>❄</i><i>✦</i><i>❅</i></div>
@@ -3295,12 +3293,24 @@ let CASES={
 };
 let cur='marriage',spinning=false,upgradeSpinning=false,stake=null,target=null,uMult=4;
 
+const homeArtworkImage=new Image();
+homeArtworkImage.onload=()=>drawHomeArtworkBalance();
+homeArtworkImage.src='assets/home-concept.png';
+function drawHomeArtworkBalance(){
+ const canvas=document.getElementById('homeArtwork');if(!canvas||!homeArtworkImage.complete||!homeArtworkImage.naturalWidth)return;
+ const ctx=canvas.getContext('2d');ctx.clearRect(0,0,720,1280);ctx.drawImage(homeArtworkImage,0,0,720,1280);
+ // Repaint the balance directly into the artwork, replacing the baked-in static number.
+ const x=500,y=29,w=194,h=62,r=15;ctx.beginPath();ctx.roundRect(x,y,w,h,r);
+ const g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,'#8050d9');g.addColorStop(.52,'#6336bd');g.addColorStop(1,'#4d279c');ctx.fillStyle=g;ctx.fill();
+ ctx.fillStyle='rgba(255,255,255,.13)';ctx.beginPath();ctx.roundRect(x+5,y+4,w-10,15,8);ctx.fill();
+ const value=S.currency==='STARS'?String(Math.round(Number(S.starsBal||0))):Number(S.gramBal||0).toFixed(2);const unit=S.currency==='STARS'?'⭐':'GRAM';
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='#32156d';ctx.shadowBlur=3;ctx.shadowOffsetY=2;ctx.fillStyle='#fff';ctx.font='900 30px system-ui, sans-serif';ctx.fillText(value+' '+unit,x+w/2,y+h/2+2, w-12);ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+}
 function ui(){
  const label=S.currency;
  S.bal=S.currency==='STARS'?Number(S.starsBal||0):Number(S.gramBal||0);
  document.querySelectorAll('.bal').forEach(e=>e.textContent=S.currency==='STARS'?String(Math.round(S.bal)):S.bal.toFixed(2));
- const homeBalance=document.getElementById('homeBalanceValue');
- if(homeBalance)homeBalance.textContent=S.currency==='STARS'?String(Math.round(S.bal)):S.bal.toFixed(2);
+ drawHomeArtworkBalance();
  document.querySelectorAll('.curIcon').forEach(e=>e.textContent=label);
  document.getElementById('curLabel').textContent=label;
  document.getElementById('curToggle').classList.toggle('on',S.currency==='STARS');
