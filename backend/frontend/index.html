@@ -3303,7 +3303,7 @@ function drawHomeArtworkBalance(){
  ctx.drawImage(homeArtworkImage,490,20,220,85,480,14,240,97);
  // Keep the original balance pill from the artwork. Reconstruct only the pixels
  // occupied by its baked-in number, sampling the pill's own left/right edges.
- const x1=520,x2=676,y1=42,y2=79,w=x2-x1,h=y2-y1;
+ const x1=510,x2=685,y1=38,y2=82,w=x2-x1,h=y2-y1;
  const image=ctx.getImageData(0,0,720,1280),p=image.data;
  for(let y=y1;y<y2;y++){
   const t=(y-y1)/Math.max(1,h-1);
