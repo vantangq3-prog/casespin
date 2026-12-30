@@ -2611,27 +2611,62 @@ body {
 
 
 
-/* caseopen — normal scroll, no black bars */
+
+/* cases menu concept image */
+.concept-cases {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #0a0618;
+}
+.concept-cases-bg {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: top center;
+  pointer-events: none;
+  vertical-align: top;
+}
+.hotspot-c {
+  position: absolute;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 30;
+  -webkit-tap-highlight-color: transparent;
+}
+.hotspot-c:active { background: rgba(167,139,250,.12); }
+.hs-c-case1 { left: 4%; top: 38%; width: 45%; height: 14%; }
+.hs-c-case2 { left: 51%; top: 38%; width: 45%; height: 14%; }
+.hs-c-case3 { left: 4%; top: 54%; width: 45%; height: 13%; }
+.hs-c-case4 { left: 51%; top: 54%; width: 45%; height: 13%; }
+.hs-c-games { left: 2%; bottom: 2%; width: 18%; height: 7%; }
+.hs-c-tasks { left: 40%; bottom: 2%; width: 18%; height: 7%; }
+.hs-c-bonuses { left: 58%; bottom: 2%; width: 18%; height: 7%; }
+.hs-c-profile { left: 78%; bottom: 2%; width: 20%; height: 7%; }
+
+/* INSIDE CASE (caseopen) — as before, scroll, no black bar */
 #caseopen.screen {
   position: relative !important;
   inset: auto !important;
+  width: 100% !important;
   height: auto !important;
   min-height: 100vh !important;
   overflow-y: auto !important;
-  -webkit-overflow-scrolling: touch;
-  background: var(--bg, #0c0e17) !important;
+  -webkit-overflow-scrolling: touch !important;
+  background: #0c0e17 !important;
   z-index: 1 !important;
-  padding-bottom: 90px !important;
+  padding-bottom: 100px !important;
+  display: block !important;
 }
-#cases.screen {
-  position: relative !important;
-  inset: auto !important;
-  height: auto !important;
-  min-height: 100vh !important;
-  overflow-y: auto !important;
-  -webkit-overflow-scrolling: touch;
-  z-index: 1 !important;
-  padding-bottom: 90px !important;
+#caseopen .header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
 }
 
 </style>
@@ -3274,24 +3309,18 @@ body:has(#games.active){zoom:1!important;width:100%!important;min-height:100dvh!
   </div>
 
 <div class="screen" id="cases">
-    <div class="header">
-      <div class="logo"><div class="logo-i">✦</div> TonGift</div>
-      <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
+    <div class="concept-cases">
+      <img class="concept-cases-bg" src="assets/cases-concept.jpg" alt="Кейсы">
+      <button class="hotspot-c hs-c-all" onclick="/* filter all */" aria-label="Все"></button>
+      <button class="hotspot-c hs-c-case1" onclick="openCase('free')" aria-label="Зимний кейс"></button>
+      <button class="hotspot-c hs-c-case2" onclick="openCase('marriage')" aria-label="Премиум кейс"></button>
+      <button class="hotspot-c hs-c-case3" onclick="openCase('pepe')" aria-label="Новогодний кейс"></button>
+      <button class="hotspot-c hs-c-case4" onclick="openCase('egg')" aria-label="Таинственный кейс"></button>
+      <button class="hotspot-c hs-c-games" onclick="show('games')" aria-label="Игры"></button>
+      <button class="hotspot-c hs-c-tasks" onclick="show('tasks')" aria-label="Задания"></button>
+      <button class="hotspot-c hs-c-bonuses" onclick="show('bonuses')" aria-label="Бонусы"></button>
+      <button class="hotspot-c hs-c-profile" onclick="show('profile')" aria-label="Профиль"></button>
     </div>
-    <section class="cases-hero">
-      <div class="cases-hero-copy"><span class="cases-kicker">TON GIFT COLLECTION</span><h1>Кейсы</h1><p>Открывай зимние кейсы<br>и забирай подарки</p></div>
-      <div class="cases-hero-character" aria-hidden="true"></div>
-      <div class="cases-hero-snow" aria-hidden="true">❄　✧　❅</div>
-      <div class="cases-hero-balance"><span>◈</span><b class="bal">0</b><small class="curIcon">GRAM</small><button onclick="show('profile')" aria-label="Пополнить баланс">＋</button></div>
-    </section>
-    <div class="cases-filter" id="casesFilter">
-      <button class="active" data-filter="all" onclick="setCaseFilter('all',this)">🎁 Все</button>
-      <button data-filter="popular" onclick="setCaseFilter('popular',this)">🔥 Популярные</button>
-      <button data-filter="top" onclick="setCaseFilter('top',this)">★ Топ</button>
-      <button data-filter="premium" onclick="setCaseFilter('premium',this)">♛ Премиум</button>
-    </div>
-    <div class="cases-section-head"><b>Выбери свой кейс</b><span>Подарки внутри ✨</span></div>
-    <div class="cases-grid" id="caseCatalog"><div class="case-tile"><div class="case-tile-art">🎁</div><b>Загрузка кейсов…</b></div></div>
   </div>
 
 <div class="screen" id="caseopen">
