@@ -3183,10 +3183,31 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
   radial-gradient(ellipse at 95% 78%,#6b9b5b 0 6%,transparent 7%);
  filter:drop-shadow(0 2px 3px #07150d);opacity:.98;
 }
-.home-garland.single .hook{
- position:absolute;z-index:5;left:calc(50% - 6px);top:-3px;width:12px;height:20px;
- border:3px solid #d7b66f;border-bottom:0;border-radius:9px 9px 0 0;
- filter:drop-shadow(0 1px 2px #0009);
+/* Frosted branch anchors at both upper corners — no metal hook. */
+.home-garland.single .garland-branch{
+ position:absolute;z-index:5;top:-3px;width:118px;height:66px;pointer-events:none;
+ filter:drop-shadow(0 2px 3px #02091699);
+}
+.home-garland.single .branch-left{left:-7px;transform:rotate(8deg)}
+.home-garland.single .branch-right{right:-7px;transform:scaleX(-1) rotate(8deg)}
+.home-garland.single .garland-branch:before{
+ content:"";position:absolute;left:0;top:7px;width:108px;height:4px;border-radius:100%;
+ background:linear-gradient(180deg,#fff,#dce8f1 48%,#879aaa);
+ transform:rotate(19deg);transform-origin:left center;
+ box-shadow:0 1px 2px #17243588;
+}
+.home-garland.single .garland-branch:after{
+ content:"";position:absolute;inset:0;
+ background:
+  linear-gradient(34deg,transparent 46%,#f4f8fc 47% 50%,transparent 51%) 8px 7px/34px 25px no-repeat,
+  linear-gradient(-24deg,transparent 46%,#e6eef5 47% 50%,transparent 51%) 27px 15px/40px 24px no-repeat,
+  linear-gradient(28deg,transparent 46%,#fff 47% 50%,transparent 51%) 45px 19px/42px 25px no-repeat,
+  linear-gradient(-28deg,transparent 46%,#dce8f1 47% 50%,transparent 51%) 62px 25px/42px 24px no-repeat,
+  radial-gradient(ellipse at 18% 25%,#fff 0 5%,transparent 6%),
+  radial-gradient(ellipse at 39% 48%,#f1f6fb 0 6%,transparent 7%),
+  radial-gradient(ellipse at 61% 58%,#dce8f1 0 6%,transparent 7%),
+  radial-gradient(ellipse at 80% 75%,#fff 0 5%,transparent 6%);
+ opacity:.98;
 }
 .home-garland.single i{
  position:absolute!important;z-index:4;top:var(--y)!important;left:var(--x)!important;width:12px!important;height:17px!important;
@@ -3231,7 +3252,7 @@ body:has(#games.active){zoom:1!important;width:100%!important;min-height:100dvh!
   <div class="screen active" id="games">
     <div class="concept-home">
       <canvas class="concept-bg" id="homeArtwork" width="720" height="1280" role="img" aria-label="TonGift"></canvas>
-      <div class="home-garland single" aria-hidden="true"><span class="hook"></span><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="home-garland single" aria-hidden="true"><span class="garland-branch branch-left"></span><span class="garland-branch branch-right"></span><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="home-winter-atmosphere" aria-hidden="true"></div>
       <div class="home-frog-snow" aria-hidden="true"><i>❄</i><i>✧</i><i>❅</i><i>❄</i><i>✦</i><i>❅</i><i>❄</i><i>✧</i><i>❅</i><i>❄</i><i>✦</i><i>❅</i></div>
       <!-- clickable zones -->
