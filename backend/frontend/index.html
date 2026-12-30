@@ -2604,25 +2604,33 @@ body {
 .case-tile .case-tag{background:linear-gradient(135deg,#8959f0,#c19cff);border-color:#e4d7ff;color:white;letter-spacing:.5px;box-shadow:0 4px 12px #0005}
 @media(max-width:370px){.cases-hero{min-height:278px}.cases-hero-character{height:210px;width:64%;right:-10px}.cases-hero-balance{margin-top:30px}.case-tile{min-height:197px}.case-tile-art{height:140px}.case-art-img{height:100%}}
 
-/* === CASES CONCEPT full screen === */
+
+
+
+/* === CASES CONCEPT — full load + scroll === */
 .concept-cases {
-  position: fixed;
-  inset: 0;
+  position: relative;
   width: 100%;
-  height: 100%;
-  overflow: hidden;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   background: #0a0618;
-  z-index: 20;
+  z-index: 5;
+  padding: 0;
+  margin: 0;
 }
 .concept-cases-bg {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  height: auto;
+  min-height: 100%;
+  object-fit: contain;
+  object-position: top center;
   pointer-events: none;
   user-select: none;
   border-radius: 0;
+  vertical-align: top;
 }
 .hotspot-c {
   position: absolute;
@@ -2633,19 +2641,23 @@ body {
   cursor: pointer;
   z-index: 30;
   -webkit-tap-highlight-color: transparent;
-  border-radius: 12px;
 }
 .hotspot-c:active {
   background: rgba(167,139,250,.12);
 }
-.hs-c-case1 { left: 4%; top: 42%; width: 45%; height: 18%; }
-.hs-c-case2 { left: 51%; top: 42%; width: 45%; height: 18%; }
-.hs-c-case3 { left: 4%; top: 62%; width: 45%; height: 16%; }
-.hs-c-case4 { left: 51%; top: 62%; width: 45%; height: 16%; }
-.hs-c-games { left: 2%; bottom: 1%; width: 18%; height: 9%; }
-.hs-c-tasks { left: 40%; bottom: 1%; width: 18%; height: 9%; }
-.hs-c-bonuses { left: 58%; bottom: 1%; width: 18%; height: 9%; }
-.hs-c-profile { left: 78%; bottom: 1%; width: 20%; height: 9%; }
+.hs-c-case1 { left: 4%; top: 38%; width: 45%; height: 14%; }
+.hs-c-case2 { left: 51%; top: 38%; width: 45%; height: 14%; }
+.hs-c-case3 { left: 4%; top: 54%; width: 45%; height: 13%; }
+.hs-c-case4 { left: 51%; top: 54%; width: 45%; height: 13%; }
+.hs-c-games { left: 2%; bottom: 2%; width: 18%; height: 7%; }
+.hs-c-tasks { left: 40%; bottom: 2%; width: 18%; height: 7%; }
+.hs-c-bonuses { left: 58%; bottom: 2%; width: 18%; height: 7%; }
+.hs-c-profile { left: 78%; bottom: 2%; width: 20%; height: 7%; }
+#cases.screen {
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  height: 100vh;
+}
 
 </style>
 
@@ -3288,7 +3300,7 @@ body:has(#games.active){zoom:1!important;width:100%!important;min-height:100dvh!
 
 <div class="screen" id="cases">
     <div class="concept-cases">
-      <img class="concept-cases-bg" src="assets/cases-concept.png" alt="Кейсы">
+      <img class="concept-cases-bg" src="assets/cases-concept.jpg" alt="Кейсы">
       <button class="hotspot-c hs-c-all" onclick="/* filter all */" aria-label="Все"></button>
       <button class="hotspot-c hs-c-case1" onclick="show('caseopen')" aria-label="Зимний кейс"></button>
       <button class="hotspot-c hs-c-case2" onclick="show('caseopen')" aria-label="Премиум кейс"></button>
