@@ -3318,8 +3318,8 @@ function drawHomeArtworkBalance(){
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';
  ctx.shadowColor='rgba(28,12,65,.65)';ctx.shadowBlur=3;ctx.shadowOffsetY=1;
  const balanceText=value+' '+unit;
- let fontSize=23;ctx.font='500 '+fontSize+'px system-ui, sans-serif';
- while(ctx.measureText(balanceText).width>148&&fontSize>16){fontSize--;ctx.font='500 '+fontSize+'px system-ui, sans-serif'}
+ let fontSize=23;ctx.font='600 '+fontSize+'px ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, sans-serif';
+ while(ctx.measureText(balanceText).width>148&&fontSize>16){fontSize--;ctx.font='600 '+fontSize+'px ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, sans-serif'}
  ctx.fillText(balanceText,598,61,148);
  ctx.shadowBlur=0;ctx.shadowOffsetY=0;
 }
