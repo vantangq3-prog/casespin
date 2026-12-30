@@ -3477,6 +3477,19 @@ body{overflow-y:auto!important}
 .screen:not(.active){display:none!important}
 .screen.active{display:block!important}
 
+
+/* The case-opening panel must only exist visually after a case is selected.
+   Earlier #caseopen.screen { display:block!important } overrode .screen{display:none}. */
+#caseopen.screen:not(.active){
+  display:none!important;
+  visibility:hidden!important;
+  height:0!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  margin:0!important;
+  padding:0!important;
+}
+
 </style>
 
 </head>
