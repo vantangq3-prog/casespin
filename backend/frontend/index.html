@@ -3155,80 +3155,79 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
 @media(prefers-reduced-motion:reduce){.home-garland i,.home-winter-atmosphere{animation:none!important}}
 
 
-/* Lush, dimensional fir garland — one center hook, original festive style. */
-.home-garland.single{
- position:absolute!important;z-index:28!important;left:5%!important;top:0!important;width:90%!important;height:11%!important;
- pointer-events:none!important;overflow:visible!important;filter:drop-shadow(0 5px 6px #02090a99)!important;
+/* PREMIUM CHRISTMAS HOME — dimensional fir garlands, glass bulbs and winter glow. */
+.home-garland{
+ top:0!important;width:29%!important;height:7.2%!important;filter:drop-shadow(0 5px 5px #08051caa)!important;
 }
-.home-garland.single:before{
- content:""!important;position:absolute!important;inset:0!important;
+.home-garland.left{left:-1%!important;transform:rotate(1.5deg)!important}
+.home-garland.right{right:-1%!important;transform:scaleX(-1) rotate(1.5deg)!important}
+.home-garland:before{
+ left:-2%!important;right:-2%!important;top:3%!important;height:75%!important;
+ border:0!important;border-radius:0 0 52% 48%!important;
  background:
-  repeating-linear-gradient(108deg,transparent 0 7px,#315f3d 7px 10px,transparent 10px 15px),
-  linear-gradient(180deg,#6e9a62 0%,#244a35 38%,#102b27 76%,#071b20 100%)!important;
- border-radius:0 0 50% 50%!important;
- clip-path:polygon(0 75%,8% 79%,17% 83%,27% 76%,37% 54%,45% 28%,50% 5%,55% 28%,63% 54%,73% 76%,83% 83%,92% 79%,100% 75%,98% 100%,2% 100%)!important;
- box-shadow:inset 0 3px 4px #ffffff55,inset 0 -7px 9px #020b0bcc!important;
+  radial-gradient(ellipse at 50% 0%,#d7e8ba 0 2%,transparent 3%),
+  repeating-linear-gradient(105deg,transparent 0 8px,#315f3d 8px 10px,transparent 10px 15px),
+  linear-gradient(180deg,#244a35,#102b27 48%,#071b20)!important;
+ box-shadow:inset 0 2px 3px #ffffff38,inset 0 -5px 7px #020b0b99,0 3px 5px #0009!important;
+ clip-path:polygon(0 0,100% 0,96% 52%,90% 40%,84% 78%,77% 48%,70% 91%,63% 55%,56% 100%,49% 58%,42% 93%,35% 52%,28% 80%,21% 45%,14% 72%,7% 38%,0 60%)!important;
+ opacity:1!important;
 }
-.home-garland.single:after{
- content:""!important;position:absolute!important;inset:5% 0 18%!important;
+.home-garland:after{
+ content:"";position:absolute;inset:2% 0 20%;
  background:
-  radial-gradient(ellipse at 5% 78%,#78a968 0 6%,transparent 7%),
-  radial-gradient(ellipse at 14% 82%,#477e4c 0 8%,transparent 9%),
-  radial-gradient(ellipse at 25% 77%,#6b9b5b 0 7%,transparent 8%),
-  radial-gradient(ellipse at 37% 60%,#3e7548 0 9%,transparent 10%),
-  radial-gradient(ellipse at 49% 18%,#78a968 0 8%,transparent 9%),
-  radial-gradient(ellipse at 62% 60%,#477e4c 0 9%,transparent 10%),
-  radial-gradient(ellipse at 75% 77%,#6b9b5b 0 7%,transparent 8%),
-  radial-gradient(ellipse at 86% 82%,#477e4c 0 8%,transparent 9%),
-  radial-gradient(ellipse at 95% 78%,#6b9b5b 0 6%,transparent 7%);
- filter:drop-shadow(0 2px 3px #07150d);opacity:.98;
+  radial-gradient(ellipse at 8% 30%,#76a96a 0 5%,transparent 6%),
+  radial-gradient(ellipse at 19% 62%,#477e4c 0 7%,transparent 8%),
+  radial-gradient(ellipse at 33% 34%,#6b9b5b 0 6%,transparent 7%),
+  radial-gradient(ellipse at 49% 67%,#3e7548 0 8%,transparent 9%),
+  radial-gradient(ellipse at 65% 36%,#78a968 0 6%,transparent 7%),
+  radial-gradient(ellipse at 80% 63%,#477e4c 0 7%,transparent 8%),
+  radial-gradient(ellipse at 94% 28%,#6b9b5b 0 6%,transparent 7%);
+ filter:drop-shadow(0 2px 2px #07150d);opacity:.95;
 }
-/* Frosted branch anchors at both upper corners — no metal hook. */
-.home-garland.single .garland-branch{
- position:absolute;z-index:5;top:-3px;width:118px;height:66px;pointer-events:none;
- filter:drop-shadow(0 2px 3px #02091699);
+.home-garland i{
+ top:var(--y)!important;left:var(--x)!important;width:9px!important;height:13px!important;
+ border-radius:48% 48% 44% 44%!important;
+ background:radial-gradient(circle at 32% 23%,#fff 0 8%,#ffffffaa 10%,var(--bulb) 32%,#8c263f 100%)!important;
+ border:1px solid #fff9!important;
+ box-shadow:0 0 3px 2px var(--glow),0 0 10px 4px var(--glow),inset -2px -3px 3px #170b2877!important;
+ transform:rotate(12deg)!important;animation:garlandGlow 1.8s ease-in-out var(--delay) infinite alternate!important;
 }
-.home-garland.single .branch-left{left:-7px;transform:rotate(8deg)}
-.home-garland.single .branch-right{right:-7px;transform:scaleX(-1) rotate(8deg)}
-.home-garland.single .garland-branch:before{
- content:"";position:absolute;left:0;top:7px;width:108px;height:4px;border-radius:100%;
- background:linear-gradient(180deg,#fff,#dce8f1 48%,#879aaa);
- transform:rotate(19deg);transform-origin:left center;
- box-shadow:0 1px 2px #17243588;
+.home-garland i:before{
+ content:"";position:absolute;left:2px;right:2px;top:-4px;height:4px;border-radius:2px 2px 0 0;
+ background:linear-gradient(90deg,#80623b,#f9df9a,#80623b);box-shadow:0 1px 2px #0009;
 }
-.home-garland.single .garland-branch:after{
- content:"";position:absolute;inset:0;
+.home-garland i:after{
+ content:"";position:absolute;left:2px;top:2px;width:3px;height:4px;border-radius:50%;
+ background:#fff;filter:blur(.3px);opacity:.9;
+}
+.home-garland i:nth-child(1){--x:5%;--y:20%;--bulb:#ff405c;--glow:#ff3b62;--delay:-.2s}
+.home-garland i:nth-child(2){--x:22%;--y:37%;--bulb:#ffd45e;--glow:#ffe078;--delay:-1s}
+.home-garland i:nth-child(3){--x:40%;--y:48%;--bulb:#48e89a;--glow:#43ffad;--delay:-.6s}
+.home-garland i:nth-child(4){--x:59%;--y:48%;--bulb:#56d9ff;--glow:#54dfff;--delay:-1.4s}
+.home-garland i:nth-child(5){--x:77%;--y:35%;--bulb:#ff5b91;--glow:#ff5b9c;--delay:-.4s}
+.home-garland i:nth-child(6){--x:94%;--y:17%;--bulb:#ffe27a;--glow:#ffdf72;--delay:-1.2s}
+.home-winter-atmosphere{
+ position:absolute;inset:0;z-index:24;pointer-events:none;overflow:hidden;
  background:
-  linear-gradient(34deg,transparent 46%,#f4f8fc 47% 50%,transparent 51%) 8px 7px/34px 25px no-repeat,
-  linear-gradient(-24deg,transparent 46%,#e6eef5 47% 50%,transparent 51%) 27px 15px/40px 24px no-repeat,
-  linear-gradient(28deg,transparent 46%,#fff 47% 50%,transparent 51%) 45px 19px/42px 25px no-repeat,
-  linear-gradient(-28deg,transparent 46%,#dce8f1 47% 50%,transparent 51%) 62px 25px/42px 24px no-repeat,
-  radial-gradient(ellipse at 18% 25%,#fff 0 5%,transparent 6%),
-  radial-gradient(ellipse at 39% 48%,#f1f6fb 0 6%,transparent 7%),
-  radial-gradient(ellipse at 61% 58%,#dce8f1 0 6%,transparent 7%),
-  radial-gradient(ellipse at 80% 75%,#fff 0 5%,transparent 6%);
- opacity:.98;
+  radial-gradient(ellipse at 0% 0%,#f3d58b20,transparent 26%),
+  radial-gradient(ellipse at 100% 0%,#f3d58b20,transparent 26%),
+  radial-gradient(circle at 8% 18%,#fff9 0 1px,transparent 2px),
+  radial-gradient(circle at 82% 23%,#fff9 0 1.5px,transparent 3px),
+  radial-gradient(circle at 24% 58%,#d9edff99 0 1px,transparent 2.5px),
+  radial-gradient(circle at 91% 72%,#fff9 0 1.5px,transparent 3px);
+ background-size:auto,auto,113px 137px,157px 181px,131px 149px,173px 191px;
+ animation:winterTwinkle 5s ease-in-out infinite alternate;
 }
-.home-garland.single i{
- position:absolute!important;z-index:4;top:var(--y)!important;left:var(--x)!important;width:12px!important;height:17px!important;
- border-radius:48% 48% 44% 44%!important;border:1px solid #fff9!important;
- background:radial-gradient(circle at 30% 22%,#fff 0 9%,#ffffffc9 12%,var(--bulb) 35%,#67223c 100%)!important;
- box-shadow:0 0 4px 2px var(--glow),0 0 13px 5px var(--glow),inset -3px -3px 4px #16091caa,0 2px 3px #0009!important;
- transform:translate(-50%,-10%) rotate(9deg)!important;animation:garlandGlow 2s ease-in-out var(--delay) infinite alternate!important;
+.home-winter-atmosphere:before,.home-winter-atmosphere:after{
+ content:"✦  ❄  ✧";position:absolute;color:#fff4d2;font-size:17px;letter-spacing:24px;
+ text-shadow:0 0 8px #dff4ff,0 0 18px #fff;opacity:.55;white-space:nowrap;
 }
-.home-garland.single i:before{
- content:"";position:absolute;left:3px;right:3px;top:-5px;height:5px;border-radius:2px 2px 0 0;
- background:linear-gradient(90deg,#75562d,#f5d58b,#fff0b5,#75562d);box-shadow:0 1px 2px #0009;
-}
-.home-garland.single i:after{
- content:"";position:absolute;left:3px;top:3px;width:4px;height:5px;border-radius:50%;background:#fff;filter:blur(.3px);opacity:.95;
-}
-.home-garland.single i:nth-of-type(1){--x:7%;--y:72%;--bulb:#ff405c;--glow:#ff3b62;--delay:-.2s}
-.home-garland.single i:nth-of-type(2){--x:24%;--y:77%;--bulb:#ffd45e;--glow:#ffe078;--delay:-1s}
-.home-garland.single i:nth-of-type(3){--x:42%;--y:45%;--bulb:#48e89a;--glow:#43ffad;--delay:-.6s}
-.home-garland.single i:nth-of-type(4){--x:60%;--y:45%;--bulb:#56d9ff;--glow:#54dfff;--delay:-1.4s}
-.home-garland.single i:nth-of-type(5){--x:78%;--y:77%;--bulb:#ff5b91;--glow:#ff5b9c;--delay:-.4s}
-.home-garland.single i:nth-of-type(6){--x:94%;--y:72%;--bulb:#ffe27a;--glow:#ffdf72;--delay:-1.2s}
+.home-winter-atmosphere:before{top:8%;left:4%;transform:rotate(-9deg)}
+.home-winter-atmosphere:after{right:1%;bottom:22%;transform:rotate(12deg);font-size:13px;opacity:.38}
+@keyframes winterTwinkle{0%{opacity:.55;filter:brightness(.9)}100%{opacity:1;filter:brightness(1.25)}}
+@keyframes garlandGlow{0%{filter:brightness(.82) saturate(1.05)}100%{filter:brightness(1.55) saturate(1.35)}}
+@media(prefers-reduced-motion:reduce){.home-garland i,.home-winter-atmosphere{animation:none!important}}
+
 /* Remove the zoom-created bottom gap on the full-screen home artwork. */
 body:has(#games.active){zoom:1!important;width:100%!important;min-height:100dvh!important;overflow:hidden!important;background:#090515!important}
 .app:has(#games.active){width:100%!important;max-width:none!important;margin:0!important;padding:0!important;min-height:100dvh!important}
@@ -3252,7 +3251,8 @@ body:has(#games.active){zoom:1!important;width:100%!important;min-height:100dvh!
   <div class="screen active" id="games">
     <div class="concept-home">
       <canvas class="concept-bg" id="homeArtwork" width="720" height="1280" role="img" aria-label="TonGift"></canvas>
-      <div class="home-garland single" aria-hidden="true"><span class="garland-branch branch-left"></span><span class="garland-branch branch-right"></span><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="home-garland left" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="home-garland right" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="home-winter-atmosphere" aria-hidden="true"></div>
       <div class="home-frog-snow" aria-hidden="true"><i>❄</i><i>✧</i><i>❅</i><i>❄</i><i>✦</i><i>❅</i><i>❄</i><i>✧</i><i>❅</i><i>❄</i><i>✦</i><i>❅</i></div>
       <!-- clickable zones -->
