@@ -3299,12 +3299,26 @@ homeArtworkImage.src='assets/home-concept.png';
 function drawHomeArtworkBalance(){
  const canvas=document.getElementById('homeArtwork');if(!canvas||!homeArtworkImage.complete||!homeArtworkImage.naturalWidth)return;
  const ctx=canvas.getContext('2d');ctx.clearRect(0,0,720,1280);ctx.drawImage(homeArtworkImage,0,0,720,1280);
- // Repaint the balance directly into the artwork, replacing the baked-in static number.
- const x=500,y=29,w=194,h=62,r=15;ctx.beginPath();ctx.roundRect(x,y,w,h,r);
- const g=ctx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,'#8050d9');g.addColorStop(.52,'#6336bd');g.addColorStop(1,'#4d279c');ctx.fillStyle=g;ctx.fill();
- ctx.fillStyle='rgba(255,255,255,.13)';ctx.beginPath();ctx.roundRect(x+5,y+4,w-10,15,8);ctx.fill();
- const value=S.currency==='STARS'?String(Math.round(Number(S.starsBal||0))):Number(S.gramBal||0).toFixed(2);const unit=S.currency==='STARS'?'⭐':'GRAM';
- ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='#32156d';ctx.shadowBlur=3;ctx.shadowOffsetY=2;ctx.fillStyle='#fff';ctx.font='900 30px system-ui, sans-serif';ctx.fillText(value+' '+unit,x+w/2,y+h/2+2, w-12);ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+ // Keep the original balance pill from the artwork. Reconstruct only the pixels
+ // occupied by its baked-in number, sampling the pill's own left/right edges.
+ const x1=520,x2=676,y1=42,y2=79,w=x2-x1,h=y2-y1;
+ const image=ctx.getImageData(0,0,720,1280),p=image.data;
+ for(let y=y1;y<y2;y++){
+  const t=(y-y1)/Math.max(1,h-1);
+  const li=(y*720+(x1-2))*4,ri=(y*720+(x2+2))*4;
+  for(let x=x1;x<x2;x++){
+   const q=(x-x1)/Math.max(1,w-1),i=(y*720+x)*4;
+   for(let c=0;c<3;c++)p[i+c]=Math.round(p[li+c]*(1-q)+p[ri+c]*q);
+   p[i+3]=255;
+  }
+ }
+ ctx.putImageData(image,0,0);
+ const value=S.currency==='STARS'?String(Math.round(Number(S.starsBal||0))):Number(S.gramBal||0).toFixed(2);
+ const unit=S.currency==='STARS'?'⭐':'GRAM';
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';
+ ctx.shadowColor='rgba(28,12,65,.65)';ctx.shadowBlur=3;ctx.shadowOffsetY=1;
+ ctx.font='900 30px system-ui, sans-serif';ctx.fillText(value+' '+unit,598,61,148);
+ ctx.shadowBlur=0;ctx.shadowOffsetY=0;
 }
 function ui(){
  const label=S.currency;
