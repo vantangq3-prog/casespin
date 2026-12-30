@@ -2567,6 +2567,28 @@ body {
 @keyframes iceCrystalShimmer{from{opacity:.42;filter:drop-shadow(0 0 4px #9bdfff55)}to{opacity:.82;filter:drop-shadow(0 0 9px #bdefffaa)}}
 @media(prefers-reduced-motion:reduce){.home-ice-crystal{animation:none;opacity:.62}}
 
+
+/* CASES — winter glass collection, matched to the home artwork */
+#cases{padding-bottom:22px;background:radial-gradient(ellipse at 50% 20%,#2b1a59 0%,#111027 48%,#0b0b19 100%);min-height:100vh;overflow:hidden;position:relative}
+#cases:before{content:'❄     ✧       ❄        ✦       ❅';position:absolute;top:125px;left:0;right:0;color:#d9ceff;opacity:.22;font-size:18px;letter-spacing:16px;pointer-events:none}
+#cases .header{background:linear-gradient(180deg,#100b27ed,#100b27b8);border-bottom:1px solid #a88aff25}
+#cases .logo-i{background:linear-gradient(135deg,#b99aff,#6335d7);box-shadow:0 0 16px #9a6cff66}
+#cases .bal-pill{background:#21163d;border-color:#9c7aff66;color:#fff}
+.cases-hero{margin:8px 14px 14px;min-height:270px;position:relative;overflow:hidden;border:1px solid #a78aff55;border-radius:23px;background:radial-gradient(ellipse at 75% 64%,#8060e955,transparent 42%),linear-gradient(145deg,#191039,#21134d 54%,#10152c);box-shadow:0 12px 30px #0007,inset 0 1px #ffffff18;padding:25px 17px 18px}
+.cases-hero:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 65%,#c9b8ff20),radial-gradient(circle at 75% 50%,#bca2ff25,transparent 40%);pointer-events:none}
+.cases-hero-copy{position:relative;z-index:2}.cases-kicker{font-size:8px;letter-spacing:2px;color:#c5aaff;font-weight:900}.cases-hero h1{font-size:35px;line-height:1.05;margin:12px 0 9px;font-weight:950;color:#fff;text-shadow:0 3px 20px #9c74ff66}.cases-hero p{font-size:13px;line-height:1.45;color:#d8ccff;max-width:52%}
+.cases-hero-gift{position:absolute;right:3px;top:32px;width:57%;height:190px;display:grid;place-items:center;filter:drop-shadow(0 13px 15px #0008)}
+.gift-box{width:125px;height:104px;position:relative;transform:perspective(400px) rotateY(-12deg) rotateZ(-3deg);border-radius:10px 10px 14px 14px;background:linear-gradient(135deg,#5635b4,#24104e 65%,#120c2d);border:2px solid #a88aff;box-shadow:inset 0 0 25px #a88aff44,0 0 28px #855aff88}
+.gift-box:before{content:'';position:absolute;left:-9px;right:-9px;top:-18px;height:26px;border-radius:7px;background:linear-gradient(90deg,#9b78ff,#e1d3ff,#7044db);border:1px solid #d6c6ff;box-shadow:0 4px 12px #0008}
+.gift-box:after{content:'';position:absolute;left:50%;top:-17px;bottom:0;width:17px;transform:translateX(-50%);background:linear-gradient(90deg,#9c7aff,#e6d9ff,#8054e9);box-shadow:0 0 12px #bda2ff88}
+.gift-box i,.gift-box b{position:absolute;z-index:2;top:-48px;width:48px;height:35px;border:8px solid #d9c6ff;border-radius:50% 50% 45% 8%;transform:rotate(25deg);box-shadow:0 0 12px #b78aff}.gift-box i{left:18px}.gift-box b{right:12px;transform:scaleX(-1) rotate(25deg);font-size:0}
+.gift-spark{position:absolute;color:#e5d7ff;text-shadow:0 0 12px #b28aff;animation:caseSpark 2.8s ease-in-out infinite}.gift-spark.s1{top:12px;right:22px;font-size:24px}.gift-spark.s2{bottom:8px;left:14px;font-size:29px;animation-delay:-1s}@keyframes caseSpark{50%{transform:translateY(-8px) rotate(18deg);opacity:.55}}
+.cases-hero-balance{position:relative;z-index:3;margin-top:22px;width:max-content;max-width:100%;display:flex;align-items:center;gap:8px;padding:9px 10px 9px 13px;border-radius:15px;background:#120d2bd9;border:1px solid #9a7aff55;box-shadow:0 6px 18px #0005}.cases-hero-balance>span{font-size:20px}.cases-hero-balance b{font-size:20px;color:#fff}.cases-hero-balance small{font-size:8px;color:#c8b7ff}.cases-hero-balance button{width:32px;height:32px;border:0;border-radius:10px;background:linear-gradient(135deg,#a77aff,#6330d7);color:white;font-size:23px;line-height:1;box-shadow:0 0 14px #8855ff77}
+.cases-filter{display:flex;gap:7px;overflow-x:auto;padding:0 14px 13px;scrollbar-width:none}.cases-filter::-webkit-scrollbar{display:none}.cases-filter button{white-space:nowrap;border:1px solid #a48aff40;background:#1a1531;color:#cfc3f6;border-radius:13px;padding:10px 12px;font-size:11px;font-weight:800}.cases-filter button.active{background:linear-gradient(135deg,#7544ec,#a77aff);border-color:#c3a9ff;color:white;box-shadow:0 4px 15px #8751ff55}
+.cases-section-head{padding:7px 15px 11px;display:flex;align-items:baseline;justify-content:space-between}.cases-section-head b{font-size:16px;color:#fff}.cases-section-head span{font-size:10px;color:#a99acb}
+.cases-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:0 14px 24px}.case-tile{min-width:0;position:relative;overflow:hidden;border-radius:19px;border:1px solid #a88aff55;background:linear-gradient(155deg,#211742,#100e24 75%);box-shadow:0 8px 20px #0005;cursor:pointer;min-height:192px}.case-tile:active{transform:scale(.975)}.case-tile-art{height:139px;display:grid;place-items:center;position:relative;overflow:hidden;font-size:76px;background:radial-gradient(ellipse at 50% 60%,#9c7aff55,transparent 58%),linear-gradient(145deg,#211344,#15102b)}.case-tile-art:before{content:'✦   ❄   ✧';position:absolute;top:10px;left:10px;color:#e2d6ff66;font-size:12px;letter-spacing:8px}.case-tile-art:after{content:'';position:absolute;bottom:0;left:0;right:0;height:25px;background:linear-gradient(transparent,#bca8ff22)}.case-tile-art span{position:relative;z-index:1;filter:drop-shadow(0 8px 10px #0009)}.case-tile .case-tag{position:absolute;right:8px;top:8px;z-index:2;border:1px solid #d6b7ff77;background:#5b2caacc;color:#fff;border-radius:12px;padding:5px 8px;font-size:9px;font-weight:900}.case-tile-info{padding:10px 10px 12px;display:flex;align-items:center;gap:5px;justify-content:space-between}.case-tile-info b{font-size:11px;line-height:1.25;color:#fff;min-width:0}.case-tile-price{white-space:nowrap;border-radius:12px;background:linear-gradient(135deg,#7542df,#a66cff);padding:7px 8px;color:white;font-size:10px;font-weight:900;box-shadow:0 3px 10px #7542df55}.case-tile.free .case-tile-price{background:linear-gradient(135deg,#238f72,#36c99a)}
+@media(max-width:370px){.cases-hero{min-height:250px;padding:22px 14px 15px}.cases-hero-gift{right:-12px;transform:scale(.88)}.cases-hero h1{font-size:31px}.case-tile-art{height:122px;font-size:66px}.case-tile{min-height:174px}.case-tile-info{padding:8px}.case-tile-price{font-size:9px;padding:6px}}
+
 </style>
 
 <style>
@@ -3211,10 +3233,19 @@ body:has(#games.active){zoom:1!important;width:100%!important;min-height:100dvh!
       <div class="logo"><div class="logo-i">✦</div> TonGift</div>
       <div class="bal-pill"><span class="curIcon">GRAM</span> <span class="bal">0</span></div>
     </div>
-    <div class="sec">Кейсы</div>
-    <div class="cases-list">
-      <div id="caseCatalog"><div class="c-row"><div class="inf"><div class="nm">Загрузка кейсов…</div></div></div></div>
+    <section class="cases-hero">
+      <div class="cases-hero-copy"><span class="cases-kicker">TON GIFT COLLECTION</span><h1>Кейсы</h1><p>Открой кейс и получи<br>крутой приз!</p></div>
+      <div class="cases-hero-gift" aria-hidden="true"><span class="gift-spark s1">✦</span><span class="gift-spark s2">❄</span><div class="gift-box"><i></i><b>✧</b></div></div>
+      <div class="cases-hero-balance"><span>👛</span><b class="bal">0</b><small class="curIcon">GRAM</small><button onclick="show('profile')" aria-label="Пополнить баланс">＋</button></div>
+    </section>
+    <div class="cases-filter" id="casesFilter">
+      <button class="active" data-filter="all" onclick="setCaseFilter('all',this)">🎁 Все</button>
+      <button data-filter="popular" onclick="setCaseFilter('popular',this)">🔥 Популярные</button>
+      <button data-filter="top" onclick="setCaseFilter('top',this)">★ Топ</button>
+      <button data-filter="premium" onclick="setCaseFilter('premium',this)">♛ Премиум</button>
     </div>
+    <div class="cases-section-head"><b>Выбери свой кейс</b><span>Подарки внутри ✨</span></div>
+    <div class="cases-grid" id="caseCatalog"><div class="case-tile"><div class="case-tile-art">🎁</div><b>Загрузка кейсов…</b></div></div>
   </div>
 
   <div class="screen" id="caseopen">
@@ -3803,14 +3834,36 @@ function ui(){
  document.getElementById('curToggle').classList.toggle('on',S.currency==='STARS');
  document.getElementById('opn').textContent=S.opens;
  document.getElementById('itm').textContent=Object.values(S.inv).reduce((a,b)=>a+b,0);
- const host=document.getElementById('caseCatalog');
- if(host) host.innerHTML=Object.values(CASES).map(c=>'<div class="c-row" onclick="openCase(\''+c.id+'\')"><div class="ic">'+(c.image||'🎁')+'</div><div class="inf"><div class="nm">'+c.name+'</div><div class="pr">'+(currentCasePrice(c)===0?'Бесплатно':currentMoney(currentCasePrice(c)))+'</div></div><button class="bt">Открыть</button></div>').join('');
+ renderCaseCatalog();
  const activeCase=document.getElementById('caseopen');
  if(activeCase?.classList.contains('active')&&CASES[cur]){
   const activePrice=currentCasePrice(CASES[cur])*S.mult;
   document.getElementById('openBtn').textContent=activePrice===0?'Открыть бесплатно':'Открыть · '+currentMoney(activePrice);
  }
  save();
+}
+let caseCatalogFilter='all';
+function setCaseFilter(filter,button){
+ caseCatalogFilter=filter;
+ document.querySelectorAll('#casesFilter button').forEach(b=>b.classList.toggle('active',b===button));
+ renderCaseCatalog();
+}
+function renderCaseCatalog(){
+ const host=document.getElementById('caseCatalog');if(!host)return;
+ let rows=Object.values(CASES);
+ if(caseCatalogFilter==='popular')rows=rows.filter(c=>/popular|popular|хит|попул|winter|зим/i.test(String(c.name||'')+' '+String(c.id||'')));
+ if(caseCatalogFilter==='top')rows=rows.slice().sort((a,b)=>currentCasePrice(b)-currentCasePrice(a));
+ if(caseCatalogFilter==='premium')rows=rows.filter(c=>/premium|прем|vip|gold|royal/i.test(String(c.name||'')+' '+String(c.id||'')));
+ if(!rows.length&&caseCatalogFilter!=='all')rows=Object.values(CASES);
+ const icons=['🎁','👑','🎄','❔','💎','✨','🎀','🧸'];
+ host.innerHTML=rows.map((c,i)=>{
+  const price=currentCasePrice(c),name=String(c.name||'Кейс');
+  const safeName=name.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const art=String(c.image||icons[i%icons.length]);
+  const safeArt=art.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const tag=/premium|прем|vip|gold|royal/i.test(name)?'VIP':(i===0?'ХИТ':'');
+  return '<article class="case-tile '+(price===0?'free':'')+'" onclick="openCase(\''+String(c.id).replace(/'/g,'')+'\')">'+(tag?'<span class="case-tag">'+tag+'</span>':'')+'<div class="case-tile-art"><span>'+safeArt+'</span></div><div class="case-tile-info"><b>'+safeName+'</b><span class="case-tile-price">'+(price===0?'Бесплатно':currentMoney(price))+'</span></div></article>';
+ }).join('')||'<div class="case-tile"><div class="case-tile-art">🎁</div><b>Кейсы скоро появятся</b></div>';
 }
 async function toggleCur(){
  const next=S.currency==='GRAM'?'STARS':'GRAM';
