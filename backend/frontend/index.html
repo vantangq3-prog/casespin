@@ -3299,6 +3299,8 @@ homeArtworkImage.src='assets/home-concept.png';
 function drawHomeArtworkBalance(){
  const canvas=document.getElementById('homeArtwork');if(!canvas||!homeArtworkImage.complete||!homeArtworkImage.naturalWidth)return;
  const ctx=canvas.getContext('2d');ctx.clearRect(0,0,720,1280);ctx.drawImage(homeArtworkImage,0,0,720,1280);
+ // Enlarge the original artwork badge slightly without adding a separate UI pill.
+ ctx.drawImage(homeArtworkImage,490,20,220,85,480,14,240,97);
  // Keep the original balance pill from the artwork. Reconstruct only the pixels
  // occupied by its baked-in number, sampling the pill's own left/right edges.
  const x1=520,x2=676,y1=42,y2=79,w=x2-x1,h=y2-y1;
@@ -3318,9 +3320,9 @@ function drawHomeArtworkBalance(){
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';
  ctx.shadowColor='rgba(28,12,65,.65)';ctx.shadowBlur=3;ctx.shadowOffsetY=1;
  const balanceText=value+' '+unit;
- let fontSize=23;ctx.font='600 '+fontSize+'px ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, sans-serif';
- while(ctx.measureText(balanceText).width>148&&fontSize>16){fontSize--;ctx.font='600 '+fontSize+'px ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, sans-serif'}
- ctx.fillText(balanceText,598,61,148);
+ let fontSize=27;ctx.font='700 '+fontSize+'px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
+ while(ctx.measureText(balanceText).width>160&&fontSize>19){fontSize--;ctx.font='700 '+fontSize+'px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif'}
+ ctx.fillText(balanceText,600,61,160);
  ctx.shadowBlur=0;ctx.shadowOffsetY=0;
 }
 function ui(){
