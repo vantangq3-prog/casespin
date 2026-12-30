@@ -2494,6 +2494,7 @@ body {
   transform: none !important;
   max-width: none !important;
 }
+.home-balance-live{position:absolute;z-index:27;left:69.5%;top:2.15%;width:28%;height:5.1%;display:flex;align-items:center;justify-content:center;border-radius:12px;background:linear-gradient(180deg,#9460e9 0%,#6f3cc5 100%);box-shadow:0 2px 4px #10052f88,inset 0 1px 0 #ffffff35;color:#fff;font-size:clamp(16px,4.8vw,28px);font-weight:1000;letter-spacing:-.6px;text-shadow:0 1px 2px #392078;white-space:nowrap;pointer-events:none}
 .hotspot {
   position: absolute;
   background: transparent;
@@ -3097,6 +3098,7 @@ input,textarea,select{background:#fffafd!important;color:#38213d!important;borde
   <div class="screen active" id="games">
     <div class="concept-home">
       <img class="concept-bg" src="assets/home-concept.png" alt="TonGift">
+      <div class="home-balance-live"><span id="homeBalanceValue">0.00</span></div>
       <div class="home-garland left" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="home-garland right" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="home-frog-snow" aria-hidden="true"><i>❄</i><i>✧</i><i>❅</i><i>❄</i><i>✦</i><i>❅</i><i>❄</i><i>✧</i><i>❅</i><i>❄</i><i>✦</i><i>❅</i></div>
@@ -3295,11 +3297,10 @@ let cur='marriage',spinning=false,upgradeSpinning=false,stake=null,target=null,u
 
 function ui(){
  const label=S.currency;
- S.bal=S.currency==='STARS'?Number(S.gramBal||0)*33:Number(S.gramBal||0);
+ S.bal=S.currency==='STARS'?Number(S.starsBal||0):Number(S.gramBal||0);
  document.querySelectorAll('.bal').forEach(e=>e.textContent=S.currency==='STARS'?String(Math.round(S.bal)):S.bal.toFixed(2));
- const homeBalance=document.getElementById('homeBalanceValue'),homeCurrency=document.getElementById('homeBalanceCurrency');
+ const homeBalance=document.getElementById('homeBalanceValue');
  if(homeBalance)homeBalance.textContent=S.currency==='STARS'?String(Math.round(S.bal)):S.bal.toFixed(2);
- if(homeCurrency)homeCurrency.textContent=S.currency==='STARS'?'⭐':'GRAM';
  document.querySelectorAll('.curIcon').forEach(e=>e.textContent=label);
  document.getElementById('curLabel').textContent=label;
  document.getElementById('curToggle').classList.toggle('on',S.currency==='STARS');
