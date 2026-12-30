@@ -2607,30 +2607,41 @@ body {
 
 
 
-/* === CASES CONCEPT — full load + scroll === */
+
+
+
+/* === CASES CONCEPT full screen no black bars === */
+#cases.screen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: #0a0618 !important;
+  z-index: 15 !important;
+}
 .concept-cases {
-  position: relative;
-  width: 100%;
-  min-height: 100vh;
-  overflow-x: hidden;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  background: #0a0618;
-  z-index: 5;
-  padding: 0;
-  margin: 0;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  background: #0a0618 !important;
+  padding: 0 !important;
+  margin: 0 !important;
 }
 .concept-cases-bg {
-  display: block;
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  object-fit: contain;
-  object-position: top center;
-  pointer-events: none;
-  user-select: none;
-  border-radius: 0;
-  vertical-align: top;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  border-radius: 0 !important;
+  max-width: none !important;
 }
 .hotspot-c {
   position: absolute;
@@ -2649,15 +2660,10 @@ body {
 .hs-c-case2 { left: 51%; top: 38%; width: 45%; height: 14%; }
 .hs-c-case3 { left: 4%; top: 54%; width: 45%; height: 13%; }
 .hs-c-case4 { left: 51%; top: 54%; width: 45%; height: 13%; }
-.hs-c-games { left: 2%; bottom: 2%; width: 18%; height: 7%; }
-.hs-c-tasks { left: 40%; bottom: 2%; width: 18%; height: 7%; }
-.hs-c-bonuses { left: 58%; bottom: 2%; width: 18%; height: 7%; }
-.hs-c-profile { left: 78%; bottom: 2%; width: 20%; height: 7%; }
-#cases.screen {
-  overflow-y: auto !important;
-  -webkit-overflow-scrolling: touch;
-  height: 100vh;
-}
+.hs-c-games { left: 2%; bottom: 1%; width: 18%; height: 8%; }
+.hs-c-tasks { left: 40%; bottom: 1%; width: 18%; height: 8%; }
+.hs-c-bonuses { left: 58%; bottom: 1%; width: 18%; height: 8%; }
+.hs-c-profile { left: 78%; bottom: 1%; width: 20%; height: 8%; }
 
 </style>
 
