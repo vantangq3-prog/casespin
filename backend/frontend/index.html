@@ -3877,8 +3877,8 @@ function renderCaseCatalog(){
   const safeName=name.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const art=artById[c.id]??3;
   const tag=c.id==='free'?'БЕСПЛАТНО':(themes[c.id]==='premium'?'NFT':(i===0?'ПОПУЛЯРНЫЙ':''));
-  return '<article class="case-tile '+(price===0?'free':'')+' theme-'+(themes[c.id]||'gift')+'" onclick="openCase(\''+String(c.id).replace(/'/g,'')+'\')">'+(tag?'<span class="case-tag">'+tag+'</span>':'')+'<div class="case-tile-art"><img src="'+art+'" alt="" loading="lazy"></div><div class="case-tile-info"><b>'+safeName+'</b><span class="case-tile-price">'+(price===0?'Бесплатно':currentMoney(price))+'</span></div></article>';
- }).join('')||'<div class="case-tile"><div class="case-tile-art"><img src="assets/case-gift.svg" alt=""></div><b>Кейсы скоро появятся</b></div>';
+  return '<article class="case-tile '+(price===0?'free':'')+' theme-'+(themes[c.id]||'gift')+'" onclick="openCase(\''+String(c.id).replace(/'/g,'')+'\')">'+(tag?'<span class="case-tag">'+tag+'</span>':'')+'<div class="case-tile-art"><div class="case-art-img art-slot-'+art+'"></div></div><div class="case-tile-info"><b>'+safeName+'</b><span class="case-tile-price">'+(price===0?'Бесплатно':currentMoney(price))+'</span></div></article>';
+ }).join('')||'<div class="case-tile"><div class="case-tile-art"><div class="case-art-img art-slot-3"></div></div><b>Кейсы скоро появятся</b></div>';
 }
 async function toggleCur(){
  const next=S.currency==='GRAM'?'STARS':'GRAM';
