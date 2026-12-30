@@ -2669,6 +2669,42 @@ body {
   z-index: 20;
 }
 
+
+#caseopen.screen {
+  min-height: auto !important;
+  height: auto !important;
+  padding-bottom: 120px !important;
+  overflow-y: auto !important;
+  background: #0c0e17 !important;
+}
+#caseopen .drops {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 10px !important;
+  padding: 0 14px 24px !important;
+  min-height: 0 !important;
+}
+#caseopen .drop {
+  background: #161b2e !important;
+  border-radius: 12px !important;
+  padding: 12px 6px !important;
+  text-align: center !important;
+  border: 1px solid #2a3355 !important;
+}
+#caseopen .roule-wrap {
+  min-height: 120px !important;
+  margin: 12px 0 16px !important;
+  overflow: hidden !important;
+}
+#caseopen .roule-item {
+  min-width: 90px !important;
+  min-height: 100px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
 </style>
 
 <style>
@@ -3312,10 +3348,10 @@ body:has(#games.active){zoom:1!important;width:100%!important;min-height:100dvh!
     <div class="concept-cases">
       <img class="concept-cases-bg" src="assets/cases-concept.jpg" alt="Кейсы">
       <button class="hotspot-c hs-c-all" onclick="/* filter all */" aria-label="Все"></button>
-      <button class="hotspot-c hs-c-case1" onclick="openCase('free')" aria-label="Зимний кейс"></button>
-      <button class="hotspot-c hs-c-case2" onclick="openCase('marriage')" aria-label="Премиум кейс"></button>
-      <button class="hotspot-c hs-c-case3" onclick="openCase('pepe')" aria-label="Новогодний кейс"></button>
-      <button class="hotspot-c hs-c-case4" onclick="openCase('egg')" aria-label="Таинственный кейс"></button>
+      <button class="hotspot-c hs-c-case1" onclick="openConceptCaseByIndex(0)" aria-label="Зимний кейс"></button>
+      <button class="hotspot-c hs-c-case2" onclick="openConceptCaseByIndex(1)" aria-label="Премиум кейс"></button>
+      <button class="hotspot-c hs-c-case3" onclick="openConceptCaseByIndex(2)" aria-label="Новогодний кейс"></button>
+      <button class="hotspot-c hs-c-case4" onclick="openConceptCaseByIndex(3)" aria-label="Таинственный кейс"></button>
       <button class="hotspot-c hs-c-games" onclick="show('games')" aria-label="Игры"></button>
       <button class="hotspot-c hs-c-tasks" onclick="show('tasks')" aria-label="Задания"></button>
       <button class="hotspot-c hs-c-bonuses" onclick="show('bonuses')" aria-label="Бонусы"></button>
@@ -3573,6 +3609,14 @@ function show(id,remember=true){
   if(typeof resizeRoad==='function')resizeRoad();
   if(typeof startCowLoop==='function')startCowLoop();
  });
+}
+
+
+function openConceptCaseByIndex(i){
+  const ids = Object.keys(CASES||{});
+  if(!ids.length){ alertMsg('Кейсы ещё загружаются'); return; }
+  const id = ids[Math.min(i, ids.length-1)];
+  openCase(id);
 }
 
 function openCase(id){
@@ -3965,12 +4009,21 @@ function openCase(id){
  const freeBox=document.getElementById('freeCaseInvite');if(freeBox)freeBox.style.display=id==='free'?'block':'none';
  document.querySelectorAll('.m-btn[data-m]').forEach(b=>{b.style.display=id==='free'&&b.dataset.m!=='1'?'none':''});
  if(id==='free')refreshFreeCaseProgress();
- document.getElementById('cName').textContent=c.name;
- const price=currentCasePrice(c)*S.mult;
- document.getElementById('openBtn').textContent=price===0?'Открыть бесплатно':'Открыть · '+currentMoney(price);
- const items=(c.items||[]).map(prizeView);renderCaseLanes(items,1);
-  document.getElementById('drops').innerHTML=items.map(x=>'<div class="drop"><div class="e">'+casePrizeArt(x)+'</div><div class="n">'+x.n+'</div><div class="p">'+(x.chance>0?Number(x.chance).toFixed(1)+'% · ':'')+(x.p?Number(x.p).toFixed(2)+' GRAM':'')+'</div></div>').join('');
+ document.getElementById('cName').textContent=c.name||id;
+ const price=(typeof currentCasePrice==='function'?currentCasePrice(c):(c.price||0))*S.mult;
+ const openBtn=document.getElementById('openBtn');
+ if(openBtn) openBtn.textContent=price===0?'Открыть бесплатно':'Открыть · '+(typeof currentMoney==='function'?currentMoney(price):(price.toFixed(2)+' GRAM'));
+ let items=(c.items||c.prizes||[]).map(x=>typeof prizeView==='function'?prizeView(x):x);
+ if(!items.length){ items=[{e:'🎁',n:'Gift',p:1,chance:100}]; }
+ if(typeof renderCaseLanes==='function') renderCaseLanes(items,1);
+ else {
+   const track=document.getElementById('roule');
+   if(track){ let html=''; for(let i=0;i<48;i++){const it=items[i%items.length];html+='<div class="roule-item"><div>'+(it.e||'🎁')+'</div><span>'+(it.n||'')+'</span></div>';} track.innerHTML=html; }
+ }
+ const drops=document.getElementById('drops');
+ if(drops) drops.innerHTML=items.map(x=>'<div class="drop"><div class="e">'+(typeof casePrizeArt==='function'?casePrizeArt(x):(x.e||'🎁'))+'</div><div class="n">'+(x.n||'')+'</div><div class="p">'+(x.p?Number(x.p).toFixed(2)+' GRAM':'')+'</div></div>').join('');
  show('caseopen');
+ setTimeout(function(){ window.scrollTo(0,0); const s=document.getElementById('caseopen'); if(s)s.scrollTop=0; }, 50);
 }
 function renderCaseLanes(items,count,winners=[]){
  const host=document.querySelector('#caseopen .roule-wrap');if(!host)return;
