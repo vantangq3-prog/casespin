@@ -3416,6 +3416,27 @@ body:has(#games.active){zoom:1!important;width:100%!important;min-height:100dvh!
 .home-garland i:nth-child(5){--x:78%;--y:47%;--bulb:#ff6b91;--glow:#ff6b91;--delay:-.4s}
 .home-garland i:nth-child(6){--x:95%;--y:27%;--bulb:#ffe27a;--glow:#ffe27a;--delay:-1.2s}
 
+
+/* GLOBAL MOBILE LAYOUT FIX: remove zoom-based scaling that creates a fake
+   oversized page and the empty rounded black area after scrolling. */
+@media(max-width:600px){
+ html,body{zoom:1!important;width:100%!important;max-width:100%!important;min-height:100dvh!important;overflow-x:hidden!important}
+ .app{zoom:1!important;width:100%!important;max-width:430px!important;margin:0 auto!important;min-height:100dvh!important;padding-bottom:0!important}
+}
+@media(max-width:600px) and (max-height:700px){
+ body{zoom:1!important}
+ .app{width:100%!important;max-width:430px!important;margin:0 auto!important}
+}
+.screen{box-sizing:border-box!important;width:100%!important;max-width:100%!important}
+.screen.active{min-height:100dvh!important}
+#caseopen.screen{
+ height:auto!important;min-height:100dvh!important;max-height:none!important;
+ overflow-x:hidden!important;overflow-y:visible!important;
+ padding-bottom:24px!important;margin-bottom:0!important;
+ border-radius:0!important;
+}
+#caseopen .drops{padding-bottom:24px!important}
+
 </style>
 
 </head>
