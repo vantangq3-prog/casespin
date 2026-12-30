@@ -3397,15 +3397,12 @@ function drawHomeArtworkBalance(){
  const ctx=canvas.getContext('2d');ctx.clearRect(0,0,720,1280);ctx.drawImage(homeArtworkImage,0,0,720,1280);
  // Enlarge the original artwork badge slightly without adding a separate UI pill.
  ctx.drawImage(homeArtworkImage,490,20,220,85,480,14,240,97);
- // Keep the original balance pill from the artwork. Reconstruct only the pixels
- // occupied by its baked-in number, sampling the pill's own left/right edges.
- // Coordinates follow the enlarged badge crop above, so the old baked-in
- // number is erased in its actual rendered position (not left as a ghost copy).
- const x1=502,x2=695,y1=35,y2=85,w=x2-x1,h=y2-y1;
+ // Remove only the baked-in digits from the center of the pill.
+ // Blend pixels sampled just inside the pill edges to preserve its gradient.
+ const x1=520,x2=675,y1=39,y2=82,w=x2-x1;
  const image=ctx.getImageData(0,0,720,1280),p=image.data;
  for(let y=y1;y<y2;y++){
-  const t=(y-y1)/Math.max(1,h-1);
-  const li=(y*720+(x1-2))*4,ri=(y*720+(x2+2))*4;
+  const li=(y*720+516)*4,ri=(y*720+679)*4;
   for(let x=x1;x<x2;x++){
    const q=(x-x1)/Math.max(1,w-1),i=(y*720+x)*4;
    for(let c=0;c<3;c++)p[i+c]=Math.round(p[li+c]*(1-q)+p[ri+c]*q);
