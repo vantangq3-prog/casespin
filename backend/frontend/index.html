@@ -2592,17 +2592,17 @@ body {
 
 /* Refined cases artwork: use the same illustrated winter character language as the home screen. */
 .cases-hero{min-height:300px;background:radial-gradient(ellipse at 75% 55%,#8060e977,transparent 45%),linear-gradient(145deg,#191039,#21134d 54%,#10152c);}
-.cases-hero-character{position:absolute;z-index:1;right:-5px;top:15px;width:62%;height:230px;object-fit:contain;filter:drop-shadow(0 13px 18px #09051b99);animation:caseCharacterFloat 4.5s ease-in-out infinite;}
+.cases-hero-character{position:absolute;z-index:1;right:0;top:15px;width:56%;height:245px;background-image:url('assets/cases-sprite.webp');background-size:300% 300%;background-position:0 0;background-repeat:no-repeat;filter:drop-shadow(0 13px 18px #09051b99);animation:caseCharacterFloat 4.5s ease-in-out infinite;}
 @keyframes caseCharacterFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
 .cases-hero-copy{z-index:2}.cases-hero-balance{margin-top:42px}.cases-hero-snow{position:absolute;z-index:2;right:13px;top:12px;color:#e8ddff8c;font-size:16px;letter-spacing:7px;pointer-events:none}
 .case-tile{min-height:215px;background:linear-gradient(160deg,#292052,#15112d 75%);border-color:#b9a2ff55;box-shadow:0 10px 24px #07051388,inset 0 1px #ffffff18;}
 .case-tile-art{height:157px;background:radial-gradient(ellipse at 50% 68%,#9d7cff55,transparent 58%),linear-gradient(145deg,#2c2059,#15112d);}
-.case-tile-art img{position:relative;z-index:1;width:90%;height:145px;object-fit:contain;filter:drop-shadow(0 12px 12px #08051c99);transition:transform .35s ease;}
-.case-tile:active .case-tile-art img{transform:scale(.94)}
+.case-art-img{position:relative;z-index:1;width:100%;height:100%;background-image:url('assets/cases-sprite.webp');background-size:300% 300%;background-repeat:no-repeat;filter:drop-shadow(0 12px 12px #08051c99);transition:transform .35s ease;}.art-slot-1{background-position:50% 0}.art-slot-2{background-position:100% 0}.art-slot-3{background-position:0 50%}.art-slot-4{background-position:50% 50%}
+.case-tile:active .case-art-img{transform:scale(.94)}
 .case-tile-info{padding:10px 10px 12px;min-height:54px}.case-tile-info b{font-size:11px;letter-spacing:.1px}.case-tile-price{background:linear-gradient(135deg,#8154ed,#b18aff);border:1px solid #d5c0ff55;box-shadow:0 4px 12px #8855ff55;}
 .case-tile.free .case-tile-price{background:linear-gradient(135deg,#31a985,#50dfb1);color:#082c25}.case-tile.theme-ice .case-tile-art{background:radial-gradient(ellipse at 50% 68%,#8ce8ff55,transparent 58%),linear-gradient(145deg,#183d66,#151a38)}.case-tile.theme-royal .case-tile-art,.case-tile.theme-premium .case-tile-art{background:radial-gradient(ellipse at 50% 68%,#f2ce8055,transparent 58%),linear-gradient(145deg,#49351d,#1d142c)}.case-tile.theme-night .case-tile-art{background:radial-gradient(ellipse at 50% 68%,#a37bff55,transparent 58%),linear-gradient(145deg,#24174c,#100d26)}
 .case-tile .case-tag{background:linear-gradient(135deg,#8959f0,#c19cff);border-color:#e4d7ff;color:white;letter-spacing:.5px;box-shadow:0 4px 12px #0005}
-@media(max-width:370px){.cases-hero{min-height:278px}.cases-hero-character{height:210px;width:64%;right:-10px}.cases-hero-balance{margin-top:30px}.case-tile{min-height:197px}.case-tile-art{height:140px}.case-tile-art img{height:132px}}
+@media(max-width:370px){.cases-hero{min-height:278px}.cases-hero-character{height:210px;width:64%;right:-10px}.cases-hero-balance{margin-top:30px}.case-tile{min-height:197px}.case-tile-art{height:140px}.case-art-img{height:100%}}
 </style>
 
 <style>
@@ -3249,7 +3249,7 @@ body:has(#games.active){zoom:1!important;width:100%!important;min-height:100dvh!
     </div>
     <section class="cases-hero">
       <div class="cases-hero-copy"><span class="cases-kicker">TON GIFT COLLECTION</span><h1>Кейсы</h1><p>Открывай зимние кейсы<br>и забирай подарки</p></div>
-      <img class="cases-hero-character" src="assets/frog-winter.png" alt="" aria-hidden="true">
+      <div class="cases-hero-character" aria-hidden="true"></div>
       <div class="cases-hero-snow" aria-hidden="true">❄　✧　❅</div>
       <div class="cases-hero-balance"><span>◈</span><b class="bal">0</b><small class="curIcon">GRAM</small><button onclick="show('profile')" aria-label="Пополнить баланс">＋</button></div>
     </section>
@@ -3870,20 +3870,12 @@ function renderCaseCatalog(){
  if(caseCatalogFilter==='top')rows=rows.slice().sort((a,b)=>currentCasePrice(b)-currentCasePrice(a));
  if(caseCatalogFilter==='premium')rows=rows.filter(c=>/premium|прем|vip|gold|royal|unique/i.test(String(c.name||'')+' '+String(c.id||'')));
  if(!rows.length&&caseCatalogFilter!=='all')rows=Object.values(CASES);
- const artById={
-  free:'assets/frog-winter.png',
-  pepe:'pepe-winter.svg',
-  marriage:'assets/case-ring.svg',
-  egg:'assets/case-egg.svg',
-  spider:'assets/case-spider.svg',
-  gift_mix:'assets/case-gift.svg',
-  unique_hunt:'assets/case-ring.svg'
- };
+ const artById={free:1,pepe:1,marriage:2,egg:3,spider:4,gift_mix:3,unique_hunt:2};
  const themes={free:'frog',pepe:'pepe',marriage:'royal',egg:'ice',spider:'night',gift_mix:'gift',unique_hunt:'premium'};
  host.innerHTML=rows.map((c,i)=>{
   const price=currentCasePrice(c),name=String(c.name||'Кейс');
   const safeName=name.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  const art=artById[c.id]||'assets/case-gift.svg';
+  const art=artById[c.id]??3;
   const tag=c.id==='free'?'БЕСПЛАТНО':(themes[c.id]==='premium'?'NFT':(i===0?'ПОПУЛЯРНЫЙ':''));
   return '<article class="case-tile '+(price===0?'free':'')+' theme-'+(themes[c.id]||'gift')+'" onclick="openCase(\''+String(c.id).replace(/'/g,'')+'\')">'+(tag?'<span class="case-tag">'+tag+'</span>':'')+'<div class="case-tile-art"><img src="'+art+'" alt="" loading="lazy"></div><div class="case-tile-info"><b>'+safeName+'</b><span class="case-tile-price">'+(price===0?'Бесплатно':currentMoney(price))+'</span></div></article>';
  }).join('')||'<div class="case-tile"><div class="case-tile-art"><img src="assets/case-gift.svg" alt=""></div><b>Кейсы скоро появятся</b></div>';
