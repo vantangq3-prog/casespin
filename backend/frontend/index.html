@@ -3129,33 +3129,42 @@ body:has(#games.active){zoom:1!important;width:100%!important;min-height:100dvh!
 #caseopen .drop .e{filter:drop-shadow(0 5px 8px #0008)}
 #caseopen .drops-t{padding-top:8px;color:#f4dfb1;letter-spacing:.2px}
 
-/* Simple festive string lights, lightly crossing the balance badge. */
-.home-garland.left{display:none!important}
-.home-garland.right{
- top:2.1%!important;right:0!important;left:auto!important;
- width:43%!important;height:5.8%!important;
- transform:none!important;z-index:40!important;
- filter:drop-shadow(0 1px 2px #0009)!important;
+/* Rich twin-corner string lights, with the right strand lightly crossing the balance. */
+.home-garland{
+ display:block!important;top:1.6%!important;height:7.5%!important;
+ z-index:40!important;overflow:visible!important;pointer-events:none!important;
+ filter:drop-shadow(0 2px 3px #0009)!important;
 }
-.home-garland.right:before{
- content:""!important;inset:0!important;
- border:0!important;border-bottom:2px solid #e8d8ae!important;
+.home-garland.left{left:0!important;right:auto!important;width:31%!important;transform:scaleX(-1)!important}
+.home-garland.right{right:0!important;left:auto!important;width:43%!important;transform:none!important}
+.home-garland:before{
+ content:""!important;position:absolute!important;left:-2%!important;right:-2%!important;top:0!important;height:82%!important;
+ inset:auto -2% auto!important;
+ border:0!important;border-bottom:2px solid #f0d99c!important;
  border-radius:0 0 52% 48%!important;
- background:none!important;opacity:.95!important;
+ background:linear-gradient(180deg,#fff5d5 0%,#b58a43 48%,#fff0bd 100%)!important;
+ background-size:100% 2px!important;background-repeat:no-repeat!important;background-position:bottom!important;
+ opacity:1!important;box-shadow:0 2px 3px #170e08aa!important;
 }
-.home-garland.right i{
- width:7px!important;height:10px!important;top:var(--y)!important;left:var(--x)!important;
- border-radius:45% 45% 50% 50%!important;
- border:1px solid #ffffff99!important;
- box-shadow:0 0 5px 1px var(--glow)!important;
+.home-garland i{
+ position:absolute!important;top:var(--y)!important;left:var(--x)!important;
+ width:9px!important;height:13px!important;border-radius:48% 48% 52% 52%!important;
+ background:radial-gradient(ellipse at 32% 22%,#fff 0%,#fff9d6 13%,var(--bulb) 42%,color-mix(in srgb,var(--bulb),#54152d 25%) 100%)!important;
+ border:1px solid #fff4d5!important;
+ box-shadow:0 0 4px 1px var(--glow),0 0 10px 2px color-mix(in srgb,var(--glow),transparent 35%),inset 0 -2px 3px #0004!important;
  transform:translateX(-50%)!important;
+ animation:garlandGlow 2.1s ease-in-out var(--delay) infinite alternate!important;
 }
-.home-garland.right i:nth-child(1){--x:7%;--y:31%;--bulb:#ff526b;--glow:#ff526b}
-.home-garland.right i:nth-child(2){--x:24%;--y:49%;--bulb:#ffe27a;--glow:#ffe27a}
-.home-garland.right i:nth-child(3){--x:42%;--y:61%;--bulb:#68e9a1;--glow:#68e9a1}
-.home-garland.right i:nth-child(4){--x:60%;--y:61%;--bulb:#71dfff;--glow:#71dfff}
-.home-garland.right i:nth-child(5){--x:78%;--y:48%;--bulb:#ff6b91;--glow:#ff6b91}
-.home-garland.right i:nth-child(6){--x:95%;--y:30%;--bulb:#ffe27a;--glow:#ffe27a}
+.home-garland i:before{
+ content:""!important;position:absolute!important;left:2px!important;right:2px!important;top:-4px!important;height:4px!important;
+ border-radius:2px 2px 0 0!important;background:linear-gradient(90deg,#8b672e,#fff0b5,#8b672e)!important;
+}
+.home-garland i:nth-child(1){--x:7%;--y:28%;--bulb:#ff536c;--glow:#ff526b;--delay:-.2s}
+.home-garland i:nth-child(2){--x:24%;--y:48%;--bulb:#ffe27a;--glow:#ffe27a;--delay:-1s}
+.home-garland i:nth-child(3){--x:42%;--y:61%;--bulb:#68e9a1;--glow:#68e9a1;--delay:-.6s}
+.home-garland i:nth-child(4){--x:60%;--y:61%;--bulb:#71dfff;--glow:#71dfff;--delay:-1.4s}
+.home-garland i:nth-child(5){--x:78%;--y:47%;--bulb:#ff6b91;--glow:#ff6b91;--delay:-.4s}
+.home-garland i:nth-child(6){--x:95%;--y:27%;--bulb:#ffe27a;--glow:#ffe27a;--delay:-1.2s}
 
 </style>
 
