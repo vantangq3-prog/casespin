@@ -3471,6 +3471,12 @@ body{overflow-y:auto!important}
 #caseopen .drops{padding-bottom:0!important;margin-bottom:0!important}
 .bot{position:fixed!important;bottom:0!important}
 
+
+/* FIX: case-open screen was forced visible even when inactive,
+   so it appeared below every other screen while scrolling. */
+.screen:not(.active){display:none!important}
+.screen.active{display:block!important}
+
 </style>
 
 </head>
