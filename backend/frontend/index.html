@@ -3128,6 +3128,35 @@ body:has(#games.active){zoom:1!important;width:100%!important;min-height:100dvh!
 #caseopen .drop{background:linear-gradient(155deg,#202a3d,#111827);border-color:#ffffff18;box-shadow:inset 0 1px #ffffff0b,0 6px 16px #0003}
 #caseopen .drop .e{filter:drop-shadow(0 5px 8px #0008)}
 #caseopen .drops-t{padding-top:8px;color:#f4dfb1;letter-spacing:.2px}
+
+/* Simple festive string lights, lightly crossing the balance badge. */
+.home-garland.left{display:none!important}
+.home-garland.right{
+ top:2.1%!important;right:0!important;left:auto!important;
+ width:43%!important;height:5.8%!important;
+ transform:none!important;z-index:40!important;
+ filter:drop-shadow(0 1px 2px #0009)!important;
+}
+.home-garland.right:before{
+ content:""!important;inset:0!important;
+ border:0!important;border-bottom:2px solid #e8d8ae!important;
+ border-radius:0 0 52% 48%!important;
+ background:none!important;opacity:.95!important;
+}
+.home-garland.right i{
+ width:7px!important;height:10px!important;top:var(--y)!important;left:var(--x)!important;
+ border-radius:45% 45% 50% 50%!important;
+ border:1px solid #ffffff99!important;
+ box-shadow:0 0 5px 1px var(--glow)!important;
+ transform:translateX(-50%)!important;
+}
+.home-garland.right i:nth-child(1){--x:7%;--y:31%;--bulb:#ff526b;--glow:#ff526b}
+.home-garland.right i:nth-child(2){--x:24%;--y:49%;--bulb:#ffe27a;--glow:#ffe27a}
+.home-garland.right i:nth-child(3){--x:42%;--y:61%;--bulb:#68e9a1;--glow:#68e9a1}
+.home-garland.right i:nth-child(4){--x:60%;--y:61%;--bulb:#71dfff;--glow:#71dfff}
+.home-garland.right i:nth-child(5){--x:78%;--y:48%;--bulb:#ff6b91;--glow:#ff6b91}
+.home-garland.right i:nth-child(6){--x:95%;--y:30%;--bulb:#ffe27a;--glow:#ffe27a}
+
 </style>
 
 </head>
