@@ -3529,7 +3529,7 @@ body{overflow-y:auto!important}
 
 <div class="screen" id="cases">
     <div class="concept-cases">
-      <img class="concept-cases-bg" src="assets/cases-concept.jpg" alt="Кейсы">
+      <canvas class="concept-cases-bg" id="casesArtwork" width="832" height="1792" role="img" aria-label="Кейсы TonGift"></canvas>
       <div class="cases-live-balance" aria-live="polite"><span id="casesBalanceValue">0.00</span><small id="casesBalanceCurrency">GRAM</small></div>
       <div class="cases-live-labels" id="casesLiveLabels" aria-live="polite"></div>
       <button class="hotspot-c hs-c-all" onclick="/* filter all */" aria-label="Все"></button>
@@ -3745,7 +3745,54 @@ function drawHomeArtworkBalance(){
  let fontSize=27;ctx.font='700 '+fontSize+'px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
  while(ctx.measureText(balanceText).width>160&&fontSize>19){fontSize--;ctx.font='700 '+fontSize+'px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif'}
  ctx.fillText(balanceText,600,61,160);
+
  ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+}
+const casesArtworkImage=new Image();
+casesArtworkImage.onload=()=>drawCasesArtwork();
+casesArtworkImage.src='assets/cases-concept.jpg';
+function drawCasesArtwork(){
+ const canvas=document.getElementById('casesArtwork');
+ if(!canvas||!casesArtworkImage.complete||!casesArtworkImage.naturalWidth)return;
+ const ctx=canvas.getContext('2d');ctx.clearRect(0,0,832,1792);
+ ctx.drawImage(casesArtworkImage,0,0,832,1792);
+ const rounded=(x,y,w,h,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()};
+ // Keep the original balance capsule; replace only its baked-in value.
+ ctx.save();rounded(652,62,143,39,19);ctx.fillStyle='#29145d';ctx.fill();ctx.strokeStyle='#8c62e8';ctx.lineWidth=2;ctx.stroke();
+ const balance=S.currency==='STARS'?String(Math.round(Number(S.starsBal||0)))+' ⭐':Number(S.gramBal||0).toFixed(2)+' GRAM';
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.shadowColor='#9d6cff';ctx.shadowBlur=8;
+ let bf=24;ctx.font='800 '+bf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+ while(ctx.measureText(balance).width>128&&bf>15){bf--;ctx.font='800 '+bf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif'}
+ ctx.fillText(balance,723,82,128);ctx.restore();
+ const cases=Object.values(CASES||{}).slice(0,4);
+ const slots=[
+  {x:28,y:1020,w:378,h:64},
+  {x:426,y:1020,w:378,h:64},
+  {x:28,y:1408,w:378,h:64},
+  {x:426,y:1408,w:378,h:64}
+ ];
+ cases.forEach((c,i)=>{
+  const p=slots[i];if(!p)return;
+  const name=String(c.name||c.id||'Кейс');
+  const price=currentCasePrice(c);
+  const priceText=price===0?'Бесплатно':currentMoney(price);
+  ctx.save();
+  // Repaint the existing lower caption strip, not a second floating card.
+  rounded(p.x,p.y,p.w,p.h,18);
+  const grad=ctx.createLinearGradient(p.x,p.y,p.x,p.y+p.h);
+  grad.addColorStop(0,'rgba(24,10,57,.97)');grad.addColorStop(1,'rgba(17,8,43,.98)');
+  ctx.fillStyle=grad;ctx.fill();ctx.strokeStyle='rgba(154,111,255,.62)';ctx.lineWidth=2;ctx.stroke();
+  const priceW=Math.min(154,Math.max(104,ctx.measureText(priceText).width+34));
+  ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle='#fff';ctx.shadowColor='#000';ctx.shadowBlur=3;
+  let nf=22;ctx.font='700 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+  while(ctx.measureText(name).width>p.w-priceW-46&&nf>14){nf--;ctx.font='700 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif'}
+  ctx.fillText(name,p.x+18,p.y+33,p.w-priceW-46);
+  rounded(p.x+p.w-priceW-10,p.y+10,priceW,p.h-20,15);
+  ctx.fillStyle='#6734d5';ctx.fill();ctx.strokeStyle='#c5a5ff';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='800 17px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+  ctx.fillText(priceText,p.x+p.w-priceW/2-10,p.y+32,priceW-14);
+  ctx.restore();
+ });
 }
 function ui(){
  const label=S.currency;
@@ -4142,6 +4189,7 @@ function ui(){
  document.getElementById('opn').textContent=S.opens;
  document.getElementById('itm').textContent=Object.values(S.inv).reduce((a,b)=>a+b,0);
  renderCaseCatalog();
+ drawCasesArtwork();
  const activeCase=document.getElementById('caseopen');
  if(activeCase?.classList.contains('active')&&CASES[cur]){
   const activePrice=currentCasePrice(CASES[cur])*S.mult;
