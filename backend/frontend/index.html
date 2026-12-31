@@ -2545,6 +2545,18 @@ body {
   width: 24%;
   height: 10%;
 }
+.hs-profile {
+  left: 2%; bottom: 1.5%; width: 22%; height: 8%;
+  z-index: 45; display:flex; align-items:center; justify-content:center;
+  border:1px solid rgba(218,190,255,.72); border-radius:14px;
+  color:#fff; font:800 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing:.2px; text-shadow:0 1px 3px #000;
+  background:linear-gradient(145deg,rgba(56,35,100,.94),rgba(20,12,48,.96));
+  box-shadow:0 4px 14px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.18);
+  backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px);
+}
+.hs-profile:active { background:linear-gradient(145deg,rgba(93,62,151,.98),rgba(35,20,75,.98)); }
+.hs-profile span { pointer-events:none; }
 
 /* hide real bottom nav always when concept home is used */
 /* bot hidden only on games via JS */
@@ -2721,10 +2733,10 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 .hotspot-c:active { background: rgba(167,139,250,.12); }
-.hs-c-case1 { left: 4%; top: 38%; width: 45%; height: 12%; }
-.hs-c-case2 { left: 51%; top: 38%; width: 45%; height: 12%; }
-.hs-c-case3 { left: 4%; top: 52%; width: 45%; height: 12%; }
-.hs-c-case4 { left: 51%; top: 52%; width: 45%; height: 12%; }
+.hs-c-case1 { left: 2%; top: 41%; width: 47%; height: 22%; z-index: 45; }
+.hs-c-case2 { left: 51%; top: 41%; width: 47%; height: 22%; z-index: 45; }
+.hs-c-case3 { left: 2%; top: 63%; width: 47%; height: 22%; z-index: 45; }
+.hs-c-case4 { left: 51%; top: 63%; width: 47%; height: 22%; z-index: 45; }
 .hs-c-games { left: 2%; top: 92%; width: 18%; height: 6%; }
 .hs-c-tasks { left: 40%; top: 92%; width: 18%; height: 6%; }
 .hs-c-bonuses { left: 58%; top: 92%; width: 18%; height: 6%; }
@@ -3514,6 +3526,7 @@ body{overflow-y:auto!important}
       <button class="hotspot hs-cases" onclick="show('cases')" aria-label="Кейсы"></button>
       <button class="hotspot hs-tasks" onclick="show('tasks')" aria-label="Задания"></button>
       <button class="hotspot hs-bonuses" onclick="show('bonuses')" aria-label="Бонусы"></button>
+      <button class="hotspot hs-profile" onclick="show('profile')" aria-label="Профиль"><span>👤 Профиль</span></button>
     </div>
   </div>
 
