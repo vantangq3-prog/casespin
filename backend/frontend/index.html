@@ -3854,6 +3854,11 @@ function show(id,remember=true){
  if(typeof stopCowLoop==='function')stopCowLoop();
  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
  nextScreen.classList.add('active');
+ document.querySelectorAll('#tgBottomNav [data-screen]').forEach(button=>{
+  const isCurrent=button.dataset.screen===id;
+  button.classList.toggle('active',isCurrent);
+  if(isCurrent)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
+ });
  const header=nextScreen.querySelector('.header');
  if(header&&!header.querySelector('.screen-back')&&id!=='games'){
   const back=document.createElement('button');
