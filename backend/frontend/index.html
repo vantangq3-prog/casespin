@@ -2710,11 +2710,6 @@ body {
 /* Live case prices, names and balance are rendered from the same state as the home screen. */
 .concept-cases{position:relative!important;line-height:0}
 .concept-cases{width:100%!important;max-width:430px!important;margin-left:auto!important;margin-right:auto!important}
-.concept-home{position:relative!important;width:100%!important;max-width:430px!important;margin-left:auto!important;margin-right:auto!important}
-.home-live-balance{position:absolute;z-index:35;top:2.1%;right:4.2%;display:flex;align-items:center;gap:6px;min-height:34px;padding:6px 11px;border:1px solid rgba(216,190,255,.62);border-radius:13px;background:linear-gradient(145deg,rgba(42,27,83,.92),rgba(17,12,43,.94));box-shadow:0 3px 12px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.14);color:#fff;line-height:1.1;pointer-events:none;backdrop-filter:blur(5px)}
-.home-live-balance span{font-size:clamp(12px,3.2vw,15px);font-weight:900;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #0008}
-.home-live-balance small{font-size:9px;font-weight:850;color:#e5d6ff;letter-spacing:.25px}
-
 .concept-cases-bg{width:100%!important;max-width:430px!important;margin-left:auto!important;margin-right:auto!important}
 
 .hotspot-c {
@@ -2726,10 +2721,10 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 .hotspot-c:active { background: rgba(167,139,250,.12); }
-.hs-c-case1 { left: 2%; top: 35%; width: 47%; height: 21%; z-index:40; }
-.hs-c-case2 { left: 51%; top: 35%; width: 47%; height: 21%; z-index:40; }
-.hs-c-case3 { left: 2%; top: 57%; width: 47%; height: 22%; z-index:40; }
-.hs-c-case4 { left: 51%; top: 57%; width: 47%; height: 22%; z-index:40; }
+.hs-c-case1 { left: 4%; top: 38%; width: 45%; height: 12%; }
+.hs-c-case2 { left: 51%; top: 38%; width: 45%; height: 12%; }
+.hs-c-case3 { left: 4%; top: 52%; width: 45%; height: 12%; }
+.hs-c-case4 { left: 51%; top: 52%; width: 45%; height: 12%; }
 .hs-c-games { left: 2%; top: 92%; width: 18%; height: 6%; }
 .hs-c-tasks { left: 40%; top: 92%; width: 18%; height: 6%; }
 .hs-c-bonuses { left: 58%; top: 92%; width: 18%; height: 6%; }
@@ -3509,7 +3504,6 @@ body{overflow-y:auto!important}
   <div class="screen active" id="games">
     <div class="concept-home">
       <canvas class="concept-bg" id="homeArtwork" width="720" height="1280" role="img" aria-label="TonGift"></canvas>
-      <div class="home-live-balance" aria-live="polite"><span id="homeBalanceValue">0.00</span><small id="homeBalanceCurrency">GRAM</small></div>
       <div class="home-winter-atmosphere" aria-hidden="true"></div>
       <div class="home-ice-crystals" aria-hidden="true"><i class="home-ice-crystal c1"></i><i class="home-ice-crystal c2"></i><i class="home-ice-crystal c3"></i><i class="home-ice-crystal c4"></i></div>
       <div class="home-frog-snow" aria-hidden="true"><i>❄</i><i>✧</i><i>❅</i><i>❄</i><i>✦</i><i>❅</i><i>❄</i><i>✧</i><i>❅</i><i>❄</i><i>✦</i><i>❅</i></div>
