@@ -2707,6 +2707,21 @@ body {
   padding: 0 !important;
   border: 0 !important;
 }
+/* Live case prices, names and balance are rendered from the same state as the home screen. */
+.concept-cases{position:relative!important;line-height:0}
+.cases-live-balance{position:absolute;z-index:25;top:2.2%;right:4%;display:flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #d6bdff88;border-radius:13px;background:linear-gradient(145deg,#21133ddd,#100b27e8);box-shadow:0 4px 15px #0007;color:#fff;line-height:1.1;pointer-events:none}
+.cases-live-balance span{font-size:clamp(12px,3.3vw,16px);font-weight:900;font-variant-numeric:tabular-nums}
+.cases-live-balance small{font-size:8px;font-weight:800;color:#d4c3ff;letter-spacing:.3px}
+.cases-live-labels{position:absolute;inset:0;z-index:24;pointer-events:none}
+.case-live-label{position:absolute;width:43%;min-height:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 5px;border-radius:8px;background:linear-gradient(90deg,#140c27d9,#251447e8,#140c27d9);border:1px solid #c8a9ff66;box-shadow:0 3px 10px #0008;color:#fff;text-align:center;line-height:1.1}
+.case-live-label b{max-width:100%;font-size:clamp(9px,2.5vw,12px);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px #000}
+.case-live-label span{font-size:clamp(9px,2.4vw,11px);font-weight:900;color:#f2d89b}
+.case-live-label:nth-child(1){left:5%;top:47.2%}
+.case-live-label:nth-child(2){right:5%;top:47.2%}
+.case-live-label:nth-child(3){left:5%;top:61.2%}
+.case-live-label:nth-child(4){right:5%;top:61.2%}
+@media(max-width:370px){.case-live-label{padding:2px 3px;border-radius:6px}.case-live-label b{font-size:9px}.case-live-label span{font-size:9px}}
+
 .hotspot-c {
   position: absolute;
   background: transparent;
@@ -3515,6 +3530,8 @@ body{overflow-y:auto!important}
 <div class="screen" id="cases">
     <div class="concept-cases">
       <img class="concept-cases-bg" src="assets/cases-concept.jpg" alt="Кейсы">
+      <div class="cases-live-balance" aria-live="polite"><span id="casesBalanceValue">0.00</span><small id="casesBalanceCurrency">GRAM</small></div>
+      <div class="cases-live-labels" id="casesLiveLabels" aria-live="polite"></div>
       <button class="hotspot-c hs-c-all" onclick="/* filter all */" aria-label="Все"></button>
       <button class="hotspot-c hs-c-case1" onclick="openConceptCaseByIndex(0)" aria-label="Зимний кейс"></button>
       <button class="hotspot-c hs-c-case2" onclick="openConceptCaseByIndex(1)" aria-label="Премиум кейс"></button>
@@ -4111,6 +4128,9 @@ function ui(){
  S.bal=S.currency==='STARS'?Number(S.starsBal||0):Number(S.gramBal||0);
  drawHomeArtworkBalance();
  document.querySelectorAll('.bal').forEach(e=>e.textContent=S.currency==='STARS'?String(Math.round(S.bal)):Number(S.bal).toFixed(2));
+ const casesBalance=document.getElementById('casesBalanceValue'),casesCurrency=document.getElementById('casesBalanceCurrency');
+ if(casesBalance)casesBalance.textContent=S.currency==='STARS'?String(Math.round(S.bal)):Number(S.bal).toFixed(2);
+ if(casesCurrency)casesCurrency.textContent=S.currency==='STARS'?'⭐':'GRAM';
  const homeBalance=document.getElementById('homeBalanceValue'),homeCurrency=document.getElementById('homeBalanceCurrency');
  if(homeBalance)homeBalance.textContent=S.currency==='STARS'?String(Math.round(S.bal)):Number(S.bal).toFixed(2);
  if(homeCurrency)homeCurrency.textContent=S.currency==='STARS'?'⭐':'GRAM';
@@ -4135,7 +4155,18 @@ function setCaseFilter(filter,button){
  document.querySelectorAll('#casesFilter button').forEach(b=>b.classList.toggle('active',b===button));
  renderCaseCatalog();
 }
+function renderConceptCaseLabels(){
+ const host=document.getElementById('casesLiveLabels');if(!host)return;
+ const rows=Object.values(CASES||{}).slice(0,4);
+ host.innerHTML=rows.map((c,i)=>{
+  const name=String(c.name||c.id||'Кейс').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const price=currentCasePrice(c);
+  const priceText=price===0?'БЕСПЛАТНО':currentMoney(price);
+  return '<div class="case-live-label"><b>'+name+'</b><span>'+priceText+'</span></div>';
+ }).join('');
+}
 function renderCaseCatalog(){
+ renderConceptCaseLabels();
  const host=document.getElementById('caseCatalog');if(!host)return;
  let rows=Object.values(CASES);
  if(caseCatalogFilter==='popular')rows=rows.filter(c=>/хит|попул|winter|зим/i.test(String(c.name||'')+' '+String(c.id||'')));
