@@ -3782,6 +3782,7 @@ function drawCasesArtwork(){
   const grad=ctx.createLinearGradient(p.x,p.y,p.x,p.y+p.h);
   grad.addColorStop(0,'rgba(24,10,57,.97)');grad.addColorStop(1,'rgba(17,8,43,.98)');
   ctx.fillStyle=grad;ctx.fill();ctx.strokeStyle='rgba(154,111,255,.62)';ctx.lineWidth=2;ctx.stroke();
+  ctx.font='800 17px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
   const priceW=Math.min(154,Math.max(104,ctx.measureText(priceText).width+34));
   ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle='#fff';ctx.shadowColor='#000';ctx.shadowBlur=3;
   let nf=22;ctx.font='700 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
