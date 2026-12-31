@@ -3495,6 +3495,29 @@ body{overflow-y:auto!important}
   padding:0!important;
 }
 
+
+/* Shared bottom navigation copied across every app section. */
+.tg-bottom-nav{
+ position:fixed!important;left:50%!important;bottom:0!important;transform:translateX(-50%)!important;
+ width:100%!important;max-width:430px!important;height:68px!important;z-index:200!important;
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ padding:7px 10px max(7px,env(safe-area-inset-bottom))!important;gap:4px!important;
+ background:linear-gradient(180deg,rgba(24,13,48,.97),rgba(9,6,24,.99))!important;
+ border-top:1px solid rgba(171,133,255,.42)!important;
+ box-shadow:0 -8px 26px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.07)!important;
+}
+.tg-bottom-nav button{
+ min-width:0!important;border:0!important;border-radius:12px!important;background:transparent!important;
+ color:#a99bc9!important;display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:3px!important;font:700 10px/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+ cursor:pointer!important;
+}
+.tg-bottom-nav button .nav-ico{font-size:20px!important;line-height:1!important;filter:drop-shadow(0 2px 3px #0008)}
+.tg-bottom-nav button.active{color:#fff!important;background:linear-gradient(180deg,rgba(126,83,225,.3),rgba(82,48,153,.16))!important;text-shadow:0 0 10px #a77cff}
+.tg-bottom-nav button.active .nav-ico{filter:drop-shadow(0 0 7px #b58aff)}
+.app{padding-bottom:76px!important}
+#cases .hs-c-games,#cases .hs-c-tasks,#cases .hs-c-bonuses,#cases .hs-c-profile{display:none!important}
+
 </style>
 
 </head>
@@ -3670,6 +3693,13 @@ body{overflow-y:auto!important}
     </div>
   </div>
 
+  <nav class="tg-bottom-nav" id="tgBottomNav" aria-label="Основная навигация">
+    <button type="button" data-screen="games" onclick="show('games')"><span class="nav-ico">🎮</span><span>Игры</span></button>
+    <button type="button" data-screen="tasks" onclick="show('tasks')"><span class="nav-ico">📋</span><span>Задания</span></button>
+    <button type="button" data-screen="bonuses" onclick="show('bonuses')"><span class="nav-ico">🎁</span><span>Бонусы</span></button>
+    <button type="button" data-screen="profile" onclick="show('profile')"><span class="nav-ico">👤</span><span>Профиль</span></button>
+  </nav>
+
 </div>
 
 <div class="modal" id="modal">
@@ -3786,11 +3816,11 @@ function drawCasesArtwork(){
   ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle='#fff';ctx.shadowColor='#000';ctx.shadowBlur=3;
   let nf=22;ctx.font='700 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
   while(ctx.measureText(name).width>p.w-priceW-46&&nf>14){nf--;ctx.font='700 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif'}
-  ctx.fillText(name,p.x+18,p.y+33,p.w-priceW-46);
+  ctx.fillText(name,p.x+18,p.y+p.h/2,p.w-priceW-46);
   rounded(p.x+p.w-priceW-10,p.y+10,priceW,p.h-20,15);
   ctx.fillStyle='#6734d5';ctx.fill();ctx.strokeStyle='#c5a5ff';ctx.lineWidth=1.5;ctx.stroke();
   ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='800 17px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
-  ctx.fillText(priceText,p.x+p.w-priceW/2-10,p.y+32,priceW-14);
+  ctx.fillText(priceText,p.x+p.w-priceW/2-10,p.y+p.h/2,priceW-14);
   ctx.restore();
  });
 }
