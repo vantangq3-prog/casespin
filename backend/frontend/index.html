@@ -2709,18 +2709,8 @@ body {
 }
 /* Live case prices, names and balance are rendered from the same state as the home screen. */
 .concept-cases{position:relative!important;line-height:0}
-.cases-live-balance{position:absolute;z-index:25;top:2.2%;right:4%;display:flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #d6bdff88;border-radius:13px;background:linear-gradient(145deg,#21133ddd,#100b27e8);box-shadow:0 4px 15px #0007;color:#fff;line-height:1.1;pointer-events:none}
-.cases-live-balance span{font-size:clamp(12px,3.3vw,16px);font-weight:900;font-variant-numeric:tabular-nums}
-.cases-live-balance small{font-size:8px;font-weight:800;color:#d4c3ff;letter-spacing:.3px}
-.cases-live-labels{position:absolute;inset:0;z-index:24;pointer-events:none}
-.case-live-label{position:absolute;width:43%;min-height:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 5px;border-radius:8px;background:linear-gradient(90deg,#140c27d9,#251447e8,#140c27d9);border:1px solid #c8a9ff66;box-shadow:0 3px 10px #0008;color:#fff;text-align:center;line-height:1.1}
-.case-live-label b{max-width:100%;font-size:clamp(9px,2.5vw,12px);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px #000}
-.case-live-label span{font-size:clamp(9px,2.4vw,11px);font-weight:900;color:#f2d89b}
-.case-live-label:nth-child(1){left:5%;top:47.2%}
-.case-live-label:nth-child(2){right:5%;top:47.2%}
-.case-live-label:nth-child(3){left:5%;top:61.2%}
-.case-live-label:nth-child(4){right:5%;top:61.2%}
-@media(max-width:370px){.case-live-label{padding:2px 3px;border-radius:6px}.case-live-label b{font-size:9px}.case-live-label span{font-size:9px}}
+.concept-cases{width:100%!important;max-width:430px!important;margin-left:auto!important;margin-right:auto!important}
+.concept-cases-bg{width:100%!important;max-width:430px!important;margin-left:auto!important;margin-right:auto!important}
 
 .hotspot-c {
   position: absolute;
@@ -3530,8 +3520,6 @@ body{overflow-y:auto!important}
 <div class="screen" id="cases">
     <div class="concept-cases">
       <canvas class="concept-cases-bg" id="casesArtwork" width="832" height="1792" role="img" aria-label="Кейсы TonGift"></canvas>
-      <div class="cases-live-balance" aria-live="polite"><span id="casesBalanceValue">0.00</span><small id="casesBalanceCurrency">GRAM</small></div>
-      <div class="cases-live-labels" id="casesLiveLabels" aria-live="polite"></div>
       <button class="hotspot-c hs-c-all" onclick="/* filter all */" aria-label="Все"></button>
       <button class="hotspot-c hs-c-case1" onclick="openConceptCaseByIndex(0)" aria-label="Зимний кейс"></button>
       <button class="hotspot-c hs-c-case2" onclick="openConceptCaseByIndex(1)" aria-label="Премиум кейс"></button>
@@ -3757,13 +3745,24 @@ function drawCasesArtwork(){
  const ctx=canvas.getContext('2d');ctx.clearRect(0,0,832,1792);
  ctx.drawImage(casesArtworkImage,0,0,832,1792);
  const rounded=(x,y,w,h,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()};
- // Keep the original balance capsule; replace only its baked-in value.
- ctx.save();rounded(652,62,143,39,19);ctx.fillStyle='#29145d';ctx.fill();ctx.strokeStyle='#8c62e8';ctx.lineWidth=2;ctx.stroke();
+ // Erase only the printed digits by blending the badge's own background.
+ const pix=ctx.getImageData(0,0,832,1792),data=pix.data;
+ const yTop=68,yBottom=101,xLeft=665,xRight=785;
+ for(let y=yTop;y<yBottom;y++){
+  const li=(y*832+660)*4,ri=(y*832+790)*4;
+  for(let x=666;x<785;x++){
+   const t=(x-666)/119,idx=(y*832+x)*4;
+   for(let c=0;c<3;c++)data[idx+c]=Math.round(data[li+c]*(1-t)+data[ri+c]*t);
+   data[idx+3]=255;
+  }
+ }
+ ctx.putImageData(pix,0,0);
+ ctx.save();
  const balance=S.currency==='STARS'?String(Math.round(Number(S.starsBal||0)))+' ⭐':Number(S.gramBal||0).toFixed(2)+' GRAM';
- ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.shadowColor='#9d6cff';ctx.shadowBlur=8;
- let bf=24;ctx.font='800 '+bf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.shadowColor='rgba(0,0,0,.25)';ctx.shadowBlur=1;
+ let bf=20;ctx.font='800 '+bf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
  while(ctx.measureText(balance).width>128&&bf>15){bf--;ctx.font='800 '+bf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif'}
- ctx.fillText(balance,723,82,128);ctx.restore();
+ ctx.fillText(balance,725,84,116);ctx.restore();
  const cases=Object.values(CASES||{}).slice(0,4);
  const slots=[
   {x:28,y:1020,w:378,h:64},
@@ -4176,9 +4175,6 @@ function ui(){
  S.bal=S.currency==='STARS'?Number(S.starsBal||0):Number(S.gramBal||0);
  drawHomeArtworkBalance();
  document.querySelectorAll('.bal').forEach(e=>e.textContent=S.currency==='STARS'?String(Math.round(S.bal)):Number(S.bal).toFixed(2));
- const casesBalance=document.getElementById('casesBalanceValue'),casesCurrency=document.getElementById('casesBalanceCurrency');
- if(casesBalance)casesBalance.textContent=S.currency==='STARS'?String(Math.round(S.bal)):Number(S.bal).toFixed(2);
- if(casesCurrency)casesCurrency.textContent=S.currency==='STARS'?'⭐':'GRAM';
  const homeBalance=document.getElementById('homeBalanceValue'),homeCurrency=document.getElementById('homeBalanceCurrency');
  if(homeBalance)homeBalance.textContent=S.currency==='STARS'?String(Math.round(S.bal)):Number(S.bal).toFixed(2);
  if(homeCurrency)homeCurrency.textContent=S.currency==='STARS'?'⭐':'GRAM';
@@ -4204,18 +4200,7 @@ function setCaseFilter(filter,button){
  document.querySelectorAll('#casesFilter button').forEach(b=>b.classList.toggle('active',b===button));
  renderCaseCatalog();
 }
-function renderConceptCaseLabels(){
- const host=document.getElementById('casesLiveLabels');if(!host)return;
- const rows=Object.values(CASES||{}).slice(0,4);
- host.innerHTML=rows.map((c,i)=>{
-  const name=String(c.name||c.id||'Кейс').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  const price=currentCasePrice(c);
-  const priceText=price===0?'БЕСПЛАТНО':currentMoney(price);
-  return '<div class="case-live-label"><b>'+name+'</b><span>'+priceText+'</span></div>';
- }).join('');
-}
 function renderCaseCatalog(){
- renderConceptCaseLabels();
  const host=document.getElementById('caseCatalog');if(!host)return;
  let rows=Object.values(CASES);
  if(caseCatalogFilter==='popular')rows=rows.filter(c=>/хит|попул|winter|зим/i.test(String(c.name||'')+' '+String(c.id||'')));
