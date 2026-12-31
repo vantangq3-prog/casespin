@@ -2730,6 +2730,18 @@ body {
 .hs-c-bonuses { left: 58%; top: 92%; width: 18%; height: 6%; }
 .hs-c-profile { left: 78%; top: 92%; width: 20%; height: 6%; }
 
+/* Shared bottom navigation on every screen. */
+.tg-bottom-nav{position:fixed!important;left:50%!important;bottom:0!important;transform:translateX(-50%)!important;width:min(100%,430px)!important;height:70px!important;z-index:1000!important;display:grid!important;grid-template-columns:repeat(4,1fr)!important;align-items:center!important;padding:7px 10px max(7px,env(safe-area-inset-bottom))!important;box-sizing:border-box!important;background:linear-gradient(180deg,rgba(24,14,48,.97),rgba(10,6,24,.99))!important;border-top:1px solid rgba(177,139,255,.28)!important;box-shadow:0 -8px 26px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.06)!important}
+.tg-bottom-nav button{min-width:0!important;height:52px!important;border:0!important;background:transparent!important;color:#a99bc8!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:2px!important;font:700 10px/1.1 system-ui,sans-serif!important}
+.tg-bottom-nav .tg-nav-ico{font-size:23px!important;line-height:24px!important;color:#d9c8ff!important}
+.tg-bottom-nav button.active{color:#fff!important}
+.tg-bottom-nav button.active .tg-nav-ico{color:#d8b7ff!important;text-shadow:0 0 12px #a66cff}
+.screen{padding-bottom:82px!important}
+#games.screen,#cases.screen{padding-bottom:82px!important}
+.concept-home{height:calc(100% - 70px)!important;inset:0 0 70px!important}
+.concept-bg{height:100%!important}
+
+
 
 /* === KILL BLACK BOTTOM GLOBALLY === */
 html, body {
@@ -3525,10 +3537,13 @@ body{overflow-y:auto!important}
       <button class="hotspot-c hs-c-case2" onclick="openConceptCaseByIndex(1)" aria-label="Премиум кейс"></button>
       <button class="hotspot-c hs-c-case3" onclick="openConceptCaseByIndex(2)" aria-label="Новогодний кейс"></button>
       <button class="hotspot-c hs-c-case4" onclick="openConceptCaseByIndex(3)" aria-label="Таинственный кейс"></button>
-      <button class="hotspot-c hs-c-games" onclick="show('games')" aria-label="Игры"></button>
-      <button class="hotspot-c hs-c-tasks" onclick="show('tasks')" aria-label="Задания"></button>
-      <button class="hotspot-c hs-c-bonuses" onclick="show('bonuses')" aria-label="Бонусы"></button>
-      <button class="hotspot-c hs-c-profile" onclick="show('profile')" aria-label="Профиль"></button>
+      </div>
+  <nav class="tg-bottom-nav" aria-label="Основная навигация">
+    <button type="button" data-screen="games" onclick="show('games',false)"><span class="tg-nav-ico">⌂</span><small>Главная</small></button>
+    <button type="button" data-screen="tasks" onclick="show('tasks',false)"><span class="tg-nav-ico">✓</span><small>Задания</small></button>
+    <button type="button" data-screen="bonuses" onclick="show('bonuses',false)"><span class="tg-nav-ico">✦</span><small>Бонусы</small></button>
+    <button type="button" data-screen="profile" onclick="show('profile',false)"><span class="tg-nav-ico">♙</span><small>Профиль</small></button>
+  </nav>
     </div>
   </div>
 
@@ -3781,16 +3796,17 @@ function drawCasesArtwork(){
   const grad=ctx.createLinearGradient(p.x,p.y,p.x,p.y+p.h);
   grad.addColorStop(0,'rgba(24,10,57,.97)');grad.addColorStop(1,'rgba(17,8,43,.98)');
   ctx.fillStyle=grad;ctx.fill();ctx.strokeStyle='rgba(154,111,255,.62)';ctx.lineWidth=2;ctx.stroke();
-  ctx.font='800 17px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
-  const priceW=Math.min(154,Math.max(104,ctx.measureText(priceText).width+34));
-  ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle='#fff';ctx.shadowColor='#000';ctx.shadowBlur=3;
-  let nf=22;ctx.font='700 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
-  while(ctx.measureText(name).width>p.w-priceW-46&&nf>14){nf--;ctx.font='700 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif'}
-  ctx.fillText(name,p.x+18,p.y+33,p.w-priceW-46);
+  ctx.font='800 16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+  const priceW=Math.min(154,Math.max(104,ctx.measureText(priceText).width+30));
+  const nameAreaW=p.w-priceW-48;
+  ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle='#fff';ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=3;
+  let nf=19;ctx.font='700 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+  while(ctx.measureText(name).width>nameAreaW&&nf>12){nf--;ctx.font='700 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif'}
+  ctx.fillText(name,p.x+17,p.y+p.h/2);
   rounded(p.x+p.w-priceW-10,p.y+10,priceW,p.h-20,15);
   ctx.fillStyle='#6734d5';ctx.fill();ctx.strokeStyle='#c5a5ff';ctx.lineWidth=1.5;ctx.stroke();
-  ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='800 17px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
-  ctx.fillText(priceText,p.x+p.w-priceW/2-10,p.y+32,priceW-14);
+  ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='800 15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+  ctx.fillText(priceText,p.x+p.w-priceW/2-10,p.y+p.h/2);
   ctx.restore();
  });
 }
@@ -3824,6 +3840,8 @@ function show(id,remember=true){
  if(typeof stopCowLoop==='function')stopCowLoop();
  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
  nextScreen.classList.add('active');
+ document.querySelectorAll('.tg-bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));
+
  const header=nextScreen.querySelector('.header');
  if(header&&!header.querySelector('.screen-back')&&id!=='games'){
   const back=document.createElement('button');
