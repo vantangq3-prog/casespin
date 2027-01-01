@@ -2879,6 +2879,68 @@ html, body {
   content: none !important;
 }
 
+
+/* close gap between home content and bottom nav — no black strip */
+#games.screen {
+  background: #0b0620 !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+.concept-home {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: linear-gradient(180deg, #140a32 0%, #0b0620 70%, #1a1435 100%) !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.concept-bg,
+#homeArtwork {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  background: #0b0620 !important;
+}
+/* nav sits ON content — pull up slightly, no gap */
+#tgOriginalNav {
+  position: fixed !important;
+  left: 50% !important;
+  bottom: -2px !important;
+  transform: translateX(-50%) !important;
+  width: 100% !important;
+  max-width: 430px !important;
+  aspect-ratio: 850/155 !important;
+  height: auto !important;
+  z-index: 220 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#tgOriginalNav canvas {
+  background: transparent !important;
+}
+/* solid bridge so nothing black shows through under nav edges */
+#tgOriginalNav::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: 28% !important;
+  background: #1a1435 !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+}
+
 </style>
 
 <style>
@@ -3862,7 +3924,7 @@ function drawOriginalBottomNav(){
  else { const r=28; ctx.moveTo(r,0); ctx.arcTo(850,0,850,155,r); ctx.arcTo(850,155,0,155,r); ctx.arcTo(0,155,0,0,r); ctx.arcTo(0,0,850,0,r); ctx.closePath(); }
  ctx.clip();
  // crop a few px lower to skip the dark hairline above the bar in the artwork
- const srcY=1776;
+ const srcY=1782;
  const srcH=Math.min(155, casesArtworkImage.naturalHeight-srcY);
  ctx.drawImage(casesArtworkImage,26,srcY,850,srcH,0,0,850,155);
  ctx.restore();
