@@ -3762,11 +3762,11 @@ function drawHomeArtworkBalance(){
  ctx.shadowBlur=0;ctx.shadowOffsetY=0;
  // Keep the original game-card artwork in its original position.
  // Cover the former navigation strip only; keep the shifted cards visible above it.
- // Align the covered area exactly with the top edge of the fixed navigation strip.
- const navTop=1149;
+ // Fully hide the old navigation artwork, including its upper rim, beneath the replacement nav.
+ const navTop=1118;
  const navCover=ctx.createLinearGradient(0,navTop,0,1280);
  navCover.addColorStop(0,'#100827');
- navCover.addColorStop(0.2,'#0d0722');
+ navCover.addColorStop(0.24,'#0d0722');
  navCover.addColorStop(1,'#0b061d');
  ctx.fillStyle=navCover;
  ctx.fillRect(0,navTop,720,1280-navTop);
