@@ -3760,14 +3760,22 @@ function drawHomeArtworkBalance(){
  ctx.fillText(balanceText,600,61,160);
 
  ctx.shadowBlur=0;ctx.shadowOffsetY=0;
- // Remove the original navigation baked into home-concept.png at the source canvas.
- // This is painted into the artwork itself, so no old icon or rounded border can peek out.
- const navCover=ctx.createLinearGradient(0,1120,0,1280);
+ // Shift both home game cards down slightly to use the space left by removing
+ // the old baked-in navigation. Redraw the original card artwork without scaling.
+ const cards=ctx.getImageData(28,752,664,368);
+ const backdrop=ctx.createLinearGradient(0,752,0,780);
+ backdrop.addColorStop(0,'#100827');
+ backdrop.addColorStop(1,'#160b36');
+ ctx.fillStyle=backdrop;
+ ctx.fillRect(28,752,664,24);
+ ctx.putImageData(cards,28,768);
+ // Cover the former navigation strip only; keep the shifted cards visible above it.
+ const navCover=ctx.createLinearGradient(0,1136,0,1280);
  navCover.addColorStop(0,'#100827');
- navCover.addColorStop(0.18,'#0d0722');
+ navCover.addColorStop(0.2,'#0d0722');
  navCover.addColorStop(1,'#0b061d');
  ctx.fillStyle=navCover;
- ctx.fillRect(0,1120,720,160);
+ ctx.fillRect(0,1136,720,144);
 }
 const casesArtworkImage=new Image();
 casesArtworkImage.onload=()=>{drawCasesArtwork();drawOriginalBottomNav();updateOriginalBottomNav(document.querySelector('.screen.active')?.id||'games');}
