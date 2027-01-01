@@ -2971,6 +2971,16 @@ html, body {
   background: #1a1435 !important;
 }
 
+
+#tgOriginalNav {
+  background: #1e1840 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#tgOriginalNav canvas {
+  background: #1e1840 !important;
+}
+
 </style>
 
 <style>
@@ -3943,22 +3953,47 @@ casesArtworkImage.onload=()=>{drawCasesArtwork();drawOriginalBottomNav();updateO
 casesArtworkImage.src='assets/cases-concept.jpg';
 function drawOriginalBottomNav(){
  const canvas=document.getElementById('tgOriginalNavCanvas');
- if(!canvas||!casesArtworkImage.complete||!casesArtworkImage.naturalWidth)return;
+ if(!canvas)return;
  const ctx=canvas.getContext('2d');
- // solid fill so no black shows at edges / above panel
- ctx.fillStyle='#1a1435';
- ctx.fillRect(0,0,850,155);
- ctx.save();
- ctx.beginPath();
- if(ctx.roundRect) ctx.roundRect(0,0,850,155,28);
- else { const r=28; ctx.moveTo(r,0); ctx.arcTo(850,0,850,155,r); ctx.arcTo(850,155,0,155,r); ctx.arcTo(0,155,0,0,r); ctx.arcTo(0,0,850,0,r); ctx.closePath(); }
- ctx.clip();
- // crop a few px lower to skip the dark hairline above the bar in the artwork
- const srcY=1782;
- const srcH=Math.min(155, casesArtworkImage.naturalHeight-srcY);
- ctx.drawImage(casesArtworkImage,26,srcY,850,srcH,0,0,850,155);
- ctx.restore();
+ const W=850,H=155;
+ ctx.clearRect(0,0,W,H);
+ // match panel fill — never pure black
+ ctx.fillStyle='#1e1840';
+ ctx.fillRect(0,0,W,H);
+ const img=new Image();
+ img.onload=function(){
+  ctx.save();
+  ctx.beginPath();
+  if(ctx.roundRect) ctx.roundRect(0,8,W,H-8,26);
+  else { const r=26; ctx.moveTo(r,8); ctx.arcTo(W,8,W,H,r); ctx.arcTo(W,H,0,H,r); ctx.arcTo(0,H,0,8,r); ctx.arcTo(0,8,W,8,r); ctx.closePath(); }
+  ctx.clip();
+  ctx.drawImage(img,0,0,W,H);
+  ctx.restore();
+ };
+ img.src='assets/nav-panel-clean.png?v=2';
+ // also try from casesArtwork if clean not yet cached
+ if(casesArtworkImage&&casesArtworkImage.complete&&casesArtworkImage.naturalWidth){
+  ctx.save();
+  ctx.beginPath();
+  if(ctx.roundRect) ctx.roundRect(0,6,W,H-6,26);
+  else { const r=26; ctx.moveTo(r,6); ctx.arcTo(W,6,W,H,r); ctx.arcTo(W,H,0,H,r); ctx.arcTo(0,H,0,6,r); ctx.arcTo(0,6,W,6,r); ctx.closePath(); }
+  ctx.clip();
+  // start at bright rim of pill, skip any black above it
+  const srcY=1769;
+  ctx.drawImage(casesArtworkImage,25,srcY,850,140,0,6,W,H-6);
+  ctx.restore();
+  // scrub top 3px of canvas if still too dark
+  try{
+   const data=ctx.getImageData(0,0,W,6);
+   for(let i=0;i<data.data.length;i+=4){
+    const br=data.data[i]+data.data[i+1]+data.data[i+2];
+    if(br<40){ data.data[i]=30; data.data[i+1]=24; data.data[i+2]=64; data.data[i+3]=255; }
+   }
+   ctx.putImageData(data,0,0);
+  }catch(e){}
+ }
 }
+
 function updateOriginalBottomNav(screenId){
  const nav=document.getElementById('tgOriginalNav');if(!nav)return;
  // Nested screens inherit their parent tab so one item remains selected throughout navigation.
