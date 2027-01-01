@@ -3785,8 +3785,10 @@ function drawOriginalBottomNav(){
  if(!canvas||!casesArtworkImage.complete||!casesArtworkImage.naturalWidth)return;
  const ctx=canvas.getContext('2d');
  ctx.clearRect(0,0,850,190);
- // Slightly taller original artwork crop: preserves the navigation proportions and extends its backdrop upward to cover the narrow black gap.
- ctx.drawImage(casesArtworkImage,26,1760,850,190,0,0,850,190);
+ // Keep the exact original navigation artwork; extend only its plain dark backdrop above it.
+ ctx.fillStyle='#0b061d';
+ ctx.fillRect(0,0,850,35);
+ ctx.drawImage(casesArtworkImage,26,1770,850,155,0,35,850,155);
 }
 function updateOriginalBottomNav(screenId){
  const nav=document.getElementById('tgOriginalNav');if(!nav)return;
