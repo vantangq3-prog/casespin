@@ -2686,7 +2686,7 @@ input, select, textarea { min-height: 44px; }
   position: fixed !important;
   z-index: 120;
   left: 50%;
-  bottom: calc(12px + env(safe-area-inset-bottom));
+  bottom: calc(10px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
   width: max-content;
   max-width: calc(100vw - 28px);
@@ -2695,11 +2695,23 @@ input, select, textarea { min-height: 44px; }
   justify-content: center;
   gap: 5px;
   padding: 6px;
-  border: 1px solid rgba(133,139,255,.22);
+  border: 1px solid rgba(140,130,255,.28);
+  border-top-color: rgba(160,150,255,.35);
   border-radius: 22px;
-  background: rgba(13,16,34,.96);
+  background: linear-gradient(180deg, rgba(28,22,55,.98), rgba(14,12,32,.99));
   backdrop-filter: blur(22px);
-  box-shadow: 0 8px 32px rgba(0,0,0,.38), 0 0 24px rgba(105,91,255,.10);
+  -webkit-backdrop-filter: blur(22px);
+  /* no black strip above — soft purple glow only downward */
+  box-shadow: 0 10px 28px rgba(0,0,0,.35), 0 0 20px rgba(105,91,255,.14);
+  outline: none;
+}
+.bottom-nav::before {
+  content: none !important;
+  display: none !important;
+}
+.bottom-nav::after {
+  content: none !important;
+  display: none !important;
 }
 .bottom-nav .nav-btn {
   flex: 0 0 auto;

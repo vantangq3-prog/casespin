@@ -2804,6 +2804,29 @@ html, body {
   padding-bottom: 72px !important;
 }
 
+
+/* kill black strip above bottom panel */
+.bottom-nav {
+  border-top: 1px solid rgba(160,150,255,.3) !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,.32), 0 0 18px rgba(105,91,255,.12) !important;
+  background: linear-gradient(180deg, #1c1637 0%, #0e0c20 100%) !important;
+}
+.bottom-nav::before,
+.bottom-nav::after {
+  display: none !important;
+  content: none !important;
+  height: 0 !important;
+  background: none !important;
+  border: none !important;
+}
+/* no hard black line between content and nav */
+.screen.active {
+  background-image: none;
+}
+body::after {
+  display: none !important;
+}
+
 </style>
 
 <style>
