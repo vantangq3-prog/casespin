@@ -3502,9 +3502,9 @@ body{overflow-y:auto!important}
 #tgOriginalNav button{position:absolute;top:0;height:100%;width:20%;border:0;background:transparent;color:transparent;padding:0;pointer-events:auto;cursor:pointer}
 #tgOriginalNav button:nth-of-type(1){left:0}#tgOriginalNav button:nth-of-type(2){left:20%}#tgOriginalNav button:nth-of-type(3){left:40%}#tgOriginalNav button:nth-of-type(4){left:60%}#tgOriginalNav button:nth-of-type(5){left:80%}
 #tgOriginalNav button.active:before{content:'';position:absolute;left:9%;right:9%;top:10%;bottom:10%;border-radius:24px;background:linear-gradient(180deg,#9a5bff45,#7036d52b);box-shadow:0 0 18px #9b5bff55,inset 0 0 10px #d5b8ff28;z-index:0;pointer-events:none}
-#tgOriginalNav button.active:after{content:'';position:absolute;left:50%;top:28%;width:22%;height:2px;transform:translateX(-50%);border-radius:5px;background:#d9bdff;box-shadow:0 0 9px #b58aff;z-index:1;pointer-events:none}
+#tgOriginalNav button.active:after{display:none!important}
 /* Cover the four-item navigation baked into the home illustration. */
-#games .concept-home:after{content:'';position:absolute;left:0;right:0;bottom:0;height:112px;background:linear-gradient(180deg,#100827 0%,#0b061d 100%);z-index:26;pointer-events:none}
+#games .concept-home:after{content:'';position:absolute;left:0;right:0;bottom:0;height:184px;background:linear-gradient(180deg,rgba(16,8,39,0) 0%,#100827 24%,#0b061d 100%);z-index:26;pointer-events:none}
 /* The Cases glow is baked into the source artwork; mute it outside the Cases screen. */
 #tgOriginalNav button.not-current:before{content:'';position:absolute;left:0;right:0;top:8%;height:70%;background:radial-gradient(ellipse,rgba(13,7,31,.88) 0%,rgba(13,7,31,.55) 48%,rgba(13,7,31,0) 78%);z-index:2;pointer-events:none}
 #cases #tgOriginalNav{display:none!important}
@@ -3774,11 +3774,17 @@ function drawOriginalBottomNav(){
 }
 function updateOriginalBottomNav(screenId){
  const nav=document.getElementById('tgOriginalNav');if(!nav)return;
+ // Nested screens inherit their parent tab so one item remains selected throughout navigation.
+ const activeTab=({
+  games:'games',upgrade:'games',cow:'games',
+  cases:'cases',caseopen:'cases',
+  tasks:'tasks',bonuses:'bonuses',profile:'profile'
+ })[screenId]||'games';
  nav.style.display=screenId==='cases'?'none':'block';
  nav.querySelectorAll('button[data-screen]').forEach(button=>{
-  const active=button.dataset.screen===screenId;
+  const active=button.dataset.screen===activeTab;
   button.classList.toggle('active',active);
-  button.classList.toggle('not-current',button.dataset.screen==='cases'&&screenId!=='cases');
+  button.classList.toggle('not-current',button.dataset.screen==='cases'&&activeTab!=='cases');
   if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
  });
 }
