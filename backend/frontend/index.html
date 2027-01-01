@@ -3760,6 +3760,14 @@ function drawHomeArtworkBalance(){
  ctx.fillText(balanceText,600,61,160);
 
  ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+ // Remove the original navigation baked into home-concept.png at the source canvas.
+ // This is painted into the artwork itself, so no old icon or rounded border can peek out.
+ const navCover=ctx.createLinearGradient(0,1120,0,1280);
+ navCover.addColorStop(0,'#100827');
+ navCover.addColorStop(0.18,'#0d0722');
+ navCover.addColorStop(1,'#0b061d');
+ ctx.fillStyle=navCover;
+ ctx.fillRect(0,1120,720,160);
 }
 const casesArtworkImage=new Image();
 casesArtworkImage.onload=()=>{drawCasesArtwork();drawOriginalBottomNav();updateOriginalBottomNav(document.querySelector('.screen.active')?.id||'games');}
