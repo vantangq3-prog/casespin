@@ -3991,10 +3991,10 @@ function drawCasesArtwork(){
  ctx.fillText(balance,725,84,116);ctx.restore();
  const cases=Object.values(CASES||{}).slice(0,4);
  const slots=[
-  {x:30,y:990,w:374,h:80},
-  {x:428,y:990,w:374,h:80},
-  {x:30,y:1378,w:374,h:80},
-  {x:428,y:1378,w:374,h:80}
+  {x:30,y:1012,w:374,h:62},
+  {x:428,y:1012,w:374,h:62},
+  {x:30,y:1400,w:374,h:62},
+  {x:428,y:1400,w:374,h:62}
  ];
  cases.forEach((c,i)=>{
   const p=slots[i];if(!p)return;
@@ -4023,7 +4023,7 @@ function drawCasesArtwork(){
   ctx.fillStyle=sheen;ctx.fillRect(p.x+2,p.y+2,p.w-4,18);
   ctx.restore();
   const priceW=Math.min(132,Math.max(108,ctx.measureText(priceText).width+34));
-  const px=p.x+p.w-priceW-14, py=p.y+(p.h-42)/2, ph=42;
+  const px=p.x+p.w-priceW-12, py=p.y+9, ph=44;
   rounded(px,py,priceW,ph,14);
   const pg=ctx.createLinearGradient(px,py,px+priceW,py+ph);
   pg.addColorStop(0,'#9565ff');
@@ -4043,7 +4043,7 @@ function drawCasesArtwork(){
    nf--;ctx.font='800 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
   }
   ctx.fillStyle='#f7f2ff';
-  ctx.fillText(name,p.x+22,p.y+p.h/2+1,maxW);
+  ctx.fillText(name,p.x+20,p.y+p.h/2+1,maxW);
   ctx.restore();
  });
 }
