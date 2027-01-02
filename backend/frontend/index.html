@@ -4020,7 +4020,7 @@ function drawCasesArtwork(){
   ctx.fillStyle='#f5f3ff';
   let nf=16;
   ctx.font='700 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
-  const maxW=p.w-priceW-36;
+  const maxW=p.w-160;
   while(ctx.measureText(name).width>maxW&&nf>12){
    nf--;ctx.font='700 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
   }
@@ -4121,7 +4121,11 @@ function spin(){
  S.bal-=price;S.opens++;spinning=true;
  const track=document.getElementById('roule');
  const winIdx=24+Math.floor(Math.random()*c.items.length);
- const offset=winIdx*103-(Math.min(window.innerWidth,430)/2)+50;
+ const item=track.children[0];
+ const itemWidth=item?item.getBoundingClientRect().width:98;
+ const gap=parseFloat(getComputedStyle(track).columnGap||getComputedStyle(track).gap)||9;
+ const viewportWidth=track.parentElement.getBoundingClientRect().width;
+ const offset=winIdx*(itemWidth+gap)+itemWidth/2-viewportWidth/2;
  track.style.transition='transform 4s cubic-bezier(0.12,0.8,0.25,1)';
  track.style.transform=`translateX(-${offset}px)`;
  setTimeout(()=>{spinning=false;const won=c.items[winIdx%c.items.length];S.inv[won.n]=(S.inv[won.n]||0)+1;ui();modal(won.e,won.n,`${won.p} ${S.currency}`)},4200);
@@ -4793,5 +4797,11 @@ initTonGift();
 
 
 
+
+<style id="cases-warmth-and-alignment-fix">
+/* Warm the original case artwork without adding a dark overlay. */
+#casesArtwork{filter:sepia(.14) saturate(1.06) hue-rotate(348deg) brightness(1.12)!important;}
+#tgOriginalNav canvas{filter:sepia(.14) saturate(1.06) hue-rotate(348deg) brightness(1.12)!important;}
+</style>
 </body>
 </html>
