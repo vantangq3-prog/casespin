@@ -3986,23 +3986,43 @@ function drawCasesArtwork(){
  ctx.fillText(balance,725,84,116);ctx.restore();
 
  const cases=Object.values(CASES||{}).slice(0,4);
- const slots=[{'x': 250, 'y': 1004, 'w': 150, 'h': 74}, {'x': 638, 'y': 1004, 'w': 150, 'h': 74}, {'x': 250, 'y': 1371, 'w': 150, 'h': 74}, {'x': 638, 'y': 1371, 'w': 150, 'h': 74}];
+ // One opaque, shared label bar per card: fully hides the names baked into the artwork.
+ const slots=[
+  {x:44,y:1010,w:358,h:72},
+  {x:432,y:1010,w:358,h:72},
+  {x:44,y:1378,w:358,h:72},
+  {x:432,y:1378,w:358,h:72}
+ ];
  cases.forEach((c,i)=>{
   const p=slots[i];if(!p)return;
   const price=currentCasePrice(c);
   const priceText=price===0?'Бесплатно':currentMoney(price);
   ctx.save();
-  const pad=8;
-  const pw=p.w-pad*2, ph=Math.min(36, p.h-16);
-  const px=p.x+pad, py=p.y+(p.h-ph)/2;
-  rounded(px,py,pw,ph,12);
-  const pg=ctx.createLinearGradient(px,py,px,py+ph);
-  pg.addColorStop(0,'#9b6dff');pg.addColorStop(1,'#6d28d9');
+  rounded(p.x,p.y,p.w,p.h,18);
+  const bar=ctx.createLinearGradient(p.x,p.y,p.x,p.y+p.h);
+  bar.addColorStop(0,'#342e45');bar.addColorStop(1,'#2d293d');
+  ctx.fillStyle=bar;ctx.fill();
+  ctx.lineWidth=1.5;ctx.strokeStyle='rgba(172,139,255,.28)';ctx.stroke();
+
+  const priceW=Math.max(112,Math.min(154,priceText.length*9+30));
+  const priceH=44,priceX=p.x+p.w-priceW-10,priceY=p.y+(p.h-priceH)/2;
+  rounded(priceX,priceY,priceW,priceH,14);
+  const pg=ctx.createLinearGradient(priceX,priceY,priceX,priceY+priceH);
+  pg.addColorStop(0,'#a16aff');pg.addColorStop(1,'#702ce0');
   ctx.fillStyle=pg;ctx.fill();
-  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';
-  let pf=13;ctx.font='600 '+pf+'px '+fontUI;
-  while(pf>10 && ctx.measureText(priceText).width>pw-12){pf--;ctx.font='600 '+pf+'px '+fontUI}
-  ctx.fillText(priceText,px+pw/2,py+ph/2,pw-10);
+  ctx.lineWidth=1;ctx.strokeStyle='rgba(235,220,255,.38)';ctx.stroke();
+
+  const name=String(c.name||c.id||'Кейс').trim();
+  ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle='#fff';
+  let nf=20;ctx.font='700 '+nf+'px '+fontUI;
+  const nameMax=priceX-p.x-30;
+  while(nf>14&&ctx.measureText(name).width>nameMax){nf--;ctx.font='700 '+nf+'px '+fontUI}
+  ctx.fillText(name,p.x+16,p.y+p.h/2+1,nameMax);
+
+  ctx.textAlign='center';ctx.fillStyle='#fff';
+  let pf=15;ctx.font='700 '+pf+'px '+fontUI;
+  while(pf>11&&ctx.measureText(priceText).width>priceW-14){pf--;ctx.font='700 '+pf+'px '+fontUI}
+  ctx.fillText(priceText,priceX+priceW/2,priceY+priceH/2+1,priceW-12);
   ctx.restore();
  });
 }
