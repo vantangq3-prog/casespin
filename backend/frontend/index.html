@@ -3668,7 +3668,30 @@ body{overflow-y:auto!important}
 
 </style>
 
-</head>
+<style id="case-label-overlay-fix">
+#cases .concept-cases{position:relative!important}
+#cases .case-label-overlay{
+ position:absolute!important;z-index:20!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ box-sizing:border-box!important;
+ left:5.25%!important;width:43.1%!important;height:4.05%!important;
+ padding:0 1.8%!important;
+ border-radius:2.1vw!important;
+ background:linear-gradient(180deg,#302c3d 0%,#302c3d 100%)!important;
+ border:1px solid rgba(164,132,255,.18)!important;
+ box-shadow:0 2px 8px rgba(0,0,0,.24)!important;
+ pointer-events:none!important;overflow:hidden!important;
+}
+#cases .case-label-overlay[data-case-label="0"]{top:56.35%!important}
+#cases .case-label-overlay[data-case-label="1"]{left:51.9%!important;top:56.35%!important}
+#cases .case-label-overlay[data-case-label="2"]{top:76.95%!important}
+#cases .case-label-overlay[data-case-label="3"]{left:51.9%!important;top:76.95%!important}
+#cases .case-label-name{display:block!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;color:#fff!important;font:700 clamp(10px,3.15vw,16px)/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;letter-spacing:.01em!important}
+#cases .case-label-price{flex:0 0 auto!important;margin-left:6px!important;padding:7px 10px!important;border-radius:10px!important;background:linear-gradient(135deg,#a16aff,#702ce0)!important;color:#fff!important;font:700 clamp(9px,2.7vw,13px)/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;white-space:nowrap!important}
+@media(min-width:500px){
+ #cases .case-label-overlay{border-radius:12px!important}
+}
+</style></head>
 <body>
 <canvas id="app3dScene" aria-hidden="true"></canvas>
 <div class="app">
@@ -3691,6 +3714,10 @@ body{overflow-y:auto!important}
 <div class="screen" id="cases">
     <div class="concept-cases">
       <canvas class="concept-cases-bg" id="casesArtwork" width="832" height="1792" role="img" aria-label="Кейсы TonGift"></canvas>
+      <div class="case-label-overlay" data-case-label="0"><span class="case-label-name"></span><span class="case-label-price"></span></div>
+      <div class="case-label-overlay" data-case-label="1"><span class="case-label-name"></span><span class="case-label-price"></span></div>
+      <div class="case-label-overlay" data-case-label="2"><span class="case-label-name"></span><span class="case-label-price"></span></div>
+      <div class="case-label-overlay" data-case-label="3"><span class="case-label-name"></span><span class="case-label-price"></span></div>
       <button class="hotspot-c hs-c-all" onclick="/* filter all */" aria-label="Все"></button>
       <button class="hotspot-c hs-c-case1" onclick="openConceptCaseByIndex(0)" aria-label="Зимний кейс"></button>
       <button class="hotspot-c hs-c-case2" onclick="openConceptCaseByIndex(1)" aria-label="Премиум кейс"></button>
@@ -4024,6 +4051,13 @@ function drawCasesArtwork(){
   while(pf>11&&ctx.measureText(priceText).width>priceW-14){pf--;ctx.font='700 '+pf+'px '+fontUI}
   ctx.fillText(priceText,priceX+priceW/2,priceY+priceH/2+1,priceW-12);
   ctx.restore();
+ });
+ // Update real DOM labels above the artwork; the JPEG's baked-in labels are fully covered.
+ document.querySelectorAll('#cases .case-label-overlay').forEach((el,i)=>{
+  const c=Object.values(CASES||{})[i];if(!c)return;
+  const n=el.querySelector('.case-label-name'),p=el.querySelector('.case-label-price');
+  if(n)n.textContent=String(c.name||c.id||'Кейс');
+  if(p){const v=currentCasePrice(c);p.textContent=v===0?'Бесплатно':currentMoney(v);}
  });
 }
 
