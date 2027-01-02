@@ -2946,6 +2946,23 @@ html, body {
 
 
 
+
+/* Cases → match main menu style */
+#cases.screen {
+  background: #0b0620 !important;
+}
+.concept-cases {
+  background: linear-gradient(180deg, #140a32 0%, #0b0620 100%) !important;
+}
+#casesArtwork,
+.concept-cases-bg {
+  filter: none;
+}
+/* header-like balance already drawn on canvas; soft frame */
+.concept-cases {
+  position: relative;
+}
+
 </style>
 
 <style>
@@ -3915,7 +3932,7 @@ function drawHomeArtworkBalance(){
 }
 const casesArtworkImage=new Image();
 casesArtworkImage.onload=()=>{drawCasesArtwork();drawOriginalBottomNav();updateOriginalBottomNav(document.querySelector('.screen.active')?.id||'games');}
-casesArtworkImage.src='assets/cases-concept.jpg?v=5';
+casesArtworkImage.src='assets/cases-concept.jpg?v=7';
 function drawOriginalBottomNav(){
  const canvas=document.getElementById('tgOriginalNavCanvas');
  if(!canvas||!casesArtworkImage.complete||!casesArtworkImage.naturalWidth)return;
@@ -3965,7 +3982,7 @@ function drawCasesArtwork(){
  ctx.putImageData(pix,0,0);
  ctx.save();
  const balance=S.currency==='STARS'?String(Math.round(Number(S.starsBal||0)))+' ⭐':Number(S.gramBal||0).toFixed(2)+' GRAM';
- ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#f5f3ff';ctx.shadowColor='transparent';ctx.shadowBlur=0;
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#ffffff';ctx.shadowColor='rgba(124,58,237,.4)';ctx.shadowBlur=4;
  let bf=20;ctx.font='800 '+bf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
  while(ctx.measureText(balance).width>128&&bf>15){bf--;ctx.font='800 '+bf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif'}
  ctx.fillText(balance,725,84,116);ctx.restore();
@@ -3983,30 +4000,37 @@ function drawCasesArtwork(){
   const price=currentCasePrice(c);
   const priceText=price===0?'Бесплатно':currentMoney(price);
   ctx.save();
-  ctx.shadowColor='transparent';ctx.shadowBlur=0;
+  ctx.shadowColor='rgba(124,58,237,.35)';
+  ctx.shadowBlur=12;
+  // glass bar like main menu cards
   rounded(p.x,p.y,p.w,p.h,16);
-  ctx.fillStyle='rgba(16,12,32,.88)';
-  ctx.fill();
-  ctx.strokeStyle='rgba(255,255,255,.08)';
-  ctx.lineWidth=1;
-  ctx.stroke();
+  const grad=ctx.createLinearGradient(p.x,p.y,p.x,p.y+p.h);
+  grad.addColorStop(0,'rgba(40,24,78,.94)');
+  grad.addColorStop(1,'rgba(18,12,40,.96)');
+  ctx.fillStyle=grad;ctx.fill();
+  ctx.shadowBlur=0;
+  ctx.strokeStyle='rgba(167,139,250,.35)';
+  ctx.lineWidth=1.5;ctx.stroke();
   ctx.font='600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
-  const priceW=Math.min(138,Math.max(92,ctx.measureText(priceText).width+26));
+  const priceW=Math.min(140,Math.max(94,ctx.measureText(priceText).width+28));
   ctx.textBaseline='middle';ctx.textAlign='left';
-  ctx.fillStyle='#f0eeff';
+  ctx.fillStyle='#f5f3ff';
   let nf=16;
-  ctx.font='650 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+  ctx.font='700 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
   const maxW=p.w-priceW-36;
   while(ctx.measureText(name).width>maxW&&nf>12){
-   nf--;ctx.font='650 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+   nf--;ctx.font='700 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
   }
   ctx.fillText(name,p.x+16,p.y+p.h/2+1,maxW);
   const px=p.x+p.w-priceW-12, py=p.y+12, ph=p.h-24;
   rounded(px,py,priceW,ph,12);
-  ctx.fillStyle=price===0?'#3d2a8a':'#5b3cc4';
-  ctx.fill();
-  ctx.textAlign='center';ctx.fillStyle='#ffffff';
-  ctx.font='700 13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+  const pg=ctx.createLinearGradient(px,py,px+priceW,py+ph);
+  pg.addColorStop(0,'#8b5cf6');
+  pg.addColorStop(1,'#6d28d9');
+  ctx.fillStyle=pg;ctx.fill();
+  ctx.strokeStyle='rgba(196,181,253,.4)';ctx.lineWidth=1;ctx.stroke();
+  ctx.textAlign='center';ctx.fillStyle='#fff';
+  ctx.font='800 13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
   ctx.fillText(priceText,px+priceW/2,py+ph/2+1,priceW-8);
   ctx.restore();
  });
