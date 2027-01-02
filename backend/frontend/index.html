@@ -3968,6 +3968,16 @@ function drawCasesArtwork(){
  if(!canvas||!casesArtworkImage.complete||!casesArtworkImage.naturalWidth)return;
  const ctx=canvas.getContext('2d');ctx.clearRect(0,0,832,1792);
  ctx.drawImage(casesArtworkImage,0,0,832,1792);
+ // hideBakedCaseTitles: cover likely baked label bands before redrawing UI labels
+ (function(){
+  const bands=[[24,988,784,108],[24,1376,784,108]];
+  bands.forEach(([x,y,w,h])=>{
+   const g=ctx.createLinearGradient(0,y,0,y+h);
+   g.addColorStop(0,'#110925');g.addColorStop(1,'#0c081c');
+   ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
+  });
+ })();
+
  // Keep the original artwork brightness; no dark overlay.
 
  const rounded=(x,y,w,h,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()};
@@ -3995,20 +4005,22 @@ function drawCasesArtwork(){
  // Replace the ORIGINAL baked-in footer strips completely, including their borders,
  // old title text and old price pills. These are full card-width cleanup regions.
  const slots=[
-  {x:27,y:1005,w:378,h:82},
-  {x:427,y:1005,w:378,h:82},
-  {x:27,y:1393,w:378,h:82},
-  {x:427,y:1393,w:378,h:82}
+  {x:22,y:990,w:388,h:100},
+  {x:422,y:990,w:388,h:100},
+  {x:22,y:1378,w:388,h:100},
+  {x:422,y:1378,w:388,h:100}
  ];
- // First erase every pixel of the old baked-in footer plates, including their
- // rounded corners, border and price badge. This cleanup is independent of API data.
+ // Fully paint over baked-in titles/prices so old names are never visible
  slots.forEach(p=>{
-  const clean=ctx.createLinearGradient(0,p.y,0,p.y+p.h);
-  clean.addColorStop(0,'#100a25');
-  clean.addColorStop(.5,'#130b2d');
-  clean.addColorStop(1,'#0d0820');
+  // slightly larger than caption for soft edge
+  const pad=6;
+  const x=p.x-pad, y=p.y-pad, w=p.w+pad*2, h=p.h+pad*2;
+  const clean=ctx.createLinearGradient(0,y,0,y+h);
+  clean.addColorStop(0,'#120a28');
+  clean.addColorStop(.45,'#140b2c');
+  clean.addColorStop(1,'#0e081f');
   ctx.fillStyle=clean;
-  ctx.fillRect(p.x,p.y,p.w,p.h);
+  ctx.fillRect(x,y,w,h);
  });
  cases.forEach((c,i)=>{
   const p=slots[i];if(!p)return;
