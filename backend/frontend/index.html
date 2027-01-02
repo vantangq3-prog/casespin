@@ -3915,7 +3915,7 @@ function drawHomeArtworkBalance(){
 }
 const casesArtworkImage=new Image();
 casesArtworkImage.onload=()=>{drawCasesArtwork();drawOriginalBottomNav();updateOriginalBottomNav(document.querySelector('.screen.active')?.id||'games');}
-casesArtworkImage.src='assets/cases-concept.jpg';
+casesArtworkImage.src='assets/cases-concept.jpg?v=5';
 function drawOriginalBottomNav(){
  const canvas=document.getElementById('tgOriginalNavCanvas');
  if(!canvas||!casesArtworkImage.complete||!casesArtworkImage.naturalWidth)return;
@@ -3965,54 +3965,49 @@ function drawCasesArtwork(){
  ctx.putImageData(pix,0,0);
  ctx.save();
  const balance=S.currency==='STARS'?String(Math.round(Number(S.starsBal||0)))+' ⭐':Number(S.gramBal||0).toFixed(2)+' GRAM';
- ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.shadowColor='rgba(0,0,0,.25)';ctx.shadowBlur=1;
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#f5f3ff';ctx.shadowColor='transparent';ctx.shadowBlur=0;
  let bf=20;ctx.font='800 '+bf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
  while(ctx.measureText(balance).width>128&&bf>15){bf--;ctx.font='800 '+bf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif'}
  ctx.fillText(balance,725,84,116);ctx.restore();
  const cases=Object.values(CASES||{}).slice(0,4);
- // subtle caption bars — aligned, less “neon AI” look
  const slots=[
-  {x:32,y:1016,w:370,h:58},
-  {x:430,y:1016,w:370,h:58},
-  {x:32,y:1404,w:370,h:58},
-  {x:430,y:1404,w:370,h:58}
+  {x:30,y:1012,w:374,h:62},
+  {x:428,y:1012,w:374,h:62},
+  {x:30,y:1400,w:374,h:62},
+  {x:428,y:1400,w:374,h:62}
  ];
  cases.forEach((c,i)=>{
   const p=slots[i];if(!p)return;
   let name=String(c.name||c.id||'Кейс').trim();
-  if(name.length>24) name=name.slice(0,22)+'…';
+  if(name.length>22) name=name.slice(0,20)+'…';
   const price=currentCasePrice(c);
   const priceText=price===0?'Бесплатно':currentMoney(price);
   ctx.save();
   ctx.shadowColor='transparent';ctx.shadowBlur=0;
-  // soft bar matching artwork, not a glowing sticker
-  rounded(p.x,p.y,p.w,p.h,14);
-  const grad=ctx.createLinearGradient(p.x,p.y,p.x,p.y+p.h);
-  grad.addColorStop(0,'rgba(22,16,42,.92)');
-  grad.addColorStop(1,'rgba(14,10,28,.94)');
-  ctx.fillStyle=grad;ctx.fill();
-  ctx.strokeStyle='rgba(120,100,180,.28)';ctx.lineWidth=1;ctx.stroke();
-  // price pill width
-  ctx.font='600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
-  const priceW=Math.min(132,Math.max(88,ctx.measureText(priceText).width+24));
-  // name
+  rounded(p.x,p.y,p.w,p.h,16);
+  ctx.fillStyle='rgba(16,12,32,.88)';
+  ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.08)';
+  ctx.lineWidth=1;
+  ctx.stroke();
+  ctx.font='600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+  const priceW=Math.min(138,Math.max(92,ctx.measureText(priceText).width+26));
   ctx.textBaseline='middle';ctx.textAlign='left';
-  ctx.fillStyle='rgba(245,243,255,.95)';
-  let nf=15;
-  ctx.font='600 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
-  const maxW=p.w-priceW-34;
+  ctx.fillStyle='#f0eeff';
+  let nf=16;
+  ctx.font='650 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+  const maxW=p.w-priceW-36;
   while(ctx.measureText(name).width>maxW&&nf>12){
-   nf--;ctx.font='600 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
+   nf--;ctx.font='650 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
   }
-  ctx.fillText(name,p.x+14,p.y+p.h/2,maxW);
-  // price
-  const px=p.x+p.w-priceW-10, py=p.y+11, ph=p.h-22;
-  rounded(px,py,priceW,ph,11);
-  ctx.fillStyle='rgba(88,52,180,.92)';ctx.fill();
-  ctx.strokeStyle='rgba(180,160,255,.25)';ctx.lineWidth=1;ctx.stroke();
-  ctx.textAlign='center';ctx.fillStyle='#fff';
-  ctx.font='700 12px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
-  ctx.fillText(priceText,px+priceW/2,py+ph/2,priceW-10);
+  ctx.fillText(name,p.x+16,p.y+p.h/2+1,maxW);
+  const px=p.x+p.w-priceW-12, py=p.y+12, ph=p.h-24;
+  rounded(px,py,priceW,ph,12);
+  ctx.fillStyle=price===0?'#3d2a8a':'#5b3cc4';
+  ctx.fill();
+  ctx.textAlign='center';ctx.fillStyle='#ffffff';
+  ctx.font='700 13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+  ctx.fillText(priceText,px+priceW/2,py+ph/2+1,priceW-8);
   ctx.restore();
  });
 }
