@@ -4585,7 +4585,7 @@ async function initTonGift(){
   const user=await tgApi('/user');
   S.gramBal=Number(user.balance||0);S.starsBal=Number(user.stars_balance||0);S.currency=user.preferred_currency||'GRAM';
   const r=await fetch('/api/cases');if(!r.ok)throw new Error('Не удалось загрузить кейсы');
-  const data=await r.json();CASES=Object.fromEntries((data.cases||[]).map(c=>[c.id,c]));upgradeRegular=Array.isArray(data.regular_gifts)?data.regular_gifts:[];upgradeUnique=Array.isArray(data.unique_gifts)?data.unique_gifts:[];
+  const data=await r.json();CASES=Object.fromEntries((data.cases||[]).map(c=>[c.id,c]));drawCasesArtwork();upgradeRegular=Array.isArray(data.regular_gifts)?data.regular_gifts:[];upgradeUnique=Array.isArray(data.unique_gifts)?data.unique_gifts:[];
   try{const profile=await tgApi('/profile');S.opens=Number(profile.opens||0)}catch(_e){}
   ui();
  }catch(e){console.warn(e);alertMsg(e.message)}
