@@ -4036,10 +4036,10 @@ function drawCasesArtwork(){
   ctx.fillText(priceText,px+priceW/2,py+ph/2+1,priceW-10);
   ctx.shadowBlur=0;
   ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle='#fff';
-  let nf=17;
+  let nf=19;
   ctx.font='800 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
   const maxW=px-p.x-34;
-  while(ctx.measureText(name).width>maxW&&nf>13){
+  while(ctx.measureText(name).width>maxW&&nf>14){
    nf--;ctx.font='800 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
   }
   ctx.fillStyle='#f7f2ff';
