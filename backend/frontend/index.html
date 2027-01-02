@@ -3987,8 +3987,8 @@ function drawCasesArtwork(){
  ctx.fillText(balance,725,84,116);ctx.restore();
 
 
- // Remove the baked-in footer panels by rebuilding their background from adjacent artwork pixels.
- // Then place only the live title and the small purple price capsule on the card itself.
+ // Repaint the four original footer strips as part of each card, with matching plum tones.
+ // Keep their original rounded geometry; avoid pixel interpolation or a separate overlay.
  const cases=Object.values(CASES||{}).slice(0,4);
  const bars=[
   {x:44,y:1010,w:358,h:72},
@@ -3996,20 +3996,40 @@ function drawCasesArtwork(){
   {x:44,y:1378,w:358,h:72},
   {x:432,y:1378,w:358,h:72}
  ];
- const pixels=ctx.getImageData(0,0,832,1792),px=pixels.data;
- bars.forEach((r,i)=>{
-  const c=cases[i];if(!c)return;
-  const y0=r.y,y1=r.y+r.h;
-  // Interpolate the actual card artwork immediately above and below the baked-in footer.
-  for(let x=r.x;x<r.x+r.w;x++){
-   const top=(Math.max(0,y0-3)*832+x)*4;
-   const bottom=(Math.min(1791,y1+3)*832+x)*4;
-   for(let y=y0;y<y1;y++){
-    const t=(y-y0)/(r.h-1),k=(y*832+x)*4;
-    for(let ch=0;ch<3;ch++)px[k+ch]=Math.round(px[top+ch]*(1-t)+px[bottom+ch]*t);
-    px[k+3]=255;
-   }
-  }
+ cases.forEach((c,i)=>{
+  const r=bars[i];if(!r)return;
+  ctx.save();
+  rounded(r.x,r.y,r.w,r.h,17);
+  const bg=ctx.createLinearGradient(r.x,r.y,r.x,r.y+r.h);
+  bg.addColorStop(0,'#2b1d49');
+  bg.addColorStop(.52,'#24183e');
+  bg.addColorStop(1,'#1b1232');
+  ctx.fillStyle=bg;ctx.fill();
+  ctx.strokeStyle='rgba(137,101,201,.34)';ctx.lineWidth=1.5;ctx.stroke();
+
+  const price=currentCasePrice(c);
+  const priceText=price===0?'Бесплатно':currentMoney(price);
+  ctx.font='800 20px '+fontUI;
+  const priceW=Math.max(112,Math.min(154,ctx.measureText(priceText).width+28));
+  const priceH=42,priceX=r.x+r.w-priceW-10,priceY=r.y+(r.h-priceH)/2;
+  rounded(priceX,priceY,priceW,priceH,14);
+  const pg=ctx.createLinearGradient(priceX,priceY,priceX,priceY+priceH);
+  pg.addColorStop(0,'#a86aff');pg.addColorStop(1,'#7834df');
+  ctx.fillStyle=pg;ctx.fill();
+  ctx.strokeStyle='rgba(244,229,255,.32)';ctx.lineWidth=1.1;ctx.stroke();
+
+  const name=String(c.name||c.id||'Кейс').trim();
+  const nameX=r.x+16,nameMax=priceX-nameX-12;
+  let nf=22;ctx.font='800 '+nf+'px '+fontUI;
+  while(nf>13&&ctx.measureText(name).width>nameMax){nf--;ctx.font='800 '+nf+'px '+fontUI}
+  ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle='#fff';
+  ctx.shadowColor='rgba(0,0,0,.32)';ctx.shadowBlur=2;ctx.shadowOffsetY=1;
+  ctx.fillText(name,nameX,r.y+r.h/2+1,nameMax);
+  ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  let pf=16;ctx.font='800 '+pf+'px '+fontUI;
+  while(pf>10&&ctx.measureText(priceText).width>priceW-14){pf--;ctx.font='800 '+pf+'px '+fontUI}
+  ctx.textAlign='center';ctx.fillText(priceText,priceX+priceW/2,priceY+priceH/2+1,priceW-12);
+  ctx.restore();
  });
  ctx.putImageData(pixels,0,0);
  const rr=(x,y,w,h,rad)=>{ctx.beginPath();ctx.moveTo(x+rad,y);ctx.arcTo(x+w,y,x+w,y+h,rad);ctx.arcTo(x+w,y+h,x,y+h,rad);ctx.arcTo(x,y+h,x,y,rad);ctx.arcTo(x,y,x+w,y,rad);ctx.closePath()};
