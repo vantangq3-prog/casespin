@@ -3656,7 +3656,7 @@ body{overflow-y:auto!important}
 }
 
 
-/* Original TonGift bottom navigation, cropped directly from cases-concept.jpg?v=fitui'';position:absolute;left:9%;right:9%;top:10%;bottom:10%;border-radius:24px;background:linear-gradient(180deg,#9a5bff45,#7036d52b);box-shadow:0 0 18px #9b5bff55,inset 0 0 10px #d5b8ff28;z-index:0;pointer-events:none}
+/* Original TonGift bottom navigation, cropped directly from cases-concept.jpg?v=bigger2'';position:absolute;left:9%;right:9%;top:10%;bottom:10%;border-radius:24px;background:linear-gradient(180deg,#9a5bff45,#7036d52b);box-shadow:0 0 18px #9b5bff55,inset 0 0 10px #d5b8ff28;z-index:0;pointer-events:none}
 #tgOriginalNav button.active:after{display:none!important}
 /* Cover the four-item navigation baked into the home illustration. */
 /* The baked-in navigation is covered on the artwork canvas; do not overlay the game cards. */
@@ -3928,7 +3928,7 @@ function drawHomeArtworkBalance(){
 }
 const casesArtworkImage=new Image();
 casesArtworkImage.onload=()=>{drawCasesArtwork();drawOriginalBottomNav();updateOriginalBottomNav(document.querySelector('.screen.active')?.id||'games');}
-casesArtworkImage.src='assets/cases-concept.jpg?v=fitui';
+casesArtworkImage.src='assets/cases-concept.jpg?v=bigger2';
 function drawOriginalBottomNav(){
  const canvas=document.getElementById('tgOriginalNavCanvas');
  if(!canvas||!casesArtworkImage.complete||!casesArtworkImage.naturalWidth)return;
@@ -3988,7 +3988,7 @@ function drawCasesArtwork(){
 
  const cases=Object.values(CASES||{}).slice(0,4);
  const displayNames=['Зимний кейс','Премиум кейс','Новогодний кейс','Таинственный кейс'];
- const slots=[{'x': 46, 'y': 1009, 'w': 361, 'h': 62}, {'x': 434, 'y': 1009, 'w': 361, 'h': 62}, {'x': 46, 'y': 1377, 'w': 361, 'h': 62}, {'x': 434, 'y': 1377, 'w': 361, 'h': 62}];
+ const slots=[{x: 39, y: 1002, w: 379, h: 72}, {x: 427, y: 1002, w: 379, h: 72}, {x: 39, y: 1369, w: 379, h: 72}, {x: 427, y: 1369, w: 379, h: 72}];
  cases.forEach((c,i)=>{
   const p=slots[i];if(!p)return;
   const name=displayNames[i]||'Кейс';
@@ -3996,13 +3996,13 @@ function drawCasesArtwork(){
   const priceText=price===0?'Бесплатно':currentMoney(price);
   ctx.save();
   // price pill
-  ctx.font='600 12px '+fontUI;
-  let priceW=Math.min(112, Math.max(84, ctx.measureText(priceText).width+22));
+  ctx.font='600 13px '+fontUI;
+  let priceW=Math.min(120, Math.max(90, ctx.measureText(priceText).width+22));
   // ensure name+price fit
   const pad=14;
-  let nf=15;
+  let nf=17;
   ctx.font='600 '+nf+'px '+fontUI;
-  while(nf>11 && ctx.measureText(name).width > p.w-priceW-pad*2-8){
+  while(nf>13 && ctx.measureText(name).width > p.w-priceW-pad*2-8){
    nf--;ctx.font='600 '+nf+'px '+fontUI;
   }
   // if still tight, shrink price area slightly
@@ -4015,10 +4015,10 @@ function drawCasesArtwork(){
   pg.addColorStop(0,'#8b5cf6');pg.addColorStop(1,'#6d28d9');
   ctx.fillStyle=pg;ctx.fill();
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';
-  ctx.font='600 12px '+fontUI;
+  ctx.font='600 13px '+fontUI;
   // shrink digits if needed
-  let pf=12;ctx.font='600 '+pf+'px '+fontUI;
-  while(pf>10 && ctx.measureText(priceText).width>priceW-10){pf--;ctx.font='600 '+pf+'px '+fontUI}
+  let pf=13;ctx.font='600 '+pf+'px '+fontUI;
+  while(pf>11 && ctx.measureText(priceText).width>priceW-10){pf--;ctx.font='600 '+pf+'px '+fontUI}
   ctx.fillText(priceText,px+priceW/2,py+ph/2,priceW-8);
   // name — same system font as rest of app
   ctx.textAlign='left';ctx.fillStyle='#f3f0ff';
