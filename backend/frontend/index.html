@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!DOCTYPE html><!-- build:76905 -->
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -3932,7 +3932,7 @@ function drawHomeArtworkBalance(){
 }
 const casesArtworkImage=new Image();
 casesArtworkImage.onload=()=>{drawCasesArtwork();drawOriginalBottomNav();updateOriginalBottomNav(document.querySelector('.screen.active')?.id||'games');}
-casesArtworkImage.src='assets/cases-concept.jpg?v=7';
+casesArtworkImage.src='assets/cases-concept.jpg?v=76905';
 function drawOriginalBottomNav(){
  const canvas=document.getElementById('tgOriginalNavCanvas');
  if(!canvas||!casesArtworkImage.complete||!casesArtworkImage.naturalWidth)return;
@@ -3967,6 +3967,11 @@ function drawCasesArtwork(){
  if(!canvas||!casesArtworkImage.complete||!casesArtworkImage.naturalWidth)return;
  const ctx=canvas.getContext('2d');ctx.clearRect(0,0,832,1792);
  ctx.drawImage(casesArtworkImage,0,0,832,1792);
+ // style match marker: soft top vignette like main
+ const vg=ctx.createLinearGradient(0,0,0,120);
+ vg.addColorStop(0,'rgba(11,6,32,.35)');vg.addColorStop(1,'rgba(11,6,32,0)');
+ ctx.fillStyle=vg;ctx.fillRect(0,0,832,120);
+
  const rounded=(x,y,w,h,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()};
  // Erase only the printed digits by blending the badge's own background.
  const pix=ctx.getImageData(0,0,832,1792),data=pix.data;

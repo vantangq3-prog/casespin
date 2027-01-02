@@ -31,6 +31,23 @@ from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
 app = FastAPI(title="TonGift API")
 
+
+from fastapi import Request
+from starlette.responses import FileResponse
+
+@app.middleware("http")
+async def no_cache_html(request: Request, call_next):
+    response = await call_next(request)
+    path = request.url.path or ""
+    if path.endswith(".html") or path in ("/", ""):
+        response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
+        response.headers["Pragma"] = "no-cache"
+        response.headers["Expires"] = "0"
+    elif path.endswith((".js", ".css")):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["https://casespin.onrender.com", "https://*.onrender.com", "*"],
@@ -380,7 +397,7 @@ async def api_telegram_gift_image(file_id: str):
             return response.read(), response.headers.get("Content-Type", "image/webp")
     try:
         body, media_type = await asyncio.to_thread(_download)
-        return Response(content=body, media_type=media_type, headers={"Cache-Control": "public, max-age=86400"})
+        return Response(content=body, media_type=media_type, headers={"Cache-Control": "no-cache, no-store, must-revalidate"})
     except Exception as exc:
         print(f"[gift image] load failed: {exc}")
         raise HTTPException(404, "Gift image unavailable")
