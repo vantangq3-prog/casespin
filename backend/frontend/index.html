@@ -3669,29 +3669,38 @@ body{overflow-y:auto!important}
 </style>
 
 <style id="case-label-overlay-fix">
-/* Keep the original integrated case names printed in the artwork.
-   Only add the live price pill; never double-print the title. */
+/* Seamless case footer: replace the artwork's baked-in labels with one matching live footer. */
+#cases .concept-cases{position:relative!important}
 #cases .case-label-overlay{
  position:absolute!important;z-index:25!important;display:flex!important;
- align-items:center!important;justify-content:flex-end!important;
- box-sizing:border-box!important;left:5.25%!important;width:43.1%!important;
- height:4.05%!important;padding:0 1.8%!important;
- background:transparent!important;border:0!important;box-shadow:none!important;
+ align-items:center!important;justify-content:space-between!important;
+ box-sizing:border-box!important;left:3.6%!important;width:45%!important;
+ height:3.95%!important;padding:0 1.55%!important;
+ background:linear-gradient(180deg,#21143b 0%,#180e30 100%)!important;
+ border:1px solid rgba(151,105,235,.48)!important;
+ border-radius:15px!important;
+ box-shadow:inset 0 1px 0 rgba(220,190,255,.10),0 3px 12px rgba(4,0,18,.28)!important;
  pointer-events:none!important;overflow:hidden!important;
 }
-#cases .case-label-overlay[data-case-label="0"]{top:56.35%!important}
-#cases .case-label-overlay[data-case-label="1"]{left:51.9%!important;top:56.35%!important}
-#cases .case-label-overlay[data-case-label="2"]{top:76.95%!important}
-#cases .case-label-overlay[data-case-label="3"]{left:51.9%!important;top:76.95%!important}
-#cases .case-label-name{display:none!important}
+#cases .case-label-overlay[data-case-label="0"]{top:56.15%!important}
+#cases .case-label-overlay[data-case-label="1"]{left:51.4%!important;top:56.15%!important}
+#cases .case-label-overlay[data-case-label="2"]{top:76.75%!important}
+#cases .case-label-overlay[data-case-label="3"]{left:51.4%!important;top:76.75%!important}
+#cases .case-label-name{
+ display:block!important;flex:1 1 auto!important;min-width:0!important;
+ overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+ color:#f8f3ff!important;font:750 clamp(11px,3.15vw,15px)/1.15 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+ letter-spacing:0!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important;
+}
 #cases .case-label-price{
  display:inline-flex!important;align-items:center!important;justify-content:center!important;
- flex:0 0 auto!important;min-width:94px!important;max-width:45%!important;
- margin:0!important;padding:8px 12px!important;border-radius:13px!important;
- background:linear-gradient(135deg,#a96aff 0%,#8a43ed 48%,#7130d6 100%)!important;
- border:1px solid rgba(238,220,255,.32)!important;color:#fff!important;
+ flex:0 0 auto!important;max-width:48%!important;margin-left:8px!important;
+ padding:8px 11px!important;border-radius:12px!important;
+ background:linear-gradient(135deg,#9b5cf0 0%,#7d35dc 100%)!important;
+ border:1px solid rgba(230,207,255,.34)!important;color:#fff!important;
  font:800 clamp(9px,2.7vw,13px)/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
- white-space:nowrap!important;box-shadow:0 2px 9px rgba(104,45,194,.35),inset 0 1px 0 rgba(255,255,255,.2)!important;
+ white-space:nowrap!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 6px rgba(72,28,139,.28)!important;
 }
 </style></head>
 <body>
