@@ -3990,6 +3990,8 @@ function drawCasesArtwork(){
  while(ctx.measureText(balance).width>128&&bf>15){bf--;ctx.font='800 '+bf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif'}
  ctx.fillText(balance,725,84,116);ctx.restore();
  const cases=Object.values(CASES||{}).slice(0,4);
+ // The artwork has four fixed Russian case titles. Never reuse stale/API English labels here.
+ const displayNames=['Зимний кейс','Премиум кейс','Новогодний кейс','Таинственный кейс'];
  const slots=[
   {x:30,y:1012,w:374,h:62},
   {x:428,y:1012,w:374,h:62},
@@ -3998,7 +4000,7 @@ function drawCasesArtwork(){
  ];
  cases.forEach((c,i)=>{
   const p=slots[i];if(!p)return;
-  let name=String(c.name||c.id||'Кейс').trim();
+  let name=displayNames[i]||'Кейс';
   if(name.length>22) name=name.slice(0,20)+'…';
   const price=currentCasePrice(c);
   const priceText=price===0?'Бесплатно':currentMoney(price);
