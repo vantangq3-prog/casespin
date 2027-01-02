@@ -3656,7 +3656,7 @@ body{overflow-y:auto!important}
 }
 
 
-/* Original TonGift bottom navigation, cropped directly from cases-concept.jpg. */
+/* Original TonGift bottom navigation, cropped directly from cases-concept.jpg?v=notint. */
 #tgOriginalNav{position:fixed!important;left:50%!important;bottom:0!important;transform:translateX(-50%)!important;width:100%!important;max-width:430px!important;aspect-ratio:850/155!important;height:auto!important;z-index:220!important;overflow:hidden!important;pointer-events:none!important}
 #tgOriginalNav canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #tgOriginalNav button{position:absolute;top:0;height:100%;width:20%;border:0;background:transparent;color:transparent;padding:0;pointer-events:auto;cursor:pointer}
@@ -3933,7 +3933,7 @@ function drawHomeArtworkBalance(){
 }
 const casesArtworkImage=new Image();
 casesArtworkImage.onload=()=>{drawCasesArtwork();drawOriginalBottomNav();updateOriginalBottomNav(document.querySelector('.screen.active')?.id||'games');}
-casesArtworkImage.src='assets/cases-concept.jpg?v=76905';
+casesArtworkImage.src='assets/cases-concept.jpg?v=notint';
 function drawOriginalBottomNav(){
  const canvas=document.getElementById('tgOriginalNavCanvas');
  if(!canvas||!casesArtworkImage.complete||!casesArtworkImage.naturalWidth)return;
