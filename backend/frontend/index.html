@@ -3656,7 +3656,7 @@ body{overflow-y:auto!important}
 }
 
 
-/* Original TonGift bottom navigation, cropped directly from cases-concept.jpg?v=tall'';position:absolute;left:9%;right:9%;top:10%;bottom:10%;border-radius:24px;background:linear-gradient(180deg,#9a5bff45,#7036d52b);box-shadow:0 0 18px #9b5bff55,inset 0 0 10px #d5b8ff28;z-index:0;pointer-events:none}
+/* Original TonGift bottom navigation, cropped directly from cases-concept.jpg?v=sharp2'';position:absolute;left:9%;right:9%;top:10%;bottom:10%;border-radius:24px;background:linear-gradient(180deg,#9a5bff45,#7036d52b);box-shadow:0 0 18px #9b5bff55,inset 0 0 10px #d5b8ff28;z-index:0;pointer-events:none}
 #tgOriginalNav button.active:after{display:none!important}
 /* Cover the four-item navigation baked into the home illustration. */
 /* The baked-in navigation is covered on the artwork canvas; do not overlay the game cards. */
@@ -3928,7 +3928,7 @@ function drawHomeArtworkBalance(){
 }
 const casesArtworkImage=new Image();
 casesArtworkImage.onload=()=>{drawCasesArtwork();drawOriginalBottomNav();updateOriginalBottomNav(document.querySelector('.screen.active')?.id||'games');}
-casesArtworkImage.src='assets/cases-concept.jpg?v=tall';
+casesArtworkImage.src='assets/cases-concept.jpg?v=sharp2';
 function drawOriginalBottomNav(){
  const canvas=document.getElementById('tgOriginalNavCanvas');
  if(!canvas||!casesArtworkImage.complete||!casesArtworkImage.naturalWidth)return;
