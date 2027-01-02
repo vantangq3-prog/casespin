@@ -3929,7 +3929,7 @@ function drawHomeArtworkBalance(){
 }
 const casesArtworkImage=new Image();
 casesArtworkImage.onload=()=>{drawCasesArtwork();drawOriginalBottomNav();updateOriginalBottomNav(document.querySelector('.screen.active')?.id||'games');}
-casesArtworkImage.src='assets/cases-concept.jpg?v=fix1';
+casesArtworkImage.src='assets/cases-concept.png?v=design4';
 function drawOriginalBottomNav(){
  const canvas=document.getElementById('tgOriginalNavCanvas');
  if(!canvas||!casesArtworkImage.complete||!casesArtworkImage.naturalWidth)return;
@@ -3964,16 +3964,16 @@ function drawCasesArtwork(){
  if(!canvas||!casesArtworkImage.complete||!casesArtworkImage.naturalWidth)return;
  const ctx=canvas.getContext('2d');
  ctx.clearRect(0,0,832,1792);
+ // The selected design is a finished artwork: keep its card labels, gradients,
+ // price capsules, gifts, filters and layout intact. Only update the top balance.
  ctx.drawImage(casesArtworkImage,0,0,832,1792);
- const fontUI='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
- const rounded=(x,y,w,h,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()};
  try{
   const pix=ctx.getImageData(0,0,832,1792),data=pix.data;
   for(let y=68;y<101;y++){
    const li=(y*832+660)*4,ri=(y*832+790)*4;
    for(let x=666;x<785;x++){
-    const tt=(x-666)/119,idx=(y*832+x)*4;
-    for(let c=0;c<3;c++)data[idx+c]=Math.round(data[li+c]*(1-tt)+data[ri+c]*tt);
+    const t=(x-666)/119,idx=(y*832+x)*4;
+    for(let c=0;c<3;c++)data[idx+c]=Math.round(data[li+c]*(1-t)+data[ri+c]*t);
     data[idx+3]=255;
    }
   }
@@ -3982,84 +3982,10 @@ function drawCasesArtwork(){
  ctx.save();
  const balance=S.currency==='STARS'?String(Math.round(Number(S.starsBal||0)))+' ⭐':Number(S.gramBal||0).toFixed(2)+' GRAM';
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';
- let bf=17;ctx.font='600 '+bf+'px '+fontUI;
- while(ctx.measureText(balance).width>128&&bf>13){bf--;ctx.font='600 '+bf+'px '+fontUI}
- ctx.fillText(balance,725,84,116);ctx.restore();
-
-
- // Repaint the four original footer strips as part of each card, with matching plum tones.
- // Keep their original rounded geometry; avoid pixel interpolation or a separate overlay.
- const cases=Object.values(CASES||{}).slice(0,4);
- const bars=[
-  {x:44,y:1010,w:358,h:72},
-  {x:432,y:1010,w:358,h:72},
-  {x:44,y:1378,w:358,h:72},
-  {x:432,y:1378,w:358,h:72}
- ];
- cases.forEach((c,i)=>{
-  const r=bars[i];if(!r)return;
-  ctx.save();
-  rounded(r.x,r.y,r.w,r.h,17);
-  const bg=ctx.createLinearGradient(r.x,r.y,r.x,r.y+r.h);
-  bg.addColorStop(0,'#2b1d49');
-  bg.addColorStop(.52,'#24183e');
-  bg.addColorStop(1,'#1b1232');
-  ctx.fillStyle=bg;ctx.fill();
-  ctx.strokeStyle='rgba(137,101,201,.34)';ctx.lineWidth=1.5;ctx.stroke();
-
-  const price=currentCasePrice(c);
-  const priceText=price===0?'Бесплатно':currentMoney(price);
-  ctx.font='800 20px '+fontUI;
-  const priceW=Math.max(112,Math.min(154,ctx.measureText(priceText).width+28));
-  const priceH=42,priceX=r.x+r.w-priceW-10,priceY=r.y+(r.h-priceH)/2;
-  rounded(priceX,priceY,priceW,priceH,14);
-  const pg=ctx.createLinearGradient(priceX,priceY,priceX,priceY+priceH);
-  pg.addColorStop(0,'#a86aff');pg.addColorStop(1,'#7834df');
-  ctx.fillStyle=pg;ctx.fill();
-  ctx.strokeStyle='rgba(244,229,255,.32)';ctx.lineWidth=1.1;ctx.stroke();
-
-  const name=String(c.name||c.id||'Кейс').trim();
-  const nameX=r.x+16,nameMax=priceX-nameX-12;
-  let nf=22;ctx.font='800 '+nf+'px '+fontUI;
-  while(nf>13&&ctx.measureText(name).width>nameMax){nf--;ctx.font='800 '+nf+'px '+fontUI}
-  ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle='#fff';
-  ctx.shadowColor='rgba(0,0,0,.32)';ctx.shadowBlur=2;ctx.shadowOffsetY=1;
-  ctx.fillText(name,nameX,r.y+r.h/2+1,nameMax);
-  ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
-  let pf=16;ctx.font='800 '+pf+'px '+fontUI;
-  while(pf>10&&ctx.measureText(priceText).width>priceW-14){pf--;ctx.font='800 '+pf+'px '+fontUI}
-  ctx.textAlign='center';ctx.fillText(priceText,priceX+priceW/2,priceY+priceH/2+1,priceW-12);
-  ctx.restore();
- });
- ctx.putImageData(pixels,0,0);
- const rr=(x,y,w,h,rad)=>{ctx.beginPath();ctx.moveTo(x+rad,y);ctx.arcTo(x+w,y,x+w,y+h,rad);ctx.arcTo(x+w,y+h,x,y+h,rad);ctx.arcTo(x,y+h,x,y,rad);ctx.arcTo(x,y,x+w,y,rad);ctx.closePath()};
- cases.forEach((c,i)=>{
-  const r=bars[i];if(!r)return;
-  ctx.save();
-  const price=currentCasePrice(c);
-  const priceText=price===0?'Бесплатно':currentMoney(price);
-  ctx.font='800 20px '+fontUI;
-  const priceW=Math.max(112,Math.min(158,ctx.measureText(priceText).width+30));
-  const priceH=42,priceX=r.x+r.w-priceW-10,priceY=r.y+(r.h-priceH)/2;
-  rr(priceX,priceY,priceW,priceH,14);
-  const pg=ctx.createLinearGradient(priceX,priceY,priceX,priceY+priceH);
-  pg.addColorStop(0,'#a96aff');pg.addColorStop(1,'#762fda');
-  ctx.fillStyle=pg;ctx.fill();
-  ctx.strokeStyle='rgba(241,225,255,.28)';ctx.lineWidth=1;ctx.stroke();
-
-  const name=String(c.name||c.id||'Кейс').trim();
-  const nameX=r.x+16,nameMax=priceX-nameX-14;
-  let nf=22;ctx.font='800 '+nf+'px '+fontUI;
-  while(nf>14&&ctx.measureText(name).width>nameMax){nf--;ctx.font='800 '+nf+'px '+fontUI}
-  ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle='#fff';
-  ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=3;ctx.shadowOffsetY=1;
-  ctx.fillText(name,nameX,r.y+r.h/2+1,nameMax);
-  ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
-  let pf=16;ctx.font='800 '+pf+'px '+fontUI;
-  while(pf>11&&ctx.measureText(priceText).width>priceW-14){pf--;ctx.font='800 '+pf+'px '+fontUI}
-  ctx.textAlign='center';ctx.fillText(priceText,priceX+priceW/2,priceY+priceH/2+1,priceW-12);
-  ctx.restore();
- });
+ let bf=17;ctx.font='600 '+bf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
+ while(ctx.measureText(balance).width>128&&bf>13){bf--;ctx.font='600 '+bf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif'}
+ ctx.fillText(balance,725,84,116);
+ ctx.restore();
 }
 
 function ui(){
@@ -4838,10 +4764,10 @@ initTonGift();
 #caseopen .case-spin-lane .sel{left:50%!important;transform:translateX(-50%)!important}
 #cases .hotspot-c{z-index:999!important;pointer-events:auto!important;touch-action:manipulation!important;-webkit-tap-highlight-color:transparent}
 #cases .hs-c-all{display:none!important;pointer-events:none!important}
-#cases .hs-c-case1{left:3.6%!important;top:35%!important;width:45%!important;height:25%!important}
-#cases .hs-c-case2{left:51.4%!important;top:35%!important;width:45%!important;height:25%!important}
-#cases .hs-c-case3{left:3.6%!important;top:57%!important;width:45%!important;height:25%!important}
-#cases .hs-c-case4{left:51.4%!important;top:57%!important;width:45%!important;height:25%!important}
+#cases .hs-c-case1{left:3.6%!important;top:40%!important;width:45%!important;height:21%!important}
+#cases .hs-c-case2{left:51.4%!important;top:40%!important;width:45%!important;height:21%!important}
+#cases .hs-c-case3{left:3.6%!important;top:62%!important;width:45%!important;height:21%!important}
+#cases .hs-c-case4{left:51.4%!important;top:62%!important;width:45%!important;height:21%!important}
 #cases .concept-cases-bg{pointer-events:none!important}
 #cases .hotspot-c:active{background:rgba(167,139,250,.08)!important}
 #caseopen .case-spin-lane{background:#111827!important;background-image:none!important}
