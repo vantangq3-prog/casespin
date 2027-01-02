@@ -3968,23 +3968,6 @@ function drawCasesArtwork(){
  if(!canvas||!casesArtworkImage.complete||!casesArtworkImage.naturalWidth)return;
  const ctx=canvas.getContext('2d');ctx.clearRect(0,0,832,1792);
  ctx.drawImage(casesArtworkImage,0,0,832,1792);
- // Match the main screen with rich violet and soft magenta light, not icy blue.
- ctx.save();
- ctx.globalCompositeOperation='soft-light';
- ctx.fillStyle='rgba(135,45,210,.16)';
- ctx.fillRect(0,0,832,1792);
- ctx.globalCompositeOperation='source-over';
- const glow=ctx.createRadialGradient(416,760,120,416,760,900);
- glow.addColorStop(0,'rgba(177,72,255,.11)');
- glow.addColorStop(1,'rgba(65,12,95,.05)');
- ctx.fillStyle=glow;ctx.fillRect(0,0,832,1792);
- ctx.restore();
- // Soft violet top vignette, matching the main menu's neon lighting.
- const vg=ctx.createLinearGradient(0,0,0,150);
- vg.addColorStop(0,'rgba(38,8,68,.32)');vg.addColorStop(1,'rgba(38,8,68,0)');
- ctx.fillStyle=vg;ctx.fillRect(0,0,832,150);
-
- const rounded=(x,y,w,h,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()};
  // Erase only the printed digits by blending the badge's own background.
  const pix=ctx.getImageData(0,0,832,1792),data=pix.data;
  const yTop=68,yBottom=101,xLeft=665,xRight=785;
@@ -4017,17 +4000,10 @@ function drawCasesArtwork(){
   const price=currentCasePrice(c);
   const priceText=price===0?'Бесплатно':currentMoney(price);
   ctx.save();
-  ctx.shadowColor='rgba(139,92,246,.48)';
-  ctx.shadowBlur=15;
-  // glass bar like main menu cards
-  rounded(p.x,p.y,p.w,p.h,16);
-  const grad=ctx.createLinearGradient(p.x,p.y,p.x,p.y+p.h);
-  grad.addColorStop(0,'rgba(40,24,78,.94)');
-  grad.addColorStop(1,'rgba(18,12,40,.96)');
-  ctx.fillStyle=grad;ctx.fill();
-  ctx.shadowBlur=0;
-  ctx.strokeStyle='rgba(183,148,255,.48)';
-  ctx.lineWidth=1.5;ctx.stroke();
+  // Keep the original case artwork visible; use only a soft text shadow.
+  ctx.shadowColor='rgba(13,5,35,.88)';
+  ctx.shadowBlur=5;
+  ctx.shadowOffsetY=1;
   ctx.font='600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
   const priceW=Math.min(140,Math.max(94,ctx.measureText(priceText).width+28));
   ctx.textBaseline='middle';ctx.textAlign='left';
@@ -4039,6 +4015,7 @@ function drawCasesArtwork(){
    nf--;ctx.font='700 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
   }
   ctx.fillText(name,p.x+16,p.y+p.h/2+1,maxW);
+  ctx.shadowBlur=0;ctx.shadowOffsetY=0;
   const px=p.x+p.w-priceW-12, py=p.y+12, ph=p.h-24;
   rounded(px,py,priceW,ph,12);
   const pg=ctx.createLinearGradient(px,py,px+priceW,py+ph);
