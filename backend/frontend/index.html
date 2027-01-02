@@ -2964,159 +2964,6 @@ html, body {
 }
 
 
-/* Cases in MAIN MENU style */
-#cases.screen {
-  background: #0a0618 !important;
-  overflow-y: auto !important;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: 96px !important;
-  min-height: 100%;
-}
-.cases-home-style {
-  padding: 12px 16px 20px;
-  background:
-    radial-gradient(ellipse 90% 50% at 80% -10%, rgba(124,58,237,.35), transparent 55%),
-    radial-gradient(ellipse 70% 40% at 10% 20%, rgba(59,130,246,.12), transparent 50%),
-    #0a0618;
-  min-height: 100%;
-}
-.chs-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-}
-.chs-logo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 800;
-  font-size: 18px;
-  color: #fff;
-}
-.chs-logo-ic { font-size: 22px; }
-.chs-bal {
-  background: linear-gradient(135deg, #7c3aed, #6d28d9) !important;
-  border: 1px solid rgba(196,181,253,.35) !important;
-  color: #fff !important;
-  font-weight: 800 !important;
-  font-size: 13px !important;
-  padding: 8px 14px !important;
-  border-radius: 999px !important;
-  box-shadow: 0 4px 16px rgba(124,58,237,.35);
-}
-.chs-hero {
-  border-radius: 22px;
-  padding: 20px 18px;
-  margin-bottom: 14px;
-  background:
-    radial-gradient(120% 100% at 100% 0%, rgba(139,92,246,.4), transparent 55%),
-    linear-gradient(145deg, #1a1040 0%, #120c28 100%);
-  border: 1px solid rgba(167,139,250,.28);
-  box-shadow: 0 12px 32px rgba(0,0,0,.35), 0 0 40px rgba(124,58,237,.12);
-}
-.chs-kicker {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: #c4b5fd;
-  margin-bottom: 6px;
-}
-.chs-hero h1 {
-  margin: 0;
-  font-size: 30px;
-  font-weight: 900;
-  color: #fff;
-  letter-spacing: -.02em;
-  text-shadow: 0 0 24px rgba(167,139,250,.35);
-}
-.chs-hero p {
-  margin: 8px 0 0;
-  font-size: 14px;
-  color: #a5b0d0;
-}
-.chs-filters {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-.chs-filters button {
-  border: 1px solid rgba(167,139,250,.22);
-  background: rgba(26,20,55,.85);
-  color: #b8b0d8;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 9px 14px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-.chs-filters button.active {
-  color: #fff;
-  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-  border-color: rgba(196,181,253,.4);
-  box-shadow: 0 4px 16px rgba(124,58,237,.4);
-}
-.chs-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.chs-grid .case-tile {
-  border-radius: 20px;
-  padding: 16px 12px 14px;
-  text-align: center;
-  cursor: pointer;
-  background:
-    linear-gradient(160deg, rgba(40,28,78,.95) 0%, rgba(18,12,40,.98) 100%);
-  border: 1px solid rgba(167,139,250,.3);
-  box-shadow:
-    0 10px 28px rgba(0,0,0,.35),
-    inset 0 1px 0 rgba(255,255,255,.06);
-  transition: transform .12s ease;
-}
-.chs-grid .case-tile:active { transform: scale(.98); }
-.chs-grid .case-tile-art {
-  font-size: 48px;
-  line-height: 1;
-  margin: 4px 0 12px;
-  filter: drop-shadow(0 8px 16px rgba(124,58,237,.35));
-}
-.chs-grid .case-tile b {
-  display: block;
-  font-size: 13px;
-  font-weight: 800;
-  color: #f5f3ff;
-  margin-bottom: 10px;
-  min-height: 34px;
-  line-height: 1.25;
-}
-.chs-grid .case-price {
-  display: inline-block;
-  min-width: 78%;
-  padding: 8px 12px;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 800;
-  color: #fff;
-  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-  border: 1px solid rgba(196,181,253,.35);
-  box-shadow: 0 4px 14px rgba(124,58,237,.3);
-}
-.chs-grid .case-badge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  font-size: 10px;
-  font-weight: 800;
-  padding: 3px 8px;
-  border-radius: 8px;
-  background: rgba(251,191,36,.18);
-  color: #fbbf24;
-  border: 1px solid rgba(251,191,36,.35);
-}
-.chs-grid .case-tile { position: relative; }
-
 </style>
 
 <style>
@@ -3847,24 +3694,17 @@ body{overflow-y:auto!important}
   </div>
 
 <div class="screen" id="cases">
-    <div class="cases-home-style">
-      <div class="chs-header">
-        <div class="chs-logo"><span class="chs-logo-ic">🎁</span><span>TonGift</span></div>
-        <div class="chs-bal bal-pill"><span class="bal">0</span> <span class="curIcon">GRAM</span></div>
-      </div>
-      <div class="chs-hero">
-        <div class="chs-hero-text">
-          <div class="chs-kicker">Зимний сезон</div>
-          <h1>Кейсы</h1>
-          <p>Открывай и забирай подарки</p>
-        </div>
-      </div>
-      <div class="chs-filters" id="casesFilter">
-        <button class="active" data-filter="all" onclick="setCaseFilter('all',this)">Все</button>
-        <button data-filter="popular" onclick="setCaseFilter('popular',this)">Хит</button>
-        <button data-filter="premium" onclick="setCaseFilter('premium',this)">Премиум</button>
-      </div>
-      <div class="chs-grid" id="caseCatalog"></div>
+    <div class="concept-cases">
+      <canvas class="concept-cases-bg" id="casesArtwork" width="832" height="1792" role="img" aria-label="Кейсы TonGift"></canvas>
+      <button class="hotspot-c hs-c-all" onclick="/* filter all */" aria-label="Все"></button>
+      <button class="hotspot-c hs-c-case1" onclick="openConceptCaseByIndex(0)" aria-label="Зимний кейс"></button>
+      <button class="hotspot-c hs-c-case2" onclick="openConceptCaseByIndex(1)" aria-label="Премиум кейс"></button>
+      <button class="hotspot-c hs-c-case3" onclick="openConceptCaseByIndex(2)" aria-label="Новогодний кейс"></button>
+      <button class="hotspot-c hs-c-case4" onclick="openConceptCaseByIndex(3)" aria-label="Таинственный кейс"></button>
+      <button class="hotspot-c hs-c-games" onclick="show('games')" aria-label="Игры"></button>
+      <button class="hotspot-c hs-c-tasks" onclick="show('tasks')" aria-label="Задания"></button>
+      <button class="hotspot-c hs-c-bonuses" onclick="show('bonuses')" aria-label="Бонусы"></button>
+      <button class="hotspot-c hs-c-profile" onclick="show('profile')" aria-label="Профиль"></button>
     </div>
   </div>
 
@@ -4125,8 +3965,7 @@ function updateOriginalBottomNav(screenId){
 }
 function drawCasesArtwork(){
  const canvas=document.getElementById('casesArtwork');
- if(!canvas)return;
- if(!casesArtworkImage.complete||!casesArtworkImage.naturalWidth)return;
+ if(!canvas||!casesArtworkImage.complete||!casesArtworkImage.naturalWidth)return;
  const ctx=canvas.getContext('2d');ctx.clearRect(0,0,832,1792);
  ctx.drawImage(casesArtworkImage,0,0,832,1792);
  // style match marker: soft top vignette like main
@@ -4612,22 +4451,25 @@ function setCaseFilter(filter,button){
 function renderCaseCatalog(){
  const host=document.getElementById('caseCatalog');if(!host)return;
  let rows=Object.values(CASES);
- if(caseCatalogFilter==='popular')rows=rows.filter(c=>/хит|попул|winter|зим|free|pepe/i.test(String(c.name||'')+' '+String(c.id||'')));
+ if(caseCatalogFilter==='popular')rows=rows.filter(c=>/хит|попул|winter|зим/i.test(String(c.name||'')+' '+String(c.id||'')));
  if(caseCatalogFilter==='top')rows=rows.slice().sort((a,b)=>currentCasePrice(b)-currentCasePrice(a));
- if(caseCatalogFilter==='premium')rows=rows.filter(c=>/premium|прем|vip|gold|royal|unique|marriage|spider/i.test(String(c.name||'')+' '+String(c.id||'')));
+ if(caseCatalogFilter==='premium')rows=rows.filter(c=>/premium|прем|vip|gold|royal|unique/i.test(String(c.name||'')+' '+String(c.id||'')));
  if(!rows.length&&caseCatalogFilter!=='all')rows=Object.values(CASES);
- const icons={free:'🐸',pepe:'🐸',marriage:'💍',egg:'🥚',spider:'🕷️',gift_mix:'🎁',unique_hunt:'💎'};
+ const artById={free:1,pepe:1,marriage:2,egg:3,spider:4,gift_mix:3,unique_hunt:2};
+ const themes={free:'frog',pepe:'pepe',marriage:'royal',egg:'ice',spider:'night',gift_mix:'gift',unique_hunt:'premium'};
  host.innerHTML=rows.map((c,i)=>{
-  const price=currentCasePrice(c);
-  const name=String(c.name||'Кейс');
-  const safe=name.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  const icon=icons[c.id]||(c.items&&c.items[0]&&c.items[0].e)||'🎁';
-  const tag=price===0?'Бесплатно':(i===0?'Хит':'');
-  const id=String(c.id).replace(/'/g,'');
-  return '<article class="case-tile" onclick="openCase(\''+id+'\')">'+(tag?'<span class="case-badge">'+tag+'</span>':'')+'<div class="case-tile-art">'+icon+'</div><b>'+safe+'</b><span class="case-price">'+(price===0?'Открыть':currentMoney(price))+'</span></article>';
- }).join('')||'<div class="case-tile" style="grid-column:1/-1;padding:24px"><b>Кейсы загружаются…</b></div>';
+  const price=currentCasePrice(c),name=String(c.name||'Кейс');
+  const safeName=name.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const art=artById[c.id]??3;
+  const tag=c.id==='free'?'БЕСПЛАТНО':(themes[c.id]==='premium'?'NFT':(i===0?'ПОПУЛЯРНЫЙ':''));
+  return '<article class="case-tile '+(price===0?'free':'')+' theme-'+(themes[c.id]||'gift')+'" onclick="openCase(\''+String(c.id).replace(/'/g,'')+'\')">'+(tag?'<span class="case-tag">'+tag+'</span>':'')+'<div class="case-tile-art"><div class="case-art-img art-slot-'+art+'"></div></div><div class="case-tile-info"><b>'+safeName+'</b><span class="case-tile-price">'+(price===0?'Бесплатно':currentMoney(price))+'</span></div></article>';
+ }).join('')||'<div class="case-tile"><div class="case-tile-art"><div class="case-art-img art-slot-3"></div></div><b>Кейсы скоро появятся</b></div>';
 }
-
+async function toggleCur(){
+ const next=S.currency==='GRAM'?'STARS':'GRAM';
+ try{await tgApi('/currency-preference',{currency:next});S.currency=next;ui()}
+ catch(e){alertMsg(e.message)}
+}
 function prizeView(it){
  const name=String(it.name||'🎁');
  const isGram=/balance/i.test(String(it.kind||''))||Number(it.gram_amount||0)>0||/^\d+(?:[.,]\d+)?\s*GRAM$/i.test(name.trim());
