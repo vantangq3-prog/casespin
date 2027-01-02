@@ -3992,11 +3992,13 @@ function drawCasesArtwork(){
  const cases=Object.values(CASES||{}).slice(0,4);
  // The artwork has four fixed Russian case titles. Never reuse stale/API English labels here.
  const displayNames=['Зимний кейс','Премиум кейс','Новогодний кейс','Таинственный кейс'];
+ // Replace the ORIGINAL baked-in footer strips completely, including their borders,
+ // old title text and old price pills. These are full card-width cleanup regions.
  const slots=[
-  {x:30,y:1012,w:374,h:62},
-  {x:428,y:1012,w:374,h:62},
-  {x:30,y:1400,w:374,h:62},
-  {x:428,y:1400,w:374,h:62}
+  {x:27,y:1005,w:378,h:82},
+  {x:427,y:1005,w:378,h:82},
+  {x:27,y:1393,w:378,h:82},
+  {x:427,y:1393,w:378,h:82}
  ];
  cases.forEach((c,i)=>{
   const p=slots[i];if(!p)return;
@@ -4008,7 +4010,7 @@ function drawCasesArtwork(){
   // Opaque, balanced title strip: hides the baked-in artwork labels completely.
   ctx.shadowColor='rgba(10,5,28,.48)';
   ctx.shadowBlur=16;
-  rounded(p.x,p.y,p.w,p.h,20);
+  rounded(p.x,p.y,p.w,p.h,19);
   const grad=ctx.createLinearGradient(p.x,p.y,p.x+p.w,p.y+p.h);
   grad.addColorStop(0,'#241447');
   grad.addColorStop(.52,'#19102f');
@@ -4018,14 +4020,14 @@ function drawCasesArtwork(){
   ctx.strokeStyle='rgba(176,145,255,.42)';
   ctx.lineWidth=1.5;ctx.stroke();
   ctx.save();
-  rounded(p.x+2,p.y+2,p.w-4,p.h-4,18);ctx.clip();
+  rounded(p.x+2,p.y+2,p.w-4,p.h-4,17);ctx.clip();
   const sheen=ctx.createLinearGradient(0,p.y,0,p.y+18);
   sheen.addColorStop(0,'rgba(255,255,255,.10)');
   sheen.addColorStop(1,'rgba(255,255,255,0)');
   ctx.fillStyle=sheen;ctx.fillRect(p.x+2,p.y+2,p.w-4,18);
   ctx.restore();
   const priceW=Math.min(132,Math.max(108,ctx.measureText(priceText).width+34));
-  const px=p.x+p.w-priceW-12, py=p.y+9, ph=44;
+  const px=p.x+p.w-priceW-13, py=p.y+(p.h-44)/2, ph=44;
   rounded(px,py,priceW,ph,14);
   const pg=ctx.createLinearGradient(px,py,px+priceW,py+ph);
   pg.addColorStop(0,'#9565ff');
@@ -4045,7 +4047,7 @@ function drawCasesArtwork(){
    nf--;ctx.font='800 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
   }
   ctx.fillStyle='#f7f2ff';
-  ctx.fillText(name,p.x+20,p.y+p.h/2+1,maxW);
+  ctx.fillText(name,p.x+21,p.y+p.h/2+1,maxW);
   ctx.restore();
  });
 }
