@@ -2721,10 +2721,10 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 .hotspot-c:active { background: rgba(167,139,250,.12); }
-.hs-c-case1 { left: 4%; top: 38%; width: 45%; height: 12%; }
-.hs-c-case2 { left: 51%; top: 38%; width: 45%; height: 12%; }
-.hs-c-case3 { left: 4%; top: 52%; width: 45%; height: 12%; }
-.hs-c-case4 { left: 51%; top: 52%; width: 45%; height: 12%; }
+.hs-c-case1 { left: 3%; top: 41.5%; width: 46%; height: 16.5%; }
+.hs-c-case2 { left: 51%; top: 41.5%; width: 46%; height: 16.5%; }
+.hs-c-case3 { left: 3%; top: 58.5%; width: 46%; height: 16.5%; }
+.hs-c-case4 { left: 51%; top: 58.5%; width: 46%; height: 16.5%; }
 .hs-c-games { left: 2%; top: 92%; width: 18%; height: 6%; }
 .hs-c-tasks { left: 40%; top: 92%; width: 18%; height: 6%; }
 .hs-c-bonuses { left: 58%; top: 92%; width: 18%; height: 6%; }
@@ -3928,7 +3928,7 @@ function drawHomeArtworkBalance(){
 }
 const casesArtworkImage=new Image();
 casesArtworkImage.onload=()=>{drawCasesArtwork();drawOriginalBottomNav();updateOriginalBottomNav(document.querySelector('.screen.active')?.id||'games');}
-casesArtworkImage.src='assets/cases-concept.jpg?v=fix1';
+casesArtworkImage.src='assets/cases-concept.jpg?v=design4-20270102';
 function drawOriginalBottomNav(){
  const canvas=document.getElementById('tgOriginalNavCanvas');
  if(!canvas||!casesArtworkImage.complete||!casesArtworkImage.naturalWidth)return;
@@ -3966,43 +3966,59 @@ function drawCasesArtwork(){
  ctx.drawImage(casesArtworkImage,0,0,832,1792);
  const fontUI='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
  const rounded=(x,y,w,h,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()};
- try{
-  const pix=ctx.getImageData(0,0,832,1792),data=pix.data;
-  for(let y=68;y<101;y++){
-   const li=(y*832+660)*4,ri=(y*832+790)*4;
-   for(let x=666;x<785;x++){
-    const tt=(x-666)/119,idx=(y*832+x)*4;
-    for(let c=0;c<3;c++)data[idx+c]=Math.round(data[li+c]*(1-tt)+data[ri+c]*tt);
-    data[idx+3]=255;
-   }
-  }
-  ctx.putImageData(pix,0,0);
- }catch(e){}
- ctx.save();
+ // Keep the hero, wallet and category bar from the artwork, but replace the old
+ // baked-in portrait tiles with the selected fourth concept: horizontal neon cards.
  const balance=S.currency==='STARS'?String(Math.round(Number(S.starsBal||0)))+' ⭐':Number(S.gramBal||0).toFixed(2)+' GRAM';
- ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';
- let bf=17;ctx.font='600 '+bf+'px '+fontUI;
- while(ctx.measureText(balance).width>128&&bf>13){bf--;ctx.font='600 '+bf+'px '+fontUI}
- ctx.fillText(balance,725,84,116);ctx.restore();
-
+ ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';
+ ctx.font='700 18px '+fontUI;ctx.fillText(balance,725,84,116);ctx.restore();
  const cases=Object.values(CASES||{}).slice(0,4);
- const slots=[{'x': 250, 'y': 1004, 'w': 150, 'h': 74}, {'x': 638, 'y': 1004, 'w': 150, 'h': 74}, {'x': 250, 'y': 1371, 'w': 150, 'h': 74}, {'x': 638, 'y': 1371, 'w': 150, 'h': 74}];
- cases.forEach((c,i)=>{
-  const p=slots[i];if(!p)return;
-  const price=currentCasePrice(c);
-  const priceText=price===0?'Бесплатно':currentMoney(price);
+ const cards=[
+  {x:26,y:744,w:380,h:286,sx:25,sy:725,sw:380,sh:365,badge:'БЕСТСЕЛЛЕР'},
+  {x:426,y:744,w:380,h:286,sx:426,sy:725,sw:380,sh:365,badge:'VIP'},
+  {x:26,y:1050,w:380,h:286,sx:25,sy:1110,sw:380,sh:350,badge:'ХИТ'},
+  {x:426,y:1050,w:380,h:286,sx:426,sy:1110,sw:380,sh:350,badge:'NEW'}
+ ];
+ // Fully clear the old artwork cards, old labels and baked-in price areas first.
+ const clear=ctx.createLinearGradient(0,700,0,1420);
+ clear.addColorStop(0,'rgba(10,5,27,.98)');
+ clear.addColorStop(.5,'rgba(12,6,31,.99)');
+ clear.addColorStop(1,'rgba(9,5,24,.98)');
+ ctx.fillStyle=clear;ctx.fillRect(0,700,832,720);
+ cards.forEach((p,i)=>{
+  const c=cases[i];if(!c)return;
   ctx.save();
-  const pad=8;
-  const pw=p.w-pad*2, ph=Math.min(36, p.h-16);
-  const px=p.x+pad, py=p.y+(p.h-ph)/2;
-  rounded(px,py,pw,ph,12);
-  const pg=ctx.createLinearGradient(px,py,px,py+ph);
-  pg.addColorStop(0,'#9b6dff');pg.addColorStop(1,'#6d28d9');
+  ctx.shadowColor='rgba(104,45,255,.25)';ctx.shadowBlur=22;
+  rounded(p.x,p.y,p.w,p.h,26);
+  const bg=ctx.createLinearGradient(p.x,p.y,p.x+p.w,p.y+p.h);
+  bg.addColorStop(0,'#21133f');bg.addColorStop(.55,'#130d2b');bg.addColorStop(1,'#0c0920');
+  ctx.fillStyle=bg;ctx.fill();ctx.shadowBlur=0;
+  ctx.strokeStyle='rgba(164,112,255,.62)';ctx.lineWidth=2;ctx.stroke();
+  // Crop only the gift illustration from the original artwork, not its old text plate.
+  ctx.save();rounded(p.x+8,p.y+8,158,p.h-16,20);ctx.clip();
+  ctx.drawImage(casesArtworkImage,p.sx,p.sy,p.sw,p.sh,p.x+8,p.y+8,158,p.h-16);
+  const shade=ctx.createLinearGradient(p.x+105,0,p.x+166,0);
+  shade.addColorStop(0,'rgba(14,8,31,0)');shade.addColorStop(1,'rgba(14,8,31,.96)');
+  ctx.fillStyle=shade;ctx.fillRect(p.x+100,p.y+8,66,p.h-16);
+  ctx.restore();
+  const tx=p.x+184,tw=p.w-202;
+  ctx.textAlign='left';ctx.textBaseline='middle';
+  ctx.fillStyle='#bca2ff';ctx.font='800 13px '+fontUI;
+  ctx.fillText(p.badge,tx,p.y+48,tw);
+  const name=String(c.name||['Зимний кейс','Премиум кейс','Новогодний кейс','Таинственный кейс'][i]);
+  ctx.fillStyle='#fff';let nf=22;ctx.font='800 '+nf+'px '+fontUI;
+  while(ctx.measureText(name).width>tw&&nf>15){nf--;ctx.font='800 '+nf+'px '+fontUI}
+  ctx.fillText(name,tx,p.y+112,tw);
+  ctx.fillStyle='rgba(210,192,255,.66)';ctx.font='500 13px '+fontUI;
+  ctx.fillText('Открой и получи приз',tx,p.y+146,tw);
+  const price=currentCasePrice(c),priceText=price===0?'Бесплатно':currentMoney(price);
+  const pw=Math.min(tw,Math.max(112,ctx.measureText(priceText).width+34)),ph=48,px=tx,py=p.y+196;
+  rounded(px,py,pw,ph,16);
+  const pg=ctx.createLinearGradient(px,py,px+pw,py+ph);
+  pg.addColorStop(0,'#a35cff');pg.addColorStop(1,'#6822db');
   ctx.fillStyle=pg;ctx.fill();
-  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';
-  let pf=13;ctx.font='600 '+pf+'px '+fontUI;
-  while(pf>10 && ctx.measureText(priceText).width>pw-12){pf--;ctx.font='600 '+pf+'px '+fontUI}
-  ctx.fillText(priceText,px+pw/2,py+ph/2,pw-10);
+  ctx.strokeStyle='rgba(225,205,255,.6)';ctx.lineWidth=1;ctx.stroke();
+  ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='800 15px '+fontUI;
+  ctx.fillText(priceText,px+pw/2,py+ph/2+1,pw-12);
   ctx.restore();
  });
 }
