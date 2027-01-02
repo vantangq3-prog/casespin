@@ -3690,7 +3690,7 @@ body{overflow-y:auto!important}
 
 <div class="screen" id="cases">
     <div class="concept-cases">
-      <canvas class="concept-cases-bg" id="casesArtwork" width="576" height="528" role="img" aria-label="Кейсы TonGift"></canvas>
+      <canvas class="concept-cases-bg" id="casesArtwork" width="832" height="1792" role="img" aria-label="Кейсы TonGift"></canvas>
       <button class="hotspot-c hs-c-all" onclick="/* filter all */" aria-label="Все"></button>
       <button class="hotspot-c hs-c-case1" onclick="openConceptCaseByIndex(0)" aria-label="Зимний кейс"></button>
       <button class="hotspot-c hs-c-case2" onclick="openConceptCaseByIndex(1)" aria-label="Премиум кейс"></button>
@@ -3929,9 +3929,7 @@ function drawHomeArtworkBalance(){
 const casesArtworkImage=new Image();
 casesArtworkImage.onload=()=>{drawCasesArtwork();drawOriginalBottomNav();updateOriginalBottomNav(document.querySelector('.screen.active')?.id||'games');}
 casesArtworkImage.src='assets/cases-concept.jpg?v=design4-20270102';
-const caseDesignImage=new Image();
-caseDesignImage.onload=()=>drawCasesArtwork();
-fetch('assets/case-design-4.jpg.b64?v=1').then(r=>{if(!r.ok)throw new Error('Design image unavailable');return r.text();}).then(b64=>{caseDesignImage.src='data:image/jpeg;base64,'+b64.trim();}).catch(e=>console.error('Case design load failed',e));
+// Use the original full-resolution 832×1792 artwork as the crisp canvas source.
 function drawOriginalBottomNav(){
  const canvas=document.getElementById('tgOriginalNavCanvas');
  if(!canvas||!casesArtworkImage.complete||!casesArtworkImage.naturalWidth)return;
@@ -3963,10 +3961,62 @@ function updateOriginalBottomNav(screenId){
 }
 function drawCasesArtwork(){
  const canvas=document.getElementById('casesArtwork');
- if(!canvas||!caseDesignImage.complete||!caseDesignImage.naturalWidth)return;
+ if(!canvas||!casesArtworkImage.complete||!casesArtworkImage.naturalWidth)return;
  const ctx=canvas.getContext('2d');
- ctx.clearRect(0,0,576,528);
- ctx.drawImage(caseDesignImage,0,0,576,528);
+ canvas.width=832;canvas.height=1792;
+ ctx.clearRect(0,0,832,1792);
+ ctx.drawImage(casesArtworkImage,0,0,832,1792);
+ const font='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
+ // Rebuild the four case tiles in the selected horizontal neon-card layout.
+ // Keep the high-resolution hero, wallet and category strip from the original artwork.
+ const cards=[
+  {x:26,y:742,w:380,h:430,sx:25,sy:725,sw:380,sh:282,badge:'БЕСТСЕЛЛЕР 🔥'},
+  {x:426,y:742,w:380,h:430,sx:426,sy:725,sw:380,sh:282,badge:'👑 VIP'},
+  {x:26,y:1200,w:380,h:430,sx:25,sy:1110,sw:380,sh:282,badge:'ХИТ ⭐'},
+  {x:426,y:1200,w:380,h:430,sx:426,sy:1110,sw:380,sh:282,badge:'NEW'}
+ ];
+ const bg=ctx.createLinearGradient(0,700,0,1660);
+ bg.addColorStop(0,'#100825');bg.addColorStop(.55,'#0c071d');bg.addColorStop(1,'#090517');
+ ctx.fillStyle=bg;ctx.fillRect(0,700,832,960);
+ const cases=Object.values(CASES||{}).slice(0,4);
+ const round=(x,y,w,h,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()};
+ cards.forEach((p,i)=>{
+  const c=cases[i];if(!c)return;
+  ctx.save();
+  ctx.shadowColor='rgba(137,65,255,.36)';ctx.shadowBlur=26;
+  round(p.x,p.y,p.w,p.h,28);
+  const panel=ctx.createLinearGradient(p.x,p.y,p.x+p.w,p.y+p.h);
+  panel.addColorStop(0,'#21133f');panel.addColorStop(.55,'#130d2b');panel.addColorStop(1,'#0b081d');
+  ctx.fillStyle=panel;ctx.fill();ctx.shadowBlur=0;
+  ctx.lineWidth=2;ctx.strokeStyle='rgba(167,117,255,.72)';ctx.stroke();
+  // Gift illustration is cropped from the original high-resolution artwork.
+  ctx.save();round(p.x+8,p.y+8,164,p.h-16,22);ctx.clip();
+  ctx.drawImage(casesArtworkImage,p.sx,p.sy,p.sw,p.sh,p.x+8,p.y+8,164,p.h-16);
+  const fade=ctx.createLinearGradient(p.x+120,0,p.x+176,0);
+  fade.addColorStop(0,'rgba(15,8,32,0)');fade.addColorStop(1,'rgba(15,8,32,.98)');
+  ctx.fillStyle=fade;ctx.fillRect(p.x+120,p.y+8,56,p.h-16);
+  ctx.restore();
+  const tx=p.x+190,tw=p.w-208;
+  ctx.textAlign='left';ctx.textBaseline='middle';
+  ctx.fillStyle='#c9aaff';ctx.font='800 14px '+font;
+  ctx.fillText(p.badge,tx,p.y+86,tw);
+  const name=String(c.name||['Зимний кейс','Премиум кейс','Новогодний кейс','Таинственный кейс'][i]);
+  let fs=23;ctx.font='800 '+fs+'px '+font;
+  while(ctx.measureText(name).width>tw&&fs>15){fs--;ctx.font='800 '+fs+'px '+font}
+  ctx.fillStyle='#fff';ctx.fillText(name,tx,p.y+166,tw);
+  ctx.fillStyle='rgba(218,204,255,.72)';ctx.font='500 14px '+font;
+  ctx.fillText('Открой и получи приз',tx,p.y+205,tw);
+  const price=currentCasePrice(c),priceText=price===0?'Бесплатно':currentMoney(price);
+  const pw=Math.min(tw,Math.max(116,ctx.measureText(priceText).width+36)),ph=54,px=tx,py=p.y+280;
+  round(px,py,pw,ph,17);
+  const pg=ctx.createLinearGradient(px,py,px+pw,py+ph);
+  pg.addColorStop(0,'#a35cff');pg.addColorStop(1,'#6822db');
+  ctx.fillStyle=pg;ctx.fill();
+  ctx.lineWidth=1;ctx.strokeStyle='rgba(231,213,255,.65)';ctx.stroke();
+  ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='800 16px '+font;
+  ctx.fillText(priceText,px+pw/2,py+ph/2+1,pw-12);
+  ctx.restore();
+ });
 }
 function ui(){
  const label=S.currency;
@@ -4744,12 +4794,15 @@ initTonGift();
 #caseopen .case-spin-lane .sel{left:50%!important;transform:translateX(-50%)!important}
 #cases .hotspot-c{z-index:999!important;pointer-events:auto!important;touch-action:manipulation!important;-webkit-tap-highlight-color:transparent}
 #cases .hs-c-all{display:none!important;pointer-events:none!important}
-#cases .hs-c-case1{left:5.5%!important;top:46%!important;width:47%!important;height:27%!important}
-#cases .hs-c-case2{left:55%!important;top:46%!important;width:44%!important;height:27%!important}
-#cases .hs-c-case3{left:5.5%!important;top:73%!important;width:47%!important;height:26%!important}
-#cases .hs-c-case4{left:55%!important;top:73%!important;width:44%!important;height:26%!important}
-#cases .hs-c-games,#cases .hs-c-tasks,#cases .hs-c-bonuses,#cases .hs-c-profile{display:none!important}
-#cases .concept-cases-bg{display:block!important;width:100%!important;height:auto!important;max-width:430px!important;}
+#cases .hs-c-case1{left:3.1%!important;top:41.4%!important;width:45.7%!important;height:24%!important}
+#cases .hs-c-case2{left:51.2%!important;top:41.4%!important;width:45.7%!important;height:24%!important}
+#cases .hs-c-case3{left:3.1%!important;top:67%!important;width:45.7%!important;height:24%!important}
+#cases .hs-c-case4{left:51.2%!important;top:67%!important;width:45.7%!important;height:24%!important}
+#cases .hs-c-games{left:2%!important;top:92%!important;width:18%!important;height:7%!important}
+#cases .hs-c-tasks{left:40%!important;top:92%!important;width:18%!important;height:7%!important}
+#cases .hs-c-bonuses{left:58%!important;top:92%!important;width:18%!important;height:7%!important}
+#cases .hs-c-profile{left:78%!important;top:92%!important;width:20%!important;height:7%!important}
+#cases .concept-cases-bg{display:block!important;width:100%!important;height:auto!important;max-width:100%!important;}
 #cases .concept-cases-bg{pointer-events:none!important}
 #cases .hotspot-c:active{background:rgba(167,139,250,.08)!important}
 #caseopen .case-spin-lane{background:#111827!important;background-image:none!important}
