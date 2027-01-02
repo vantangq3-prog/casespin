@@ -4803,5 +4803,22 @@ initTonGift();
 #casesArtwork{filter:sepia(.14) saturate(1.06) hue-rotate(348deg) brightness(1.12)!important;}
 #tgOriginalNav canvas{filter:sepia(.14) saturate(1.06) hue-rotate(348deg) brightness(1.12)!important;}
 </style>
+
+<style id="case-interaction-and-reel-fix">
+/* Case titles: fully cover the artwork's old printed labels and keep all four labels aligned. */
+#casesArtwork{filter:sepia(.14) saturate(1.06) hue-rotate(348deg) brightness(1.12)!important}
+#caseopen .roule-wrap{position:relative;overflow:hidden!important;clip-path:inset(0);background:#0c0e17!important}
+#caseopen .roule-wrap::before,#caseopen .roule-wrap::after{display:none!important;content:none!important}
+#caseopen .case-spin-lane{position:relative;overflow:hidden!important;background:#111827!important;isolation:isolate}
+#caseopen .case-spin-lane .roule{position:relative;display:flex;flex-wrap:nowrap;align-items:center;width:max-content;min-width:0;gap:7px;padding-left:0;padding-right:0;will-change:transform}
+#caseopen .case-spin-lane .roule-item{flex:0 0 68px;min-width:68px;max-width:68px;background:linear-gradient(155deg,#303e4d,#19222e 70%,#121923)!important}
+#caseopen .case-spin-lane .sel{left:50%!important;transform:translateX(-50%)!important}
+#cases .hotspot-c{z-index:999!important;pointer-events:auto!important;touch-action:manipulation!important;-webkit-tap-highlight-color:transparent}
+#cases .hs-c-case1{left:4%!important;top:54%!important;width:45%!important;height:11%!important}
+#cases .hs-c-case2{left:51%!important;top:54%!important;width:45%!important;height:11%!important}
+#cases .hs-c-case3{left:4%!important;top:76%!important;width:45%!important;height:11%!important}
+#cases .hs-c-case4{left:51%!important;top:76%!important;width:45%!important;height:11%!important}
+#cases .concept-cases-bg{pointer-events:none!important}
+</style>
 </body>
 </html>
