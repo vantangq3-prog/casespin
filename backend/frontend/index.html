@@ -4003,39 +4003,46 @@ function drawCasesArtwork(){
   const price=currentCasePrice(c);
   const priceText=price===0?'Бесплатно':currentMoney(price);
   ctx.save();
-  ctx.shadowColor='rgba(124,58,237,.35)';
-  ctx.shadowBlur=12;
-  // glass bar like main menu cards
-  rounded(p.x,p.y,p.w,p.h,16);
-  const grad=ctx.createLinearGradient(p.x,p.y,p.x,p.y+p.h);
-  grad.addColorStop(0,'#28184e');
-  grad.addColorStop(1,'#120c28');
+  // Opaque, balanced title strip: hides the baked-in artwork labels completely.
+  ctx.shadowColor='rgba(10,5,28,.48)';
+  ctx.shadowBlur=16;
+  rounded(p.x,p.y,p.w,p.h,20);
+  const grad=ctx.createLinearGradient(p.x,p.y,p.x+p.w,p.y+p.h);
+  grad.addColorStop(0,'#241447');
+  grad.addColorStop(.52,'#19102f');
+  grad.addColorStop(1,'#100a22');
   ctx.fillStyle=grad;ctx.fill();
   ctx.shadowBlur=0;
-  ctx.strokeStyle='rgba(167,139,250,.35)';
+  ctx.strokeStyle='rgba(176,145,255,.42)';
   ctx.lineWidth=1.5;ctx.stroke();
-  ctx.font='600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
-  const priceW=Math.min(140,Math.max(94,ctx.measureText(priceText).width+28));
-  ctx.textBaseline='middle';ctx.textAlign='center';
-  ctx.fillStyle='#f5f3ff';
-  let nf=16;
-  ctx.font='700 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
-  const maxW=p.w-160;
-  while(ctx.measureText(name).width>maxW&&nf>12){
-   nf--;ctx.font='700 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
-  }
-  const nameAreaCenter=p.x+16+maxW/2;
-  ctx.fillText(name,nameAreaCenter,p.y+p.h/2,maxW);
-  const px=p.x+p.w-priceW-12, py=p.y+(p.h-38)/2, ph=38;
-  rounded(px,py,priceW,ph,12);
+  ctx.save();
+  rounded(p.x+2,p.y+2,p.w-4,p.h-4,18);ctx.clip();
+  const sheen=ctx.createLinearGradient(0,p.y,0,p.y+18);
+  sheen.addColorStop(0,'rgba(255,255,255,.10)');
+  sheen.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=sheen;ctx.fillRect(p.x+2,p.y+2,p.w-4,18);
+  ctx.restore();
+  const priceW=Math.min(132,Math.max(108,ctx.measureText(priceText).width+34));
+  const px=p.x+p.w-priceW-14, py=p.y+(p.h-42)/2, ph=42;
+  rounded(px,py,priceW,ph,14);
   const pg=ctx.createLinearGradient(px,py,px+priceW,py+ph);
-  pg.addColorStop(0,'#8b5cf6');
-  pg.addColorStop(1,'#6d28d9');
+  pg.addColorStop(0,'#9565ff');
+  pg.addColorStop(1,'#6428c9');
   ctx.fillStyle=pg;ctx.fill();
-  ctx.strokeStyle='rgba(196,181,253,.4)';ctx.lineWidth=1;ctx.stroke();
-  ctx.textAlign='center';ctx.fillStyle='#fff';
-  ctx.font='800 13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
-  ctx.fillText(priceText,px+priceW/2,py+ph/2+1,priceW-8);
+  ctx.strokeStyle='rgba(220,205,255,.55)';ctx.lineWidth=1;ctx.stroke();
+  ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillStyle='#fff';
+  ctx.font='800 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+  ctx.shadowColor='rgba(25,10,55,.35)';ctx.shadowBlur=3;
+  ctx.fillText(priceText,px+priceW/2,py+ph/2+1,priceW-10);
+  ctx.shadowBlur=0;
+  ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle='#fff';
+  let nf=17;
+  const maxW=priceW?px-p.x-34:p.w-60;
+  while(ctx.measureText(name).width>maxW&&nf>13){
+   nf--;ctx.font='800 '+nf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+  }
+  ctx.fillStyle='#f7f2ff';
+  ctx.fillText(name,p.x+22,p.y+p.h/2+1,maxW);
   ctx.restore();
  });
 }
