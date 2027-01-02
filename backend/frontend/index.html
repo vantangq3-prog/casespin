@@ -3668,41 +3668,7 @@ body{overflow-y:auto!important}
 
 </style>
 
-<style id="case-label-overlay-fix">
-/* Seamless case footer: replace the artwork's baked-in labels with one matching live footer. */
-#cases .concept-cases{position:relative!important}
-#cases .case-label-overlay{
- position:absolute!important;z-index:25!important;display:flex!important;
- align-items:center!important;justify-content:space-between!important;
- box-sizing:border-box!important;left:3.6%!important;width:45%!important;
- height:3.95%!important;padding:0 1.55%!important;
- background:linear-gradient(180deg,#21143b 0%,#180e30 100%)!important;
- border:1px solid rgba(151,105,235,.48)!important;
- border-radius:15px!important;
- box-shadow:inset 0 1px 0 rgba(220,190,255,.10),0 3px 12px rgba(4,0,18,.28)!important;
- pointer-events:none!important;overflow:hidden!important;
-}
-#cases .case-label-overlay[data-case-label="0"]{top:56.15%!important}
-#cases .case-label-overlay[data-case-label="1"]{left:51.4%!important;top:56.15%!important}
-#cases .case-label-overlay[data-case-label="2"]{top:76.75%!important}
-#cases .case-label-overlay[data-case-label="3"]{left:51.4%!important;top:76.75%!important}
-#cases .case-label-name{
- display:block!important;flex:1 1 auto!important;min-width:0!important;
- overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
- color:#f8f3ff!important;font:750 clamp(11px,3.15vw,15px)/1.15 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
- letter-spacing:0!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important;
-}
-#cases .case-label-price{
- display:inline-flex!important;align-items:center!important;justify-content:center!important;
- flex:0 0 auto!important;max-width:48%!important;margin-left:8px!important;
- padding:8px 11px!important;border-radius:12px!important;
- background:linear-gradient(135deg,#9b5cf0 0%,#7d35dc 100%)!important;
- border:1px solid rgba(230,207,255,.34)!important;color:#fff!important;
- font:800 clamp(9px,2.7vw,13px)/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
- white-space:nowrap!important;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 6px rgba(72,28,139,.28)!important;
-}
-</style></head>
+</head>
 <body>
 <canvas id="app3dScene" aria-hidden="true"></canvas>
 <div class="app">
@@ -3725,10 +3691,7 @@ body{overflow-y:auto!important}
 <div class="screen" id="cases">
     <div class="concept-cases">
       <canvas class="concept-cases-bg" id="casesArtwork" width="832" height="1792" role="img" aria-label="Кейсы TonGift"></canvas>
-      <div class="case-label-overlay" data-case-label="0"><span class="case-label-name"></span><span class="case-label-price"></span></div>
-      <div class="case-label-overlay" data-case-label="1"><span class="case-label-name"></span><span class="case-label-price"></span></div>
-      <div class="case-label-overlay" data-case-label="2"><span class="case-label-name"></span><span class="case-label-price"></span></div>
-      <div class="case-label-overlay" data-case-label="3"><span class="case-label-name"></span><span class="case-label-price"></span></div>
+
       <button class="hotspot-c hs-c-all" onclick="/* filter all */" aria-label="Все"></button>
       <button class="hotspot-c hs-c-case1" onclick="openConceptCaseByIndex(0)" aria-label="Зимний кейс"></button>
       <button class="hotspot-c hs-c-case2" onclick="openConceptCaseByIndex(1)" aria-label="Премиум кейс"></button>
@@ -4023,12 +3986,47 @@ function drawCasesArtwork(){
  while(ctx.measureText(balance).width>128&&bf>13){bf--;ctx.font='600 '+bf+'px '+fontUI}
  ctx.fillText(balance,725,84,116);ctx.restore();
 
- // Update real DOM labels above the artwork; the JPEG's baked-in labels are fully covered.
- document.querySelectorAll('#cases .case-label-overlay').forEach((el,i)=>{
-  const c=Object.values(CASES||{})[i];if(!c)return;
-  const n=el.querySelector('.case-label-name'),p=el.querySelector('.case-label-price');
-  if(n)n.textContent=String(c.name||c.id||'Кейс');
-  if(p){const v=currentCasePrice(c);p.textContent=v===0?'Бесплатно':currentMoney(v);}
+
+ // Paint the live case names and prices directly into the artwork canvas.
+ // Coordinates match the four original footer bars in cases-concept.jpg (832x1792).
+ const cases=Object.values(CASES||{}).slice(0,4);
+ const bars=[
+  {x:44,y:1010,w:358,h:72},
+  {x:432,y:1010,w:358,h:72},
+  {x:44,y:1378,w:358,h:72},
+  {x:432,y:1378,w:358,h:72}
+ ];
+ cases.forEach((c,i)=>{
+  const r=bars[i];if(!r)return;
+  ctx.save();
+  const rr=(x,y,w,h,rad)=>{ctx.beginPath();ctx.moveTo(x+rad,y);ctx.arcTo(x+w,y,x+w,y+h,rad);ctx.arcTo(x+w,y+h,x,y+h,rad);ctx.arcTo(x,y+h,x,y,rad);ctx.arcTo(x,y,x+w,y,rad);ctx.closePath()};
+  // Match the dark plum footer already present in the artwork and fully erase its baked-in title.
+  rr(r.x,r.y,r.w,r.h,17);ctx.fillStyle='#373044';ctx.fill();
+  ctx.strokeStyle='rgba(126,91,190,.22)';ctx.lineWidth=1.5;ctx.stroke();
+
+  const price=currentCasePrice(c);
+  const priceText=price===0?'Бесплатно':currentMoney(price);
+  ctx.font='800 20px '+fontUI;
+  const priceW=Math.max(112,Math.min(158,ctx.measureText(priceText).width+30));
+  const priceH=44,priceX=r.x+r.w-priceW-10,priceY=r.y+(r.h-priceH)/2;
+  rr(priceX,priceY,priceW,priceH,14);
+  const pg=ctx.createLinearGradient(priceX,priceY,priceX,priceY+priceH);
+  pg.addColorStop(0,'#a96aff');pg.addColorStop(1,'#762fda');
+  ctx.fillStyle=pg;ctx.fill();
+  ctx.strokeStyle='rgba(241,225,255,.32)';ctx.lineWidth=1.2;ctx.stroke();
+
+  const name=String(c.name||c.id||'Кейс').trim();
+  const nameX=r.x+16,nameMax=priceX-nameX-12;
+  let nf=22;ctx.font='800 '+nf+'px '+fontUI;
+  while(nf>14&&ctx.measureText(name).width>nameMax){nf--;ctx.font='800 '+nf+'px '+fontUI}
+  ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle='#fff';
+  ctx.shadowColor='rgba(0,0,0,.18)';ctx.shadowBlur=1;ctx.shadowOffsetY=1;
+  ctx.fillText(name,nameX,r.y+r.h/2+1,nameMax);
+  ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  let pf=16;ctx.font='800 '+pf+'px '+fontUI;
+  while(pf>11&&ctx.measureText(priceText).width>priceW-14){pf--;ctx.font='800 '+pf+'px '+fontUI}
+  ctx.textAlign='center';ctx.fillText(priceText,priceX+priceW/2,priceY+priceH/2+1,priceW-12);
+  ctx.restore();
  });
 }
 
