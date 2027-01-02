@@ -3656,7 +3656,7 @@ body{overflow-y:auto!important}
 }
 
 
-/* Original TonGift bottom navigation, cropped directly from cases-concept.jpg?v=mynames'';position:absolute;left:9%;right:9%;top:10%;bottom:10%;border-radius:24px;background:linear-gradient(180deg,#9a5bff45,#7036d52b);box-shadow:0 0 18px #9b5bff55,inset 0 0 10px #d5b8ff28;z-index:0;pointer-events:none}
+/* Original TonGift bottom navigation, cropped directly from cases-concept.jpg?v=neat3'';position:absolute;left:9%;right:9%;top:10%;bottom:10%;border-radius:24px;background:linear-gradient(180deg,#9a5bff45,#7036d52b);box-shadow:0 0 18px #9b5bff55,inset 0 0 10px #d5b8ff28;z-index:0;pointer-events:none}
 #tgOriginalNav button.active:after{display:none!important}
 /* Cover the four-item navigation baked into the home illustration. */
 /* The baked-in navigation is covered on the artwork canvas; do not overlay the game cards. */
@@ -3928,7 +3928,7 @@ function drawHomeArtworkBalance(){
 }
 const casesArtworkImage=new Image();
 casesArtworkImage.onload=()=>{drawCasesArtwork();drawOriginalBottomNav();updateOriginalBottomNav(document.querySelector('.screen.active')?.id||'games');}
-casesArtworkImage.src='assets/cases-concept.jpg?v=mynames';
+casesArtworkImage.src='assets/cases-concept.jpg?v=neat3';
 function drawOriginalBottomNav(){
  const canvas=document.getElementById('tgOriginalNavCanvas');
  if(!canvas||!casesArtworkImage.complete||!casesArtworkImage.naturalWidth)return;
@@ -3965,7 +3965,7 @@ function drawCasesArtwork(){
  ctx.clearRect(0,0,832,1792);
  ctx.drawImage(casesArtworkImage,0,0,832,1792);
  const rounded=(x,y,w,h,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()};
- // live balance only
+ // balance
  try{
   const pix=ctx.getImageData(0,0,832,1792),data=pix.data;
   for(let y=68;y<101;y++){
@@ -3984,28 +3984,23 @@ function drawCasesArtwork(){
  let bf=19;ctx.font='700 '+bf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
  while(ctx.measureText(balance).width>128&&bf>14){bf--;ctx.font='700 '+bf+'px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif'}
  ctx.fillText(balance,725,84,116);ctx.restore();
- // live prices on right pills (names already on artwork)
+ // prices aligned to neat pills on artwork
  const cases=Object.values(CASES||{}).slice(0,4);
- const slots=[
-  {x:30,y:1005,w:372,h:68},
-  {x:430,y:1005,w:372,h:68},
-  {x:30,y:1375,w:372,h:68},
-  {x:430,y:1375,w:372,h:68}
- ];
+ const slots=[{'x': 46, 'y': 1009, 'w': 361, 'h': 62}, {'x': 434, 'y': 1009, 'w': 361, 'h': 62}, {'x': 46, 'y': 1377, 'w': 361, 'h': 62}, {'x': 434, 'y': 1377, 'w': 361, 'h': 62}];
  cases.forEach((c,i)=>{
   const p=slots[i];if(!p)return;
   const price=currentCasePrice(c);
   const priceText=price===0?'Бесплатно':currentMoney(price);
   ctx.save();
   ctx.font='700 13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
-  const priceW=Math.min(118,Math.max(90,ctx.measureText(priceText).width+24));
-  const px=p.x+p.w-priceW-14, py=p.y+14, ph=p.h-28;
-  rounded(px,py,priceW,ph,12);
+  const priceW=Math.min(100,Math.max(86,ctx.measureText(priceText).width+22));
+  const px=p.x+p.w-priceW-11, py=p.y+13, ph=p.h-26;
+  rounded(px,py,priceW,ph,11);
   const pg=ctx.createLinearGradient(px,py,px,py+ph);
-  pg.addColorStop(0,'#8b5cf6');pg.addColorStop(1,'#6d28d9');
+  pg.addColorStop(0,'#9b6dff');pg.addColorStop(1,'#6d28d9');
   ctx.fillStyle=pg;ctx.fill();
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';
-  ctx.font='700 13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+  ctx.font='700 12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
   ctx.fillText(priceText,px+priceW/2,py+ph/2,priceW-6);
   ctx.restore();
  });
