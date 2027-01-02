@@ -3933,7 +3933,7 @@ function drawHomeArtworkBalance(){
 }
 const casesArtworkImage=new Image();
 casesArtworkImage.onload=()=>{drawCasesArtwork();drawOriginalBottomNav();updateOriginalBottomNav(document.querySelector('.screen.active')?.id||'games');}
-casesArtworkImage.src='assets/cases-concept.jpg?v=notint';
+casesArtworkImage.src='assets/cases-concept.jpg?v=case-clean-20270102-2';
 function drawOriginalBottomNav(){
  const canvas=document.getElementById('tgOriginalNavCanvas');
  if(!canvas||!casesArtworkImage.complete||!casesArtworkImage.naturalWidth)return;
@@ -4000,6 +4000,16 @@ function drawCasesArtwork(){
   {x:27,y:1393,w:378,h:82},
   {x:427,y:1393,w:378,h:82}
  ];
+ // First erase every pixel of the old baked-in footer plates, including their
+ // rounded corners, border and price badge. This cleanup is independent of API data.
+ slots.forEach(p=>{
+  const clean=ctx.createLinearGradient(0,p.y,0,p.y+p.h);
+  clean.addColorStop(0,'#100a25');
+  clean.addColorStop(.5,'#130b2d');
+  clean.addColorStop(1,'#0d0820');
+  ctx.fillStyle=clean;
+  ctx.fillRect(p.x,p.y,p.w,p.h);
+ });
  cases.forEach((c,i)=>{
   const p=slots[i];if(!p)return;
   let name=displayNames[i]||'Кейс';
