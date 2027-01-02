@@ -43,22 +43,22 @@ def _weighted_items(**weights: int) -> List[Dict[str, Any]]:
 # centrally at 33 Stars per GRAM: 8.98 -> 296, 7.50 -> 248, etc.
 CASES: Dict[str, Dict[str, Any]] = {
     "free": {
-        "id": "free", "name": "Бесплатный кейс", "description": "Бесплатный кейс",
+        "id": "free", "name": "Зимний кейс", "description": "Бесплатный кейс",
         "price": 0, "image": "🎁",
         "items": _items("gram_001", "gram_002", "teddy", "rose"),
     },
     "marriage": {
-        "id": "marriage", "name": "Свадебный кейс", "description": "Доступные подарки и сюрпризы",
+        "id": "marriage", "name": "Премиум кейс", "description": "Доступные подарки и сюрпризы",
         "price": 0.90, "image": "💍",
         "items": _weighted_items(rose=800, cake=150, diamond=10, gift=40),
     },
     "egg": {
-        "id": "egg", "name": "Таинственное яйцо", "description": "Недорогие подарки с приятными шансами",
+        "id": "egg", "name": "Новогодний кейс", "description": "Недорогие подарки с приятными шансами",
         "price": 0.55, "image": "🥚",
         "items": _weighted_items(teddy=880, rose=60, cake=50, gram_010=10),
     },
     "spider": {
-        "id": "spider", "name": "Логово паука", "description": "Шанс на редкий подарок до 3.03 GRAM",
+        "id": "spider", "name": "Таинственный кейс", "description": "Шанс на редкий подарок до 3.03 GRAM",
         "price": 1.62, "image": "🕷️",
         "items": _weighted_items(cake=700, flowers=100, diamond=100, rose=100),
     },
